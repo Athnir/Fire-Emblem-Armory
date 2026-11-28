@@ -694,14 +694,16 @@ new game, so the same fixes don't have to be caught again. When the user settles
   temple stone bricks in its render's grey (`BRICK_WALLS`, `FILLS`); a ship's rails in its wooden walls' wood (`railsInShipWood`:
   the Caring Princess's); The Connector's central pedestal an altar (`TILE_DECOR`). Its houses the user painted (2026-11-28, on a page
   made for it, the Engage house painter artifact: which tiles of Chapter 13's, Chapter 19's and the Desert Dunes' map 1's buildings are
-  roof, wall or door and where each house ends; their skirmish and second line-up the same; `data-raw/fe17-house-paint.json`) drawn as
-  painted (`paintedHouses`): each tile its part by its place among its house's tiles, the door where it was painted, an edge wherever
-  two houses meet; a house all roof a town house turned side-on where it's two tiles wide at most and taller than it's wide, else a roof
-  seen from above, its shingles joining tile to tile; a house one tile deep against the map's edge carried past it; a number painted in
-  two places two houses; what the user left unpainted keeping the look it had (the painter: "Not a house clears a tile (it keeps the
-  look it has now)"). Its junk one or two tiles long crates, its numbers and crack kept, the squares two by two its shacks (the user,
-  2026-11-28: "the breakable tiles are all wooden shack tiles if they are 2x2, for the 1x2 size ones, we can make them boxes or
-  marketstalls instead of bricks").
+  roof, wall or door, boxes or a market stall, and where each house, heap and stall ends; their skirmish and second line-up the same;
+  `data-raw/fe17-house-paint.json`) drawn as painted (`paintedHouses`): each tile its part by its place among its group's tiles, the
+  door where it was painted, an edge wherever two groups meet; a house all roof a town house turned side-on where it's two tiles wide at
+  most and taller than it's wide, else a roof seen from above, its shingles joining tile to tile; a house one tile deep against the
+  map's edge carried past it; boxes crates, a heap to each group, a stall along its row; a number painted in two places two groups; a
+  house or stall on junk keeping the junk's numbers and crack; a building tile cleared none of them, the Edifice's plain blocks (its
+  second look, the same day, "lets let it also decide the boxes and market places": it starts from what the app drew after the first,
+  where the tiles the first left unpainted kept the look they had). Its junk one or two tiles long crates, its numbers and crack kept,
+  the squares two by two its shacks (the user, 2026-11-28: "the breakable tiles are all wooden shack tiles if they are 2x2, for the
+  1x2 size ones, we can make them boxes or marketstalls instead of bricks").
   Three Houses' from its stages seen from above (`scripts/fe16_art.py`: the battlefield is a heightfield in its baked colour map,
   under the stage's models, up to three tiles over the ground, the backdrops set above the field for the tilted battle camera left
   out; `fe16_ground.py` into `data-raw/fe16-ground.json`; Cindered Shadows' from the DLC's own stages; a desert whose plain the render gives its sand's colour has

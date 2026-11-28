@@ -508,7 +508,7 @@ describe("Engage's buildings drawn as what its scenes stand there", () => {
     // the market stalls along its bottom edge a roof the edge cuts, carried past it
     expect(paint('fe17-m013', 21, 0)?.[1]).toBe('roof')
     expect(place('fe17-m013', 21, 1)).toMatchObject({ look: 'roof', down: true, left: true, right: true })
-    // the house at (22, 8) to (24, 9), left unpainted, keeps its look: its door at (23, 8)
+    // the house at (22, 8) to (24, 9), its door at (23, 8) over its door mat (the user's note of 2026-11-27)
     expect([paint('fe17-m013', 23, 8)?.[1], paint('fe17-m013', 23, 9)?.[1], at('fe17-m013', 23, 8)]).toEqual(['door', 'roof', 'rh'])
     // all roof and taller than it's wide, side-on; its skirmish the same
     for (const id of ['fe17-m013', 'fe17-m013-sk']) expect(place(id, 1, 17)?.look, id).toBe('side')
@@ -529,6 +529,19 @@ describe("Engage's buildings drawn as what its scenes stand there", () => {
       expect(map(id).decor?.[k], `${id} ${k}`).toBe('crates')
     expect([map('fe17-m013').decor?.['3,16'], map('fe17-c005-1-1').decor?.['2,13']]).toEqual(['shack', 'shack'])
     expect(at('fe17-m013', 13, 9)).toBe('wz')
+    // boxes and market stalls painted too (the second look): each heap its own group, a stall along its row
+    expect(paint('fe17-m013', 13, 9)?.[1]).toBe('box')
+    expect(paint('fe17-m013', 13, 9)?.[0]).toBe(paint('fe17-m013', 14, 9)?.[0])
+    expect(paint('fe17-m013', 13, 9)?.[0]).not.toBe(paint('fe17-m013', 13, 11)?.[0])
+    expect([paint('fe17-c005-1-1', 9, 15)?.[1], at('fe17-c005-1-1', 9, 15)]).toEqual(['stall', 'o8'])
+    // every crate and stall on a painted map is the paint's
+    for (const id of ['fe17-m013', 'fe17-m019', 'fe17-c005-1-1']) {
+      const m = map(id)
+      for (const [k, v] of Object.entries(m.decor ?? {})) if (v === 'crates') expect(m.paintedHouses?.[k]?.[1], `${id} ${k}`).toBe('box')
+      m.grid.forEach((row, i) => rowCodes(row).forEach((c, x) => {
+        if (/^o[5-8]$/.test(c)) expect(m.paintedHouses?.[`${x + 1},${m.height - i}`]?.[1], `${id} ${x + 1},${m.height - i}`).toBe('stall')
+      }))
+    }
   })
 })
 

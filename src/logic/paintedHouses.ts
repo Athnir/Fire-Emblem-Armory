@@ -10,10 +10,10 @@ import { tileKey } from './maps'
  */
 export type HouseLook = 'side' | 'roof' | 'front'
 
-/** A painted tile's place in its house: its look and part, and which of its neighbours are the same house (the tiles past the map's
- * edge a house is carried over count). */
+/** A painted tile's place in its group: its look (a house's) and part, and which of its neighbours are the same group (the tiles past
+ * the map's edge a house is carried over count). */
 export interface PaintedPlace {
-  look: HouseLook
+  look?: HouseLook
   part: HousePart
   up: boolean
   down: boolean
@@ -26,12 +26,13 @@ export interface PaintedPlace {
 
 const LOOKS = new WeakMap<ChapterMap, Map<number, HouseLook>>()
 
-/** Each painted house's look, by its tiles' parts and its size. */
+/** Each painted house's look, by its tiles' parts and its size (a heap of crates or a stall has none). */
 function looks(map: ChapterMap): Map<number, HouseLook> {
   const cached = LOOKS.get(map)
   if (cached) return cached
   const houses = new Map<number, { xs: number[]; ys: number[]; roof: boolean }>()
   for (const [k, [id, part]] of Object.entries(map.paintedHouses ?? {})) {
+    if (part === 'box' || part === 'stall') continue
     const [x, y] = k.split(',').map(Number)
     const h = houses.get(id) ?? { xs: [], ys: [], roof: true }
     h.xs.push(x)
@@ -58,7 +59,7 @@ export function paintedPlace(map: ChapterMap, [x, y]: Tile): PaintedPlace | unde
   const at = (dx: number, dy: number) => paint[tileKey([x + dx, y + dy])]
   const same = (dx: number, dy: number) => at(dx, dy)?.[0] === id
   return {
-    look: looks(map).get(id)!,
+    look: looks(map).get(id),
     part,
     up: same(0, 1),
     down: same(0, -1),

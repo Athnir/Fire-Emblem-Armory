@@ -111,6 +111,8 @@ SHACK_BOXES = {'fe17-c005-4-': [(6, 12, 7, 13), (7, 10, 8, 11), (9, 12, 10, 13),
 HOUSE_PAINT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data-raw', 'fe17-house-paint.json'),
                              encoding='utf-8'))
 PAINT_SHARED = {'fe17-m013-sk': 'fe17-m013', 'fe17-m019-sk': 'fe17-m019', 'fe17-c005-1-2': 'fe17-c005-1-1'}
+# A painted tile's kind: a house's parts one house, boxes a heap of crates, a market stall a stall.
+PAINT_KIND = {'roof': 'house', 'wall': 'house', 'door': 'house', 'box': 'box', 'stall': 'stall'}
 # The maps whose dais of large pillars round a floor with stairs is a small stone fort (the user, the Caring Princess's: a fort fix).
 DAIS_FORTS = {'fe17-s013'}
 
@@ -2342,7 +2344,7 @@ def main():
             info.setdefault('gl', dict(info['tc'], name='Stairs going down'))
         game_looks(m)
         crystal_altars(m)
-        pieces |= painted_houses(m)
+        pieces |= painted_houses(m, info)
     # The codes the game's own looks bring in, with the numbers of what they're drawn over.
     used = {r[i:i + 2] for m in maps for r in m['grid'] for i in range(0, len(r), 2)}
     if 't8' in used:
@@ -2466,112 +2468,88 @@ def shacks(m):
                 m['decor'] = {**(m.get('decor') or {}), f'{x + 1},{h - y}': 'crates'}
 
 
-def viewer_door(rows, x, y):
-    """Whether the viewer draws a door on a house's front piece (`rg`-`ri`) at app tile (x, y) of these grid rows: one door in the middle
-    of a front run three tiles or more (on its `rh`), a lone `rh`, or the left of a front two wide (`rg` beside `ri`)."""
-    h, w = len(rows), len(rows[0])
-    at = lambda cx: rows[h - y][cx - 1] if 1 <= cx <= w else ''  # noqa: E731
-    c = at(x)
-    if c == 'rg':
-        return at(x + 1) == 'ri'
-    if c != 'rh':
-        return False
-    x0, x1 = x, x
-    while re.fullmatch('r[ghi]', at(x0 - 1)):
-        x0 -= 1
-    while re.fullmatch('r[ghi]', at(x1 + 1)):
-        x1 += 1
-    return x0 == x1 or x == (x0 + x1) // 2
-
-
-def piece_houses(rows, pieces):
-    """House pieces (`ra`-`rr`, by app tile) as the houses the viewer draws: pieces joined where their edges let them (a side-on
-    house's j-r apart from a front's a-i), each tile's part as drawn: a front's top row and a side-on house its roof, the rest its walls,
-    a door where the viewer puts one (viewer_door). A list of {tile: part}."""
-    def place(t):
-        k = pieces[t][1]
-        fam = 'abcdefghi' if k in 'abcdefghi' else 'jklmnopqr'
-        return fam, fam.index(k) // 3, fam.index(k) % 3
-
-    def joined(a, b):
-        if a not in pieces or b not in pieces or place(a)[0] != place(b)[0]:
-            return False
-        if a[1] == b[1]:   # side by side, a on the left
-            return place(a)[2] != 2 and place(b)[2] != 0
-        return place(a)[1] != 2 and place(b)[1] != 0   # a above b
-
-    out, seen = [], set()
-    for t in sorted(pieces, key=lambda t: (-t[1], t[0])):
-        if t in seen:
-            continue
-        house, todo = {}, [t]
-        while todo:
-            p = todo.pop()
-            if p in house:
-                continue
-            fam, row, _ = place(p)
-            house[p] = 'roof' if fam == 'jklmnopqr' or row == 0 else 'door' if viewer_door(rows, *p) else 'wall'
-            x, y = p
-            for q, a, b in (((x + 1, y), p, (x + 1, y)), ((x - 1, y), (x - 1, y), p), ((x, y - 1), p, (x, y - 1)),
-                            ((x, y + 1), (x, y + 1), p)):
-                if q not in house and joined(a, b):
-                    todo.append(q)
-        seen |= set(house)
-        out.append(house)
-    return out
-
-
 def carried(tiles, w, h):
     """A painted house only one tile deep against the map's edge carried one tile past it, as past_edge carries the scene's (the tiles
-    off the map listed too): each tile past it its neighbour's part, the roof over a front, never a second door."""
+    off the map listed too): each tile past it its neighbour's part, the roof over a front, never a second door; a front along the map's
+    bottom edge is its front, nothing under it."""
     xs, ys = [t[0] for t in tiles], [t[1] for t in tiles]
     out = dict(tiles)
     if min(xs) == max(xs) and min(xs) in (1, w):
         dx = -1 if min(xs) == 1 else 1
         out |= {(x + dx, y): 'wall' if part == 'door' else part for (x, y), part in tiles.items()}
-    if min(ys) == max(ys) and min(ys) in (1, h):
+    if min(ys) == max(ys) and min(ys) in (1, h) and (min(ys) == h or all(p == 'roof' for p in tiles.values())):
         dy = -1 if min(ys) == 1 else 1
-        out |= {(x, y + dy): 'roof' if dy > 0 else 'wall' if part == 'door' else part for (x, y), part in list(out.items())}
+        out |= {(x, y + dy): 'roof' if dy > 0 else part for (x, y), part in list(out.items())}
     return out
 
 
-def painted_houses(m):
-    """The houses the user painted (HOUSE_PAINT) drawn as painted (`paintedHouses`, {"x,y": [house, part]}: the viewer picks each
-    tile's piece by its part and its neighbours in the same house, an edge wherever two houses meet): each tile a House (`ra`-`rr` by
-    its place, the Edifice's numbers), what was drawn over it gone. A number the user gave to two groups apart is two houses, and a house
-    only one tile deep against the map's edge is carried past it (carried). What the user left unpainted keeps the look it had (the
-    painter: "Not a house clears a tile (it keeps the look it has now)"): a house's pieces there their own houses, their parts as the
-    viewer drew them (piece_houses). Returns the piece codes used."""
+def painted_houses(m, info):
+    """The towns the user painted (HOUSE_PAINT) drawn as painted (`paintedHouses`, {"x,y": [its group, its part]}): a number's tiles
+    side by side of one kind one house, heap of crates or market stall, apart from another number's (a number given to two groups apart
+    is two). A house's tiles each its roof, wall or door, the viewer picking its piece by its neighbours in the house, a house one tile
+    deep against the map's edge carried past it (carried); boxes crates over their tiles (decor); a stall's tiles along each row its
+    stall, its left end to its right. A house or a stall on a tile no unit enters takes its code (`ra`-`rr` by its place, `o5`-`o8`),
+    its numbers the same, but junk keeps its own, so it can still be broken. What was drawn over a painted tile is gone, and a house's
+    piece, a stall or a heap of crates the user cleared is none of them: a building tile the Edifice's plain blocks (the painter's
+    second look, 2026-11-28: "Clear makes a tile none of these"). Returns the codes used."""
     paint = HOUSE_PAINT.get(m['id']) or HOUSE_PAINT.get(PAINT_SHARED.get(m['id'], ''))
     if not paint:
         return set()
     w, h = m['width'], m['height']
     rows = [[r[i:i + 2] for i in range(0, len(r), 2)] for r in m['grid']]
     painted = {tuple(map(int, k.split(','))): v for k, v in paint.items()}
-    houses = []
+    blocks = info['oe']
+
+    def enters_none(code):
+        """A tile no unit enters, as an Edifice: its own code a building's, or its numbers the Edifice's (not junk, which breaks)."""
+        if code == 'wz':
+            return False
+        if code == 'oe' or re.fullmatch('r[a-r]|o[5-8]', code):
+            return True
+        return code in info and all(info[code].get(f) == blocks.get(f) for f in ('move', 'avo', 'def', 'heal'))
+    groups = []
     for n in sorted({v[0] for v in painted.values()}):
-        houses += [carried({t: painted[t][1] for t in group}, w, h) for group in parts({t for t, v in painted.items() if v[0] == n})]
-    kept = {(x, y): rows[h - y][x - 1] for y in range(1, h + 1) for x in range(1, w + 1)
-            if re.fullmatch('r[a-r]', rows[h - y][x - 1]) and (x, y) not in painted}
-    houses += piece_houses(rows, kept)
-    m['paintedHouses'] = {f'{x},{y}': [i, part] for i, house in enumerate(houses, 1) for (x, y), part in sorted(house.items())}
+        for kind in ('house', 'box', 'stall'):
+            for group in parts({t for t, v in painted.items() if v[0] == n and PAINT_KIND[v[1]] == kind}):
+                tiles = {t: painted[t][1] for t in group}
+                groups.append((kind, carried(tiles, w, h) if kind == 'house' else tiles))
+    m['paintedHouses'] = {f'{x},{y}': [i, part] for i, (_, group) in enumerate(groups, 1) for (x, y), part in sorted(group.items())}
+    decor = m.get('decor') or {}
+    for y in range(1, h + 1):
+        for x in range(1, w + 1):
+            if (x, y) in painted:
+                continue
+            if re.fullmatch('r[a-r]|o[5-8]', rows[h - y][x - 1]):
+                rows[h - y][x - 1] = 'oe'
+            if decor.get(f'{x},{y}') == 'crates':
+                del decor[f'{x},{y}']
     used = set()
-    for house in houses:
-        xs, ys = [t[0] for t in house], [t[1] for t in house]
-        side_on = all(p == 'roof' for p in house.values()) and max(xs) - min(xs) < 2 and max(ys) - min(ys) > max(xs) - min(xs)
-        for (x, y) in house:
+    for kind, group in groups:
+        xs, ys = [t[0] for t in group], [t[1] for t in group]
+        side_on = all(p == 'roof' for p in group.values()) and max(xs) - min(xs) < 2 and max(ys) - min(ys) > max(xs) - min(xs)
+        for (x, y) in group:
             if not (1 <= x <= w and 1 <= y <= h):
                 continue
-            row = 2 if (x, y - 1) not in house else 0 if (x, y + 1) not in house else 1
-            col = 0 if (x - 1, y) not in house and (x + 1, y) in house else 2 if (x + 1, y) not in house and (x - 1, y) in house else 1
-            rows[h - y][x - 1] = 'r' + ('jklmnopqr' if side_on else 'abcdefghi')[row * 3 + col]
-            used.add(rows[h - y][x - 1])
             k = f'{x},{y}'
-            for field in ('decor', 'looksAs', 'wallLooks', 'standOn'):
-                if k in (m.get(field) or {}):
-                    del m[field][k]
+            decor.pop(k, None)
+            for field in ('looksAs', 'wallLooks', 'standOn'):
+                (m.get(field) or {}).pop(k, None)
             if k in (m.get('ruins') or []):
                 m['ruins'].remove(k)
+            if kind == 'box':
+                decor[k] = 'crates'
+                continue
+            if not enters_none(rows[h - y][x - 1]):
+                continue
+            left, right = (x - 1, y) in group, (x + 1, y) in group
+            if kind == 'stall':
+                rows[h - y][x - 1] = 'o6' if left and right else 'o7' if left else 'o5' if right else 'o8'
+            else:
+                row = 2 if (x, y - 1) not in group else 0 if (x, y + 1) not in group else 1
+                col = 0 if not left and right else 2 if not right and left else 1
+                rows[h - y][x - 1] = 'r' + ('jklmnopqr' if side_on else 'abcdefghi')[row * 3 + col]
+            used.add(rows[h - y][x - 1])
+    m['decor'] = decor
     for field in ('decor', 'looksAs', 'wallLooks', 'standOn', 'ruins'):
         if field in m and not m[field]:
             del m[field]

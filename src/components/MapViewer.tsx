@@ -688,8 +688,11 @@ function quartered(key: string, tl: Sprite, tr: Sprite, bl: Sprite, br: Sprite):
  * at its front's left end, right end or between. */
 function paintedHousePiece(map: ChapterMap, at: Tile): Sprite | undefined {
   const p = paintedPlace(map, at)
-  if (!p) return undefined
+  // Boxes are crates over their tiles (decor), a heap to each group.
+  if (!p || p.part === 'box') return undefined
   const { up, down, left, right } = p
+  // A market stall along its row, its left end to its right (the user's second look, 2026-11-28).
+  if (p.part === 'stall') return MARKET_STALL[left && right ? 'mid' : left ? 'right' : right ? 'left' : 'alone']
   const [x, y] = at
   const alone = !left && !right
   const col = !left && right ? 0 : left && !right ? 2 : 1
@@ -1477,7 +1480,10 @@ function isCrateAt(map: ChapterMap, t: Tile): boolean {
 /** Crates beside other crates are one heap, a crate a tile with its outline round the heap (the user: a 2x2 of boxes, Awakening's
  * Chapters 12 and 15, then every game's ships and ports, 2026-11-24); a lone tile keeps its own crates. */
 function crateOrHeap(map: ChapterMap, [x, y]: Tile, single: Sprite): Sprite {
-  const [u, d, l, r] = [isCrateAt(map, [x, y + 1]), isCrateAt(map, [x, y - 1]), isCrateAt(map, [x - 1, y]), isCrateAt(map, [x + 1, y])]
+  // Heaps the user painted apart (`paintedHouses`: two groups side by side) stay apart.
+  const own = map.paintedHouses?.[tileKey([x, y])]?.[0]
+  const joins = (t: Tile) => isCrateAt(map, t) && (own === undefined || (map.paintedHouses?.[tileKey(t)]?.[0] ?? own) === own)
+  const [u, d, l, r] = [joins([x, y + 1]), joins([x, y - 1]), joins([x - 1, y]), joins([x + 1, y])]
   return u || d || l || r ? cratePiece(!u, !l, !r, !d) : single
 }
 
@@ -3555,7 +3561,8 @@ export function MapGrid({
                 {/* A breakable drawn as what it is (Engage's junk as shacks) keeps its crack as a small badge, so it shows; an altar
                     takes the full crack (The Shepherd Exalt's crystals: the user, "the full breakable crack on it"). */}
                 {marks.map((t) => {
-                  const decor = map.decor?.[tileKey(t)]
+                  // (and one the user painted as something else: a market stall on junk)
+                  const decor = map.decor?.[tileKey(t)] ?? (map.paintedHouses?.[tileKey(t)] ? 'painted' : undefined)
                   return <SpriteG key={tileKey(t)} sprite={CRACK} x={px(t[0])} y={py(t[1])} size={decor && decor !== 'altar' ? 5 : undefined} />
                 })}
               </g>
@@ -4213,6 +4220,11 @@ function Legend({
   // Crates over junk (Engage's junk one or two tiles long, the user's boxes, 2026-11-28) are attacked down as the junk is.
   const crates = Object.entries(map.decor ?? {}).flatMap(([k, v]) => (v === 'crates' ? [codeAt(map, k.split(',').map(Number) as Tile)] : []))
   if (crates.includes('wz')) items.push({ label: 'Crates (junk: it can be attacked down)', sprite: CRATES })
+  // A market stall or a house the user painted on junk is attacked down as the junk is.
+  for (const [k, [, part]] of Object.entries(map.paintedHouses ?? {}))
+    if (part !== 'box' && codeAt(map, k.split(',').map(Number) as Tile) === 'wz')
+      items.push(part === 'stall' ? { label: 'Market stall (junk: it can be attacked down)', sprite: MARKET_STALL.alone }
+        : { label: 'House (junk: it can be attacked down)', sprite: HOUSE_PIECES.a })
   for (const kind of new Set(Object.values(map.decor ?? {})))
     if (DECOR_LABEL[kind] && kind !== 'outcrop' && !(kind === 'crates' && crates.every((c) => c === 'wz'))) items.push({ label: roofLabel(kind), sprite: kind === 'statue' ? (lone(kind) ? STATUE_SMALL : STATUE.a) : kind === 'windmill' ? WINDMILL.a : kind === 'yurt' ? YURT.h : kind === 'rock' ? STONE_PILE
         : kind === 'umbrella' ? UMBRELLA.a : kind === 'palm' ? PALM.a : kind === 'parasol' ? PARASOL.a : kind === 'pillar' ? PILLAR_TOP
