@@ -702,7 +702,8 @@ new game, so the same fixes don't have to be caught again. When the user settles
   map's edge carried past it; boxes crates, a heap to each group, a stall along its row; a number painted in two places two groups; a
   house or stall on junk keeping the junk's numbers and crack; a building tile cleared none of them, the Edifice's plain blocks (its
   second look, the same day, "lets let it also decide the boxes and market places": it starts from what the app drew after the first,
-  where the tiles the first left unpainted kept the look they had). Its junk one or two tiles long crates, its numbers and crack kept,
+  where the tiles the first left unpainted kept the look they had); scenery its scene stands on a tile units walk (the Desert Dunes'
+  map 2's box at (1, 12), on sand) the tile it is, never boxes (the user's call, 2026-11-28: 'leave it as sand'). Its junk one or two tiles long crates, its numbers and crack kept,
   the squares two by two its shacks (the user, 2026-11-28: "the breakable tiles are all wooden shack tiles if they are 2x2, for the
   1x2 size ones, we can make them boxes or marketstalls instead of bricks").
   Three Houses' from its stages seen from above (`scripts/fe16_art.py`: the battlefield is a heightfield in its baked colour map,
