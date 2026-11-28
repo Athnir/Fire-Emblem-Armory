@@ -551,6 +551,14 @@ describe("Engage's buildings drawn as what its scenes stand there", () => {
       expect(place(id, 6, 17), id).toMatchObject({ look: 'front', part: 'door', left: true, right: false })
       expect([at(id, 12, 18), at(id, 3, 15), at(id, 3, 16), at(id, 4, 11), at(id, 5, 11)], id).toEqual(['o8', 'o8', 'o8', 'o5', 'o7'])
     }
+    // what the user painted stands on tiles no unit enters on foot: scenery on a tile units walk stays that tile (the user's call,
+    // 2026-11-28, the Desert Dunes' map 2's box on sand: "leave it as sand")
+    for (const m of FE17_MAPS)
+      for (const k of Object.keys(m.paintedHouses ?? {})) {
+        const [x, y] = k.split(',').map(Number)
+        if (x < 1 || y < 1 || x > m.width || y > m.height) continue
+        expect(FE17_TERRAIN[at(m.id, x, y) as keyof typeof FE17_TERRAIN]?.move?.Infantry ?? null, `${m.id} ${k}`).toBeNull()
+      }
     for (const id of ['fe17-m013', 'fe17-m019', 'fe17-c005-1-1', 'fe17-c005-4-1']) {
       const m = map(id)
       for (const [k, v] of Object.entries(m.decor ?? {})) if (v === 'crates') expect(m.paintedHouses?.[k]?.[1], `${id} ${k}`).toBe('box')
