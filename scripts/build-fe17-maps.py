@@ -2537,7 +2537,10 @@ def painted_houses(m, info):
             if k in (m.get('ruins') or []):
                 m['ruins'].remove(k)
             if kind == 'box':
+                # crates over the Edifice, as its scene's crates stand (a house's piece or a stall there no more)
                 decor[k] = 'crates'
+                if re.fullmatch('r[a-r]|o[5-8]', rows[h - y][x - 1]):
+                    rows[h - y][x - 1] = 'oe'
                 continue
             if not enters_none(rows[h - y][x - 1]):
                 continue

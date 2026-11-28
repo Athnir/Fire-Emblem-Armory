@@ -525,7 +525,7 @@ describe("Engage's buildings drawn as what its scenes stand there", () => {
       expect(paint(id, 12, 18)?.[1], id).toBe('roof')
     }
     // junk one or two tiles long crates (its numbers and crack kept), the squares two by two still shacks
-    for (const [id, k] of [['fe17-m013', '13,9'], ['fe17-m013', '7,9'], ['fe17-m013', '2,13'], ['fe17-c005-1-1', '1,6'], ['fe17-c005-4-1', '9,10']])
+    for (const [id, k] of [['fe17-m013', '13,9'], ['fe17-m013', '7,9'], ['fe17-m013', '15,13'], ['fe17-c005-1-1', '1,6'], ['fe17-c005-4-1', '9,10']])
       expect(map(id).decor?.[k], `${id} ${k}`).toBe('crates')
     expect([map('fe17-m013').decor?.['3,16'], map('fe17-c005-1-1').decor?.['2,13']]).toEqual(['shack', 'shack'])
     expect(at('fe17-m013', 13, 9)).toBe('wz')
@@ -534,6 +534,15 @@ describe("Engage's buildings drawn as what its scenes stand there", () => {
     expect(paint('fe17-m013', 13, 9)?.[0]).toBe(paint('fe17-m013', 14, 9)?.[0])
     expect(paint('fe17-m013', 13, 9)?.[0]).not.toBe(paint('fe17-m013', 13, 11)?.[0])
     expect([paint('fe17-c005-1-1', 9, 15)?.[1], at('fe17-c005-1-1', 9, 15)]).toEqual(['stall', 'o8'])
+    // the second look: market stalls on junk keep the junk's code (it can still be broken), a stall three wide along its row, boxes
+    // over the Edifice, and the building tiles the user cleared its plain blocks, nothing over them
+    expect([paint('fe17-m013', 2, 13)?.[1], at('fe17-m013', 2, 13), map('fe17-m013').decor?.['2,13']]).toEqual(['stall', 'wz', undefined])
+    expect(place('fe17-m013', 2, 13)).toMatchObject({ part: 'stall', left: false, right: true })
+    expect([7, 8, 9].map((x) => at('fe17-c005-1-1', x, 3))).toEqual(['o5', 'o6', 'o7'])
+    expect([at('fe17-m019', 25, 21), map('fe17-m019').decor?.['25,21'], at('fe17-m013', 2, 2), map('fe17-m013').decor?.['2,2']])
+      .toEqual(['oe', 'crates', 'oe', 'crates'])
+    for (const [x, y] of [[25, 7], [26, 7], [10, 15], [10, 17]])
+      expect([at('fe17-m019', x, y), map('fe17-m019').decor?.[`${x},${y}`], paint('fe17-m019', x, y)], `${x},${y}`).toEqual(['oe', undefined, undefined])
     // every crate and stall on a painted map is the paint's
     for (const id of ['fe17-m013', 'fe17-m019', 'fe17-c005-1-1']) {
       const m = map(id)
