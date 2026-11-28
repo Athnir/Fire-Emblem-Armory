@@ -693,8 +693,9 @@ new game, so the same fixes don't have to be caught again. When the user settles
   (`PAVING_MORE`); the Final Guardian's and Gradlon Temple's flights by the walls stairs going down (`DOWN_STAIRS`); the Young Lion's
   temple stone bricks in its render's grey (`BRICK_WALLS`, `FILLS`); a ship's rails in its wooden walls' wood (`railsInShipWood`:
   the Caring Princess's); The Connector's central pedestal an altar (`TILE_DECOR`). Its houses the user painted (2026-11-28, on a page
-  made for it, the Engage house painter artifact: which tiles of Chapter 13's, Chapter 19's and the Desert Dunes' map 1's buildings are
-  roof, wall or door, boxes or a market stall, and where each house, heap and stall ends; their skirmish and second line-up the same;
+  made for it, the Engage house painter artifact: which tiles of Chapter 13's, Chapter 19's and the Desert Dunes' maps 1's and 4's
+  buildings are roof, wall or door, boxes or a market stall, and where each house, heap and stall ends; their skirmish and second
+  line-up the same;
   `data-raw/fe17-house-paint.json`) drawn as painted (`paintedHouses`): each tile its part by its place among its group's tiles, the
   door where it was painted, an edge wherever two groups meet; a house all roof a town house turned side-on where it's two tiles wide at
   most and taller than it's wide, else a roof seen from above, its shingles joining tile to tile; a house one tile deep against the

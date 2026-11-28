@@ -110,7 +110,8 @@ SHACK_BOXES = {'fe17-c005-4-': [(6, 12, 7, 13), (7, 10, 8, 11), (9, 12, 10, 13),
 # second line-up fights on its field takes its paint.
 HOUSE_PAINT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data-raw', 'fe17-house-paint.json'),
                              encoding='utf-8'))
-PAINT_SHARED = {'fe17-m013-sk': 'fe17-m013', 'fe17-m019-sk': 'fe17-m019', 'fe17-c005-1-2': 'fe17-c005-1-1'}
+PAINT_SHARED = {'fe17-m013-sk': 'fe17-m013', 'fe17-m019-sk': 'fe17-m019', 'fe17-c005-1-2': 'fe17-c005-1-1',
+                'fe17-c005-4-2': 'fe17-c005-4-1'}
 # A painted tile's kind: a house's parts one house, boxes a heap of crates, a market stall a stall.
 PAINT_KIND = {'roof': 'house', 'wall': 'house', 'door': 'house', 'box': 'box', 'stall': 'stall'}
 # The maps whose dais of large pillars round a floor with stairs is a small stone fort (the user, the Caring Princess's: a fort fix).

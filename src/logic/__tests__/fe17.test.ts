@@ -482,7 +482,8 @@ describe("Engage's buildings drawn as what its scenes stand there", () => {
     expect([decor('fe17-c006-3-1')['3,1'], decor('fe17-c006-2-1')['7,1']]).toEqual(['outcrop', 'outcrop'])
     // the Desert Dunes' map 4's shacks, its house and the roof the edge cuts, its stalls
     for (const k of ['6,13', '7,11', '9,13', '1,5']) expect(decor('fe17-c005-4-1')[k], k).toBe('shack')
-    expect([at('fe17-c005-4-1', 10, 19), at('fe17-c005-4-1', 12, 19), at('fe17-c005-4-1', 11, 12)]).toEqual(['rh', 'rm', 'o5'])
+    // (the roof its edge cuts two tiles since the user painted the map, 2026-11-28, a stall under it)
+    expect([at('fe17-c005-4-1', 10, 19), at('fe17-c005-4-1', 12, 19), at('fe17-c005-4-1', 11, 12)]).toEqual(['rh', 'rg', 'o5'])
     // Chapter 13's breakable squares shacks and its house at (22, 8)
     for (const k of ['3,16', '10,12', '9,10', '12,8']) expect(decor('fe17-m013')[k], k).toBe('shack')
     expect(at('fe17-m013', 23, 8)).toBe('rh')
@@ -544,7 +545,13 @@ describe("Engage's buildings drawn as what its scenes stand there", () => {
     for (const [x, y] of [[25, 7], [26, 7], [10, 15], [10, 17]])
       expect([at('fe17-m019', x, y), map('fe17-m019').decor?.[`${x},${y}`], paint('fe17-m019', x, y)], `${x},${y}`).toEqual(['oe', undefined, undefined])
     // every crate and stall on a painted map is the paint's
-    for (const id of ['fe17-m013', 'fe17-m019', 'fe17-c005-1-1']) {
+    // the Desert Dunes' map 4 (painted after): the door of the house at (5, 17) on its right, the stalls at (12, 18) and (3, 15) to
+    // (3, 16) a stall a row, the front under the house at (4, 12) a stall; its second line-up the same
+    for (const id of ['fe17-c005-4-1', 'fe17-c005-4-2']) {
+      expect(place(id, 6, 17), id).toMatchObject({ look: 'front', part: 'door', left: true, right: false })
+      expect([at(id, 12, 18), at(id, 3, 15), at(id, 3, 16), at(id, 4, 11), at(id, 5, 11)], id).toEqual(['o8', 'o8', 'o8', 'o5', 'o7'])
+    }
+    for (const id of ['fe17-m013', 'fe17-m019', 'fe17-c005-1-1', 'fe17-c005-4-1']) {
       const m = map(id)
       for (const [k, v] of Object.entries(m.decor ?? {})) if (v === 'crates') expect(m.paintedHouses?.[k]?.[1], `${id} ${k}`).toBe('box')
       m.grid.forEach((row, i) => rowCodes(row).forEach((c, x) => {
