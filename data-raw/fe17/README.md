@@ -265,6 +265,10 @@ in every shot, 19,410 tiles over 64 fields): 22 per channel off them, against 17
 as the game makes it glow. `fe17_lit_fills.py` samples each map's lit render (16 px a tile, cached in `romfs/art-cache`) as the photos
 were sampled and writes `data-raw/fe17-lit-fills.json`; the builder lays it over the unlit art's colours and under the photos'.
 
+`data-raw/fe17-house-paint.json` is the user's paint of three towns' houses (2026-11-28, on the Engage house painter page, read off its
+database): `{map id: {"x,y": [house, part]}}`, app coordinates, `part` one of `roof`, `wall`, `door`, a tile left out no house. The
+builder (`painted_houses`) gives a map whose skirmish or second line-up fights on the same field the same paint (`PAINT_SHARED`).
+
 ## Checked against Fire Emblem Wiki
 
 - **Starting foes** (`src/logic/__tests__/fe17.test.ts`): every story chapter's count on each difficulty matches the wiki's chapter

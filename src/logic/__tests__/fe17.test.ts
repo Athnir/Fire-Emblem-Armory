@@ -9,6 +9,7 @@ import { FE17_SUPPORTS } from '../../data/fe17/fe17Supports'
 import { FE17_MOVE_CLASSES, FE17_TERRAIN } from '../../data/fe17/fe17Terrain'
 import type { ChapterMap, Difficulty, MapUnit } from '../../data/maps/types'
 import { rowCodes, sameTile } from '../maps'
+import { paintedPlace } from '../paintedHouses'
 import { trueHit } from '../trueHit'
 
 const map = (id: string) => FE17_MAPS.find((m) => m.id === id)!
@@ -493,6 +494,41 @@ describe("Engage's buildings drawn as what its scenes stand there", () => {
     // The Connector's pedestal an altar; the Caring Princess's rails its ship's wood
     expect(decor('fe17-s015')['15,11']).toBe('altar')
     expect(map('fe17-s013').railsInShipWood).toBe(true)
+  })
+  it('draws the houses the user painted as they painted them (2026-11-28), and the junk not a shack as crates', () => {
+    const paint = (id: string, x: number, y: number) => map(id).paintedHouses?.[`${x},${y}`]
+    const place = (id: string, x: number, y: number) => paintedPlace(map(id), [x, y])
+    const at = (id: string, x: number, y: number) => rowCodes(map(id).grid[map(id).height - y])[x - 1]
+    // Chapter 13: each door where it was painted, (13, 12) in the middle of its front, (8, 15) at its right end
+    expect(place('fe17-m013', 13, 12)).toMatchObject({ look: 'front', part: 'door', left: true, right: true })
+    expect(place('fe17-m013', 8, 15)).toMatchObject({ look: 'front', part: 'door', left: true, right: false })
+    // two houses side by side, and a number painted in two places two houses
+    expect(paint('fe17-m013', 6, 16)?.[0]).not.toBe(paint('fe17-m013', 7, 16)?.[0])
+    expect(paint('fe17-m013', 13, 6)?.[0]).not.toBe(paint('fe17-m013', 10, 1)?.[0])
+    // the market stalls along its bottom edge a roof the edge cuts, carried past it
+    expect(paint('fe17-m013', 21, 0)?.[1]).toBe('roof')
+    expect(place('fe17-m013', 21, 1)).toMatchObject({ look: 'roof', down: true, left: true, right: true })
+    // the house at (22, 8) to (24, 9), left unpainted, keeps its look: its door at (23, 8)
+    expect([paint('fe17-m013', 23, 8)?.[1], paint('fe17-m013', 23, 9)?.[1], at('fe17-m013', 23, 8)]).toEqual(['door', 'roof', 'rh'])
+    // all roof and taller than it's wide, side-on; its skirmish the same
+    for (const id of ['fe17-m013', 'fe17-m013-sk']) expect(place(id, 1, 17)?.look, id).toBe('side')
+    // Chapter 19's houses three tall: a roof row over two rows of walls, the door in the middle of the front; its skirmish the same
+    for (const id of ['fe17-m019', 'fe17-m019-sk']) expect([10, 9, 8].map((y) => paint(id, 11, y)?.[1]), id).toEqual(['roof', 'wall', 'door'])
+    // its crates and the obstacle the user painted as a house's roof are a house now, the Edifice's numbers, nothing drawn over them
+    expect([at('fe17-m019', 12, 1), at('fe17-m019', 13, 1)].every((c) => /^r[a-r]$/.test(c))).toBe(true)
+    expect(map('fe17-m019').decor?.['13,1']).toBeUndefined()
+    expect(FE17_TERRAIN[at('fe17-m019', 12, 1) as keyof typeof FE17_TERRAIN]?.move).toEqual(FE17_TERRAIN.oe!.move)
+    // the Desert Dunes' map 1: a door at the right end of its front at (6, 11), a front at the top edge its roof past it; the
+    // second line-up the same
+    for (const id of ['fe17-c005-1-1', 'fe17-c005-1-2']) {
+      expect(place(id, 6, 11), id).toMatchObject({ look: 'front', part: 'door', left: true, right: false })
+      expect(paint(id, 12, 18)?.[1], id).toBe('roof')
+    }
+    // junk one or two tiles long crates (its numbers and crack kept), the squares two by two still shacks
+    for (const [id, k] of [['fe17-m013', '13,9'], ['fe17-m013', '7,9'], ['fe17-m013', '2,13'], ['fe17-c005-1-1', '1,6'], ['fe17-c005-4-1', '9,10']])
+      expect(map(id).decor?.[k], `${id} ${k}`).toBe('crates')
+    expect([map('fe17-m013').decor?.['3,16'], map('fe17-c005-1-1').decor?.['2,13']]).toEqual(['shack', 'shack'])
+    expect(at('fe17-m013', 13, 9)).toBe('wz')
   })
 })
 

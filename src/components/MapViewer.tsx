@@ -25,6 +25,7 @@ import {
 } from '../icons/sprites'
 import { applyChanges, arrivalTurn, beforeBuilding, doorMat, sceneryHouse, visitable, atStart, closedRooms, covers, describePotEffect, digAt, inTheFog, mapSteps, noteOn, notesOn, objectsAt, resolveTile, rowCodes, sameTile, terrainAt, terrainInfo, terrainName, tileKey, tilesInRadius, WATER_CODES, wholeBridgeBoxes, wideBridgeSpans, withStandIns, withSwitchWalls } from '../logic/maps'
 import { VOID_COLOUR, visibleFills } from '../logic/mapFills'
+import { paintedPlace } from '../logic/paintedHouses'
 import { setSideStoryShown, useSideStories } from '../logic/sideStories'
 
 const CELL = 10
@@ -668,6 +669,61 @@ function rooftopOf(map: ChapterMap, [x, y]: Tile) {
   return ROOFTOP_PIECES[place]
 }
 
+/** A piece made of four others' quarters, one palette: `tl`'s top-left, `tr`'s top-right, `bl`'s bottom-left and `br`'s bottom-right, so a
+ * house one tile wide or tall is edged on both sides. Kept by `key`, so a piece is made once. */
+const QUARTERED = new Map<string, Sprite>()
+function quartered(key: string, tl: Sprite, tr: Sprite, bl: Sprite, br: Sprite): Sprite {
+  let s = QUARTERED.get(key)
+  if (!s) {
+    s = { palette: tl.palette, rows: tl.rows.map((_, i) => (i < 5 ? tl.rows[i].slice(0, 5) + tr.rows[i].slice(5) : bl.rows[i].slice(0, 5) + br.rows[i].slice(5))) }
+    QUARTERED.set(key, s)
+  }
+  return s
+}
+
+/** A painted house's piece (`paintedHouses`: Engage's towns as the user painted them, 2026-11-28, "have the painted maps done"): each
+ * tile its part by its place among the same house's tiles, so a door stands where it was painted and each house is edged where it meets
+ * another. All roof, a town house turned side-on (two tiles wide at most, taller than it's wide) or a roof seen from above, its shingles
+ * joining tile to tile; else its roof along its top, its walls (the middle a house's plain wall, the front a window or none) and its door
+ * at its front's left end, right end or between. */
+function paintedHousePiece(map: ChapterMap, at: Tile): Sprite | undefined {
+  const p = paintedPlace(map, at)
+  if (!p) return undefined
+  const { up, down, left, right } = p
+  const [x, y] = at
+  const alone = !left && !right
+  const col = !left && right ? 0 : left && !right ? 2 : 1
+  const row = !up ? 0 : !down ? 2 : 1
+  if (p.look === 'side') return HOUSE_SIDE_PIECES[('jklmnopqr'[row * 3 + col]) as keyof typeof HOUSE_SIDE_PIECES]
+  const roofs = (r: number, c: number) => ROOFTOP_PIECES[('abcdefghi'[r * 3 + c]) as keyof typeof ROOFTOP_PIECES]
+  if (p.look === 'roof') {
+    if ((up || down) && !alone) return roofs(row, col)
+    const [rt, rb, cl, cr] = [up ? 1 : 0, down ? 1 : 2, left ? 1 : 0, right ? 1 : 2]
+    return quartered(`roof${rt}${rb}${cl}${cr}`, roofs(rt, cl), roofs(rt, cr), roofs(rb, cl), roofs(rb, cr))
+  }
+  if (p.part === 'roof') {
+    // Its roof along its top with the eave (a-c), a roof deeper than a row running on as the shingles do.
+    const eave = (c: number) => HOUSE_PIECES[('abc'[c]) as 'a' | 'b' | 'c']
+    const [cl, cr] = [left ? 1 : 0, right ? 1 : 2]
+    if (!p.roofAbove && !p.roofBelow && !alone) return eave(col)
+    const top = (c: number) => (p.roofAbove ? roofs(1, c) : eave(c))
+    const bottom = (c: number) => (p.roofBelow ? roofs(1, c) : eave(c))
+    return quartered(`eave${+p.roofAbove}${+p.roofBelow}${cl}${cr}`, top(cl), top(cr), bottom(cl), bottom(cr))
+  }
+  if (p.part === 'door') {
+    if (alone) return quartered('door', HOUSE_FRONT['door-left'], HOUSE_FRONT['door-right'], HOUSE_FRONT['door-left'], HOUSE_FRONT['door-right'])
+    return !left ? HOUSE_FRONT['door-left'] : !right ? HOUSE_FRONT['door-right'] : HOUSE_PIECES.h
+  }
+  // A wall over more of its house is its middle's plain wall (d-f), else its front: its ends' windows (g, i), a window or none between.
+  const varied = (place: 'd' | 'e' | 'f' | 'g' | 'i') => {
+    const options = [HOUSE_PIECES[place], ...HOUSE_VARIANTS[place]]
+    return options[variety(x, y) % options.length]
+  }
+  if (down) return alone ? quartered('middle', HOUSE_PIECES.d, HOUSE_PIECES.f, HOUSE_PIECES.d, HOUSE_PIECES.f) : varied((['d', 'e', 'f'] as const)[col])
+  if (alone) return quartered('front', HOUSE_PIECES.g, HOUSE_PIECES.i, HOUSE_PIECES.g, HOUSE_PIECES.i)
+  return col === 1 ? [HOUSE_FRONT.window, HOUSE_FRONT.blank][variety(x, y) % 2] : varied(col === 0 ? 'g' : 'i')
+}
+
 const codeAt = (map: ChapterMap, [x, y]: Tile): TerrainCode | undefined =>
   x >= 1 && y >= 1 && x <= map.width && y <= map.height ? terrainAt(map, [x, y]) : undefined
 
@@ -949,6 +1005,8 @@ function buildings(map: ChapterMap): Map<string, Sprite> {
     for (let x = 1; x <= map.width; x++) {
       const code = at(x, y)
       if (!code || !ENTRANCES.has(code) || out.has(tileKey([x, y]))) continue
+      // A house the user painted has its doors where they painted them, none under it.
+      if (map.paintedHouses?.[tileKey([x, y + 1])]) continue
       if (!/^r[a-f]$/.test(at(x, y + 1) ?? '') && !(y === map.height && (/^r[gh]$/.test(at(x - 1, y) ?? '') || /^r[hi]$/.test(at(x + 1, y) ?? ''))))
         continue
       let [xl, xr] = [x, x]
@@ -1156,6 +1214,8 @@ function tileSprite(map: ChapterMap, code: TerrainCode, at?: Tile) {
   // A crater amid the lava drawn as the lava round it (`looksAs`: Engage's Radiant Strategist's), its molten pool too, not its colour
   // alone (the user, 2026-11-27: 'keep these as lava insted of red tile').
   if (at && map.looksAs?.[tileKey(at)] === 'wp') return TERRAIN_SPRITE.wp
+  // A house the user painted: its part where they painted it (paintedHousePiece).
+  if (at && map.paintedHouses?.[tileKey(at)]) return paintedHousePiece(map, at)
   const compound = compoundPiece(map, code)
   if (compound) return compound
   // A tile whose mark the game doesn't draw (`bareTiles`: a Fates challenge's spent village with no house over it).
@@ -4150,8 +4210,11 @@ function Legend({
       sprite: map.outcropTint && code ? tintedRock(STONE_PILE, typeof map.outcropTint === 'string' ? map.outcropTint : fillOf(map, code)) : STONE_PILE,
     })
   }
+  // Crates over junk (Engage's junk one or two tiles long, the user's boxes, 2026-11-28) are attacked down as the junk is.
+  const crates = Object.entries(map.decor ?? {}).flatMap(([k, v]) => (v === 'crates' ? [codeAt(map, k.split(',').map(Number) as Tile)] : []))
+  if (crates.includes('wz')) items.push({ label: 'Crates (junk: it can be attacked down)', sprite: CRATES })
   for (const kind of new Set(Object.values(map.decor ?? {})))
-    if (DECOR_LABEL[kind] && kind !== 'outcrop') items.push({ label: roofLabel(kind), sprite: kind === 'statue' ? (lone(kind) ? STATUE_SMALL : STATUE.a) : kind === 'windmill' ? WINDMILL.a : kind === 'yurt' ? YURT.h : kind === 'rock' ? STONE_PILE
+    if (DECOR_LABEL[kind] && kind !== 'outcrop' && !(kind === 'crates' && crates.every((c) => c === 'wz'))) items.push({ label: roofLabel(kind), sprite: kind === 'statue' ? (lone(kind) ? STATUE_SMALL : STATUE.a) : kind === 'windmill' ? WINDMILL.a : kind === 'yurt' ? YURT.h : kind === 'rock' ? STONE_PILE
         : kind === 'umbrella' ? UMBRELLA.a : kind === 'palm' ? PALM.a : kind === 'parasol' ? PARASOL.a : kind === 'pillar' ? PILLAR_TOP
         : kind === 'downstairs' ? STAIRS_DOWN : kind === 'house' ? TOWN_HOUSE : kind === 'fountain' ? FOUNTAIN_PIECES.e
         : kind === 'dragon' ? upsideDown(DRAGON_STATUE.m) : kind === 'shack' ? SHACK.a : kind === 'barrel' ? BARREL : kind === 'grave' ? GRAVE
