@@ -147,7 +147,8 @@ STONE_FENCES = {'fe14-dlc-6a', 'fe14-dlc-72', 'fe14-dlc-79'}
 # Rubble drawn as what its photos show, by box (x0, y0, x1, y1 in map tiles): crates, and sandbags on the floor round them (Vanguard
 # Dawn's: the user, 2026-11-27, 'are boxes', 'are sandbags'); the rest of its rubble kept.
 RUBBLE_AS = {'fe14-dlc-72': {'crates': [(1, 3, 1, 5), (5, 1, 5, 3), (8, 8, 8, 8), (13, 8, 13, 8), (5, 15, 6, 15), (18, 1, 22, 1), (18, 2, 18, 2)],
-                             'sandbags': [(12, 5, 13, 5), (15, 11, 17, 11), (1, 14, 3, 14), (4, 13, 4, 13), (10, 15, 11, 15)]}}
+                             'sandbags': [(12, 5, 13, 5), (15, 11, 17, 11), (1, 14, 3, 14), (4, 13, 4, 13), (10, 15, 11, 15),
+                                          (15, 13, 15, 13)]}}
 # Ledges whose chevrons point another way than down (`ledgeUp`): Vanguard Dawn's breach in its courtyard's west wall pointing west, out of
 # it (the user, 2026-11-27: 'the arrows should point left'), as its other breach, in a south wall, points south.
 LEDGE_UP = {'fe14-dlc-72': {(4, 19): 'w'}}
@@ -254,9 +255,9 @@ STEPS = {
                  (11, 1, 11, 5), (15, 1, 15, 5)],
     'fe14b-7': [(12, 2, 14, 3)],
     # (its flight the gap in the wall, rows 2 and 3, the plain below it no step: the user, 2026-11-27)
-    'fe14b-9': [(12, 2, 14, 3)],
+    'fe14b-9': [(12, 2, 14, 3), (4, 8, 4, 8), (4, 14, 4, 14), (22, 8, 22, 8), (22, 14, 22, 14), (7, 15, 8, 15), (18, 15, 19, 15)],
     'fe14c-16': [(11, 6, 11, 7), (5, 10, 5, 11), (16, 11, 17, 13), (5, 13, 5, 14), (11, 17, 11, 18)],
-    'fe14c-18': [(12, 2, 14, 3)],
+    'fe14c-18': [(12, 2, 14, 3), (4, 8, 4, 8), (4, 14, 4, 14), (22, 8, 22, 8), (22, 14, 22, 14), (7, 15, 8, 15), (18, 15, 19, 15)],
     'fe14c-20': [(15, 4, 15, 4), (6, 10, 6, 10), (21, 10, 21, 10), (13, 11, 13, 11), (10, 13, 10, 13), (15, 13, 16, 13), (20, 14, 20, 14), (4, 19, 4, 19), (16, 25, 16, 25)],
     'fe14c-25': [(10, 3, 10, 4), (19, 3, 19, 4)],
     'fe14c-26': [(6, 14, 7, 16), (20, 14, 21, 16)],

@@ -173,7 +173,10 @@ describe("Fates' maps after the user's tenth look", () => {
     // Birthright 9's flight the gap in its wall (rows 2 and 3), the plain below no step; its challenge and Conquest 18 the same map.
     for (const id of ['fe14b-9', 'fe14b-9-challenge', 'fe14c-18']) {
       const stairs = Object.entries(map(id).decor ?? {}).filter(([, d]) => d === 'stairs').map(([k]) => k).sort()
-      expect(stairs, id).toEqual(['12,2', '12,3', '13,2', '13,3', '14,2', '14,3'])
+      // (and, the user's notes of 2026-11-28, the gaps in its walls from the garden: "(4, 8) (4, 14) (22, 14) (22, 8) (7, 15) (8, 15)
+      // (18, 15) (19, 15) are stairs")
+      expect(stairs, id).toEqual(['12,2', '12,3', '13,2', '13,3', '14,2', '14,3', '18,15', '19,15', '22,14', '22,8', '4,14', '4,8', '7,15',
+        '8,15'])
     }
     // Birthright 24's four flights, each two tiles by three, whole.
     expect(Object.values(map('fe14b-24').decor ?? {}).filter((d) => d === 'stairs')).toHaveLength(24)
@@ -186,6 +189,8 @@ describe("Fates' maps after the user's tenth look", () => {
     const v = map('fe14-dlc-72')
     expect(v.wallLooks?.['9,9']).toBe('stone')
     expect([v.decor?.['1,4'], v.decor?.['22,1'], v.wallLooks?.['16,11'], v.wallLooks?.['4,13']]).toEqual(['crates', 'crates', 'sandbags', 'sandbags'])
+    // (and (15, 13), the user's notes of 2026-11-28: "this is sandbags")
+    expect([v.wallLooks?.['15,13'], v.standOn?.['15,13']]).toEqual(['sandbags', 't1'])
     expect(v.ledgeUp).toEqual({ '4,19': 'w' })
     expect(map('fe14-dlc-79').wallLooks?.['17,24']).toBe('stone')
   })
