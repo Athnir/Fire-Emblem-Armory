@@ -447,7 +447,9 @@ new game, so the same fixes don't have to be caught again. When the user settles
   them (`RUBBLE_AS`: the sandbags on the floor round them), and its courtyard's west breach a ledge pointing west, out of it
   (`LEDGE_UP`, `ledgeUp`). Their notes of 2026-11-28: Birthright 9's gaps in its walls from the garden flights too, (4, 8), (4, 14),
   (22, 8), (22, 14), (7, 15) to (8, 15) and (18, 15) to (19, 15) (`STEPS`, Conquest 18 the same map), and Vanguard Dawn's (15, 13)
-  sandbags (`RUBBLE_AS`). A decor over a tile fliers cross says so in the legend. The chapters written by hand take the builder's looks too
+  sandbags (`RUBBLE_AS`); Boo Camp's breakable walls at (11, 12) to (14, 13) its brick walls, cracks kept (a breakable wall drawn as
+  the walls round it takes their look, its partitions drawn as its walls too: "(11, 13) to (14, 12) is brick walls"). A decor over a
+  tile fliers cross says so in the legend. The chapters written by hand take the builder's looks too
   (`index.ts`'s `withGameLooks`); a hall's few plain tiles its floor (`PLAIN_AS_FLOOR`: Revelation 25's); a pot on its round stone base; Birthright 21's walls standing alone two tiles by two are its statues (`decor`, the user's call; elsewhere the
   same blocks are crystals and rocks, kept as walls), Birthright 24's block five by five its great dragon statue, facing down, its head at the bottom (the user, 2026-11-27), Birthright 25's walls
   standing alone in its halls its pillars (`decor`: the user's calls); where its buildings join into blocks the house rule can't part
@@ -699,8 +701,12 @@ new game, so the same fixes don't have to be caught again. When the user settles
   temple stone bricks in its render's grey (`BRICK_WALLS`, `FILLS`); a ship's rails in its wooden walls' wood (`railsInShipWood`:
   the Caring Princess's); The Connector's central pedestal an altar (`TILE_DECOR`). Its notes of 2026-11-28: the Floral Field's maps 2
   and 3's houses three by three Three Houses' destroyed houses ("ruined house tiles insted of rubble tiles for the 3x3 houses",
-  `WRECKS_3X3`), their 2-wide ones' rubble kept; Queen Lumera's white stones set in its grass its paths' slabs (`WHITE_STONES`, the
-  grass's numbers). Its houses the user painted (2026-11-28, on a page
+  `WRECKS_3X3`), and their houses two wide against the left edge three wide ones it cuts ("village 2x3 cut off village ruins"), map
+  2's windmill the bottom edge cuts its top tiles ("(10, 1) (9, 1) top 2 tiles of windmill"); Queen Lumera's white stones set in its
+  grass its paths' slabs (`WHITE_STONES`, the grass's numbers); the Ancestor's and the Brash General's low walls their walls' stone
+  (`ONE_STONE`: "(10, 9) (26, 9) these sections are still not he correct color", "(12, 17) brick walls should all be this (10, 23)
+  color"), and the Brash General's walls of every kind outside its temple, (1, 16) to (12, 24), its cave's rock, its corners (12, 24) and
+  (1, 16) too (`CAVE_WALLS`); Chapter 13's (8, 1) to (9, 1) a market stall ("these should be market tile"). Its houses the user painted (2026-11-28, on a page
   made for it, the Engage house painter artifact: which tiles of Chapter 13's, Chapter 19's and the Desert Dunes' maps 1's and 4's
   buildings are roof, wall or door, boxes or a market stall, and where each house, heap and stall ends; their skirmish and second
   line-up the same;
