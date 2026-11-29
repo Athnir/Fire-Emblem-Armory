@@ -512,6 +512,8 @@ describe("Engage's buildings drawn as what its scenes stand there", () => {
     // Queen Lumera's white stones set in its grass, its paths' slabs, the grass's numbers
     expect([at('fe17-m002', 10, 2), at('fe17-m002', 7, 8), at('fe17-m002', 7, 6), at('fe17-m002', 9, 2)]).toEqual(['gf', 'gf', 'gf', 'ta'])
     expect(FE17_TERRAIN.gf!.move).toEqual(FE17_TERRAIN.ta!.move)
+    // its statues on its grass among the white stones ("(7, 7) (7, 9) on grass tiles")
+    expect([map('fe17-m002').standOn?.['7,7'], map('fe17-m002').standOn?.['7,9']]).toEqual(['ta', 'ta'])
     // Chapter 13's (8, 1) and (9, 1) a market stall (its painted front no more: "these should be market tile")
     expect([at('fe17-m013', 8, 1), at('fe17-m013', 9, 1), map('fe17-m013').paintedHouses?.['8,1']?.[1]]).toEqual(['o5', 'o7', 'stall'])
     // the Ancestor's and the Brash General's low walls their walls' stone ("(10, 9) (26, 9) these sections are still not he correct

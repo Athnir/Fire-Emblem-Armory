@@ -145,6 +145,9 @@ CHECKER_PATHS = {'fe17-m002': (6, 8)}
 # paths' white slabs (`gf`), the grass's numbers the same (both the game's Ground).
 WHITE_STONES = {'fe17-m002': [(10, 5), (12, 3), (11, 2), (10, 2), (4, 2), (3, 2), (2, 3), (4, 5), (4, 11), (10, 11), (10, 14), (11, 15),
                               (4, 14), (3, 15), (8, 7), (8, 9), (7, 8), (6, 9), (6, 7), (7, 6), (7, 10)]}
+# Tiles on the ground the user named, not the ground most of their neighbours are (Queen Lumera's statues on its grass among the white
+# stones: the user, 2026-11-28, "(7, 7) (7, 9) on grass tiles").
+STAND_ON = {'fe17-m002': {(7, 7): 'ta', (7, 9): 'ta'}}
 # More of a town's paving, by tile (the user, 2026-11-27, Serenity in Ruin's: '... are all stone cobble').
 PAVING_MORE = {'fe17-m017': [(21, 15), (24, 15), (25, 15), (26, 15), (27, 15), (32, 20), (32, 24), (14, 20), (15, 20), (19, 20), (16, 24),
                              (8, 20), (7, 20), (4, 20), (5, 24), (6, 24)]}
@@ -2787,6 +2790,8 @@ def game_looks(m):
     for x, y in WHITE_STONES.get(own, []):
         assert code(x, y) == 'ta', (mid, x, y, code(x, y))
         rows[h - y][x - 1] = 'gf'
+    for (x, y), ground in STAND_ON.get(own, {}).items():
+        m['standOn'] = {**(m.get('standOn') or {}), f'{x},{y}': ground}
     if own.startswith(ONE_STONE):
         for (x, y), tid in ids.items():
             if (code(x, y) == 'wj' and tid == 'TID_低い壁') or code(x, y) == 'wz':

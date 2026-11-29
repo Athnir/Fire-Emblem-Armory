@@ -703,7 +703,8 @@ new game, so the same fixes don't have to be caught again. When the user settles
   and 3's houses three by three Three Houses' destroyed houses ("ruined house tiles insted of rubble tiles for the 3x3 houses",
   `WRECKS_3X3`), and their houses two wide against the left edge three wide ones it cuts ("village 2x3 cut off village ruins"), map
   2's windmill the bottom edge cuts its top tiles ("(10, 1) (9, 1) top 2 tiles of windmill"); Queen Lumera's white stones set in its
-  grass its paths' slabs (`WHITE_STONES`, the grass's numbers); the Ancestor's and the Brash General's low walls their walls' stone
+  grass its paths' slabs (`WHITE_STONES`, the grass's numbers), its statues on its grass among them (`STAND_ON`: "(7, 7) (7, 9) on
+  grass tiles"); the Ancestor's and the Brash General's low walls their walls' stone
   (`ONE_STONE`: "(10, 9) (26, 9) these sections are still not he correct color", "(12, 17) brick walls should all be this (10, 23)
   color"), and the Brash General's walls of every kind outside its temple, (1, 16) to (12, 24), its cave's rock, its corners (12, 24) and
   (1, 16) too (`CAVE_WALLS`); Chapter 13's (8, 1) to (9, 1) a market stall ("these should be market tile"). Its houses the user painted (2026-11-28, on a page
