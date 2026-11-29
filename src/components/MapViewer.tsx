@@ -3239,7 +3239,9 @@ export function MapGrid({
             ) : (
               <rect x={X} y={Y} width={CELL} height={CELL} fill={fill} />
             )}
-            {((WATER_CODES.has(letter) && !mist) || drawbridge || bow) &&
+            {/* (a tile drawn as water, `looksAs`, its ripples too: Awakening's Hot-Spring Scramble's cliffs, the user, 2026-11-28, "should
+                be (7, 19) tile") */}
+            {((WATER_CODES.has(letter) && !mist) || WATER_CODES.has(map.looksAs?.[tileKey(t)] ?? 'w0') || drawbridge || bow) &&
               WAVES.map((d) => (
                 <path key={d} d={d} transform={`translate(${X} ${Y})`} fill="none" stroke={shade(fill, 0.3)} strokeWidth={0.55} strokeLinecap="round" />
               ))}

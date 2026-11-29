@@ -757,7 +757,10 @@ describe("Awakening's towns, buildings and scenery drawn as its scenes show them
     // A building whose village stands before it, its door mat, is the village's house drawn whole (the user's review, 2026-11-27:
     // "swap the village back to the house if it has its interact tile in front of it instead of on top of it"), as Chapter 8's are.
     for (const id of ['fe13-dlc1', 'fe13-dlc7', 'fe13-par13', 'fe13-par18', 'fe13-par2', 'fe13-par3', 'fe13-par20']) {
-      expect(codes(id), id).not.toContain('w8')
+      // (every building fliers cross left is a razed village's house in ruins, below)
+      map(id).grid.forEach((row, i) => rowCodes(row).forEach((c, x) => {
+        if (c === 'w8') expect(map(id).decor?.[`${x + 1},${map(id).height - i}`], `${id} ${x + 1},${map(id).height - i}`).toBe('shell')
+      }))
       const houses = new Set(codes(id).filter((c) => /^r[a-r]$/.test(c)))
       expect(houses.size, id).toBeGreaterThan(0)
       for (const c of houses) expect(terrainInfo(map(id), c).move, `${id} ${c}`).toEqual(FE13_TERRAIN.w8!.move)
@@ -765,11 +768,15 @@ describe("Awakening's towns, buildings and scenery drawn as its scenes show them
       expect(villages.length, id).toBeGreaterThan(0)
       for (const v of villages) expect(doorMat(map(id), v.tile), `${id} ${tileKey(v.tile)}`).toBe(true)
     }
-    // The zoomed-out villages with no village before them stay the DS games' walled compounds (the user, in the game, 2026-11-26).
-    expect(map('fe13-dlc1').walledVillages).toBe(true)
-    const yards = new Set(codes('fe13-dlc1').filter((c) => /^v[a-i]$/.test(c)))
-    expect(yards.size).toBeGreaterThan(0)
-    for (const c of yards) expect(terrainInfo(map('fe13-dlc1'), c).move, c).toEqual(FE13_TERRAIN.w8!.move)
+    // Champions of Yore's building behind the village its load razes (TrickSet at (22, 3)) is that village's house in ruins, Three
+    // Houses' destroyed house over its box, the building's numbers kept (the user's review, 2026-11-28: "is this is a ruined village?
+    // if so lets make it ruins insted of a regular village"); it was the game's only walled compound left.
+    for (const id of ['fe13-dlc1', 'fe13-dlc2', 'fe13-dlc3']) {
+      const at = (x: number, y: number) => rowCodes(map(id).grid[map(id).height - y])[x - 1]
+      expect([at(22, 4), map(id).decor?.['22,4'], map(id).decor?.['21,5']], id).toEqual(['w8', 'shell', 'shell'])
+      expect(map(id).decorBoxes, id).toContainEqual([21, 23, 4, 5])
+      expect(map(id).walledVillages, id).toBeUndefined()
+    }
     // Chapter 8's desert villages are another building (walls): houses drawn whole, not compounds.
     expect(map('fe13-8').walledVillages).toBeUndefined()
     // The keeps over their gates: the DLC's islands and Paralogue 18.

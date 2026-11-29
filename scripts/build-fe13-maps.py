@@ -61,6 +61,8 @@ DLC = sorted(d for d in os.listdir(DLC_ROOT) if d.startswith('E')) if os.path.is
 
 ITEMS = {it['iid']: it for it in D.items()}
 TERRAINS = D.terrains()
+# Each map's villages its load razes, by app tile (filled as each map is read).
+RAZED = {}
 TWO_WIDE_DOORS = {9, 10, 11, 16, 18}  # door models whose trick covers x and x+1 (0x2b9d4c), as a wall's (kind 22) always does
 LOCKED = 'A locked door: open it with a Door Key or Master Key, or a unit with Locktouch.'
 SERIES = C.series_table()
@@ -935,6 +937,8 @@ def build_map(key, facts=None):
                     at_load[(tx, ty)] = args[3]
     meta = CHAPTERS.get(key, {})
     mid = map_id(key)
+    # The villages the load razes (Champions of Yore's at (22, 3)): the building behind one is its house in ruins (fliers_buildings).
+    RAZED[mid] = {tuple(to_app(tx, ty, h)) for (tx, ty), state in at_load.items() if TERRAINS[original[ty][tx]].get('name') == 'Village'}
     if key.startswith('E'):
         heading, title = 'Xenologue', src.name('MCID_E000')
     else:
@@ -2113,6 +2117,7 @@ def fliers_buildings(m):
     rows = [[r[i:i + 2] for i in range(0, len(r), 2)] for r in m['grid']]
     h, w = len(rows), len(rows[0]) if rows else 0
     seen, castles, houses, homes = set(), set(), set(), set()
+    razed = RAZED.get(m['id'].replace('-skirmish', ''), set())
     for y in range(h):
         for x in range(w):
             if rows[y][x] != 'w8' or (x, y) in seen:
@@ -2130,6 +2135,13 @@ def fliers_buildings(m):
             if len(comp) != bw * bh or not 2 <= bw <= 6 or bh > 4:
                 continue
             below = {rows[max(ys) + 1][xx] for xx in range(min(xs), max(xs) + 1)} if max(ys) + 1 < h else set()
+            # Behind a village the load razes (Champions of Yore's), that village's house in ruins, Three Houses' destroyed house over
+            # its box (the user's review, 2026-11-28: "(22, 4) is this is a ruined village? if so lets make it ruins insted of a regular
+            # village"; their 'ruined house tiles insted of rubble tiles', the same day), the building's numbers kept.
+            if {(xx + 1, h - max(ys) - 1) for xx in range(min(xs), max(xs) + 1)} & razed:
+                m['decorBoxes'] = (m.get('decorBoxes') or []) + [[min(xs) + 1, max(xs) + 1, h - max(ys), h - min(ys)]]
+                m['decor'] = {**(m.get('decor') or {}), **{f'{px + 1},{h - py}': 'shell' for px, py in comp}}
+                continue
             # Its village just below it, the visit its door mat: the village's house drawn whole, as Chapter 8's are (the user's review,
             # 2026-11-27: "swap the village back to the house if it has its interact tile in front of it instead of on top of it").
             (castles if 'bd' in below else homes if below & set(map_pieces.VILLAGES) else houses).update(comp)
