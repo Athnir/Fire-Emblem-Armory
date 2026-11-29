@@ -78,6 +78,9 @@ BRICK_WALLS = ('fe17-e005', 'fe17-s012')
 # village ('can be the razed village 3x3'); Serenity in Ruin's standing with their roofs caved in, the charred rafters showing ('all the
 # houses should be ruined houses'), their timber brown.
 WRECKS = {'fe17-m006': 'shell', 'fe17-s012': 'shell', 'fe17-m017': 'ruin-brown'}
+# The Floral Field's maps 2 and 3: their houses three tiles by three the same, the rest of their ruins as they were (the user, 2026-11-28:
+# "ruined house tiles insted of rubble tiles for the 3x3 houses").
+WRECKS_3X3 = {'fe17-c002-2-': 'shell', 'fe17-c002-3-': 'shell'}
 # Blocks the user parted by hand (2026-11-27), each replacing the scene's blocks it shares a tile with: the Desert Dunes' map 4's
 # house and the roof the map's edge cuts ('(9, 20) to (11, 19) is a house, (12, 20) (12, 18) is a roof'), its market stalls ('(11, 12)
 # (12, 12) are marketstalls', the side-on house above them kept); Chapter 13's house ('(22, 8) to (24, 9) is a house with (23, 7) as its
@@ -136,6 +139,10 @@ ONE_STONE = ('fe17-m008',)
 # checkerboard pattern of white cobblestone and grass'): its paved paths off the main road (the columns given) drawn so, a slab where
 # x + y is odd, as its scene lays them, grass between (`gg`, the road's numbers); the plaza at its top row kept paved.
 CHECKER_PATHS = {'fe17-m002': (6, 8)}
+# White stones set in Queen Lumera's grass, as the game shows them (the user, 2026-11-28, "white cobblestone (10, 5) (12, 3) ..."): its
+# paths' white slabs (`gf`), the grass's numbers the same (both the game's Ground).
+WHITE_STONES = {'fe17-m002': [(10, 5), (12, 3), (11, 2), (10, 2), (4, 2), (3, 2), (2, 3), (4, 5), (4, 11), (10, 11), (10, 14), (11, 15),
+                              (4, 14), (3, 15), (8, 7), (8, 9), (7, 8), (6, 9), (6, 7)]}
 # More of a town's paving, by tile (the user, 2026-11-27, Serenity in Ruin's: '... are all stone cobble').
 PAVING_MORE = {'fe17-m017': [(21, 15), (24, 15), (25, 15), (26, 15), (27, 15), (32, 20), (32, 24), (14, 20), (15, 20), (19, 20), (16, 24),
                              (8, 20), (7, 20), (4, 20), (5, 24), (6, 24)]}
@@ -2773,6 +2780,9 @@ def game_looks(m):
                 if code(x, y) == 'gf' and not x0 <= x <= x1 and (x + y) % 2 == 0:
                     rows[h - y][x - 1] = 'gg'
         fills['gg'] = fills.get('ta', '#6a8a3a')
+    for x, y in WHITE_STONES.get(own, []):
+        assert code(x, y) == 'ta', (mid, x, y, code(x, y))
+        rows[h - y][x - 1] = 'gf'
     if own.startswith(ONE_STONE):
         for (x, y), tid in ids.items():
             if (code(x, y) == 'wj' and tid == 'TID_低い壁') or code(x, y) == 'wz':
@@ -2879,7 +2889,10 @@ def draw_buildings(m, blocks):
     for b in blocks:
         tiles = {tuple(t) for t in b['tiles']}
         kind = 'ruins' if b['kind'] == 'house' and ruined else b['kind']
-        if wreck and b['kind'] == 'house':
+        look = wreck
+        if not look and b['kind'] == 'house' and len(tiles) == 9 and len({t[0] for t in tiles}) == 3 == len({t[1] for t in tiles}):
+            look = next((v for k, v in WRECKS_3X3.items() if m['id'].startswith(k)), None)
+        if look and b['kind'] == 'house':
             kind = 'wreck'
         if kind == 'ruins' and m['id'].startswith(BRICK_WALLS):
             kind = None
@@ -2900,7 +2913,7 @@ def draw_buildings(m, blocks):
             for rect in rects:
                 rx, ry = [t[0] for t in rect], [t[1] for t in rect]
                 m['decorBoxes'] = (m.get('decorBoxes') or []) + [[min(rx), max(rx), min(ry), max(ry)]]
-                m['decor'] = dict(m.get('decor') or {}, **{f'{x},{y}': wreck for x, y in rect if 1 <= x <= width and 1 <= y <= h})
+                m['decor'] = dict(m.get('decor') or {}, **{f'{x},{y}': look for x, y in rect if 1 <= x <= width and 1 <= y <= h})
             continue
         if kind == 'ruins':
             m['ruins'] = sorted(set(m.get('ruins', [])) | {f'{x},{y}' for x, y in tiles})

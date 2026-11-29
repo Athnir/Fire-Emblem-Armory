@@ -496,6 +496,19 @@ describe("Engage's buildings drawn as what its scenes stand there", () => {
     expect(decor('fe17-s015')['15,11']).toBe('altar')
     expect(map('fe17-s013').railsInShipWood).toBe(true)
   })
+  it("draws the review's notes of 2026-11-28 as the user saw them", () => {
+    const at = (id: string, x: number, y: number) => rowCodes(map(id).grid[map(id).height - y])[x - 1]
+    // the Floral Field's maps 2 and 3: their houses three by three Three Houses' destroyed houses, the 2-wide ones' rubble kept; their
+    // second line-ups the same
+    for (const id of ['fe17-c002-2-1', 'fe17-c002-2-2']) expect(map(id).decorBoxes, id).toEqual([[13, 15, 10, 12], [17, 19, 16, 18]])
+    for (const id of ['fe17-c002-3-1', 'fe17-c002-3-2']) {
+      expect([map(id).decor?.['16,2'], map(id).ruins?.length], id).toEqual(['shell', 6])
+      expect(map(id).ruins, id).toContain('1,11')
+    }
+    // Queen Lumera's white stones set in its grass, its paths' slabs, the grass's numbers
+    expect([at('fe17-m002', 10, 2), at('fe17-m002', 7, 8), at('fe17-m002', 9, 2)]).toEqual(['gf', 'gf', 'ta'])
+    expect(FE17_TERRAIN.gf!.move).toEqual(FE17_TERRAIN.ta!.move)
+  })
   it('draws the houses the user painted as they painted them (2026-11-28), and the junk not a shack as crates', () => {
     const paint = (id: string, x: number, y: number) => map(id).paintedHouses?.[`${x},${y}`]
     const place = (id: string, x: number, y: number) => paintedPlace(map(id), [x, y])
@@ -646,7 +659,8 @@ describe("Engage's tiles drawn as the game names them", () => {
     expect(map('fe17-c002-2-1').wideBridges).toBe(true)
     for (const id of ['fe17-m004', 'fe17-s010']) expect([codes(id).includes('t8'), codes(id).includes('tb')], id).toEqual([true, false])
     expect(FE17_TERRAIN.t8!.move).toEqual(FE17_TERRAIN.tb!.move)
-    expect(codes('fe17-m002').filter((c) => c === 'gf')).toHaveLength(42)
+    // (its paths' slabs, and the nineteen white stones set in its grass, the user's notes of 2026-11-28)
+    expect(codes('fe17-m002').filter((c) => c === 'gf')).toHaveLength(61)
     expect(codes('fe17-m002').filter((c) => c === 'gg')).toHaveLength(14)
     expect(codes('fe17-m017').filter((c) => c === 'gb').length).toBeGreaterThan(150)
     expect(map('fe17-g004').looksAs?.['24,25']).toBe('wp')
