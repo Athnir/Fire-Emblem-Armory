@@ -134,7 +134,9 @@ OUTCROP_COLOURS = {'fe17-m014': '#a98660'}
 # Low walls and breakable fences drawn as the map's walls, their bricks in the walls' colour (the user, 2026-11-27, the Kingdom of
 # Might's: 'lets use the (5, 9) color tiles for all the stone brick colors', its breakable bricks 'the same brick as the rest of the
 # walls while keeping its breakable overlay').
-ONE_STONE = ('fe17-m008',)
+# The Ancestor's and the Brash General's low walls the same, their walls' stone (the user, 2026-11-28: "(10, 9) (26, 9) these sections are
+# still not he correct color", "(12, 17) brick walls should all be this (10, 23) color").
+ONE_STONE = ('fe17-m008', 'fe17-g001', 'fe17-g002')
 # Stone set among grass in a checkerboard, the slabs on every other tile (the user, 2026-11-27, Queen Lumera's garden: 'more of a
 # checkerboard pattern of white cobblestone and grass'): its paved paths off the main road (the columns given) drawn so, a slab where
 # x + y is odd, as its scene lays them, grass between (`gg`, the road's numbers); the plaza at its top row kept paved.
@@ -142,7 +144,7 @@ CHECKER_PATHS = {'fe17-m002': (6, 8)}
 # White stones set in Queen Lumera's grass, as the game shows them (the user, 2026-11-28, "white cobblestone (10, 5) (12, 3) ..."): its
 # paths' white slabs (`gf`), the grass's numbers the same (both the game's Ground).
 WHITE_STONES = {'fe17-m002': [(10, 5), (12, 3), (11, 2), (10, 2), (4, 2), (3, 2), (2, 3), (4, 5), (4, 11), (10, 11), (10, 14), (11, 15),
-                              (4, 14), (3, 15), (8, 7), (8, 9), (7, 8), (6, 9), (6, 7)]}
+                              (4, 14), (3, 15), (8, 7), (8, 9), (7, 8), (6, 9), (6, 7), (7, 6), (7, 10)]}
 # More of a town's paving, by tile (the user, 2026-11-27, Serenity in Ruin's: '... are all stone cobble').
 PAVING_MORE = {'fe17-m017': [(21, 15), (24, 15), (25, 15), (26, 15), (27, 15), (32, 20), (32, 24), (14, 20), (15, 20), (19, 20), (16, 24),
                              (8, 20), (7, 20), (4, 20), (5, 24), (6, 24)]}
@@ -164,8 +166,10 @@ PILLARS = {'fe17-s014': [(24, 23), (22, 23), (21, 20), (25, 20)]}
 # The maps whose scenes leave what's beyond their walls black (the Final Guardian's, the Azure Twin's): the tiles off its limits
 # (進入不可) the void there, its walls walls (the user: the void tiles are actually walls).
 VOID_BEYOND = ('fe17-m025', 'fe17-s008')
-# A cave whose walls are its rock (the user, the Brash General's: cave walls, all but its temple's, the box x0, x1, y0, y1).
-CAVE_WALLS = {'fe17-g002': (2, 10, 19, 23)}
+# A cave whose walls are its rock (the user, the Brash General's: cave walls, all but its temple's, the box x0, x1, y0, y1), every kind
+# the game files with its walls (its vents and rubble: 2026-11-28, "random brick tiles left over, all of the ones should be made into
+# cliff tile if its outside of (12, 16) to (1, 24)"), and the corners named rock ("(12, 24) (1, 16) are cliff tiles").
+CAVE_WALLS = {'fe17-g002': ((1, 12, 16, 24), {(12, 24), (1, 16)})}
 # Bridges its scenes build of stone (`t8`, a bridge's numbers: A Land in Bloom's, the Sage Lord's white bridges).
 STONE_BRIDGES = ('fe17-m004', 'fe17-s010')
 # Roads its scene paves with white stone (the user, Queen Lumera's garden: a cobble's pattern, not a dirt road's): paving, `gf`.
@@ -2745,9 +2749,9 @@ def game_looks(m):
         elif tid == 'TID_噴火口' and code(x, y) == 'wd' and any(code(x + dx, y + dy) == 'wp' for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
             # A crater amid the lava the lava round it (the user, the Lady of the Plains' volcano: keep these as lava), its numbers kept.
             looks_as[k] = 'wp'
-        elif tid == 'TID_壁' and own in CAVE_WALLS and code(x, y) == 'wa':
-            x0, x1, y0, y1 = CAVE_WALLS[own]
-            if not (x0 <= x <= x1 and y0 <= y <= y1):
+        elif own in CAVE_WALLS and code(x, y) == 'wa':
+            (x0, x1, y0, y1), rock = CAVE_WALLS[own]
+            if not (x0 <= x <= x1 and y0 <= y <= y1) or (x, y) in rock:
                 looks_as[k] = 'wt'
     for x, y in PILLARS.get(own, ()):
         decor[f'{x},{y}'] = 'pillar'
@@ -2890,8 +2894,18 @@ def draw_buildings(m, blocks):
         tiles = {tuple(t) for t in b['tiles']}
         kind = 'ruins' if b['kind'] == 'house' and ruined else b['kind']
         look = wreck
-        if not look and b['kind'] == 'house' and len(tiles) == 9 and len({t[0] for t in tiles}) == 3 == len({t[1] for t in tiles}):
-            look = next((v for k, v in WRECKS_3X3.items() if m['id'].startswith(k)), None)
+        three = next((v for k, v in WRECKS_3X3.items() if m['id'].startswith(k)), None)
+        if not look and three and b['kind'] == 'house':
+            # three by three, or two by three against the map's edge, carried past it (the user, 2026-11-28: "(2, 12) village 2x3 cut
+            # off village ruins", "2x3 ruin house just cut off the map (1, 12)")
+            bx, by = {t[0] for t in tiles}, {t[1] for t in tiles}
+            grown = set(tiles)
+            if len(tiles) == len(bx) * len(by) == 6 and len(bx) == 2 and (min(bx) == 1 or max(bx) == width):
+                grown |= {(0 if min(bx) == 1 else width + 1, y) for y in by}
+            if len(tiles) == len(bx) * len(by) == 6 and len(by) == 2 and (min(by) == 1 or max(by) == h):
+                grown |= {(x, 0 if min(by) == 1 else h + 1) for x in bx}
+            if len(grown) == 9 and len({t[0] for t in grown}) == 3 == len({t[1] for t in grown}):
+                look, tiles = three, grown
         if look and b['kind'] == 'house':
             kind = 'wreck'
         if kind == 'ruins' and m['id'].startswith(BRICK_WALLS):
@@ -2968,6 +2982,11 @@ def draw_buildings(m, blocks):
             # A windmill the map's top edge cuts (Floral Field 3's: the user, 2026-11-27, 'the bottom 2 tiles of the windmill like (1, 2)
             # (2, 2) are'): its bottom half on the map, drawn as the windmill's bottom tiles.
             m['decor'] = dict(m.get('decor') or {}, **{f'{x},{y}': 'windmill' for x, y in tiles})
+        elif kind == 'windmill' and box and (w, tall) == (2, 1) and min(ys) == 1:
+            # One the bottom edge cuts (Floral Field 2's: the user, 2026-11-28, "(10, 1) (9, 1) top 2 tiles of windmill"): its top half on
+            # the map, its box running off it.
+            m['decor'] = dict(m.get('decor') or {}, **{f'{x},{y}': 'windmill' for x, y in tiles})
+            m['decorBoxes'] = (m.get('decorBoxes') or []) + [[min(xs), max(xs), 0, 1]]
         elif kind == 'windmill':
             # A windmill in its fenced yard (Paralogue 1's, the user: not a block of wall): the windmill over the yard's middle two by
             # two, the yard's other tiles its fences.

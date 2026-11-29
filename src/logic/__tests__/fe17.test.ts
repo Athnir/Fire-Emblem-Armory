@@ -498,16 +498,29 @@ describe("Engage's buildings drawn as what its scenes stand there", () => {
   })
   it("draws the review's notes of 2026-11-28 as the user saw them", () => {
     const at = (id: string, x: number, y: number) => rowCodes(map(id).grid[map(id).height - y])[x - 1]
-    // the Floral Field's maps 2 and 3: their houses three by three Three Houses' destroyed houses, the 2-wide ones' rubble kept; their
-    // second line-ups the same
-    for (const id of ['fe17-c002-2-1', 'fe17-c002-2-2']) expect(map(id).decorBoxes, id).toEqual([[13, 15, 10, 12], [17, 19, 16, 18]])
+    // the Floral Field's maps 2 and 3: their houses three by three Three Houses' destroyed houses, the one two wide at (1, 10) a house
+    // three wide the left edge cuts (its second answers: "village 2x3 cut off village ruins"), map 2's windmill the bottom edge cuts its
+    // top tiles ("(10, 1) (9, 1) top 2 tiles of windmill"); their second line-ups the same
+    for (const id of ['fe17-c002-2-1', 'fe17-c002-2-2']) {
+      expect(map(id).decorBoxes, id).toEqual([[0, 2, 10, 12], [9, 10, 0, 1], [13, 15, 10, 12], [17, 19, 16, 18]])
+      expect([map(id).decor?.['9,1'], map(id).decor?.['10,1']], id).toEqual(['windmill', 'windmill'])
+    }
     for (const id of ['fe17-c002-3-1', 'fe17-c002-3-2']) {
-      expect([map(id).decor?.['16,2'], map(id).ruins?.length], id).toEqual(['shell', 6])
-      expect(map(id).ruins, id).toContain('1,11')
+      expect([map(id).decor?.['16,2'], map(id).decor?.['1,11'], map(id).ruins], id).toEqual(['shell', 'shell', undefined])
+      expect(map(id).decorBoxes, id).toContainEqual([0, 2, 10, 12])
     }
     // Queen Lumera's white stones set in its grass, its paths' slabs, the grass's numbers
-    expect([at('fe17-m002', 10, 2), at('fe17-m002', 7, 8), at('fe17-m002', 9, 2)]).toEqual(['gf', 'gf', 'ta'])
+    expect([at('fe17-m002', 10, 2), at('fe17-m002', 7, 8), at('fe17-m002', 7, 6), at('fe17-m002', 9, 2)]).toEqual(['gf', 'gf', 'gf', 'ta'])
     expect(FE17_TERRAIN.gf!.move).toEqual(FE17_TERRAIN.ta!.move)
+    // Chapter 13's (8, 1) and (9, 1) a market stall (its painted front no more: "these should be market tile")
+    expect([at('fe17-m013', 8, 1), at('fe17-m013', 9, 1), map('fe17-m013').paintedHouses?.['8,1']?.[1]]).toEqual(['o5', 'o7', 'stall'])
+    // the Ancestor's and the Brash General's low walls their walls' stone ("(10, 9) (26, 9) these sections are still not he correct
+    // color", "(12, 17) brick walls should all be this (10, 23) color"); their skirmishes the same
+    for (const [id, k] of [['fe17-g001', '10,9'], ['fe17-g001', '26,9'], ['fe17-g001-sk', '11,10'], ['fe17-g002', '12,17'], ['fe17-g002-sk', '12,17']])
+      expect(map(id).looksAs?.[k], `${id} ${k}`).toBe('wa')
+    // the Brash General's walls of every kind outside its temple, (1, 16) to (12, 24), its cave's rock, and the corners named rock
+    const g002 = map('fe17-g002').looksAs ?? {}
+    expect([g002['18,11'], g002['12,24'], g002['1,16'], g002['12,16'], g002['10,23']]).toEqual(['wt', 'wt', 'wt', undefined, undefined])
   })
   it('draws the houses the user painted as they painted them (2026-11-28), and the junk not a shack as crates', () => {
     const paint = (id: string, x: number, y: number) => map(id).paintedHouses?.[`${x},${y}`]
@@ -660,7 +673,7 @@ describe("Engage's tiles drawn as the game names them", () => {
     for (const id of ['fe17-m004', 'fe17-s010']) expect([codes(id).includes('t8'), codes(id).includes('tb')], id).toEqual([true, false])
     expect(FE17_TERRAIN.t8!.move).toEqual(FE17_TERRAIN.tb!.move)
     // (its paths' slabs, and the nineteen white stones set in its grass, the user's notes of 2026-11-28)
-    expect(codes('fe17-m002').filter((c) => c === 'gf')).toHaveLength(61)
+    expect(codes('fe17-m002').filter((c) => c === 'gf')).toHaveLength(63)
     expect(codes('fe17-m002').filter((c) => c === 'gg')).toHaveLength(14)
     expect(codes('fe17-m017').filter((c) => c === 'gb').length).toBeGreaterThan(150)
     expect(map('fe17-g004').looksAs?.['24,25']).toBe('wp')
