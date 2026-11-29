@@ -43,7 +43,7 @@ describe('fog: a foe shows only where your army sees it at the start (the user\'
     for (const m of [...FE6_MAPS, ...FE7_MAPS, ...FE8_MAPS, ...FE9_MAPS, ...FE10_MAPS, ...FE17_MAPS].filter(atStart))
       expect(m.vision ?? null, m.id).not.toBeNull()
     // Radiant Dawn's fog maps without torches are fog maps too (Part 1 Ch.9, Part 3's Prologue).
-    expect(FE10_MAPS.filter((m) => m.fog).map((m) => m.id)).toEqual(['fe10-1-9', 'fe10-2-2', 'fe10-3-prologue', 'fe10-3-1', 'fe10-4-1'])
+    expect(FE10_MAPS.filter((m) => m.fog).map((m) => m.id)).toEqual(['fe10-1-9', 'fe10-2-2', 'fe10-3-prologue', 'fe10-3-1', 'fe10-3-6', 'fe10-4-1'])
     expect(FE6_MAPS.find((m) => m.id === 'fe6-14')!.vision).toBe(4)
     // A fog a later turn brings hides no one at the start (Lyn's Chapter 9, from turn 3).
     const later = FE7_MAPS.find((m) => m.id === 'fe7-lyn-9')!

@@ -127,6 +127,9 @@ TILE_FIXES = {'0102': {(5, 5): '%', (6, 5): '%'}}
 # Fog of war: the scripts turn it on with SetSight(1) (Part 1 Ch.9, Part 3's Prologue); these two set it some
 # other way, not yet found in the files, and fireemblemwod.com reports their fog.
 FOG_PER_WOD = {'0203', '0302'}
+# and this one Fire Emblem Wiki gives (its weather, 'Fog of war', every difficulty): Part 3 Ch.6 (the user, 2026-11-28, 'im fairly
+# certian that the map, a reason to fight, has fog'; their note 'we can darken the map to the same level of 2-2', its veil).
+FOG_PER_WIKI = {'0307'}
 # Part 1 Ch.6's two maps share one map file, so each keeps the part of its grid that fireemblemwod.com's overviews give
 # (game coordinates, 0-based from the top left: x0, x1, y0, y1). Every other map's grid is its file's own (border()).
 SECTIONS = {('0107', 1): (12, 37, 26, 43), ('0107', 2): (1, 28, 1, 22)}
@@ -1937,7 +1940,10 @@ def build_chapter(game, terrain, code, section=None):
         ledge_up[f'{ax},{ay}'] = max(heights, key=heights.get)
     if ledge_up:
         m['ledgeUp'] = ledge_up
-    fogged = code in FOG_PER_WOD or any(fn == 'SetSight' and a and a[-1] == 1 for fn, a, _ in start_calls)
+    fogged = code in FOG_PER_WOD or code in FOG_PER_WIKI or any(fn == 'SetSight' and a and a[-1] == 1 for fn, a, _ in start_calls)
+    if code in FOG_PER_WIKI:
+        m.setdefault('unconfirmed', []).append("Fog of war isn't flagged in the files for this map: Fire Emblem Wiki gives it (its "
+                                               "weather, 'Fog of war'), on every difficulty as far as it says.")
     # Torches the setup lights as the map loads (BuildInstTorch(x, y, radius, 0)) start lit.
     for fn, a, _ in start_calls:
         if fn == 'BuildInstTorch' and len(a) == 4 and isinstance(a[0], int):
