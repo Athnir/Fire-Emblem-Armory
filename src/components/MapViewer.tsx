@@ -516,7 +516,9 @@ function breakableLook(map: ChapterMap, [x, y]: Tile): TerrainCode | undefined {
   const count = new Map<TerrainCode, number>()
   for (let dy = -1; dy <= 1; dy++)
     for (let dx = -1; dx <= 1; dx++) {
-      const n = codeAt(map, [x + dx, y + dy])
+      // (a neighbour drawn as another code by that look: Fates' Boo Camp's partitions drawn as its walls, the user, 2026-11-28, "(11, 13)
+      // to (14, 12) is brick walls")
+      const n = map.looksAs?.[tileKey([x + dx, y + dy])] ?? codeAt(map, [x + dx, y + dy])
       // A neighbour drawn as a roof, stalls or in ruins is a building, not a wall to match (on the maps that ask: Three Houses').
       const built = own && (!!map.decor?.[tileKey([x + dx, y + dy])] || !!map.ruins?.includes(tileKey([x + dx, y + dy])))
       if (n && n !== code && n[0] === 'w' && WALL_PATTERN[n] && !built) count.set(n, (count.get(n) ?? 0) + 1)
