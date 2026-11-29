@@ -445,7 +445,9 @@ new game, so the same fixes don't have to be caught again. When the user settles
   hull (`BOAT_ENDS`); Conquest 25's healing hall the map's stone floor under its healing marks (`STAND_ON`); Vanguard Dawn's and the
   Witches' Trial's partitions low stone walls (`STONE_FENCES`), Vanguard Dawn's rubble crates and sandbags by tile, as its photos show
   them (`RUBBLE_AS`: the sandbags on the floor round them), and its courtyard's west breach a ledge pointing west, out of it
-  (`LEDGE_UP`, `ledgeUp`). A decor over a tile fliers cross says so in the legend. The chapters written by hand take the builder's looks too
+  (`LEDGE_UP`, `ledgeUp`). Their notes of 2026-11-28: Birthright 9's gaps in its walls from the garden flights too, (4, 8), (4, 14),
+  (22, 8), (22, 14), (7, 15) to (8, 15) and (18, 15) to (19, 15) (`STEPS`, Conquest 18 the same map), and Vanguard Dawn's (15, 13)
+  sandbags (`RUBBLE_AS`). A decor over a tile fliers cross says so in the legend. The chapters written by hand take the builder's looks too
   (`index.ts`'s `withGameLooks`); a hall's few plain tiles its floor (`PLAIN_AS_FLOOR`: Revelation 25's); a pot on its round stone base; Birthright 21's walls standing alone two tiles by two are its statues (`decor`, the user's call; elsewhere the
   same blocks are crystals and rocks, kept as walls), Birthright 24's block five by five its great dragon statue, facing down, its head at the bottom (the user, 2026-11-27), Birthright 25's walls
   standing alone in its halls its pillars (`decor`: the user's calls); where its buildings join into blocks the house rule can't part
@@ -482,7 +484,10 @@ new game, so the same fixes don't have to be caught again. When the user settles
   cobbles (`t4`); where the sorting finds more cobbles than a town has, the user's own road (`ROAD_ONLY`: Chapter 2's up its middle,
   the rest grass), and a stone patch it misses marked by hand (`COBBLES`: Paralogue 17's; the Prologue's road along its bottom and left
   edges, the user's review, 2026-11-27, and its (3, 6) grass, `NOT_COBBLES`); the Hot-Spring Scramble's cliffs along its spring drawn
-  as its water, their numbers kept (`LOOKS_AS`: "just water, looks like cliffs from stage effects"); Chapter 9's bones, which its scene draws as rocks, are rocks (`decor`, the bones' numbers: the user); a block of its
+  as its water, their numbers kept (`LOOKS_AS`: "just water, looks like cliffs from stage effects"), its ripples too (the viewer draws
+  a tile drawn as water rippled: "should be (7, 19) tile", 2026-11-28); a building fliers cross behind a village its load razes
+  (Champions of Yore's at (22, 3), `RAZED`) that village's house in ruins, Three Houses' destroyed house over its box (decor `shell`,
+  the building's numbers kept: the user's review, 2026-11-28, "is this is a ruined village? if so lets make it ruins"); Chapter 9's bones, which its scene draws as rocks, are rocks (`decor`, the bones' numbers: the user); a block of its
   supplies one heap of crates, a lone one a crate (Chapters 12 and 15: the user, a 2x2 of boxes); Paralogue 21's block of partitions
   its sarcophagus drawn whole, and The Future Past 3's partitions rubble, as their scenes show them (`decor`, the user); an islet
   that erupts on its turn (Chapter 18's lava floor) marked as a script's change, not a flame (the user: flames read as tiles that
@@ -692,7 +697,10 @@ new game, so the same fixes don't have to be caught again. When the user settles
   crack kept (`ONE_STONE`, `looksAs`); Chapter 14's boulders light brown (`OUTCROP_COLOURS`); more of Serenity in Ruin's town paved
   (`PAVING_MORE`); the Final Guardian's and Gradlon Temple's flights by the walls stairs going down (`DOWN_STAIRS`); the Young Lion's
   temple stone bricks in its render's grey (`BRICK_WALLS`, `FILLS`); a ship's rails in its wooden walls' wood (`railsInShipWood`:
-  the Caring Princess's); The Connector's central pedestal an altar (`TILE_DECOR`). Its houses the user painted (2026-11-28, on a page
+  the Caring Princess's); The Connector's central pedestal an altar (`TILE_DECOR`). Its notes of 2026-11-28: the Floral Field's maps 2
+  and 3's houses three by three Three Houses' destroyed houses ("ruined house tiles insted of rubble tiles for the 3x3 houses",
+  `WRECKS_3X3`), their 2-wide ones' rubble kept; Queen Lumera's white stones set in its grass its paths' slabs (`WHITE_STONES`, the
+  grass's numbers). Its houses the user painted (2026-11-28, on a page
   made for it, the Engage house painter artifact: which tiles of Chapter 13's, Chapter 19's and the Desert Dunes' maps 1's and 4's
   buildings are roof, wall or door, boxes or a market stall, and where each house, heap and stall ends; their skirmish and second
   line-up the same;
@@ -828,7 +836,9 @@ new game, so the same fixes don't have to be caught again. When the user settles
   carriage (馬, 馬車) drawn over their two tiles (`decor`, the user), swapped, the horse on the right turned to face right
   (`mirror`, a drawing over a tile turned with its box too: the user); Part 1 Ch.3's outer walls a step darker than its paving, Part 2
   Ch.3's cliffs the app's grey rock, Part 3 Ch.6's shallows a muddy riverbed (the wiki's bigger capture of the map, its fog lifted: the
-  user, 'mostly dirt'), the map at night as dark as Part 2 Ch.2, its trees in shade (`NIGHT_MAPS`: the user), Part 3 Ch.1's plain
+  user, 'mostly dirt'), the map at night as dark as Part 2 Ch.2, its trees in shade (`NIGHT_MAPS`: the user), and a fog map, as
+  Fire Emblem Wiki gives it, the fog's veil its darkness (`FOG_PER_WIKI`: the user, 2026-11-28, "a reason to fight, has fog"; the
+  game's script doesn't turn it on, as Part 2 Ch.2's and Part 3 Ch.1's don't), Part 3 Ch.1's plain
   cobbles and Part 3 Ch.7's dirt, its river a muddy riverbed a clear step darker than the dirt (`PLAIN_AS`, `FILL_FIXES`: the user,
   in the game, 2026-11-26: the river and the dirt told apart), its torches on the ground round them, not a block of stone (`standOn`:
   the user, the same day, Part 3 Ch.1's on its cobbles; Part 2 Ch.2's and Part 4 Ch.1's too), and the Tower's abyss and its walls beyond its floor the void, black (`FILL_FIXES`: Endgame (1), (3) and (5), the user); its army tents (テント) drawn whole (`ua`-`ui`, the building's numbers, named Tent), a visit

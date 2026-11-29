@@ -479,7 +479,7 @@
   }
  },
  "fe10": {
-  "frozen": "2026-11-27",
+  "frozen": "2026-11-29",
   "maps": {
    "fe10-1-prologue": "b477939975380d7cb467",
    "fe10-1-1": "11f55bdbcedad9bb1be8",
@@ -504,7 +504,7 @@
    "fe10-3-3": "c7bb280261b9bc274e31",
    "fe10-3-4": "f22d0edaeac48c22c31e",
    "fe10-3-5": "1a1a2c3643553ae13489",
-   "fe10-3-6": "ac292c83cc9a9155eaea",
+   "fe10-3-6": "8f387b4c2593cc0ee952",
    "fe10-3-7": "b76072114894086e7234",
    "fe10-3-8": "16e28a2011d08313abc0",
    "fe10-3-9": "cdd4d398ccaaca7a0820",
@@ -619,7 +619,7 @@
   }
  },
  "fe13": {
-  "frozen": "2026-11-28",
+  "frozen": "2026-11-29",
   "maps": {
    "fe13-premonition": "3bfe06f6d8f23e9780e6",
    "fe13-prologue": "8e3a0effa5d96d511c56",
@@ -672,9 +672,9 @@
    "fe13-par21": "789e9a66ac1912939cd2",
    "fe13-par22": "67b7a976e8eae9dc27b7",
    "fe13-par23": "7b86be15811804bdd570",
-   "fe13-dlc1": "fd0257ff645b1842f1ad",
-   "fe13-dlc2": "055af5ec073815f5c012",
-   "fe13-dlc3": "4e1470272145d904bd25",
+   "fe13-dlc1": "49fed9fabb7dffe8dda4",
+   "fe13-dlc2": "f931b99636181e109a5a",
+   "fe13-dlc3": "e585d14b0895277ed5a9",
    "fe13-dlc4": "6f19490dacf2f11263cb",
    "fe13-dlc5": "3ea895191b24894132e9",
    "fe13-dlc6": "f477c0c7eff33c9ead2e",
@@ -692,7 +692,7 @@
    "fe13-dlc18": "23885854a5e9436ca148",
    "fe13-dlc19": "b019916ddf0c1cc7a6f7",
    "fe13-dlc22": "17d0cd5c1754ef0faed2",
-   "fe13-dlc23": "6ad717f58965f3af158d",
+   "fe13-dlc23": "092a0485b07ce36beec8",
    "fe13-dlc24": "11dd9625bb9060b97b9f",
    "fe13-dlc25": "15ac706000473978781a",
    "fe13-dlc26": "473a6f5663330a6dc274",
@@ -749,7 +749,7 @@
   }
  },
  "fates": {
-  "frozen": "2026-11-28",
+  "frozen": "2026-11-29",
   "maps": {
    "fe14-1": "f5e69b2020d254304ef2",
    "fe14-2": "9a60d2ec7ddb54141cc7",
@@ -759,7 +759,7 @@
    "fe14b-6": "bfbdbfb3b70d667169d9",
    "fe14b-7": "490a84d9484de00822e0",
    "fe14b-8": "7d2de12f46aa4092b77f",
-   "fe14b-9": "81c2826020bf7428d926",
+   "fe14b-9": "195f505ea6b90e089f05",
    "fe14b-10": "0115ac37e23a44acc7fd",
    "fe14b-11": "3ecb8773aab6b41d1dc0",
    "fe14b-12": "55477b3153be16b5380a",
@@ -791,7 +791,7 @@
    "fe14c-15": "71e72f9f37285168033f",
    "fe14c-16": "e0be95fa1192cd76deac",
    "fe14c-17": "31403336c27ab67edfbc",
-   "fe14c-18": "41dfa3e0777bdc40b26f",
+   "fe14c-18": "255f9c05779afbc02f5a",
    "fe14c-19": "9af3e8b2b24d3b518cac",
    "fe14c-20": "66c61cd492a33091d144",
    "fe14c-21": "3077479f60a92d425373",
@@ -855,7 +855,7 @@
    "fe14-dlc-6d": "1e75a36ea7633d49a6ff",
    "fe14-dlc-6f": "cb2c5e6e09bc9aeb9a3c",
    "fe14-dlc-70": "a26ebcfc0e4805b8b61d",
-   "fe14-dlc-72": "ffc5736853ce8a318890",
+   "fe14-dlc-72": "ee319d0337273184312f",
    "fe14-dlc-74": "c19d5e36a36dd2dc4b2b",
    "fe14-dlc-76": "5d6f74441f1b03d75840",
    "fe14-dlc-79": "c25e517cd4a8ab5c6043",
@@ -875,7 +875,7 @@
    "fe14b-6-challenge": "99af7c32521422f23b06",
    "fe14b-7-challenge": "6057d81fd418e4b8b049",
    "fe14b-8-challenge": "c4aee40ec090306cf6e4",
-   "fe14b-9-challenge": "5a686e55f174b0879df6",
+   "fe14b-9-challenge": "64e4bcd07d809b6a378a",
    "fe14b-10-challenge": "0fbfff935890c188caa3",
    "fe14b-11-challenge": "83b5029cdfb0ae9e72c6",
    "fe14b-12-challenge": "0ccbc4990e511e331de4",
