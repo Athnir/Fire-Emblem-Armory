@@ -48,10 +48,8 @@ def main():
     out = []
     for it in items:
         i = it['id']
-        if i == TENTACLE:
-            cat = 'Monster'
-        else:
-            cat = category(i)
+        # The Tentacle (19) is in the equip table's sword range (15:$F50C: 11-19), a sword to the game.
+        cat = category(i)
         if not cat:
             continue
         rules = []
@@ -71,7 +69,10 @@ def main():
         if it['special'] == HEALS:
             rules.append('Its holder recovers 5 HP at the start of each turn')
         if i == LUNA:
-            rules.append("Its holder's weapon strikes always hit (the hit routine checks the item held, 9:$8207)")
+            # 9:$8207 runs after both the weapon's and the spell's branch of the hit routine, on the item held.
+            rules.append("Its holder's strikes always hit, spells too, even if it can't use lances (9:$8207)")
+        if i == D.JAVELIN:
+            rules.append(D.TRIANGLE_RULE)
         if i == SHADOW_SWORD:
             rules.append("In your units' hands (not a Dread Fighter's): once its first strike from beside the foe hits, a roll at or "
                          "below 20 − Lck turns it on the wielder, who takes Str + 13 − its own Def instead")

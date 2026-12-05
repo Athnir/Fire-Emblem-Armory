@@ -49,7 +49,7 @@ Gradivus, 15:$F46F; swords: 8, 9, 10, 11, 21, 14; bows: 13, 12, 20 and 21, Alm w
 
 Rules read in the code: the effective lists (Blessed weapons: classes 3, 5, 11, 17, 18, the monsters' and, against your units, the
 Priestesses', Pegasus and Falcon Knights', Saints' and Clerics'; bows: 3 and 5; Ridersbane: 1, 4, 7), Mt x3 on an effective strike
-(9:$825E: Str + 3 x Mt); the Luna (item 10) held makes its holder's weapon hit 100 (9:$8207); the Shadow Sword in your units' hands, not
+(9:$825E: Str + 3 x Mt); the Luna (item 10) held makes every strike of its holder hit 100, spells too, whatever it can wield (9:$8207 runs after both branches of the hit routine); the triangle attack (6:$9C20: Palla, Catria and Est round a foe) swaps a Javelin in the attacker's hand for the unarmed strike, item 0 (Mt 0, Hit 90: 6:$9C99), and 9:$819E calls the attack off if it's still the weapon; the weapon page shows that once the three are all Celica's (from the battle after Fort Geeth's, where Est joins: fe2RulesFrom.ts, from the maps' joins); the Shadow Sword in your units' hands, not
 a Dread Fighter's, beside the foe: once its first strike hits, a roll at or below 20 - Lck turns it on the wielder for Str + 13 - its
 own Def (9:$8564); the Lightning Sword deals 15 less the foe's Res, no Str (9:$826C); the Falchion's wielder strikes back in a battle
 with Eyeball (9:$8A63); the Blessed Shield's Def +13 only against monsters, the Dracoshield's +13 Def and +13 Res, the Hexlock
@@ -115,7 +115,11 @@ Eyeball). The Gradivus heals its holder too (special 10), which Serenes leaves o
   there (15:$F1C3: flag event 37, 10:$81B4; 15:$FB8F opens no talk in that town before).
 - Drops: a foe's held item always drops to the unit that beats it (6:$AA4B). A foe holding nothing may drop 15:$F225's item for its
   kind ([foe | $80][chance][item]): two rolls, both under the chance, in Chapters 1-4, while the chapter's count of such drops is below
-  15:$F23E's (2, 4, 7, 10).
+  15:$F23E's (2, 4, 7, 10). The table keys on the foe's own number, so Luna's #71 is the Fiend (魔人), a Baron to the class table,
+  named so (fe2_data.FOE_KINDS). The chapters' random armies (8:$9D38) and the monsters a boss's death gathers at a spawn point
+  (death events of kind 0) give these drops too, said on their battle ("if the chapter picks its army") and on the spawn's world
+  node ("among the monsters that gather here once Garth falls"); the Dragon Cr (node 36), whose Necrodragons #75-79 raise its
+  level, has no battle map, so its gatherings' Dracoshields give no line.
 
 ## Towns and dungeons (bank 13)
 
@@ -131,7 +135,11 @@ Eyeball). The Gradivus heals its holder too (special 10), which Serenes leaves o
 
 - Terrain names: the codes are named from a render of the battle tiles with stand-in colours (the palettes weren't traced).
 - Rooms several places reach (Rigel's dungeons, the towers by Regal Castle and Doma's Swamp): a chest or encounter there is put at the
-  nearest place; which place the game means (the Falchion's and the Gradivus's chests, said at the Dragon Tower) wants an in-game check.
+  nearest place; which place the game means (the Falchion's and the Gradivus's chests, said at the Dragon Tower) wants an in-game check
+  (the user, 2026-11-29: later). The Silver Lance's, Silver Bow's and Silver Sword's rooms (27, 35, 42) were checked in the room graph
+  (2026-12-05): the Lost Woods' entry room (28) opens onto the Fortress's (25) through room 115, so the Bow's and the Sword's rooms,
+  off room 112, are reached only through the Fortress's entry room, and the Lance's (115, 100, 27) is as near to either: the Fortress
+  stands.
 - Encounters 5, 8, 12, 16 and 18 are in no room's table (13:$BA01, 13:$8FF9): left out; whether something else starts them is open.
 - Encounter 0 (undead) is placed at the Liberation HQ by that rule.
 - The Blessed Ring: nothing tests it but the turn's healing.

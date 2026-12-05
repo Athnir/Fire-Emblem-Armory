@@ -192,7 +192,8 @@ new game, so the same fixes don't have to be caught again. When the user settles
   - Shadow Dragon and the Blade of Light: no stealing; a defeated foe drops its second item to the unit that beats it, never the one it
     fights with (Gradivus and the Falchion are Camus's and Gharnef's second items).
   - Gaiden: no stealing and no shops; a defeated foe drops its one held item to the unit that beats it, and a foe holding nothing may
-    drop its kind's item at random (15:$F225: Astra, Sol and Luna come only so), said in its note without the drop badge.
+    drop its kind's item at random (15:$F225: Astra, Sol and Luna come only so), said in its note without the drop badge; the
+    chapters' random armies and the monsters a boss's death gathers at a spawn point drop so too (the audit, 2026-11-29).
 - **Awakening's random items are listed as such:** event tiles (a random item from the game's event-tile pool, from the first chapter
   that has event tiles), travelling merchants (a location's extras and the rare items, "sometimes sold"), and the DLC maps whose foes the
   game picks at random ("Random foe" on the map, as The Sacred Stones' random monsters). What the world map's skirmish foes can drop
@@ -1301,8 +1302,9 @@ A global switch (header, any game) that lets someone play along without being to
   items (Shadow Dragon and the Blade of Light: `selling: false`) never says what a weapon sells for, and gives no price where no shop
   of yours sells it (the audit, 2026-11-29).
 - **A weapon's rule about units waits for them** (the user's call, 2026-11-29): a rule naming what some units do (Shadow Dragon and the
-  Blade of Light's Javelin and Levin Sword cancelling Catria, Palla and Est's Triangle Attack) is shown under the block only from the
-  chapter all of them are yours (`rulesFrom`, counted as their gear is: Est joins mid-Chapter 18, so from 19).
+  Blade of Light's Javelin and Levin Sword cancelling Catria, Palla and Est's Triangle Attack; Gaiden's Javelin, which its triangle
+  attack swaps for the unarmed strike) is shown under the block only from the chapter all of them are yours (`rulesFrom`, counted as
+  their gear is: FE1's Est joins mid-Chapter 18, so from 19; Gaiden's at Fort Geeth, so from the battle after its).
 - **Descriptions say only what applies by this chapter:** "Bought at the base's armory: Chapter 9", "Given in a base
   conversation before Part 3, Chapter 6". Nothing is said where a base doesn't sell it.
 - **A map shows only how it starts:** no reinforcement groups and no joiners, friend or foe, and none of the notes or

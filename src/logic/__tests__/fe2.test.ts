@@ -111,6 +111,25 @@ describe("Gaiden's weapons against Serenes Forest's tables", () => {
     expect(FE2_ITEM_SOURCES['Angel Ring']).toContainEqual({ mapId: 'fe2-3c-1', kind: 'kit-later', text: 'Carried by Catria on joining' })
     expect(Object.values(FE2_ITEM_SOURCES).flat().some((s) => /Palla|Catria/.test(s.text) && s.mapId === 'fe2-2-8')).toBe(false)
   })
+
+  it("says what the code does with Luna and the Javelin; the Tentacle is a sword to the game (15:$F50C: 11-19)", () => {
+    expect(weapon('Luna').rules).toContain("Its holder's strikes always hit, spells too, even if it can't use lances (9:$8207)")
+    expect(weapon('Tentacle').category).toBe('Sword')
+    // The triangle attack swaps a Javelin for the unarmed strike (6:$9C99); the spoiler block shows it once Palla, Catria and Est
+    // are all Celica's: Est joins at Fort Geeth, so from the battle after its.
+    const javelin = FE2_LISTED.find((w) => w.name === 'Javelin')!
+    const rule = javelin.rules!.find((r) => r.startsWith('In the triangle attack'))!
+    expect(javelin.rulesFrom?.[rule]).toEqual({ mapId: 'fe2-3c-6', later: true })
+  })
+
+  it("lists the random drops of the chapters' random armies and the monsters the bosses' deaths gather (15:$F225, 15:$F18D)", () => {
+    const at = (name: string) => FE2_ITEM_SOURCES[name].map((s) => `${s.mapId} ${s.text}`)
+    expect(at('Astra')).toContain('fe2-3c-2 Sometimes dropped by a foe Gargoyle holding nothing (if the chapter picks its army)')
+    expect(at('Angel Ring')).toContain('fe2-3c-6 Sometimes dropped by a foe Brigand holding nothing, among the monsters that gather here once Garth falls')
+    // Luna is keyed on the Fiend (#71), not any Baron.
+    expect(FE2_ITEM_SOURCES.Luna.every((s) => s.text.includes('a foe Fiend')), 'Luna').toBe(true)
+    expect(at('Luna')).toContain('fe2-4c-5 Sometimes dropped by a foe Fiend holding nothing, among the monsters that gather here once Dolth falls')
+  })
 })
 
 describe("Gaiden's battles", () => {

@@ -108,8 +108,17 @@ FOE_SOV = {1: 'Desaix', 2: 'Grieth', 3: 'Dolth', 4: 'Nuibaba', 5: 'Rudolf', 6: '
            11: 'Zeke', 14: 'Marla', 15: 'Tatarrah', 16: 'Jamil', 17: 'Delthea', 18: 'Gazelle', 19: 'Slayde', 20: 'Mikhail',
            21: 'Lawson', 22: 'Barth', 23: 'Blake', 24: 'Shizas', 26: 'Wolff', 27: 'Desaix', 28: 'Zakson', 29: 'Sonya', 30: 'Garth',
            39: 'Duma', 40: 'Mueller', 41: 'Garcia', 42: 'Hestia', 43: 'Xaizor', 44: 'Gharn'}
-# The foes named by their army or kind, not a person: generic foes (49-70 name classes, 71-88 monsters) go by their class.
+# The foes named by their army or kind, not a person: generic foes (49-70 name classes, 71-88 monsters) go by their class, but a
+# monster the game names as a kind of its own goes by that name: #71, a Baron to the class table, is the Fiend (魔人; Fire Emblem Wiki:
+# "all Fiends are non-generic Barons"), the foe the drop table's Luna is keyed on (15:$F225).
 FOE_PEOPLE = set(FOE_SOV)
+FOE_KINDS = {71: 'Fiend'}
+# The triangle attack (6:$9C20): Palla, Catria and Est round a foe set the special attack ($04CD), and a Javelin in the attacker's hand
+# is swapped for the unarmed strike, item 0 (6:$9C99; 9:$819E calls the attack off if it's still the weapon). The weapon page's rule,
+# which the spoiler block shows once the three are all yours (build-fe2-maps.py writes when).
+TRIANGLE, JAVELIN = (32, 31, 33), 4
+TRIANGLE_RULE = ("In the triangle attack (Palla, Catria and Est round a foe) it isn't used: the attacker strikes unarmed instead "
+                 '(Mt 0, Hit 90; 6:$9C99)')
 # Classes (1-23 have bases; 24 is a name only), as the remake names them; a foe of a class Gaiden shares with a monster is that monster
 # (Fire Emblem Wiki's Gaiden classes: a foe Priestess is a Revenant, a foe Mage an Arcanist...).
 SOV_CLASSES = {1: 'Cavalier', 2: 'Knight', 3: 'Pegasus Knight', 4: 'Paladin', 5: 'Falcon Knight', 6: 'Soldier', 7: 'Gold Knight',
@@ -132,9 +141,9 @@ def foe_menu_name(foe):
 
 
 def foe_name(rec):
-    """A foe record's name: the person where it's one, else its class."""
+    """A foe record's name: the person where it's one, else its kind's (the Fiend) or its class."""
     n = rec[0] & 0x7F
-    return FOE_SOV.get(n) or FOE_CLASSES.get(rec[1], f'class {rec[1]}')
+    return FOE_SOV.get(n) or FOE_KINDS.get(n) or FOE_CLASSES.get(rec[1], f'class {rec[1]}')
 
 
 def is_person(rec):

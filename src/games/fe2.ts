@@ -15,7 +15,7 @@ const WEAPONS: ChapterWeaponsConfig = {
   weapons: FE2_LISTED,
   sources: FE2_ITEM_SOURCES,
   story: FE2_STORY,
-  categories: ['Sword', 'Lance', 'Bow', 'Shield', 'Ring', 'Monster'],
+  categories: ['Sword', 'Lance', 'Bow', 'Shield', 'Ring'],
   magic: new Set(),
   statNames: {},
   /** Against a unit it's effective on, the weapon's Mt counts three times (the damage routine, 9:$825E: Str + 3 × Mt). */
