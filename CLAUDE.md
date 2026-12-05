@@ -1297,7 +1297,12 @@ A global switch (header, any game) that lets someone play along without being to
   the Holy War's home castle is open mid-chapter, but a recruit who joins during a chapter, and a talk's gift, still count from the
   next one, so nothing at a chapter's start gives away who joins later (the user's call).
 - **A buying price is only said while a shop of yours stocks the weapon** (before that, just what it sells for). The Tellius
-  games keep their Price tile: their sale price is worked out from it (half the price of the uses left).
+  games keep their Price tile: their sale price is worked out from it (half the price of the uses left). A game that can't sell
+  items (Shadow Dragon and the Blade of Light: `selling: false`) never says what a weapon sells for, and gives no price where no shop
+  of yours sells it (the audit, 2026-11-29).
+- **A weapon's rule about units waits for them** (the user's call, 2026-11-29): a rule naming what some units do (Shadow Dragon and the
+  Blade of Light's Javelin and Levin Sword cancelling Catria, Palla and Est's Triangle Attack) is shown under the block only from the
+  chapter all of them are yours (`rulesFrom`, counted as their gear is: Est joins mid-Chapter 18, so from 19).
 - **Descriptions say only what applies by this chapter:** "Bought at the base's armory: Chapter 9", "Given in a base
   conversation before Part 3, Chapter 6". Nothing is said where a base doesn't sell it.
 - **A map shows only how it starts:** no reinforcement groups and no joiners, friend or foe, and none of the notes or

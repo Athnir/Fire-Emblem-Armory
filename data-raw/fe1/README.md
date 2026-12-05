@@ -137,7 +137,13 @@ MMC4: bank n at $8000-$BFFF, bank 15 fixed at $C000-$FFFF. Addresses below are b
 - **Drops**: the battle keeps a foe's second item (+20) as its drop (6:$AD79 into $0328), and when the foe is defeated, the unit that
   beat it gets it at full uses (6:$935E, then 6:$B10A: the first free slot, else the full-inventory menu). Its first item, the one it
   fights with, is never obtained. Seen in Mesen: Gazzak, set to 1 HP beside Marth, dropped his Vulnerary but not his Steel Axe, and two
-  pirates Marth defeated (one weapon each) dropped nothing.
+  pirates Marth defeated (one weapon each) dropped nothing. A recruit defeated instead drops its second item as any foe does, so the
+  weapon page lists that copy both ways ("Dropped by Est, if defeated instead of recruited"). A foe fighting with Imhullu before
+  Starlight can be had (Chapter 15's Gharnef; Starlight first comes at Chapter 22's village) can't be struck at all (Imhullu, below), so
+  it gives nothing: the Falchion turns up in Chapter 23.
+- **When it counts** (the spoiler block): the army a chapter opens with is yours from that chapter (`kit`); a recruit who joins during
+  the battle (a village, a talk, the recruit list, Marth's seize: Elice) brings its items from the next (`kit-later`), and what seizing
+  gives counts from the next too (`event-later`): seizing ends the chapter.
 
 ## Battle (15:$CBB0, the fixed bank)
 
@@ -145,14 +151,41 @@ MMC4: bank n at $8000-$BFFF, bank 15 fixed at $C000-$FFFF. Addresses below are b
 - **Hit** ($CBE5): Skill + the weapon's Hit − (the foe's terrain avoid + its attack speed), held between 0 and 100. With the Levin
   Sword (item 8) or a tome (items 42 and up): the weapon's Hit − the foe's Luck.
 - **Damage** ($CC64): Str + Mt − the foe's Def; with an effective weapon (the item's list names the foe's class, 15:$D2EE) Mt is
-  counted three times. The Levin Sword and tomes: Mt − the foe's Res, no Str. Held at 40, unless your side holds the Falchion
-  ($CCD4).
+  counted three times. The Levin Sword and tomes: Mt − the foe's Res, no Str. Held at 40 on both sides, unless your unit fights with
+  the Falchion ($CCD4 reads your unit's battle item, $0320; 6:$AD46 always puts your unit on that side).
 - **Crit** ($CD16): ((Skill + Luck) / 2 + the weapon's Crit) / 2, not lowered by the foe.
 - **The roll** ($CE7E): a random byte × 10 / 25 (so 0-102), held at 100; a hit (or crit) when it's at or below the chance ($CD70),
   none when the chance is 0. Two attacks are rolled for each side; the one with the higher attack speed attacks again ($CB04).
 - **Chapter 7** ($CDA9): in a battle with Minerva, Catria, Palla or Est (foes 0x25, 0x30, 0x31, 0x32), every attack misses.
-- **The Devil Sword and Devil Axe** ($CE12): after a hit next to the foe, the wielder is hurt instead when a roll is at or below 21 −
-  Luck.
+- **The Devil Sword and Devil Axe** ($CE12): only your unit's (the battle item it reads is your unit's), once, on its first strike next
+  to the foe that would hit: the wielder takes Str + Mt − its own Def instead when the roll ($CE7E) is at or below 21 − Luck, about
+  (22 − Luck) times in 100. A foe's never turns on it.
+- **Who can't strike** (the battle effect at 15:$D967, read from 15:$D1AA; each sets the skip flag $034F, read at 15:$CF4E, on the
+  opponent it wards off): the Falchion (6, $D20E), next to the foe, wards off any foe but a dragon (classes 23, 24), a Mage, a Bishop or
+  a Curate; the Magestone (5, $D1F4) Mages, Bishops and the Levin Sword; the Earthstone (14, $D1EC) every strike from 2 tiles away, and
+  next to it Mages, Bishops and the Levin Sword; Imhullu (11, $D1DD, then $D1B7) every opponent not fighting with Starlight (item 52),
+  the Falchion's exception passed over.
+- **The dragonstones** (6:$AE48): a Manakete (class 17) fighting with the Magestone, Divinestone, Firestone or Earthstone (items 0x21,
+  0x22, 0x23, 0x25) is a dragon for the battle, class 23 (the Earthstone's 24, Medeus), its Def raised by the table at 15:$ECF6 (by
+  item − 0x1F: 15, 13, 12, 23) and lowered again after (6:$AE95). Serenes Forest gives the Magestone 16 and the Divinestone 15; the
+  table wins. The second Magestone record (item 41) isn't one of them, and nothing gives it.
+- **Using a weapon** (the range byte's bit 0x40, offered at 11:$8647; 6:$95B5): the Falchion and Gradivus restore all of the holder's
+  HP (6:$95DB), Parthia raises its Res to 7 as Pure Water does (6:$95F0); each use spends one (6:$9633), but not at 255 uses
+  (6:$963C: the Falchion). A Res raised to 7 drops by 1 each turn (6:$A234), as Barrier's does; a Talisman's lasting 7 (bit 7) stays.
+- **The Mercurius** (15:$D116, in the level-up at 15:$D0A0): a unit leveling up with it as its battle item gains 2 in each stat that
+  rises when two bits of the frame counter ($30, masks at 15:$D12F) are both clear: about one time in four.
+- **The Triangle Attack** (6:$9266): Catria, Palla or Est attacking a foe with three of the four tiles round it held by the three of
+  them sets $0483, and both of that unit's strikes are critical (15:$CE04); fighting with the Levin Sword or the Javelin clears it
+  (15:$CBCF). The weapon page says so on both, from the chapter after Est, the last of them, joins (Chapter 18) under the spoiler block.
+- **Aum** (11:$852E): the Staff command offers it only in Chapter 24 ($7674), to a unit at row 22, column 15 ($0501, $0500), the app's
+  (15, 7), just below the altar; its target is picked from the fallen (state 0x3D, 6:$B4F5).
+- **Fortify and Barrier**: Fortify (item value 0x3E) heals 10 HP, held at max HP, to every unit of the user's army wherever it stands
+  (6:$B43E, $B46F; its battle handler, 15:$D26E, only flags the animation). Barrier (15:$D278) sets the target's Res to 7, 1 less
+  each turn after (6:$A234).
+- **Beck's Thunderbolt**: his record (Chapter 13's village, 3:$9466 +23) brings it with 54 uses, not the item table's 23; the foes'
+  copies are their first items and never drop, so his is the only one you get.
+- **No selling**: gold comes only from a visit (3:$9CDD), the arena's winnings (6:$9C32) and a new game (2:$A705, 13:$B038), and every
+  read of the price array (6:$9A47, 6:$9BAC, 11:$8993) is a purchase, so the weapon page gives a price only where a shop sells it.
 - **Range** (15:$D9C3, by item): bit 1 next to the foe, bit 2 two tiles away (swords 0x0A, bows 0x0C, the Javelin, Hand Axe and
   tomes 0x0E). No weapon triangle: nothing compares the two weapons' types.
 
@@ -171,9 +204,9 @@ Not confirmed:
 - The recruits with a condition (3:$A3DA) were read in the code, not played: that a foe which attacks fights before it joins (the
   check runs after its whole action), and whether a recruit who has died still blocks Chapter 16's other village (3:$8D6D passes over
   a record whose +0x12 is 0xFF).
-- Fortify: its handler only flags the staff (15:$D26E, the flag $035A changes the animation); "every ally" is the wikis'.
-- Imhullu: its use handler (effect 11, 15:$D1DD) and the "protected by a magic shield" text suggest it wards off all but Starlight; not
-  traced, so the weapon page says nothing about it.
+- Whether a ballista ever attacks twice: Serenes Forest says it never can, but the follow-up check ($CB04) compares only attack speed
+  and a broken weapon, and no ballista check was found there or in the strike routine ($CF4E). To be checked in Mesen (the user, 2026-11-29:
+  later).
 - The visit entries' last byte (c): which villages and castles have 0x20, 0x10 or 0x08 doesn't follow what they are (Jeorge's village
   has 0x20, the Starlight village 0x10); what reads it wasn't found.
 - Hellarn (ヘラーン): its handler (effect 13, 15:$D297) sets the target's weapon's uses to 255; no shop, chest, village, unit or foe

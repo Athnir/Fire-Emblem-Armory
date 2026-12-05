@@ -99,10 +99,55 @@ describe("Shadow Dragon and the Blade of Light's weapons", () => {
     expect(weapon('Falchion')?.foeOnly).toBeUndefined()
     // Gazzak wields a Steel Axe and drops his Vulnerary (seen in Mesen).
     expect(map('fe1-1').units.find((u) => u.type === 'boss')).toMatchObject({ name: 'Gazzak', drops: ['Vulnerary'] })
+    // A recruit defeated instead drops its second item too, so that copy comes either way.
+    expect(FE1_ITEM_SOURCES.Mercurius).toEqual([
+      { mapId: 'fe1-18', kind: 'kit-later', text: 'Carried by Est on joining' },
+      { mapId: 'fe1-18', kind: 'drop-later', text: 'Dropped by Est, arriving mid-chapter, if defeated instead of recruited' },
+    ])
   })
 
-  it('gives what seizing a castle or throne gives', () => {
-    expect(FE1_ITEM_SOURCES.Parthia).toEqual([{ mapId: 'fe1-12', kind: 'event', text: 'Given when Marth seizes the throne' }])
+  it("gives nothing for a foe fighting with Imhullu before Starlight can be had: no strike lands on it (15:$D1DD)", () => {
+    // Chapter 15's Gharnef holds the Falchion, but Starlight comes only at Chapter 22's village: the Falchion turns up in Chapter 23.
+    expect(FE1_ITEM_SOURCES.Falchion).toEqual([{ mapId: 'fe1-23', kind: 'drop', text: 'Dropped by Gharnef' }])
+    const gharnef = map('fe1-15').units.find((u) => u.name === 'Gharnef')!
+    expect(gharnef.drops).toBeUndefined()
+    expect(gharnef.note).toMatch(/can't be defeated here/)
+    // Chapter 23's four Gharnefs: the one fighting with Imhullu holds it, and Starlight can be had by then.
+    expect(map('fe1-23').units.find((u) => u.name === 'Gharnef' && u.carries?.[0] === 'Imhullu')?.drops).toEqual(['Falchion'])
+  })
+
+  it('counts what a recruit brings, and what seizing gives, from the chapter after: both come during the battle', () => {
+    expect(FE1_ITEM_SOURCES.Parthia).toEqual([{ mapId: 'fe1-12', kind: 'event-later', text: 'Given when Marth seizes the throne' }])
+    // A village's recruit, a seize's (Elice) and a talk's.
+    expect(FE1_ITEM_SOURCES.Thunderbolt).toEqual([{ mapId: 'fe1-13', kind: 'kit-later', text: 'Carried by Beck on joining' }])
+    expect(FE1_ITEM_SOURCES.Aum).toEqual([{ mapId: 'fe1-23', kind: 'kit-later', text: 'Carried by Elice on joining' }])
+    expect(FE1_ITEM_SOURCES.Wyrmslayer).toContainEqual({ mapId: 'fe1-13', kind: 'kit-later', text: 'Carried by Astram on joining' })
+    // The army a chapter opens with is yours from that chapter.
+    expect(FE1_ITEM_SOURCES.Rapier).toContainEqual({ mapId: 'fe1-1', kind: 'kit', text: 'Carried by Marth from the start' })
+  })
+
+  it('says what each weapon does beyond its numbers, as the code does', () => {
+    const rules = (name: string) => FE1_WEAPONS.find((w) => w.name === name)!.rules
+    expect(rules('Imhullu')).toContain('Only Starlight can strike its wielder')
+    expect(rules('Starlight')).toContain('The only weapon that can strike a unit fighting with Imhullu')
+    // The dragonstones' Def (the table at 15:$ECF6), the game's numbers over Serenes Forest's.
+    expect(rules('Magestone')).toContain('A Manakete fighting with it fights as a dragon, Def +15')
+    expect(rules('Divinestone')).toContain('A Manakete fighting with it fights as a dragon, Def +13')
+    expect(rules('Earthstone')).toContain('A Manakete fighting with it fights as the Earth Dragon, Def +23')
+    expect(rules('Falchion')).toContain('Its holder can Use it to restore all of its HP, as often as it likes')
+    expect(rules('Thunderbolt')).toEqual(["Beck's copy, the only one you get, comes with 54 uses"])
+    expect(FE1_WEAPONS.find((w) => w.name === 'Fortify')?.effect).toBe('Restores 10 HP to every ally.')
+    // Aum only in Chapter 24, from the tile below the altar (11:$852E), its target picked from a list: no range.
+    const aum = FE1_WEAPONS.find((w) => w.name === 'Aum')!
+    expect(aum.range).toBe('-')
+    expect(aum.rules).toEqual(['Can be used only in Chapter 24, by a unit standing just below the altar, at (15, 7)'])
+    expect(map('fe1-24').decor?.['15,8']).toBe('altar')
+    // The Triangle Attack's rule waits under the spoiler block until Est, the last of the three, is yours (Chapter 18, mid-chapter).
+    for (const name of ['Javelin', 'Levin Sword']) {
+      const w = FE1_WEAPONS.find((x) => x.name === name)!
+      const rule = w.rules!.find((r) => r.startsWith('Cancels the Triangle Attack'))!
+      expect(w.rulesFrom?.[rule], name).toEqual({ mapId: 'fe1-18', later: true })
+    }
   })
 
   it("triples an effective weapon's Mt and names the classes its list does", () => {

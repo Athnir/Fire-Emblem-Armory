@@ -85,7 +85,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe1-6",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Rickard on joining"
     },
     {
@@ -130,7 +130,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe1-16",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Xane on joining"
     },
     {
@@ -172,7 +172,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe1-2",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Castor on joining"
     },
     {
@@ -308,7 +308,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe1-4",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Matthis on joining"
     },
     {
@@ -343,7 +343,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe1-8",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Roger on joining"
     },
     {
@@ -400,7 +400,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe1-10",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Minerva on joining"
     },
     {
@@ -412,7 +412,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Heal": [
     {
       "mapId": "fe1-1",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Wrys on joining"
     },
     {
@@ -422,7 +422,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe1-10",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Maria on joining"
     },
     {
@@ -633,7 +633,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe1-9",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Jeorge on joining"
     },
     {
@@ -715,7 +715,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe1-13",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Beck on joining"
     },
     {
@@ -740,7 +740,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe1-16",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Samson on joining"
     },
     {
@@ -787,7 +787,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe1-2",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Darros on joining"
     },
     {
@@ -1058,7 +1058,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Killing Edge": [
     {
       "mapId": "fe1-3",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Navarre on joining"
     },
     {
@@ -1120,14 +1120,14 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Excalibur": [
     {
       "mapId": "fe1-4",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Merric on joining"
     }
   ],
   "Blizzard": [
     {
       "mapId": "fe1-4",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Merric on joining"
     },
     {
@@ -1169,7 +1169,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Silver Sword": [
     {
       "mapId": "fe1-4",
-      "kind": "event",
+      "kind": "event-later",
       "text": "Given when Marth seizes the castle"
     },
     {
@@ -1189,7 +1189,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe1-13",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Astram on joining"
     },
     {
@@ -1209,12 +1209,12 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe1-16",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Arran on joining"
     },
     {
       "mapId": "fe1-16",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Samson on joining"
     },
     {
@@ -1234,7 +1234,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe1-20",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Lorenz on joining"
     },
     {
@@ -1286,7 +1286,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe1-16",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Arran on joining"
     },
     {
@@ -1444,7 +1444,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Thunder": [
     {
       "mapId": "fe1-5",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Wendell on joining"
     },
     {
@@ -1501,8 +1501,13 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Barrier": [
     {
       "mapId": "fe1-5",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Wendell on joining"
+    },
+    {
+      "mapId": "fe1-5",
+      "kind": "drop",
+      "text": "Dropped by Wendell, if defeated instead of recruited"
     },
     {
       "mapId": "fe1-17",
@@ -1589,7 +1594,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Silver Bow": [
     {
       "mapId": "fe1-9",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Jeorge on joining"
     },
     {
@@ -1646,13 +1651,23 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe1-13",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Astram on joining"
+    },
+    {
+      "mapId": "fe1-13",
+      "kind": "drop",
+      "text": "Dropped by Astram, if defeated instead of recruited"
     },
     {
       "mapId": "fe1-14",
       "kind": "kit-later",
       "text": "Carried by Palla on joining"
+    },
+    {
+      "mapId": "fe1-14",
+      "kind": "drop-later",
+      "text": "Dropped by Palla, arriving mid-chapter, if defeated instead of recruited"
     },
     {
       "mapId": "fe1-25",
@@ -1724,8 +1739,13 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe1-10",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Minerva on joining"
+    },
+    {
+      "mapId": "fe1-10",
+      "kind": "drop",
+      "text": "Dropped by Minerva, if defeated instead of recruited"
     },
     {
       "mapId": "fe1-12",
@@ -1800,7 +1820,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Aura": [
     {
       "mapId": "fe1-11",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Linde on joining"
     }
   ],
@@ -1831,14 +1851,14 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Thunderbolt": [
     {
       "mapId": "fe1-13",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Beck on joining"
     }
   ],
   "Arrowspate": [
     {
       "mapId": "fe1-11",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Jake on joining"
     },
     {
@@ -1850,7 +1870,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Parthia": [
     {
       "mapId": "fe1-12",
-      "kind": "event",
+      "kind": "event-later",
       "text": "Given when Marth seizes the throne"
     }
   ],
@@ -2127,18 +2147,6 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Gotoh on joining"
     }
   ],
-  "Falchion": [
-    {
-      "mapId": "fe1-15",
-      "kind": "drop",
-      "text": "Dropped by Gharnef"
-    },
-    {
-      "mapId": "fe1-23",
-      "kind": "drop",
-      "text": "Dropped by Gharnef"
-    }
-  ],
   "Imhullu": [
     {
       "mapId": "fe1-15",
@@ -2251,6 +2259,11 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe1-18",
       "kind": "kit-later",
       "text": "Carried by Est on joining"
+    },
+    {
+      "mapId": "fe1-18",
+      "kind": "drop-later",
+      "text": "Dropped by Est, arriving mid-chapter, if defeated instead of recruited"
     }
   ],
   "Starsphere": [
@@ -2304,7 +2317,7 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Divinestone": [
     {
       "mapId": "fe1-19",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Tiki on joining"
     }
   ],
@@ -2339,8 +2352,15 @@ export const FE1_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Aum": [
     {
       "mapId": "fe1-23",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Elice on joining"
+    }
+  ],
+  "Falchion": [
+    {
+      "mapId": "fe1-23",
+      "kind": "drop",
+      "text": "Dropped by Gharnef"
     }
   ],
   "Earthstone": [

@@ -40,6 +40,9 @@ GOLD = {0x78: 100, 0x79: 200, 0x7A: 500, 0x7B: 1000, 0x7C: 1500, 0x7D: 2000, 0x7
 SHOP_KINDS = {1: 'Armory', 2: 'Vendor', 3: 'Arena', 4: 'Storage', 5: 'Secret shop'}
 SHOP_LETTER = {1: 'A', 2: 'V', 3: 'R', 5: 'X'}
 STARSPHERE, LIGHTSPHERE, STARLIGHT, VIP_CARD = 87, 90, 52, 88
+# Imhullu's battle effect (11, 15:$D1DD) keeps every opponent not fighting with Starlight from striking its wielder (the skip flag
+# $034F), so a foe fighting with it can't be defeated before Starlight can be had, and gives nothing (as build-fe3-maps.py's).
+IMHULLU = 51
 # Keys (6:$9690): a Door Key, or a Thief's Master Key, turns a door (0x3D) on one of the four tiles beside the user (6:$96FA) into
 # floor (0xB4); a Bridge Key, or a Thief's Master Key, turns a raised drawbridge (0x40, in a river) into a bridge (0x41).
 DOOR, OPEN_DOOR, DRAWBRIDGE, LOWERED = 0x3D, 0xB4, 0x40, 0x41
@@ -176,9 +179,17 @@ def foe_entry(ch, rec, kind, talk=None):
     return out
 
 
+def shielded(rec, n, starlight_at):
+    """Whether a foe fights with Imhullu (its first item, the one it fights with) in a chapter before Starlight can be had."""
+    return rec[3] - 1 == IMHULLU and n < starlight_at
+
+
 def main():
     titles, places = N.chapter_titles(), N.place_names()
     groups = move_groups()
+    # The first chapter Starlight can be had in: the village that trades it for the two spheres (visit value 0x84).
+    starlight_at = min(n for n in range(1, R.CHAPTERS + 1) for v in R.visits(n) if v[2] == 0x84)
+    unbeatable = 'Only Starlight can strike a unit fighting with Imhullu, and none can be had yet: it can\'t be defeated here.'
     maps, sources, variants, used = [], {}, {}, {}
     joined_chars = set()
     talkers = {}  # foe character -> the characters who talk to it
@@ -246,9 +257,10 @@ def main():
                 if a in (0x81, 0x82):
                     other = 0x27 if a == 0x81 else 0x26
                     note_to.append(f'Not while {CHARS[other]} is in your army: {CHARS[who]} or {CHARS[other]}, not both.')
+                # A visit or a seize during the battle: the recruit's gear counts from the next chapter (the ruleset's spoiler block).
                 for i in rec[19:23]:
                     if i:
-                        source(i - 1, map_id, 'kit', f'Carried by {CHARS[who]} on joining', who=who)
+                        source(i - 1, map_id, 'kit-later', f'Carried by {CHARS[who]} on joining', who=who)
                 joined_chars.add(who)
                 return ''
             if a == 0x84:
@@ -269,7 +281,8 @@ def main():
                 seize.append((r, c))
                 what = 'throne' if any(ch.grid[rr][cc] == THRONE for rr, cc, *_ in visits if (rr, cc) in seize) else 'castle'
                 notes = []
-                reward = give(a, ('event', f'Given when Marth seizes the {what}'), notes)
+                # Seizing ends the chapter: what it gives counts from the next.
+                reward = give(a, ('event-later', f'Given when Marth seizes the {what}'), notes)
                 if reward:
                     m['notes'].append(f'Seizing the {what} gives {reward}.')
                 for t in notes:
@@ -314,14 +327,22 @@ def main():
             kind = 'boss' if k == 0 else 'enemy' if (rec[0] & 0x7F) in GENERIC else 'named'
             e = foe_entry(ch, rec, kind, talk)
             m['units'].append(e)
+            unharmed = shielded(rec, n, starlight_at)
+            if unharmed:
+                e.pop('drops', None)
+                e['note'] += '. ' + unbeatable
             if talk:
+                # A talk or the recruit list takes it in during the battle: its gear counts from the next chapter. Defeated instead,
+                # it drops its second item as any foe does (6:$AD79), so that copy comes either way.
                 for i in rec[3:5]:
                     if i:
-                        source(i - 1, map_id, 'kit', f'Carried by {name} on joining')
+                        source(i - 1, map_id, 'kit-later', f'Carried by {name} on joining')
+                if rec[4]:
+                    source(rec[4] - 1, map_id, 'drop', f'Dropped by {name}, if defeated instead of recruited')
             else:
                 generic = kind == 'enemy'
                 who = f"a foe {e['name']}" if generic else e['name']
-                if rec[4]:
+                if rec[4] and not unharmed:
                     source(rec[4] - 1, map_id, 'drop', f'Dropped by {who}')
                 if rec[3]:
                     source(rec[3] - 1, map_id, 'foe' + ('-generic' if generic else ''), f"Carried by {who}{'' if generic else ', a foe'}")
@@ -340,6 +361,10 @@ def main():
             talk = talk_of(rec[0], conditions, talkers)
             u = foe_entry(ch, rec, 'enemy' if (rec[0] & 0x7F) in GENERIC else 'named', talk)
             u['from'] = u['tile']
+            unharmed = shielded(rec, n, starlight_at)
+            if unharmed:
+                u.pop('drops', None)
+                u['note'] += '. ' + unbeatable
             rein.append({'when': when, 'unit': u})
             generic = u['type'] == 'enemy'
             who = f"a foe {u['name']}" if generic else u['name']
@@ -348,6 +373,10 @@ def main():
                     continue
                 if talk:
                     source(i - 1, map_id, 'kit-later', f'Carried by {name} on joining')
+                    if k == 1:
+                        source(i - 1, map_id, 'drop-later', f'Dropped by {name}, arriving mid-chapter, if defeated instead of recruited')
+                elif k == 1 and unharmed:
+                    continue
                 elif k == 1:
                     source(i - 1, map_id, 'drop-later', f'Dropped by {who}, arriving mid-chapter')
                 else:

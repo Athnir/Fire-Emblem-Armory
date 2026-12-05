@@ -19,6 +19,9 @@ const WEAPONS: ChapterWeaponsConfig = {
   effectiveMultiplier: 3,
   rankLabel: (w) => (w.rank === 'Prf' ? 'Personal weapon' : `Weapon level ${w.rank}`),
   shopName: 'shops',
+  /** Nothing sells: gold comes only from a visit (3:$9CDD), the arena (6:$9C32) and a new game, and every read of the price array is a
+   * purchase (6:$9A47, 6:$9BAC, 11:$8993). */
+  selling: false,
 }
 
 /** Shadow Dragon and the Blade of Light's screens and data: loaded on their own the first time the game is picked. It has no

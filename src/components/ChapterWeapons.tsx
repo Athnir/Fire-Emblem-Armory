@@ -37,6 +37,9 @@ export interface ChapterWeapon {
   magic?: true
   skills?: string[]
   rules?: string[]
+  /** A rule the spoiler block holds back until a chapter, by its text: where it turns up, as a source's map and '-later' would say
+   * (Shadow Dragon and the Blade of Light's Triangle Attack, once its three fliers are yours: the user's call, 2026-11-29). */
+  rulesFrom?: Record<string, { mapId: string; later?: boolean }>
   stats?: Partial<Record<string, number>>
   exp?: number
   /** A staff's effect. */
@@ -76,6 +79,9 @@ export interface ChapterWeaponsConfig {
   rankLabel: (w: ChapterWeapon) => string
   /** What the game's shop is called ("the home castle", "an armory"). */
   shopName: string
+  /** False where the game can't sell items (Shadow Dragon and the Blade of Light: gold comes only from visits, the arena and a new
+   * game): no "Sells for", and a price only where a shop of yours sells the weapon. */
+  selling?: false
   /** The story a chapter is in, where the game has more than one ("Eliwood's story"): sources are grouped by it. */
   routeName?: (map: ChapterMap) => string | undefined
   /**
@@ -422,8 +428,16 @@ function Detail({
   const modifier = options.find((m) => m.id === modifierId)
   const w = withModifier(base, modifier)
   const delta = (k: 'mt' | 'hit' | 'crit' | 'wt') => (modifier?.[k] ? modifier[k]! : 0)
-  // Under the spoiler block a buying price is only said while this chapter's shop stocks it.
-  const soldNow = !reach.on || sources.some((s) => s.kind === 'shop' || s.kind.startsWith('town-shop'))
+  // Under the spoiler block a buying price is only said while this chapter's shop stocks it (`sources` holds only this chapter's
+  // shop lines then; without the block, every chapter's).
+  const inShop = sources.some((s) => s.kind === 'shop' || s.kind.startsWith('town-shop'))
+  const soldNow = !reach.on || inShop
+  // A rule the block holds back until its chapter.
+  const story = reach.story ?? config.story
+  const rules = (w.rules ?? []).filter((r) => {
+    const from = w.rulesFrom?.[r]
+    return !reach.on || !from || turnsUpAt(story, from.mapId, !!from.later) <= reach.at
+  })
   const rows = sourceRows(sources, (id) => config.story.maps.find((x) => x.id === id), config.story.short, config.routeName)
   // A modifier's change beside the number: green where it helps, red where it hurts (more Wt hurts).
   const stat = (label: string, value: string | number, by = 0, lowerIsBetter = false) => (
@@ -438,7 +452,12 @@ function Detail({
   const bonuses = Object.entries(w.stats ?? {})
   const staff = w.category === 'Staff'
   const sells = w.sell ?? Math.floor((w.worth ?? 0) / 2)
-  const price = w.worth ? (soldNow ? stat('Price', w.worth.toLocaleString()) : stat('Sells for', sells.toLocaleString())) : stat('Price', '—')
+  const price =
+    !w.worth || (config.selling === false && !inShop)
+      ? stat('Price', '—')
+      : soldNow
+        ? stat('Price', w.worth.toLocaleString())
+        : stat('Sells for', sells.toLocaleString())
   const hasWt = config.weapons.some((x) => x.wt !== undefined)
   const hasUses = config.weapons.some((x) => x.uses !== undefined)
   const hasPrices = config.weapons.some((x) => x.worth !== undefined)
@@ -499,9 +518,9 @@ function Detail({
         </p>
       )}
       {w.effect && <p className="text-neutral-300">{w.effect}</p>}
-      {w.rules && w.rules.length > 0 && (
+      {rules.length > 0 && (
         <ul className="list-disc space-y-1 pl-5 text-neutral-300">
-          {w.rules.map((r) => (
+          {rules.map((r) => (
             <li key={r}>{r}</li>
           ))}
         </ul>
