@@ -218,7 +218,9 @@ new game, so the same fixes don't have to be caught again. When the user settles
   preparations; the loader reuses the unit, so it's no new copy). Alternatives count once each (10A or 10B; either version of a
   split chapter). A copy that comes one way or the other is listed both ways, each row saying which (the user's call, 2026-11-26:
   the deserts' Deen and Sonya, "Dropped by Deen, in the north desert", "Carried by Deen on joining, if Celica's army takes the south
-  desert"). What a foe holds is only said for a weapon nothing else gives (the GBA games' thieves can't steal weapons).
+  desert"). What a foe holds is only said for a weapon nothing else gives (the GBA games' thieves can't steal weapons). A shared
+  chapter's gear that depends on the route that led there holds only on that route under the spoiler block (`via` on the line: The
+  Binding Blade's Yoder, Mulagir after Ilia and Maltet after Sacae).
   Tested per game (`fe7.test.ts`: no one joins a story twice). Every game with routes (FE8, Three Houses) does the same.
 - **"Where it turns up" is one row per way of getting it, per story or route, with the chapters in a row:** "Sold at the armory
   (Eliwood's story): Ch.12, Ch.13, Ch.14", never a line per shop (`src/logic/sourceRows.ts`; a game with routes names them in
@@ -228,9 +230,12 @@ new game, so the same fixes don't have to be caught again. When the user settles
   Xander · Dropped by Maid"), a foe placed on every difficulty once, and the list folds away behind its heading past five lines.
 - **Items the game gives one name get their own entries:** Ganglari is Corrin's Chapter 2 sword (7 Mt, E) and, as "Ganglari (reward)",
   the 16 Mt Battle Points reward that costs HP; Fujin Yumi has a "(Bronze form)" in Heirs of Fate; Shadow Dragon's weaker Falchion,
-  Chapter 24x's gift, is "Falchion (24x)". The generators suffix the second
+  Chapter 24x's gift, is "Falchion (24x)"; The Binding Blade's Torch staff is "Torch (staff)", apart from the one-use Torch the
+  vendors sell (the user's call, 2026-12-05). The generators suffix the second
   (`build-fates-items.py`, `build-fates-units.py`, `build-fates-chapters.py`), so a kit or drop can't mix them up.
 - **No flavour descriptions.** Only what the weapon does, in its datasheet (the Bamboo Yumi gets none).
+- **A weapon's notes never name the final boss** (the user's calls, 2026-12-05): The Binding Blade's dragonstones are 'Dragons only'
+  (the lock is the Manakete and Demon Dragon classes), and its legendary weapons say nothing of the Demon Dragon their list leaves out.
 - **What a weapon does is read from the game's code, not its description or a wiki:** Path of Radiance's Flame Lance and Bolt
   Axe deal magic damage because of their second type, which also puts them in the magic triangle; Radiant Dawn's white dragons'
   Breath is magic the same way (second type `neutral`, outside the triangle; its magic swords' second types are physical); a

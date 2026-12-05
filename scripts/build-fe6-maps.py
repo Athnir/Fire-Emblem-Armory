@@ -21,6 +21,7 @@ the patch's.
 """
 import json
 import os
+import re
 import struct
 import sys
 
@@ -84,6 +85,7 @@ STORY = [
     (25, 'fe6-final', 25, 'Final', 'Beyond the Darkness'),
 ]
 TRIALS = [(40 + i, f'fe6-trial-{i + 1}', i + 1, f'Trial map {i + 1}') for i in range(5)]
+HEADINGS = {e: h for e, _, _, h, _ in STORY}   # chapter entry -> its heading ('Ch.21x'), for what an end script goes on to
 
 # When the story reaches a chapter that not everyone plays: read from the end scripts (the checks before each "go to chapter"
 # command), worded with Serenes Forest's gaiden page. Names are the patch's.
@@ -437,10 +439,11 @@ class Chapter:
         self.misc = fe.event_list(self.ev['misc'])
         self.prep = R[rom.CHAPTERS + 68 * entry + 0x11]
 
-    def opening(self, hard, army=False):
+    def opening(self, hard, army=False, flags=()):
         """Plays the chapter's start: the enemies of slot 4, then each turn-1 event on your phase (the Hard-only ones on Hard).
-        Where no script places your army (the Final Chapter's code does), its group is placed first."""
-        run = fe.Run(fe.World(hard=hard))
+        Where no script places your army (the Final Chapter's code does), its group is placed first. `flags`: lasting flags an
+        earlier chapter set (ROUTE_FLAGS)."""
+        run = fe.Run(fe.World(hard=hard, flags=flags))
         for u in fe.unit_group(self.ev['enemies']):
             run.units.append({**u, 'tile': u['end'], 'group': 'start', 'army': False})
         if army:
@@ -450,13 +453,43 @@ class Chapter:
             if self.is_opening(e, hard):
                 run.run(e['ptr'])
         if not army and not any(u['side'] == 'player' for u in run.units):
-            return self.opening(hard, army=True)
+            return self.opening(hard, army=True, flags=flags)
         return run
+
+    def route_flags(self):
+        """The route flags (ROUTE_FLAGS) the opening's scripts test (0x22 / 0x23)."""
+        return sorted({args[1] for e in self.turns if self.is_opening(e, False) and 0x08000000 < e['ptr'] < 0x08800000
+                       for _, op, args in fe.script(e['ptr']) if op in (0x22, 0x23) and args[1] in ROUTE_FLAGS})
 
     @staticmethod
     def is_opening(e, hard):
         b = e['b']
         return (e['type'] == 2 or (e['type'] == 3 and hard)) and b[0] == 1 and b[2] == 0
+
+
+# Lasting flags a route's chapter sets, which a shared chapter's opening tests: 0x6B, set only by 17A's opening (0x670BF0), so it
+# marks the Ilia route; Chapter 21's opening (0x671C00) brings Yoder with Mulagir where it's set, with Maltet where it's clear.
+ROUTE_FLAGS = {0x6B: (('fe6-17a', 'through Ilia (Chapters 17A to 20A)'), ('fe6-17b', 'through Sacae (Chapters 17B to 20B)'))}
+ORDINALS = {'second': 2, 'third': 3, 'fourth': 4}
+TALK_SEEN = {}   # character -> the chapters so far where a talk recruits them only on a later talk (Cath's)
+
+
+def conditional_recruit(name, talk, char, map_id):
+    """The words of a recruit's gear where its talk asks something first ('(for gold: ...)', '(on the third talk, counting one per
+    chapter)'), or None where it can't join yet: Cath joins on Roy's third talk, one a chapter (the lasting flags 0x67, 0x68, then
+    0x69: 0x866ABA8), so not before the third chapter she's in (Chapter 12)."""
+    cond = talk[talk.index('(') + 1:].rstrip(')')
+    short = re.split(r'[:,]', cond)[0]
+    talker = talk.split('talk with ')[1].split(' (')[0]
+    nth = re.match(r'on the (\w+) talk', short)
+    if nth:
+        seen = TALK_SEEN.setdefault(char, [])
+        if map_id not in seen:
+            seen.append(map_id)
+        if len(seen) < ORDINALS[nth.group(1)]:
+            return None
+        return f"Carried by {name} on joining, on {talker}'s {nth.group(1)} talk"
+    return f'Carried by {name} on joining, {short}'
 
 
 def turn_text(e):
@@ -474,9 +507,13 @@ def main():
     used_terrain = set()
     held = {}  # (item, map id, kind, words) -> the difficulties the line holds on
 
-    def source(item, map_id, kind, words, ds=None):
-        """`ds`: the difficulties of the placed unit the line comes from (None: both, as for anything else)."""
-        entry = {'mapId': map_id, 'kind': kind, 'text': words}
+    def source(item, map_id, kind, words, ds=None, via=None):
+        """`ds`: the difficulties of the placed unit the line comes from (None: both, as for anything else). `via`: the maps one of
+        which the story must have come through for the line to hold (Yoder's route weapon in Chapter 21)."""
+        # The trial maps keep nothing (the README): their units' gear gives the weapon page nothing.
+        if map_id.startswith('fe6-trial-'):
+            return
+        entry = {'mapId': map_id, 'kind': kind, 'text': words, **({'via': via} if via else {})}
         lst = sources.setdefault(item_name(item), [])
         if entry not in lst:
             lst.append(entry)
@@ -827,6 +864,11 @@ def build_units(ch, m, source):
                 # A gift a talk hands over mid-battle is yours from the next chapter.
                 source(i, m['id'], 'talk-later', f"{NAMES.get(e['b'][0], '?')} talks to {NAMES.get(e['b'][1], '?')}")
     runs = {d: ch.opening(d == 'Hard') for d in DIFFS}
+    # A route's flag the opening tests: what each of your units it places carries with the flag set (ROUTE_FLAGS).
+    routes = {}
+    for f in ch.route_flags():
+        flagged = ch.opening(False, flags={f})
+        routes[f] = (*ROUTE_FLAGS[f], {u['char']: list(u['items']) for u in flagged.units if u['side'] == 'player'})
     # What the opening hands over before the battle is yours from this chapter.
     for d, run in runs.items():
         for i, who in run.items:
@@ -858,8 +900,21 @@ def build_units(ch, m, source):
         if u['side'] == 'player':
             if u['char'] != 1:
                 forced.append({'name': NAMES.get(u['char'], '?'), 'tile': to_app(u['tile'], h)})
-                for i in u['items']:
-                    source(i, m['id'], 'kit', f"Carried by {NAMES.get(u['char'], '?')} on joining", ds=ds)
+            # Roy's own too (Chapter 1's Rapier and Vulnerary): every unit's gear counts from the chapter it joins.
+            items = list(u['items'])
+            for (route, words), (other, other_words), with_flag in routes.values():
+                twin = with_flag.get(u['char'])
+                if twin is None:
+                    continue
+                for i in [i for i in items if i not in twin]:
+                    source(i, m['id'], 'kit', f"Carried by {NAMES.get(u['char'], '?')} on joining, if you came {other_words}", ds=ds,
+                           via=[other])
+                for i in [i for i in twin if i not in items]:
+                    source(i, m['id'], 'kit', f"Carried by {NAMES.get(u['char'], '?')} on joining, if you came {words}", ds=ds,
+                           via=[route])
+                items = [i for i in items if i in twin]
+            for i in items:
+                source(i, m['id'], 'kit', f"Carried by {NAMES.get(u['char'], '?')} on joining", ds=ds)
             continue
         e = unit_entry(u, h, talks.get(NAMES.get(u['char'], '?')), ch.squads)
         if m['victory'] == f"Defeat {e['name']}":
@@ -875,6 +930,11 @@ def build_units(ch, m, source):
             # A foe a talk recruits joins mid-battle: what it carries is yours from the next chapter.
             for i in u['items']:
                 source(i, m['id'], 'kit-later', f"Carried by {NAMES.get(u['char'], '?')} on joining", ds=ds)
+        elif (e.get('talk') or '').startswith('Recruit'):
+            # A talk that asks something first (Hugh's gold): the gear, with what it asks.
+            words = conditional_recruit(e['name'], e['talk'], u['char'], m['id'])
+            for i in u['items'] if words else []:
+                source(i, m['id'], 'kit-later', words, ds=ds)
         elif e['type'] in ('boss', 'named') and u['side'] == 'enemy' and personal(u['char']):
             for i in u['items']:
                 source(i, m['id'], 'foe', f"Carried by {e['name']}, a foe", ds=ds)
@@ -1126,6 +1186,11 @@ def build_arrivals(ch, m, source, talks):
                     if (entry.get('talk') or '').startswith('Recruit') and '(' not in entry['talk']:
                         for i in u['items']:
                             source(i, m['id'], 'kit-later', f"Carried by {entry['name']} on joining", ds=ds)
+                    elif (entry.get('talk') or '').startswith('Recruit'):
+                        # A talk that asks something first (Cath's third talk, one a chapter).
+                        words = conditional_recruit(entry['name'], entry['talk'], u['char'], m['id'])
+                        for i in u['items'] if words else []:
+                            source(i, m['id'], 'kit-later', words, ds=ds)
                     elif entry['type'] in ('boss', 'named') and personal(u['char']):
                         for i in u['items']:
                             source(i, m['id'], 'foe-later', f"Carried by {entry['name']}, a foe arriving mid-chapter", ds=ds)
@@ -1156,8 +1221,10 @@ def build_arrivals(ch, m, source, talks):
                     if ai:
                         j['_ai'] = ai
                 else:
+                    # A visit that brings it only for some visitors (Chapter 23's Karel, for Fir or Bartre) says who.
+                    cond = f", if {said[len('When '):]}" if said and said.startswith('When ') else ''
                     for i in u['items']:
-                        source(i, m['id'], 'kit-later', f"Carried by {NAMES.get(u['char'], '?')} on joining", ds=ds)
+                        source(i, m['id'], 'kit-later', f"Carried by {NAMES.get(u['char'], '?')} on joining{cond}", ds=ds)
                 joiners.append(j)
     if groups:
         m['reinforcements'] = gba_maps.one_per_arrival(groups, DIFFS)
@@ -1179,11 +1246,17 @@ def reward_of(ptr):
         w = words(fe.Run(fe.World(active=c)).run(ptr))
         if w != plain:
             special.setdefault(w, []).append(NAMES.get(c, '?'))
+    items = [(i, None) for i, _ in base.items]
     if not special:
-        return plain, [i for i, _ in base.items]
+        return plain, items
     parts = [f"{w} if visited by {' or '.join(names)}" for w, names in special.items()]
-    items = [i for i, _ in base.items] + [i for c in whos for i, _ in fe.Run(fe.World(active=c)).run(ptr).items]
-    return '; '.join(parts) + (f'; anyone else: {plain}' if plain else ''), items
+    # What only some visitors get, with who (10B's village at (9, 24): a Swordreaver for Ward or Lot, a Door key for anyone else).
+    only = {}
+    for c in whos:
+        for i, _ in fe.Run(fe.World(active=c)).run(ptr).items:
+            if (i, None) not in items:
+                only.setdefault(i, []).append(NAMES.get(c, '?'))
+    return '; '.join(parts) + (f'; anyone else: {plain}' if plain else ''), items + [(i, who) for i, who in only.items()]
 
 
 SHOP = {0x13: 'Armory', 0x14: 'Vendor', 0x15: 'Secret shop'}
@@ -1253,8 +1326,9 @@ def build_locations(ch, m, source):
             if notes:
                 o['note'] = ' '.join(notes)
             m['objects'].append(o)
-            for i in items:
-                source(i, m['id'], 'village', 'Given at a village' if kind == 'village' else 'Given at a house')
+            for i, who in items:
+                source(i, m['id'], 'village', ('Given at a village' if kind == 'village' else 'Given at a house')
+                       + (f", if visited by {' or '.join(who)}" if who else ''))
     if seize:
         what = 'the throne' if 'throne' in m['victory'].lower() else 'the gate'
         m['objectives'].append({'type': 'seize', 'tiles': seize, 'label': f'Seize {what} with Roy'})
@@ -1284,15 +1358,36 @@ def build_locations(ch, m, source):
         m['objects'].append(o)
         for i in gives:
             source(i, m['id'], 'hidden', 'Hidden in the sand')
-    # The end of the chapter: gifts the end script hands over (Durandal, the Binding Blade), and who joins there (Fa).
+    # The end of the chapter: gifts the end script hands over (Durandal, the Binding Blade), and who joins there (Fa). A gift the end
+    # gives only on the way that doesn't open a gaiden chapter says so: Chapter 21's goes to 21x when Melady and Zeiss are yours and
+    # alive and the turn is 30 or less (0x671F5C), and only otherwise gives Roy the Binding Blade (0x6720A4).
+    ends = end_runs(ch)
     for _, op, args in fe.script(ch.ev['end']):
         if op == 0x27:
-            source(args[1], m['id'], 'event-later', f'Given to {NAMES.get(args[0], "?")} at the end of the chapter')
+            giving = [r for r in ends if (args[1], args[0]) in r.items]
+            skips = {r.next_chapter for r in ends if r not in giving} - {r.next_chapter for r in giving}
+            gaidens = [HEADINGS[c] for c in skips if HEADINGS.get(c, '').endswith('x')]
+            cond = f", if {gaidens[0].replace('Ch.', 'Chapter ')} doesn't open" if giving and gaidens else ''
+            source(args[1], m['id'], 'event-later', f'Given to {NAMES.get(args[0], "?")} at the end of the chapter{cond}')
         if op == 0x12:
             for u in fe.unit_group(args[0]):
                 if u['side'] == 'player':
                     for i in u['items']:
                         source(i, m['id'], 'kit-later', f"Carried by {NAMES.get(u['char'], '?')}, who joins at the end of the chapter")
+
+
+def end_runs(ch):
+    """The end script played every way its checks can go, one at a time: as it stands, with each character it asks after gone, and
+    past each turn it tests."""
+    worlds = [fe.World()]
+    for _, op, args in fe.script(ch.ev['end']):
+        if op in (0x1F, 0x20):
+            c = fe.check(args[1])
+            if c[0] in ('alive', 'in_army'):
+                worlds.append(fe.World(dead={c[1]}))
+            elif c[0] == 'turn_over':
+                worlds.append(fe.World(turn=c[1] + 1))
+    return [fe.Run(w).run(ch.ev['end']) for w in worlds]
 
 
 def write_terrain(info, examples):
@@ -1344,15 +1439,16 @@ def mark_difficulties(sources, held):
 
 
 def write_sources(sources):
-    # A generic foe's weapon is only worth saying where nothing else gives it (it shows who carries a foe-only weapon), difficulty
-    # by difficulty: its line keeps the difficulties no line of the item but a foe's holds on (a line without `difficulties` holds
-    # on both), and goes where none are left. A named foe's line always stays.
+    # A foe's weapon is only worth saying where nothing else gives it (it shows who carries a foe-only weapon: thieves can't steal
+    # weapons and foes drop nothing, so it never reaches you), difficulty by difficulty: its line keeps the difficulties no line of
+    # the item but a foe's holds on (a line without `difficulties` holds on both), and goes where none are left. Named foes' too,
+    # as The Blazing Blade's and The Sacred Stones' (gba_maps.write_sources).
     out = {}
     for name, lst in sources.items():
         covered = {d for s in lst if not s['kind'].startswith('foe') for d in s.get('difficulties', DIFFS)}
         out[name] = []
         for s in lst:
-            if not s['kind'].endswith('generic'):
+            if not s['kind'].startswith('foe'):
                 out[name].append(s)
                 continue
             left = [d for d in s.get('difficulties', DIFFS) if d not in covered]

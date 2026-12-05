@@ -7,7 +7,7 @@ import type { Sprite } from '../icons/sprites'
 import { ARMOR_HELM, AXE_ICON, BALLISTA, BRAVE, DRAGON_HEAD, GRIMA, HORSE_HEAD, MAGIC, MONSTER, NOT_FOR_PLAYER, SWORD_ICON, WING } from '../icons/sprites'
 import { sourceRows } from '../logic/sourceRows'
 import type { Reach } from '../logic/spoiler'
-import { turnsUpAt } from '../logic/spoiler'
+import { onStory, turnsUpAt } from '../logic/spoiler'
 import { useReach } from './Reach'
 import { onDifficulty, useDifficulty } from './Difficulty'
 import { rangeText } from '../logic/rangeText'
@@ -62,6 +62,9 @@ export interface ItemSource {
   difficulties?: string[]
   /** A shop line that sells only so many (Shadow Dragon's limited stock): how many. */
   limited?: number
+  /** The maps one of which the story must have come through for the line to hold (a shared chapter's route-only gear: Yoder's
+   * Maltet or Mulagir in The Binding Blade's Chapter 21); under the spoiler block it holds only on such a route. */
+  via?: string[]
 }
 
 /** What differs between the games that use this page. */
@@ -206,7 +209,8 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
   // The modifier picked on the datasheet (an engraving), kept while you look from weapon to weapon.
   const [modifierId, setModifierId] = useState('')
   // Only the difficulty picked in the bar: a weapon none of whose sources hold on it isn't listed, like one behind a switch.
-  const sourcesOf = (w: ChapterWeapon) => (bySource[w.name] ?? []).filter((s) => !hidden(s) && onDifficulty(difficulty, s.difficulties))
+  const sourcesOf = (w: ChapterWeapon) =>
+    (bySource[w.name] ?? []).filter((s) => !hidden(s) && onDifficulty(difficulty, s.difficulties) && (!reach.story || onStory(reach.story, s.via)))
   /** The first chapter a weapon turns up in (its story index), or Infinity if no source has been read for it. */
   const firstAt = (w: ChapterWeapon) => Math.min(Infinity, ...sourcesOf(w).map(sourceAt))
   /** Whether this chapter's shop sells the weapon. */

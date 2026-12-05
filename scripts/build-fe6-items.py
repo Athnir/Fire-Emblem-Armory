@@ -28,14 +28,37 @@ BRAVE = 0x20          # strikes twice
 MAGIC_SWORD = 0x40    # the Light Brand's 10 damage from 2 tiles away (main)
 NO_COUNTER = 0x80     # ballistae and the long-range tomes
 REAVER = 0x100        # battle code 0x8025a90: reverses the triangle
-LOCKS = {0x400: 'Manaketes only', 0x800: 'Roy only', 0x1000: 'Myrmidons and Swordmasters only', 0x2000: 'Zephiel only'}
+# 0x400: ability 0x40000 on the character or class (0x080165B0), the Manakete and Demon Dragon classes: 'Dragons only' (the user's
+# call: it shouldn't name the final boss).
+LOCKS = {0x400: 'Dragons only', 0x800: 'Roy only', 0x1000: 'Myrmidons and Swordmasters only', 0x2000: 'Zephiel only'}
+DELPHI_LIST = 0x086615DB   # the bows' and Aircalibur's list: no effect on a target holding an item of attribute 0x4000 (0x08016A4E)
+BINDING_BLADE, TINAS_STAFF = 15, 118
 # Weapon effects (+0x1F), from the battle code (0x8024e8c and on).
 EFFECTS = {
     1: 'Poisons the target on a hit',
     2: 'Restores the HP of the damage it deals to its wielder',
-    3: 'Leaves the target with 1 HP',
-    4: "May hurt its wielder instead: a (21 − Luck)% chance",
+    # 0x08024A50: the attack becomes the target's HP less 1 (at least 1, so a target at 1 HP falls), its defence and the crit 0;
+    # 0x08024BA0: a unit whose weapon has it never strikes twice.
+    3: 'Leaves the target with 1 HP; a target already at 1 HP falls',
+    # 0x08024EC4: one roll on a hit against 21 less the unit's level (+0x08), which a promotion starts again at 1.
+    4: 'May hurt its wielder instead, on a hit: a (21 − level)% chance (a promoted unit\'s level starts again at 1, so 20% just '
+       'after promotion)',
 }
+ECLIPSE_RULES = ["Can't land critical hits", 'Never strikes twice']
+# What a staff heals (0x08016C88: the item's amount, plus the healer's power for a staff, held at 80), its reach where its range nibble
+# is 0 ((power + its weapon's bonus) / 2 + 5, 0x08018160) and its status staves' hit (0x08025F50), from the code: the patch's lines
+# say less ('Restores HP', 'Restores all HP') and Tina's staff's is flavour ('Wielded by Tina').
+STAFF_EFFECTS = {
+    67: 'Restores 10 + Mag HP to an adjacent ally.',
+    68: 'Restores 20 + Mag HP to an adjacent ally.',
+    69: 'Restores all HP to an adjacent ally.',   # 80, past any unit's 60
+    70: 'Restores 10 + Mag HP to an ally within its reach.',
+    71: 'Restores 10 + Mag HP to every ally within its reach.',
+    TINAS_STAFF: 'Restores 15 + Mag HP to an adjacent ally.',
+    # CanUnitUseStaff refuses a silenced unit (status 3, 0x08016668).
+    75: 'Stops an enemy using magic and staves for several turns.',
+}
+STATUS_HIT = 'Hit: 30 + Skl + 6 × (Mag − the target\'s Res) − the distance, not the Hit shown'
 
 
 def description(item_id):
@@ -59,7 +82,8 @@ def targets(classes, names):
     elif any(n in named for n in ('Fire Dragon', 'Manakete', 'Divine Dragon')):
         out.append('wyvern' if 'Wyvern Rider' in named else 'dragon')
     if 'Cavalier' in named or 'Paladin' in named:
-        out.append('horseback')
+        # Only classes 32-35 (0x086615BC; the Rapier's adds the armours): no Troubadours, Valkyries or Nomads.
+        out.append('cavalier')
     if 'Knight' in named or 'General' in named:
         out.append('armour')
     return out
@@ -84,7 +108,8 @@ def main():
             continue
         a = it['attributes']
         lo, hi = it['range']
-        rng = f'{lo}-Mag/2' if hi == 0 else str(lo) if lo == hi else f'{lo}-{hi}'
+        # A range of 15-15 (byte 0xFF): the Saint's Staff, whose targets are every unit of your army on the map (0x08021AA8).
+        rng = f'{lo}-(Mag/2 + 5)' if hi == 0 else 'Any' if (lo, hi) == (15, 15) else str(lo) if lo == hi else f'{lo}-{hi}'
         stats = {}
         if it['stat_bonus']:
             raw = rom.R[rom.off(it['stat_bonus']):rom.off(it['stat_bonus']) + len(STATS)]
@@ -106,6 +131,19 @@ def main():
             rules.append('Reverses the weapon triangle')
         if it['weapon_effect'] in EFFECTS:
             rules.append(EFFECTS[it['weapon_effect']])
+        if it['weapon_effect'] == 3:
+            rules += ECLIPSE_RULES
+        if it['effective'] == DELPHI_LIST:
+            rules.append('Not effective against a unit holding a Delphi shield')
+        if i == BINDING_BLADE:
+            # Its own case in the item-use check (0x08023214) and the use (0x080281EE): 30 HP (0x08016CD4), one use off (0x08025ED0).
+            rules.append("Can be used from the item menu to restore 30 HP to Roy; each use costs one of its uses")
+        if name == 'Hammerne':
+            # IsItemRepairable (0x08016D58): any weapon or staff but Hammerne (0x200), the dragonstones (0x400) and the unbreakable (0x008).
+            rules.append('Repairs a weapon or staff, the legendary weapons and the Binding Blade included, but not Hammerne itself '
+                         'or a dragonstone')
+        if name in ('Silence', 'Sleep', 'Berserk'):
+            rules.append(STATUS_HIT)
         rules += [label for bit, label in LOCKS.items() if a & bit]
         w = {
             'id': re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-') + ('' if name not in [x['name'] for x in weapons] else f'-{i}'),
@@ -121,7 +159,7 @@ def main():
             'stats': stats,
         }
         if category == 'Staff':
-            w['effect'] = description(i)
+            w['effect'] = STAFF_EFFECTS.get(i) or description(i)
         else:
             # Eclipse's Mt is a placeholder (255): its effect sets the damage.
             w.update({'mt': None if it['mt'] == 255 else it['mt'], 'hit': it['hit'], 'crit': it['crit'], 'wt': it['wt']})

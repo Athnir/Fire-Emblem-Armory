@@ -46,6 +46,12 @@ export function reachOf(story: StoryOrder, at: number, route?: string): Reach {
  * it, what arrives on it too: it's played before that chapter, so what it hands over is yours there (and a side map that opens with
  * the story's last chapter still shows what it gives). Infinity when the story never reaches it.
  */
+/** Whether a source line holds on the story being walked: a line that needs the story to have come through one of some maps
+ * (`via`: Yoder's route weapon in The Binding Blade's shared Chapter 21) holds only where one of them is in it. */
+export function onStory(story: StoryOrder, via?: string[]): boolean {
+  return !via || via.some((id) => story.maps.some((m) => m.id === id))
+}
+
 export function turnsUpAt(story: StoryOrder, mapId: string, arrives?: boolean): number {
   const own = story.maps.findIndex((m) => m.id === mapId)
   // Outside the story: the chapter that opens it, or, with no `opensAt`, the story's last chapter (as `reachOf` opens it).

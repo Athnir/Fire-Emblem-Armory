@@ -9,7 +9,7 @@ import type { ChapterMap, Difficulty, ReinforcementGroup } from '../../data/maps
 import { FE6_SUPPORTS } from '../../data/fe6/fe6Supports'
 import { gbaSupportBonus } from '../gbaSupports'
 import { rowCodes, wideBridgeSpans } from '../maps'
-import { walkFork } from '../spoiler'
+import { onStory, walkFork } from '../spoiler'
 
 const map = (id: string) => FE6_MAPS.find((m) => m.id === id)!
 const objects = (m: ChapterMap, type: string) => m.objects.filter((o) => o.type === type)
@@ -217,7 +217,7 @@ describe("The Binding Blade's maps", () => {
     expect(chests('fe6-12x')).toHaveLength(12)
     // Serenes: one 5000G village in Chapter 1 (the brigand's is closed in the opening), Knightslayer = the patch's Horseslayer.
     expect(villages('fe6-1')).toEqual(['5000 gold'])
-    expect(villages('fe6-7')).toEqual(['Elixir', 'Hero crest', 'Horseslayer', 'Killing edge', 'Longbow', 'Physic', 'Red gem', 'Torch'])
+    expect(villages('fe6-7')).toEqual(['Elixir', 'Hero crest', 'Horseslayer', 'Killing edge', 'Longbow', 'Physic', 'Red gem', 'Torch (staff)'])
     expect(villages('fe6-10b')).toContain('Speedwings if visited by Ward or Lot; anyone else: Elixir')
     expect(villages('fe6-11b')).toEqual(['Red gem'])
     const sand = objects(map('fe6-14'), 'hidden').map((o) => (o.type === 'hidden' ? o.contents : ''))
@@ -338,7 +338,11 @@ describe("The Binding Blade's item sources", () => {
 
   it("gives the chapter-end gifts Serenes lists (Durandal after 8x, the Binding Blade after 21 or 21x), each yours from the next chapter", () => {
     expect(sources('Durandal', 'event-later')).toEqual(['fe6-8x Given to Roy at the end of the chapter'])
-    expect(sources('Binding Blade', 'event-later')).toEqual(['fe6-21 Given to Roy at the end of the chapter', 'fe6-21x Given to Roy at the end of the chapter'])
+    // Chapter 21's end gives it only on the way that doesn't go to 21x (0x671F5C, the gift at 0x6720A4); 21x's end gives it there.
+    expect(sources('Binding Blade', 'event-later')).toEqual([
+      "fe6-21 Given to Roy at the end of the chapter, if Chapter 21x doesn't open",
+      'fe6-21x Given to Roy at the end of the chapter',
+    ])
     // A talk mid-battle hands its gift over then: yours from the next chapter too.
     expect(sources('Thunder', 'talk-later')).toEqual(['fe6-8 Lilina talks to Roy'])
     // A foe a talk recruits joins mid-battle: Perceval's gear counts from the chapter after the one Perceval is recruited in.
@@ -350,7 +354,41 @@ describe("The Binding Blade's item sources", () => {
     // A green unit a talk recruits mid-battle brings its items, yours from the next chapter: Clarine's (her own talk with Roy),
     // and Karel's, whom Chapter 23's village brings in on a visit.
     expect(sources('Heal', 'kit-later')).toContain('fe6-4 Carried by Clarine on joining')
-    expect(sources('Wo Dao', 'kit-later')).toContain('fe6-23 Carried by Karel on joining')
+    expect(sources('Wo Dao', 'kit-later')).toContain('fe6-23 Carried by Karel on joining, if Fir or Bartre visits the village at (23, 9)')
+  })
+
+  it("the audit's marks (2026-11-29): Roy's own gear, Yoder's by route, recruits that ask first, visitors, the Torch staff apart", () => {
+    expect(sources('Rapier', 'kit')).toEqual(['fe6-1 Carried by Roy on joining'])
+    // Chapter 21's opening jumps on flag 0x6B, which 17A's opening sets: Mulagir after Ilia, Maltet after Sacae.
+    const yoder = (name: string) => FE6_ITEM_SOURCES[name].filter((s) => s.mapId === 'fe6-21')
+    expect(yoder('Mulagir')).toEqual([
+      { mapId: 'fe6-21', kind: 'kit', text: 'Carried by Yoder on joining, if you came through Ilia (Chapters 17A to 20A)', via: ['fe6-17a'] },
+    ])
+    expect(yoder('Maltet')).toEqual([
+      { mapId: 'fe6-21', kind: 'kit', text: 'Carried by Yoder on joining, if you came through Sacae (Chapters 17B to 20B)', via: ['fe6-17b'] },
+    ])
+    // Under the spoiler block each holds only on its own route.
+    const ilia = walkFork(FE6_FORK, 'a/ilia').story
+    const sacae = walkFork(FE6_FORK, 'b/sacae').story
+    expect([onStory(ilia, ['fe6-17a']), onStory(ilia, ['fe6-17b']), onStory(sacae, ['fe6-17b']), onStory(sacae, undefined)]).toEqual([
+      true, false, true, true,
+    ])
+    expect(sources('Elfire', 'kit-later')).toEqual(['fe6-16 Carried by Hugh on joining, for gold'])
+    // Cath joins on Roy's third talk, one a chapter: not in 6 or 8.
+    expect(sources('Lockpick', 'kit-later').filter((s) => s.includes('Cath')).map((s) => s.split(' ')[0])).toEqual(
+      ['fe6-12', 'fe6-16', 'fe6-20a', 'fe6-20b', 'fe6-22'],
+    )
+    expect(sources('Swordreaver', 'village').filter((s) => s.startsWith('fe6-10b')).sort()).toEqual([
+      'fe6-10b Given at a village',
+      'fe6-10b Given at a village, if visited by Ward or Lot',
+    ])
+    expect(sources('Torch (staff)', 'village')).toEqual(['fe6-7 Given at a village'])
+    expect(FE6_ITEM_SOURCES['Torch (staff)']).toHaveLength(1)
+    // A foe's line only where nothing else gives the item (thieves can't steal weapons, foes drop nothing); the trial maps none.
+    for (const [name, list] of Object.entries(FE6_ITEM_SOURCES)) {
+      expect(list.some((s) => s.mapId.startsWith('fe6-trial-')), name).toBe(false)
+      if (list.some((s) => !s.kind.startsWith('foe') && !s.difficulties)) expect(list.filter((s) => s.kind.startsWith('foe')), name).toEqual([])
+    }
   })
 
   it('lists what anything gives or a unit carries, and marks what only foes carry', () => {
@@ -372,6 +410,27 @@ describe("The Binding Blade's weapons", () => {
     ])
     // The Binding Blade's Runesword has no 0x40: a sword at either range that drains HP.
     expect(w('Runesword').rules).toEqual(['Restores the HP of the damage it deals to its wielder'])
+  })
+
+  it("the audit's marks (2026-11-29): reaches, heals and effects read in the code", () => {
+    const w = (name: string) => FE6_WEAPONS.find((x) => x.name === name)!
+    // A staff with no range of its own reaches (power + its bonus) / 2 + 5 (0x08018160); the Saint's Staff every ally (0x08021AA8).
+    for (const name of ['Physic', 'Rescue', 'Silence', 'Sleep', 'Berserk']) expect(w(name).range, name).toBe('1-(Mag/2 + 5)')
+    expect(w("Saint's Staff").range).toBe('Any')
+    // Heals: the amount at 0x08016C88 plus the healer's power.
+    expect(w("Tina's staff").effect).toBe('Restores 15 + Mag HP to an adjacent ally.')
+    expect(w('Silence').effect).toContain('magic and staves')
+    expect(w('Sleep').rules).toContain("Hit: 30 + Skl + 6 × (Mag − the target's Res) − the distance, not the Hit shown")
+    expect(w('Devil axe').rules![0]).toContain('(21 − level)%')
+    expect(w('Binding Blade').rules).toContain('Can be used from the item menu to restore 30 HP to Roy; each use costs one of its uses')
+    expect(w('Eclipse').rules).toEqual(expect.arrayContaining(["Can't land critical hits", 'Never strikes twice']))
+    // Classes 32-35 only: Cavaliers and Paladins, not every mounted unit.
+    expect(w('Horseslayer').effective).toEqual(['cavalier'])
+    expect(w('Iron bow').rules).toContain('Not effective against a unit holding a Delphi shield')
+    expect(w('Divinestone').rules).toContain('Dragons only')
+    expect(w('Hammerne').rules![0]).toContain('not Hammerne itself or a dragonstone')
+    // Two items the patch names Torch: the staff goes as "Torch (staff)".
+    expect(w('Torch (staff)').category).toBe('Staff')
   })
 })
 

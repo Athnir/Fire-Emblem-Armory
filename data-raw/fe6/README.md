@@ -33,16 +33,26 @@ ROM.
 | --- | --- |
 | +0, +2 | Name and description text ids |
 | +7 | Type: 0 sword, 1 lance, 2 axe, 3 bow, 4 staff, 5 anima, 6 light, 7 dark, 9 item, 0xB dragonstone |
-| +8 | Attributes (u32): 0x02 magic, 0x08 unbreakable, 0x20 brave, 0x40 the Light Brand's 10 damage from 2 tiles away (below), 0x80 can't be countered (ballistae), 0x100 reaver (read in the battle code at 0x08025A90), 0x400 / 0x800 / 0x1000 / 0x2000 locks (Manaketes, Roy, Myrmidons and Swordmasters, Zephiel) |
+| +8 | Attributes (u32): 0x02 magic, 0x08 unbreakable, 0x20 brave, 0x40 the Light Brand's 10 damage from 2 tiles away (below), 0x80 can't be countered (ballistae), 0x100 reaver (read in the battle code at 0x08025A90), 0x400 / 0x800 / 0x1000 / 0x2000 locks (dragons: ability 0x40000, the Manakete and Demon Dragon classes, 0x080165B0; Roy; Myrmidons and Swordmasters; Zephiel), 0x4000 the Delphi shield |
 | +0xC | Stat bonuses: signed bytes HP, Str, Skl, Spd, Def, Res, Lck, Mov, Con |
 | +0x10 | Effective against: class ids ending in 0 |
 | +0x14-+0x18 | Uses, Mt (255 on Eclipse: its effect sets the damage), Hit, Wt, Crit |
-| +0x19 | Range: min in the high nibble, max in the low (max 0: 1 to Mag/2) |
+| +0x19 | Range: min in the high nibble, max in the low (max 0: 1 to (power + the equipped weapon's bonus) / 2 + 5, 0x08018160, which Physic's and Fortify's target search reads at 0x0802168E and Rescue's, Silence's, Sleep's and Berserk's at 0x08020C82; 0xFF, the Saint's Staff: every unit of your army on the map, 0x08021AA8) |
 | +0x1A | Cost per use; price = uses × cost |
 | +0x1C | Rank: E 1, D 51, C 101, B 151, A 201, S 251; 0 is a personal weapon |
-| +0x1F | Weapon effect: 1 poison, 2 drains HP, 3 leaves 1 HP, 4 Devil axe (hurts the wielder at 21 − Luck %) |
+| +0x1F | Weapon effect: 1 poison, 2 drains HP, 3 Eclipse (0x08024A50: the attack becomes the target's HP less 1, at least 1, so a target at 1 HP falls; the target's defence and the crit 0; a unit whose weapon has it never doubles, 0x08024BA0), 4 Devil axe (on a hit, one roll against 21 less the unit's level, +0x08, 0x08024EC4: a promotion starts the level again at 1) |
 
-- Effective Mt is tripled (the attack routine, 0x0802489C). Staves' effect lines are the patch's descriptions.
+- Effective Mt is tripled (the attack routine, 0x0802489C); the bows' and Aircalibur's list (0x086615DB) isn't effective against a
+  unit holding an item of attribute 0x4000, the Delphi shield (IsItemEffectiveAgainst, 0x08016A4E). The Horseslayer's, Halberd's and
+  Rapier's lists name only classes 32-35 (Cavaliers and Paladins), not the Troubadours, Valkyries or Nomads.
+- Staves' effect lines are the patch's descriptions, but where they say less than the code (`STAFF_EFFECTS`): what a staff heals is
+  the item's amount (0x08016C88: Heal, Physic and Fortify 10, Tina's staff 15, Mend 20, Recover 80; the Vulnerary 10, the Binding
+  Blade 30, the Elixir 80) plus the healer's power for a staff, held at 80; Silence also stops staves (CanUnitUseStaff refuses status
+  3, 0x08016668). The status staves' hit is 30 + Skl + 6 x (power − the target's Res) − the distance (0x08025F50), not the table's.
+  Hammerne repairs any weapon or staff but those of attribute 0x608 (itself, the dragonstones, the unbreakable: 0x08016D58). The
+  Binding Blade can be used from the item menu (0x08023214, 0x080281EE): 30 HP to Roy, one use off (0x08025ED0).
+- The patch names two items Torch: the staff (77) and the vendors' one-use torch (107). The staff goes as "Torch (staff)"
+  (`fe6_names.SAME_NAME`, the user's call), so the vendors' and Chapter 12x's chest don't land on it.
 - Left out: the ballistae (bows with 0x80, fixed to their tiles) and items the patch leaves unnamed. The weapon page also leaves out
   weapons nothing in the game hands out or carries (Poison lance, Poison bow, Fortify: `src/data/fe6/fe6Listed.ts`), and marks the
   ones only foes carry: thieves can't steal weapons and foes drop nothing.
@@ -191,7 +201,15 @@ What the generator reads from them:
 - **End of chapter:** items handed to a character (Durandal, the Binding Blade) and who joins (Fa, so her stone counts from the next
   chapter). Each gift is yours from the next chapter (kind `event-later`), as are a talk's gift mid-battle (`talk-later`: Lilina's
   Thunder) and what a foe or green unit a talk recruits carries (`kit-later`: Raigh's Nosferatu, Perceval's lance and sword,
-  Clarine's Heal, the Wo Dao Karel brings from Chapter 23's village); an opening's gift would be `gift`, from its chapter (none here).
+  Clarine's Heal, the Wo Dao Karel brings from Chapter 23's village, which says the visitors it needs: Fir or Bartre); an opening's
+  gift would be `gift`, from its chapter (none here). A recruit whose talk asks something first says so (`conditional_recruit`:
+  Hugh's gold in Chapter 16; Cath on Roy's third talk, one a chapter, so from her third chapter, 12). A gift the end gives only on the
+  way that doesn't open a gaiden chapter says so (`end_runs` plays the end script every way its checks go: Chapter 21's Binding Blade,
+  "if Chapter 21x doesn't open"). Roy's own gear counts from Chapter 1, as everyone's. A village that gives one thing to some
+  visitors and another to the rest gives a line each (10B's Swordreaver and Speedwings for Ward or Lot). A shared chapter whose
+  opening tests a route's lasting flag (`ROUTE_FLAGS`: 0x6B, set by 17A's opening) is played both ways: Yoder brings Mulagir after
+  Ilia and Maltet after Sacae (0x671C00), each line holding only on its route (`via`). A foe's line goes wherever anything else gives
+  the item, named foes' too (thieves can't steal weapons and foes drop nothing), and the trial maps give the weapon page nothing.
 - **The story:** the end scripts' "go to chapter" commands and their checks give the gaiden conditions and Chapter 9's split
   (flags 7 and 8: the two north-eastern villages). The 17A / 17B split is a code check (0x0806C5A8); its wording is Serenes
   Forest's (Thea and Juno's EXP against Sue and Sin's).

@@ -73,9 +73,14 @@ def _u16(o):
     return struct.unpack_from('<H', R, o)[0]
 
 
+# The patch names two items Torch: the staff (77) and the one-use torch the vendors sell (107). The staff goes as "Torch (staff)"
+# (the user's call), so neither's lines land on the other.
+SAME_NAME = {77: 'Torch (staff)'}
+
+
 def item_names():
     """{item id: English name} for every item with a name."""
-    return {i: text(_u16(ITEMS + 32 * i)) for i in range(1, 128) if _u16(ITEMS + 32 * i)}
+    return {i: SAME_NAME.get(i) or text(_u16(ITEMS + 32 * i)) for i in range(1, 128) if _u16(ITEMS + 32 * i)}
 
 
 def class_names():

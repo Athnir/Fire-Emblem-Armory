@@ -76,11 +76,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Steel axe": [
     {
-      "mapId": "fe6-1",
-      "kind": "foe",
-      "text": "Carried by Damas, a foe"
-    },
-    {
       "mapId": "fe6-2",
       "kind": "kit-later",
       "text": "Carried by Lot on joining"
@@ -179,11 +174,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe6-10b",
-      "kind": "foe-later",
-      "text": "Carried by Scollan, a foe arriving mid-chapter"
-    },
-    {
-      "mapId": "fe6-10b",
       "kind": "shop",
       "text": "Sold at the armory"
     },
@@ -216,6 +206,195 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-23",
       "kind": "shop",
       "text": "Sold at the armory"
+    }
+  ],
+  "Rapier": [
+    {
+      "mapId": "fe6-1",
+      "kind": "kit",
+      "text": "Carried by Roy on joining"
+    },
+    {
+      "mapId": "fe6-7",
+      "kind": "chest",
+      "text": "In a chest"
+    }
+  ],
+  "Vulnerary": [
+    {
+      "mapId": "fe6-1",
+      "kind": "kit",
+      "text": "Carried by Roy on joining"
+    },
+    {
+      "mapId": "fe6-1",
+      "kind": "kit",
+      "text": "Carried by Bors on joining"
+    },
+    {
+      "mapId": "fe6-1",
+      "kind": "kit",
+      "text": "Carried by Wolt on joining"
+    },
+    {
+      "mapId": "fe6-1",
+      "kind": "kit",
+      "text": "Carried by Lance on joining"
+    },
+    {
+      "mapId": "fe6-2",
+      "kind": "kit",
+      "text": "Carried by Elen on joining"
+    },
+    {
+      "mapId": "fe6-2",
+      "kind": "kit-later",
+      "text": "Carried by Ward on joining"
+    },
+    {
+      "mapId": "fe6-2",
+      "kind": "kit-later",
+      "text": "Carried by Shanna on joining"
+    },
+    {
+      "mapId": "fe6-2",
+      "kind": "shop",
+      "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe6-3",
+      "kind": "kit-later",
+      "text": "Carried by Lugh on joining"
+    },
+    {
+      "mapId": "fe6-4",
+      "kind": "kit-later",
+      "text": "Carried by Clarine on joining"
+    },
+    {
+      "mapId": "fe6-4",
+      "kind": "shop",
+      "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe6-5",
+      "kind": "shop",
+      "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe6-6",
+      "kind": "kit",
+      "text": "Carried by Dorothy on joining"
+    },
+    {
+      "mapId": "fe6-7",
+      "kind": "kit-later",
+      "text": "Carried by Trec on joining"
+    },
+    {
+      "mapId": "fe6-7",
+      "kind": "kit-later",
+      "text": "Carried by Noah on joining"
+    },
+    {
+      "mapId": "fe6-7",
+      "kind": "shop",
+      "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe6-8",
+      "kind": "kit-later",
+      "text": "Carried by Gwendolyn on joining"
+    },
+    {
+      "mapId": "fe6-8",
+      "kind": "kit-later",
+      "text": "Carried by Ogier on joining"
+    },
+    {
+      "mapId": "fe6-9",
+      "kind": "kit-later",
+      "text": "Carried by Fir on joining"
+    },
+    {
+      "mapId": "fe6-9",
+      "kind": "shop",
+      "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe6-10a",
+      "kind": "kit-later",
+      "text": "Carried by Gonzalez on joining"
+    },
+    {
+      "mapId": "fe6-11a",
+      "kind": "kit",
+      "text": "Carried by Larum on joining"
+    },
+    {
+      "mapId": "fe6-11a",
+      "kind": "shop",
+      "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe6-11b",
+      "kind": "kit",
+      "text": "Carried by Elffin on joining"
+    },
+    {
+      "mapId": "fe6-11b",
+      "kind": "shop",
+      "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe6-12",
+      "kind": "kit-later",
+      "text": "Carried by Cath on joining, on Roy's third talk"
+    },
+    {
+      "mapId": "fe6-13",
+      "kind": "shop",
+      "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe6-15",
+      "kind": "shop",
+      "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe6-16",
+      "kind": "kit-later",
+      "text": "Carried by Cath on joining, on Roy's third talk"
+    },
+    {
+      "mapId": "fe6-20a",
+      "kind": "kit-later",
+      "text": "Carried by Cath on joining, on Roy's third talk"
+    },
+    {
+      "mapId": "fe6-20a",
+      "kind": "shop",
+      "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe6-19b",
+      "kind": "shop",
+      "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe6-20b",
+      "kind": "kit-later",
+      "text": "Carried by Cath on joining, on Roy's third talk"
+    },
+    {
+      "mapId": "fe6-22",
+      "kind": "kit-later",
+      "text": "Carried by Cath on joining, on Roy's third talk"
+    },
+    {
+      "mapId": "fe6-23",
+      "kind": "shop",
+      "text": "Sold at the vendor"
     }
   ],
   "Iron sword": [
@@ -255,11 +434,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     },
     {
-      "mapId": "fe6-6",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
-    },
-    {
       "mapId": "fe6-7",
       "kind": "shop",
       "text": "Sold at the armory"
@@ -270,19 +444,14 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Astolfo on joining"
     },
     {
-      "mapId": "fe6-8",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
-    },
-    {
       "mapId": "fe6-9",
       "kind": "shop",
       "text": "Sold at the armory"
     },
     {
       "mapId": "fe6-12",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
+      "kind": "kit-later",
+      "text": "Carried by Cath on joining, on Roy's third talk"
     },
     {
       "mapId": "fe6-13",
@@ -291,8 +460,8 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe6-16",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
+      "kind": "kit-later",
+      "text": "Carried by Cath on joining, on Roy's third talk"
     },
     {
       "mapId": "fe6-17a",
@@ -301,8 +470,8 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe6-20a",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
+      "kind": "kit-later",
+      "text": "Carried by Cath on joining, on Roy's third talk"
     },
     {
       "mapId": "fe6-20a",
@@ -326,13 +495,13 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe6-20b",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
+      "kind": "kit-later",
+      "text": "Carried by Cath on joining, on Roy's third talk"
     },
     {
       "mapId": "fe6-22",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
+      "kind": "kit-later",
+      "text": "Carried by Cath on joining, on Roy's third talk"
     },
     {
       "mapId": "fe6-23",
@@ -352,27 +521,9 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "In a chest"
     },
     {
-      "mapId": "fe6-11a",
-      "kind": "foe-later",
-      "text": "Carried by Roberts, a foe arriving mid-chapter",
-      "difficulties": [
-        "Hard"
-      ]
-    },
-    {
-      "mapId": "fe6-10b",
-      "kind": "foe",
-      "text": "Carried by Zinque, a foe"
-    },
-    {
       "mapId": "fe6-13",
       "kind": "kit-later",
       "text": "Carried by Perceval on joining"
-    },
-    {
-      "mapId": "fe6-13",
-      "kind": "foe-later",
-      "text": "Carried by Narcian, a foe arriving mid-chapter"
     },
     {
       "mapId": "fe6-15",
@@ -388,16 +539,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-20a",
       "kind": "shop",
       "text": "Sold at the armory"
-    },
-    {
-      "mapId": "fe6-20ax",
-      "kind": "foe",
-      "text": "Carried by Tick, a foe"
-    },
-    {
-      "mapId": "fe6-17b",
-      "kind": "foe",
-      "text": "Carried by Arcardo, a foe"
     },
     {
       "mapId": "fe6-17b",
@@ -507,203 +648,11 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     }
   ],
-  "Vulnerary": [
-    {
-      "mapId": "fe6-1",
-      "kind": "kit",
-      "text": "Carried by Bors on joining"
-    },
-    {
-      "mapId": "fe6-1",
-      "kind": "kit",
-      "text": "Carried by Wolt on joining"
-    },
-    {
-      "mapId": "fe6-1",
-      "kind": "kit",
-      "text": "Carried by Lance on joining"
-    },
-    {
-      "mapId": "fe6-2",
-      "kind": "kit",
-      "text": "Carried by Elen on joining"
-    },
-    {
-      "mapId": "fe6-2",
-      "kind": "kit-later",
-      "text": "Carried by Ward on joining"
-    },
-    {
-      "mapId": "fe6-2",
-      "kind": "kit-later",
-      "text": "Carried by Shanna on joining"
-    },
-    {
-      "mapId": "fe6-2",
-      "kind": "shop",
-      "text": "Sold at the vendor"
-    },
-    {
-      "mapId": "fe6-3",
-      "kind": "kit-later",
-      "text": "Carried by Lugh on joining"
-    },
-    {
-      "mapId": "fe6-4",
-      "kind": "kit-later",
-      "text": "Carried by Clarine on joining"
-    },
-    {
-      "mapId": "fe6-4",
-      "kind": "shop",
-      "text": "Sold at the vendor"
-    },
-    {
-      "mapId": "fe6-5",
-      "kind": "shop",
-      "text": "Sold at the vendor"
-    },
-    {
-      "mapId": "fe6-6",
-      "kind": "kit",
-      "text": "Carried by Dorothy on joining"
-    },
-    {
-      "mapId": "fe6-6",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
-    },
-    {
-      "mapId": "fe6-7",
-      "kind": "kit-later",
-      "text": "Carried by Trec on joining"
-    },
-    {
-      "mapId": "fe6-7",
-      "kind": "kit-later",
-      "text": "Carried by Noah on joining"
-    },
-    {
-      "mapId": "fe6-7",
-      "kind": "shop",
-      "text": "Sold at the vendor"
-    },
-    {
-      "mapId": "fe6-8",
-      "kind": "kit-later",
-      "text": "Carried by Gwendolyn on joining"
-    },
-    {
-      "mapId": "fe6-8",
-      "kind": "kit-later",
-      "text": "Carried by Ogier on joining"
-    },
-    {
-      "mapId": "fe6-8",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
-    },
-    {
-      "mapId": "fe6-9",
-      "kind": "kit-later",
-      "text": "Carried by Fir on joining"
-    },
-    {
-      "mapId": "fe6-9",
-      "kind": "shop",
-      "text": "Sold at the vendor"
-    },
-    {
-      "mapId": "fe6-10a",
-      "kind": "kit-later",
-      "text": "Carried by Gonzalez on joining"
-    },
-    {
-      "mapId": "fe6-11a",
-      "kind": "kit",
-      "text": "Carried by Larum on joining"
-    },
-    {
-      "mapId": "fe6-11a",
-      "kind": "shop",
-      "text": "Sold at the vendor"
-    },
-    {
-      "mapId": "fe6-11b",
-      "kind": "kit",
-      "text": "Carried by Elffin on joining"
-    },
-    {
-      "mapId": "fe6-11b",
-      "kind": "shop",
-      "text": "Sold at the vendor"
-    },
-    {
-      "mapId": "fe6-12",
-      "kind": "foe",
-      "text": "Carried by Flaer, a foe"
-    },
-    {
-      "mapId": "fe6-12",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
-    },
-    {
-      "mapId": "fe6-13",
-      "kind": "shop",
-      "text": "Sold at the vendor"
-    },
-    {
-      "mapId": "fe6-15",
-      "kind": "shop",
-      "text": "Sold at the vendor"
-    },
-    {
-      "mapId": "fe6-16",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
-    },
-    {
-      "mapId": "fe6-20a",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
-    },
-    {
-      "mapId": "fe6-20a",
-      "kind": "shop",
-      "text": "Sold at the vendor"
-    },
-    {
-      "mapId": "fe6-19b",
-      "kind": "shop",
-      "text": "Sold at the vendor"
-    },
-    {
-      "mapId": "fe6-20b",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
-    },
-    {
-      "mapId": "fe6-22",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
-    },
-    {
-      "mapId": "fe6-23",
-      "kind": "shop",
-      "text": "Sold at the vendor"
-    }
-  ],
   "Javelin": [
     {
       "mapId": "fe6-1",
       "kind": "kit",
       "text": "Carried by Lance on joining"
-    },
-    {
-      "mapId": "fe6-2",
-      "kind": "foe",
-      "text": "Carried by Ruud, a foe"
     },
     {
       "mapId": "fe6-2",
@@ -714,16 +663,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-2",
       "kind": "shop",
       "text": "Sold at the armory"
-    },
-    {
-      "mapId": "fe6-3",
-      "kind": "foe-later",
-      "text": "Carried by Slater, a foe arriving mid-chapter"
-    },
-    {
-      "mapId": "fe6-4",
-      "kind": "foe",
-      "text": "Carried by Erik, a foe"
     },
     {
       "mapId": "fe6-4",
@@ -747,11 +686,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe6-8",
-      "kind": "foe",
-      "text": "Carried by Legance, a foe"
-    },
-    {
-      "mapId": "fe6-8",
       "kind": "kit-later",
       "text": "Carried by Gwendolyn on joining"
     },
@@ -767,11 +701,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe6-10b",
-      "kind": "foe",
-      "text": "Carried by Zinque, a foe"
-    },
-    {
-      "mapId": "fe6-10b",
       "kind": "kit-later",
       "text": "Carried by Thea on joining"
     },
@@ -779,11 +708,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-10b",
       "kind": "shop",
       "text": "Sold at the armory"
-    },
-    {
-      "mapId": "fe6-11b",
-      "kind": "foe",
-      "text": "Carried by Morgan, a foe"
     },
     {
       "mapId": "fe6-13",
@@ -797,18 +721,8 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe6-17a",
-      "kind": "foe",
-      "text": "Carried by Arcardo, a foe"
-    },
-    {
-      "mapId": "fe6-17a",
       "kind": "shop",
       "text": "Sold at the armory"
-    },
-    {
-      "mapId": "fe6-17b",
-      "kind": "foe",
-      "text": "Carried by Arcardo, a foe"
     },
     {
       "mapId": "fe6-18b",
@@ -957,24 +871,9 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     },
     {
-      "mapId": "fe6-5",
-      "kind": "foe",
-      "text": "Carried by Dory, a foe"
-    },
-    {
       "mapId": "fe6-7",
       "kind": "shop",
       "text": "Sold at the armory"
-    },
-    {
-      "mapId": "fe6-8x",
-      "kind": "foe",
-      "text": "Carried by Henning, a foe"
-    },
-    {
-      "mapId": "fe6-9",
-      "kind": "foe",
-      "text": "Carried by Scott, a foe"
     },
     {
       "mapId": "fe6-9",
@@ -995,11 +894,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-11b",
       "kind": "kit-later",
       "text": "Carried by Geese on joining"
-    },
-    {
-      "mapId": "fe6-12x",
-      "kind": "foe",
-      "text": "Carried by Guerrero, a foe"
     },
     {
       "mapId": "fe6-15",
@@ -1135,24 +1029,14 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Chad on joining"
     },
     {
-      "mapId": "fe6-6",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
-    },
-    {
       "mapId": "fe6-8",
       "kind": "kit",
       "text": "Carried by Astolfo on joining"
     },
     {
-      "mapId": "fe6-8",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
-    },
-    {
       "mapId": "fe6-12",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
+      "kind": "kit-later",
+      "text": "Carried by Cath on joining, on Roy's third talk"
     },
     {
       "mapId": "fe6-12x",
@@ -1161,8 +1045,8 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe6-16",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
+      "kind": "kit-later",
+      "text": "Carried by Cath on joining, on Roy's third talk"
     },
     {
       "mapId": "fe6-16",
@@ -1171,26 +1055,21 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe6-20a",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
+      "kind": "kit-later",
+      "text": "Carried by Cath on joining, on Roy's third talk"
     },
     {
       "mapId": "fe6-20b",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
+      "kind": "kit-later",
+      "text": "Carried by Cath on joining, on Roy's third talk"
     },
     {
       "mapId": "fe6-22",
-      "kind": "foe-later",
-      "text": "Carried by Cath, a foe arriving mid-chapter"
+      "kind": "kit-later",
+      "text": "Carried by Cath on joining, on Roy's third talk"
     }
   ],
   "Steel lance": [
-    {
-      "mapId": "fe6-3",
-      "kind": "foe-later",
-      "text": "Carried by Slater, a foe arriving mid-chapter"
-    },
     {
       "mapId": "fe6-7",
       "kind": "kit-later",
@@ -1200,11 +1079,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-7",
       "kind": "shop",
       "text": "Sold at the armory"
-    },
-    {
-      "mapId": "fe6-8",
-      "kind": "foe",
-      "text": "Carried by Legance, a foe"
     },
     {
       "mapId": "fe6-8",
@@ -1220,11 +1094,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-10b",
       "kind": "shop",
       "text": "Sold at the armory"
-    },
-    {
-      "mapId": "fe6-12",
-      "kind": "foe",
-      "text": "Carried by Flaer, a foe"
     },
     {
       "mapId": "fe6-13",
@@ -1393,11 +1262,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "In a chest"
     },
     {
-      "mapId": "fe6-14",
-      "kind": "foe-later",
-      "text": "Carried by Maggie, a foe arriving mid-chapter"
-    },
-    {
       "mapId": "fe6-21",
       "kind": "shop",
       "text": "Sold at the armory"
@@ -1409,11 +1273,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
     }
   ],
   "Steel sword": [
-    {
-      "mapId": "fe6-4",
-      "kind": "foe",
-      "text": "Carried by Erik, a foe"
-    },
     {
       "mapId": "fe6-7",
       "kind": "kit-later",
@@ -1500,11 +1359,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-18b",
       "kind": "shop",
       "text": "Sold at the armory"
-    },
-    {
-      "mapId": "fe6-20bx",
-      "kind": "foe",
-      "text": "Carried by Kabul, a foe"
     },
     {
       "mapId": "fe6-23",
@@ -1603,11 +1457,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Given at a village"
     },
     {
-      "mapId": "fe6-8x",
-      "kind": "foe",
-      "text": "Carried by Henning, a foe"
-    },
-    {
       "mapId": "fe6-9",
       "kind": "shop",
       "text": "Sold at the armory"
@@ -1672,19 +1521,9 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Killer axe": [
     {
-      "mapId": "fe6-5",
-      "kind": "foe",
-      "text": "Carried by Dory, a foe"
-    },
-    {
       "mapId": "fe6-6",
       "kind": "chest",
       "text": "In a chest"
-    },
-    {
-      "mapId": "fe6-9",
-      "kind": "foe",
-      "text": "Carried by Scott, a foe"
     },
     {
       "mapId": "fe6-11a",
@@ -1772,11 +1611,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
     }
   ],
   "Flux": [
-    {
-      "mapId": "fe6-6",
-      "kind": "foe",
-      "text": "Carried by Wagner, a foe"
-    },
     {
       "mapId": "fe6-12",
       "kind": "chest",
@@ -1927,31 +1761,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Dayan on joining"
     },
     {
-      "mapId": "fe6-20b",
-      "kind": "foe-later",
-      "text": "Carried by Thoril, a foe arriving mid-chapter"
-    },
-    {
-      "mapId": "fe6-20b",
-      "kind": "foe-later",
-      "text": "Carried by Kudoka, a foe arriving mid-chapter"
-    },
-    {
-      "mapId": "fe6-20bx",
-      "kind": "foe",
-      "text": "Carried by Thoril, a foe"
-    },
-    {
-      "mapId": "fe6-20bx",
-      "kind": "foe",
-      "text": "Carried by Kudoka, a foe"
-    },
-    {
-      "mapId": "fe6-20bx",
-      "kind": "foe",
-      "text": "Carried by Kabul, a foe"
-    },
-    {
       "mapId": "fe6-23",
       "kind": "shop",
       "text": "Sold at the armory"
@@ -2031,56 +1840,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-23",
       "kind": "foe",
       "text": "Carried by a foe Wyvern Lord"
-    },
-    {
-      "mapId": "fe6-trial-2",
-      "kind": "foe",
-      "text": "Carried by a foe Peg Knight"
-    },
-    {
-      "mapId": "fe6-trial-2",
-      "kind": "foe-later",
-      "text": "Carried by a foe Peg Knight arriving mid-chapter"
-    },
-    {
-      "mapId": "fe6-trial-3",
-      "kind": "foe",
-      "text": "Carried by a foe Cavalier"
-    },
-    {
-      "mapId": "fe6-trial-3",
-      "kind": "foe",
-      "text": "Carried by a foe Peg Knight"
-    },
-    {
-      "mapId": "fe6-trial-3",
-      "kind": "foe-later",
-      "text": "Carried by a foe Cavalier arriving mid-chapter"
-    },
-    {
-      "mapId": "fe6-trial-3",
-      "kind": "foe-later",
-      "text": "Carried by a foe Peg Knight arriving mid-chapter"
-    },
-    {
-      "mapId": "fe6-trial-4",
-      "kind": "foe",
-      "text": "Carried by a foe Wyvern Rider"
-    },
-    {
-      "mapId": "fe6-trial-4",
-      "kind": "foe",
-      "text": "Carried by a foe Wyvern Lord"
-    },
-    {
-      "mapId": "fe6-trial-4",
-      "kind": "foe-later",
-      "text": "Carried by a foe Wyvern Rider arriving mid-chapter"
-    },
-    {
-      "mapId": "fe6-trial-4",
-      "kind": "foe-later",
-      "text": "Carried by a foe Wyvern Lord arriving mid-chapter"
     }
   ],
   "Red gem": [
@@ -2098,16 +1857,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-12x",
       "kind": "chest",
       "text": "In a chest"
-    },
-    {
-      "mapId": "fe6-20a",
-      "kind": "foe",
-      "text": "Carried by Roartz, a foe"
-    },
-    {
-      "mapId": "fe6-20b",
-      "kind": "foe",
-      "text": "Carried by Roartz, a foe"
     }
   ],
   "Physic": [
@@ -2164,14 +1913,9 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the vendor"
     },
     {
-      "mapId": "fe6-14x",
-      "kind": "foe",
-      "text": "Carried by Oates, a foe"
-    },
-    {
       "mapId": "fe6-16",
-      "kind": "foe",
-      "text": "Carried by Hugh, a foe"
+      "kind": "kit-later",
+      "text": "Carried by Hugh on joining, for gold"
     },
     {
       "mapId": "fe6-20a",
@@ -2224,11 +1968,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-21",
       "kind": "shop",
       "text": "Sold at the secret shop"
-    },
-    {
-      "mapId": "fe6-22",
-      "kind": "foe",
-      "text": "Carried by Zephiel, a foe"
     }
   ],
   "Longbow": [
@@ -2253,36 +1992,11 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     }
   ],
-  "Torch": [
+  "Torch (staff)": [
     {
       "mapId": "fe6-7",
       "kind": "village",
       "text": "Given at a village"
-    },
-    {
-      "mapId": "fe6-9",
-      "kind": "shop",
-      "text": "Sold at the vendor"
-    },
-    {
-      "mapId": "fe6-12x",
-      "kind": "chest",
-      "text": "In a chest"
-    },
-    {
-      "mapId": "fe6-13",
-      "kind": "shop",
-      "text": "Sold at the vendor"
-    },
-    {
-      "mapId": "fe6-14",
-      "kind": "shop",
-      "text": "Sold at the vendor"
-    },
-    {
-      "mapId": "fe6-15",
-      "kind": "shop",
-      "text": "Sold at the vendor"
     }
   ],
   "Elixir": [
@@ -2303,23 +2017,13 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe6-16",
-      "kind": "foe",
-      "text": "Carried by Hugh, a foe"
-    },
-    {
-      "mapId": "fe6-18b",
-      "kind": "foe",
-      "text": "Carried by Monke, a foe"
+      "kind": "kit-later",
+      "text": "Carried by Hugh on joining, for gold"
     },
     {
       "mapId": "fe6-23",
       "kind": "shop",
       "text": "Sold at the vendor"
-    },
-    {
-      "mapId": "fe6-24",
-      "kind": "foe",
-      "text": "Carried by Jahn, a foe"
     }
   ],
   "Horseslayer": [
@@ -2327,11 +2031,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-7",
       "kind": "village",
       "text": "Given at a village"
-    },
-    {
-      "mapId": "fe6-11b",
-      "kind": "foe",
-      "text": "Carried by Morgan, a foe"
     },
     {
       "mapId": "fe6-21",
@@ -2342,13 +2041,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-23",
       "kind": "shop",
       "text": "Sold at the armory"
-    }
-  ],
-  "Rapier": [
-    {
-      "mapId": "fe6-7",
-      "kind": "chest",
-      "text": "In a chest"
     }
   ],
   "Barrier": [
@@ -2503,29 +2195,9 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "In a chest"
     },
     {
-      "mapId": "fe6-11b",
-      "kind": "foe",
-      "text": "Carried by Morgan, a foe"
-    },
-    {
-      "mapId": "fe6-12x",
-      "kind": "foe",
-      "text": "Carried by Guerrero, a foe"
-    },
-    {
-      "mapId": "fe6-16",
-      "kind": "foe",
-      "text": "Carried by Douglas, a foe"
-    },
-    {
       "mapId": "fe6-16x",
       "kind": "kit",
       "text": "Carried by Douglas on joining"
-    },
-    {
-      "mapId": "fe6-17a",
-      "kind": "foe",
-      "text": "Carried by Arcardo, a foe"
     },
     {
       "mapId": "fe6-20a",
@@ -2600,11 +2272,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-21",
       "kind": "shop",
       "text": "Sold at the secret shop"
-    },
-    {
-      "mapId": "fe6-23",
-      "kind": "foe",
-      "text": "Carried by Brunnya, a foe"
     }
   ],
   "Light Brand": [
@@ -2612,16 +2279,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-8",
       "kind": "chest",
       "text": "In a chest"
-    },
-    {
-      "mapId": "fe6-14",
-      "kind": "foe",
-      "text": "Carried by Randy, a foe"
-    },
-    {
-      "mapId": "fe6-19b",
-      "kind": "foe",
-      "text": "Carried by Kel, a foe"
     },
     {
       "mapId": "fe6-23",
@@ -2689,11 +2346,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe6-21",
-      "kind": "foe",
-      "text": "Carried by Murdock, a foe"
-    },
-    {
-      "mapId": "fe6-21",
       "kind": "shop",
       "text": "Sold at the secret shop"
     },
@@ -2758,16 +2410,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-20ax",
       "kind": "foe",
       "text": "Carried by a foe Fighter"
-    },
-    {
-      "mapId": "fe6-trial-4",
-      "kind": "foe",
-      "text": "Carried by a foe Pirate"
-    },
-    {
-      "mapId": "fe6-trial-4",
-      "kind": "foe-later",
-      "text": "Carried by a foe Pirate arriving mid-chapter"
     }
   ],
   "Antitoxin": [
@@ -2816,7 +2458,7 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe6-23",
       "kind": "kit-later",
-      "text": "Carried by Karel on joining"
+      "text": "Carried by Karel on joining, if Fir or Bartre visits the village at (23, 9)"
     }
   ],
   "Restore": [
@@ -2888,11 +2530,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     },
     {
-      "mapId": "fe6-20bx",
-      "kind": "foe",
-      "text": "Carried by Thoril, a foe"
-    },
-    {
       "mapId": "fe6-21",
       "kind": "shop",
       "text": "Sold at the armory"
@@ -2903,12 +2540,34 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     }
   ],
-  "Nosferatu": [
+  "Torch": [
     {
-      "mapId": "fe6-10a",
-      "kind": "foe",
-      "text": "Carried by Nord, a foe"
+      "mapId": "fe6-9",
+      "kind": "shop",
+      "text": "Sold at the vendor"
     },
+    {
+      "mapId": "fe6-12x",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe6-13",
+      "kind": "shop",
+      "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe6-14",
+      "kind": "shop",
+      "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe6-15",
+      "kind": "shop",
+      "text": "Sold at the vendor"
+    }
+  ],
+  "Nosferatu": [
     {
       "mapId": "fe6-12",
       "kind": "kit-later",
@@ -2928,21 +2587,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-20b",
       "kind": "chest",
       "text": "In a chest"
-    },
-    {
-      "mapId": "fe6-20bx",
-      "kind": "foe",
-      "text": "Carried by Chan, a foe"
-    },
-    {
-      "mapId": "fe6-21",
-      "kind": "foe-later",
-      "text": "Carried by Peres, a foe arriving mid-chapter"
-    },
-    {
-      "mapId": "fe6-21x",
-      "kind": "foe",
-      "text": "Carried by Peres, a foe"
     },
     {
       "mapId": "fe6-22",
@@ -2977,11 +2621,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-10b",
       "kind": "kit-later",
       "text": "Carried by Gonzalez on joining"
-    },
-    {
-      "mapId": "fe6-14",
-      "kind": "foe-later",
-      "text": "Carried by Rose, a foe arriving mid-chapter"
     }
   ],
   "Swordreaver": [
@@ -2989,6 +2628,11 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-10a",
       "kind": "village",
       "text": "Given at a village"
+    },
+    {
+      "mapId": "fe6-10b",
+      "kind": "village",
+      "text": "Given at a village, if visited by Ward or Lot"
     },
     {
       "mapId": "fe6-10b",
@@ -3030,24 +2674,9 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Divine": [
     {
-      "mapId": "fe6-11a",
-      "kind": "foe",
-      "text": "Carried by Orlo, a foe"
-    },
-    {
       "mapId": "fe6-15",
       "kind": "village",
       "text": "Given at a village"
-    },
-    {
-      "mapId": "fe6-16x",
-      "kind": "foe",
-      "text": "Carried by Windham, a foe"
-    },
-    {
-      "mapId": "fe6-18a",
-      "kind": "foe",
-      "text": "Carried by Martel, a foe"
     },
     {
       "mapId": "fe6-20a",
@@ -3183,11 +2812,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "In a chest"
     },
     {
-      "mapId": "fe6-20bx",
-      "kind": "foe",
-      "text": "Carried by Marral, a foe"
-    },
-    {
       "mapId": "fe6-22",
       "kind": "chest",
       "text": "In a chest"
@@ -3202,7 +2826,7 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe6-10b",
       "kind": "village",
-      "text": "Given at a village"
+      "text": "Given at a village, if visited by Ward or Lot"
     },
     {
       "mapId": "fe6-14",
@@ -3336,11 +2960,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-12",
       "kind": "chest",
       "text": "In a chest"
-    },
-    {
-      "mapId": "fe6-20bx",
-      "kind": "foe",
-      "text": "Carried by Kudoka, a foe"
     }
   ],
   "Blue gem": [
@@ -3353,11 +2972,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-12",
       "kind": "chest",
       "text": "In a chest"
-    },
-    {
-      "mapId": "fe6-16",
-      "kind": "foe",
-      "text": "Carried by Narcian, a foe"
     },
     {
       "mapId": "fe6-20b",
@@ -3471,11 +3085,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-12",
       "kind": "chest",
       "text": "In a chest"
-    },
-    {
-      "mapId": "fe6-18b",
-      "kind": "foe",
-      "text": "Carried by Monke, a foe"
     }
   ],
   "Armads": [
@@ -3545,11 +3154,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-14",
       "kind": "hidden",
       "text": "Hidden in the sand"
-    },
-    {
-      "mapId": "fe6-20bx",
-      "kind": "foe",
-      "text": "Carried by Chan, a foe"
     }
   ],
   "Recover": [
@@ -3653,11 +3257,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Bolting": [
     {
-      "mapId": "fe6-14x",
-      "kind": "foe",
-      "text": "Carried by Oates, a foe"
-    },
-    {
       "mapId": "fe6-16",
       "kind": "chest",
       "text": "In a chest"
@@ -3666,11 +3265,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-21",
       "kind": "shop",
       "text": "Sold at the secret shop"
-    },
-    {
-      "mapId": "fe6-23",
-      "kind": "foe",
-      "text": "Carried by Brunnya, a foe"
     }
   ],
   "Forblaze": [
@@ -3696,11 +3290,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Purge": [
     {
-      "mapId": "fe6-18a",
-      "kind": "foe",
-      "text": "Carried by Martel, a foe"
-    },
-    {
       "mapId": "fe6-20a",
       "kind": "chest",
       "text": "In a chest"
@@ -3714,8 +3303,8 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Member card": [
     {
       "mapId": "fe6-16",
-      "kind": "foe",
-      "text": "Carried by Hugh, a foe"
+      "kind": "kit-later",
+      "text": "Carried by Hugh on joining, for gold"
     }
   ],
   "Brave lance": [
@@ -3737,16 +3326,6 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-16",
       "kind": "chest",
       "text": "In a chest"
-    },
-    {
-      "mapId": "fe6-16x",
-      "kind": "foe",
-      "text": "Carried by Windham, a foe"
-    },
-    {
-      "mapId": "fe6-20bx",
-      "kind": "foe",
-      "text": "Carried by Brakul, a foe"
     }
   ],
   "Aureola": [
@@ -3811,7 +3390,10 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe6-21",
       "kind": "kit",
-      "text": "Carried by Yoder on joining"
+      "text": "Carried by Yoder on joining, if you came through Sacae (Chapters 17B to 20B)",
+      "via": [
+        "fe6-17b"
+      ]
     }
   ],
   "Poison sword": [
@@ -3873,6 +3455,14 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe6-20bx",
       "kind": "event-later",
       "text": "Given to Roy at the end of the chapter"
+    },
+    {
+      "mapId": "fe6-21",
+      "kind": "kit",
+      "text": "Carried by Yoder on joining, if you came through Ilia (Chapters 17A to 20A)",
+      "via": [
+        "fe6-17a"
+      ]
     }
   ],
   "Tomahawk": [
@@ -3893,7 +3483,7 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe6-21",
       "kind": "event-later",
-      "text": "Given to Roy at the end of the chapter"
+      "text": "Given to Roy at the end of the chapter, if Chapter 21x doesn't open"
     },
     {
       "mapId": "fe6-21x",
