@@ -34,6 +34,9 @@ DARK_BREATH, ICE_BREATH, MIST_BREATH = 0x2B, 0x2A, 0x2C
 # The dragonstones and the dragon each makes ($93:D305), and each dragon's breath ($93:D2C4): 7 entries each.
 DRAGON_CLASSES, STONES, BREATHS = 0x83849F, 0x8384A6, 0x8384AD
 CLASS_TABLE = 0x88906C  # 9 bytes a class: +3 its Mov
+ITEM_TABLE = 0x88A6E9   # 14 bytes an item: +11's low nibble its range code
+# The two Manakete classes, one name to the game ($88:A4B1's user lists tell them apart): Bantu's (and the foes'), and Tiki's.
+MANAKETES = {0x0F: 'Bantu', 0x1C: 'Tiki'}
 
 # Effectiveness lists -> the weapon page's targets (each list must be one of these sets, or a union of them).
 ARMOUR = {7, 8}
@@ -48,12 +51,15 @@ TARGETS = [
 ]
 BROKEN_FROM = {'Broken Sword': 'sword', 'Broken Lance': 'lance', 'Broken Bow': 'bow', 'Broken Axe': 'axe'}
 
+# The staves whose range the game works out in their own handlers (range code 0), Serenes Forest's ranges for now.
+SERENES_RANGES = {'Fortify', 'Silence', 'Aum', 'Aum (5 uses)', 'Unlock', 'Thief', 'Watch', 'Again'}
 # Serenes Forest's staves (name there, weapon level or None for a lock, uses, price, range) -> what the staff does, by the patch's name.
 STAVES = {
     'Heal': ('Live', 1, 20, 1000, '1', "Restores 10 HP plus its user's Str to an adjacent ally."),
     'Mend': ('Relive', 2, 16, 1600, '1', "Restores 20 HP plus its user's Str to an adjacent ally."),
     'Recover': ('Recover', 3, 12, 2400, '1', "Restores all of an adjacent ally's HP."),
-    'Physic': ('Reblow', 7, 12, 2400, 'Any', 'Restores HP to an ally at a distance.'),
+    # Physic's handler ($83:CE4F, entry 2 of $83:C4F3) heals through Heal's routine ($83:CEC2).
+    'Physic': ('Reblow', 7, 12, 2400, 'Any', "Restores 10 HP plus its user's Str to an ally at any distance."),
     'Fortify': ('Reserve', 8, 12, 9600, '-', "Restores 10 HP plus its user's Str to every ally."),
     'Warp': ('Warp', 5, 7, 14000, '1', 'Sends an adjacent ally to any tile it can stand on.'),
     'MagShield': ('M Shield', 8, 12, 9600, '1', "Raises an adjacent ally's Resistance by 7, 1 less each turn."),
@@ -94,9 +100,15 @@ def plural(name):
     return name + 's'
 
 
-def sell_price(price):
-    """What a shop pays at full uses ($87:9540): half the value of the uses left, in tens, rounded down (the price is kept in tens)."""
-    return max(10, price // 20 * 10)
+def sell_price(price, uses):
+    """What a shop pays at full uses ($87:9540): half the value of the uses left, the price kept in tens and worked out per use, the
+    remainder of a use's share in tenths (Again: 1,000 tens over 3 uses is 333 and 3 tenths a use, 999.9 tens in all, half 4,990
+    gold), rounded down to tens. A weapon that never breaks: half its price."""
+    tens = price // 10
+    if not uses or uses == 0xFF:
+        return max(10, price // 20 * 10)
+    per, rest = divmod(tens, uses)
+    return max(10, uses * (per * 10 + rest * 10 // uses) // 20 * 10)
 
 
 def stones():
@@ -145,14 +157,22 @@ def main():
         else:
             rank = str(it['rank'])
         who = set(r.users(i))
-        if (cat not in usual or who < usual[cat]) and it['lock'] is None:
+        if cat == 'Dragonstone':
+            # Who may use a stone, by who is in each Manakete class (the user's call, 2026-11-29: name them).
+            assert who <= set(MANAKETES) and all(classes[c] == 'Manakete' for c in MANAKETES), (name, who)
+            rules.insert(0, f"Manaketes only: {joined(MANAKETES[c] for c in sorted(who))}"
+                            + ('' if who == set(MANAKETES) else f" ({joined(MANAKETES[c] for c in sorted(set(MANAKETES) - who))}'s "
+                                                                 "Manakete class can't use it)"))
+        elif (cat not in usual or who < usual[cat]) and it['lock'] is None:
             text = f"{joined(plural(classes[c]) for c in sorted(who))} only"
             rules.insert(0, text[0].upper() + text[1:])
         if cat == 'Ballista':
             assert who == {0x23} and r.u8(CLASS_TABLE + 9 * 0x23 + 3) == 0, who
             rules.append("A Shooter can't move (Mov 0)")
         if name in BROKEN_FROM:
-            rules.append(f'What a {BROKEN_FROM[name]} becomes when its uses run out (a tome or staff is used up instead)')
+            kind = BROKEN_FROM[name]
+            rules.append(f"What {'an' if kind[0] in 'aeiou' else 'a'} {kind} becomes when its uses run out (a tome or staff is used up "
+                         'instead)')
         if i == LEVIN:
             rules.append("Its attack is its Mt alone: the wielder's Strength isn't added")
         if cat == 'Tome':
@@ -186,8 +206,8 @@ def main():
             'uses': None if it['uses'] == 0xFF else it['uses'], 'worth': it['price'] if it['price'] < 655350 else None,
             'effective': effective, 'rules': rules,
         }
-        if w['worth'] and sell_price(w['worth']) != w['worth'] // 2:
-            w['sell'] = sell_price(w['worth'])
+        if w['worth'] and sell_price(w['worth'], it['uses']) != w['worth'] // 2:
+            w['sell'] = sell_price(w['worth'], it['uses'])
         if i == LEVIN:
             w['magic'] = True
         if cat == 'Staff':
@@ -197,6 +217,10 @@ def main():
             w['effect'] = effect
             w['exp'] = it['hit']  # a staff's +4 is the EXP it gives
             w['range'] = srange
+            # Range code 0 (+11's low nibble: Fortify, Silence, Aum, Unlock, Thief, Watch, Again): the staff's own handler works out where
+            # it reaches ($83:C4F3), not traced, so its range is Serenes Forest's until the user checks it in the game (the user's call,
+            # 2026-11-29; the app doesn't say where data comes from: data-raw/fe3/README.md lists them).
+            assert (r.u8(ITEM_TABLE + 14 * i + 11) & 0x0F == 0) == (name in SERENES_RANGES), name
         else:
             w.update({'mt': None if stat_from['mt'] == 0xFF else stat_from['mt'], 'hit': stat_from['hit'], 'crit': stat_from['crit'],
                       'wt': stat_from['wt']})

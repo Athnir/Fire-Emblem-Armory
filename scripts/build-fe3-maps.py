@@ -432,7 +432,12 @@ def generic_names():
         everyone += units
     people = {u['portrait'] for u in everyone if u['name'] not in shared}
     versions = {k for k in shared if all(u['portrait'] in people for u in everyone if u['name'] == k)}
-    return shared - ours - versions
+    armies = shared - ours - versions
+    # A name too rare for the count whose every unit wears a portrait only the armies' units wear is an army's too (Book 1's Chapter
+    # 7's Pyrathi, the pirates' band, in the face Galder's, Dolhr's and the Vikings' units wear).
+    army_faces = {u['portrait'] for u in everyone if u['name'] in armies}
+    rare = {u['name'] for u in everyone} - armies - ours - versions
+    return armies | {k for k in rare if all(u['portrait'] in army_faces for u in everyone if u['name'] == k)}
 
 
 def book_joiners():
@@ -469,7 +474,8 @@ def unit_entry(ch, u, kind, talk=None):
     if items:
         out['carries'] = items
     drops = [item_name(i) for i in u['drops']] + ([f"{u['gold']} gold"] if u['gold'] else [])
-    if drops and not (talk or '').startswith('Recruit'):
+    # A recruit defeated instead drops them too ($83:AE1B): its marker has the drop badge (the user's call, 2026-12-05).
+    if drops:
         out['drops'] = drops
     if talk:
         out['talk'] = talk
@@ -1019,15 +1025,17 @@ def arrivals(ch, m, source, talks, carried):
             joiners.append(j)
             for i in u['items']:
                 source(i, m['id'], 'kit-later', f"Carried by {name_of(u['name'])} on joining", who=u['char'])
-    # The slots one event fills alike are one group (the first event to fill a slot; a later one that empties it stops it).
+    # The slots one event fills alike are one group, each event that fills a slot with a count of its own its own group (Book 2's
+    # Chapter 7: turn 3's Armor Knights, then the Fire Dragon an area brings into the same slot, $8B:8282); a later event that empties
+    # a slot stops it.
     alike = {}
     for k, sets in sorted(slots.items()):
-        ev, s = sets[0]
-        if not s['count']:
-            continue
-        stops = [x['stop'] for x, y in sets[1:] if not y['count']]
-        key = (ev['ptr'], s['count'], s['chance'], stops[0] if stops else '')
-        alike.setdefault(key, {'event': ev, 'slots': []})['slots'].append(s)
+        for j, (ev, s) in enumerate(sets):
+            if not s['count']:
+                continue
+            stops = [x['stop'] for x, y in sets[j + 1:] if not y['count']]
+            key = (ev['ptr'], s['count'], s['chance'], stops[0] if stops else '')
+            alike.setdefault(key, {'event': ev, 'slots': []})['slots'].append(s)
     for (_, count, chance, stop), v in alike.items():
         ev, members = v['event'], v['slots']
         many = len(members) > 1
@@ -1780,6 +1788,38 @@ def endgame_note():
     return f"Opens {words} when Marth seizes the throne in Book 2's Chapter 20; without it, the game ends there."
 
 
+def unbeatable_before_light(maps, sources):
+    """A foe holding the Darksphere can't be harmed unless its foe holds the Lightsphere ($83:C174 sets the flag, $83:B17F and
+    $83:B7EC then deal 0), so before the Lightsphere can be had in its book it gives nothing and draws no drop badge: Hardin in Book 2's
+    Chapter 8 (its Lightsphere first comes in Chapter 14, $8B:849E), as Imhullu's Gharnef in Book 1's Chapter 12."""
+    dark, light = (next(i for i, v in ITEMS.items() if v == name) for name in ('Darksphere', 'Lightsphere'))
+    order = [m['id'] for m in maps]
+    book = lambda mid: mid.split('-')[1]  # noqa: E731
+    # Where each book's Lightsphere first comes: a chest, village or the like (the sources), or any script of a chapter that gives it
+    # (Book 2's Chapter 14: its area event, $8B:849E).
+    given = {map_id for n, mi, map_id, _, _ in chapters()
+             for ptr in script_entries(mi) if any(i == light for i, _ in fe.Run(mi, world()).run(ptr).items)}
+    first_light = {}
+    for mid in sorted(given | {s['mapId'] for s in sources.get(ITEMS[light], [])}, key=order.index):
+        first_light.setdefault(book(mid), mid)
+    for m in maps:
+        light_at = first_light.get(book(m['id']))
+        if light_at and order.index(m['id']) >= order.index(light_at):
+            continue
+        units = m['units'] + [u for g in m.get('reinforcements', []) for u in g['units']]
+        for u in units:
+            if ITEMS[dark] not in u.get('carries', []):
+                continue
+            u.pop('drops', None)
+            u['note'] = u['note'].rstrip('.') + ('. Holding the Darksphere, nothing harms it unless its foe holds the Lightsphere, and '
+                                                 "none can be had yet: it can't be defeated here.")
+            who = u['name'] if u['type'] != 'enemy' else f"a foe {u['name']}"
+            for name in list(sources):
+                sources[name] = [s for s in sources[name] if not (s['mapId'] == m['id'] and s['text'].startswith(f'Dropped by {who}'))]
+                if not sources[name]:
+                    del sources[name]
+
+
 def main():
     titles, goals = chapter_titles(), objectives()
     groups = move_groups()
@@ -1881,6 +1921,9 @@ def main():
             if recruit:
                 for i in joiner['items']:
                     source(i, map_id, later('kit', n), f"Carried by {name_of(joiner['name'])} on joining", who=joiner['char'])
+                # Defeated instead, it drops what its item slots hold, as any foe does ($83:AE1B): that copy comes either way.
+                for i in u['drops']:
+                    source(i, map_id, 'drop', f"Dropped by {e['name']}, if defeated instead of recruited")
             else:
                 foe_sources(source, map_id, u, e)
         if forced:
@@ -1928,6 +1971,13 @@ def main():
                     # ITEM with unit FF gives it to the unit acting: Marth, who seizes ($87:9AF5).
                     to = name_of(MARTH) if who is None else whose(ch, who)
                     source(i, map_id, later('event', n), f'Given at the end of the chapter to {to}')
+                # A unit of yours the scene loads and never takes off joins as the chapter ends (Book 2's Chapter 2: Linde, $8C:8685;
+                # Chapter 4: Caeda, $8C:8741; Chapter 6: Wendell, with nothing): its items count from the next chapter.
+                gone = {id(u) for u in end.removed}
+                for u in end.loads:
+                    if u['side'] == fe.PLAYER and id(u) not in gone and u['name'] != MARTH:
+                        for i in u['items']:
+                            source(i, map_id, later('kit', n), f"Carried by {name_of(u['name'])} on joining", who=u['char'])
         if n == 41:
             m['notes'].append(endgame_note())
         if n == 6:
@@ -1997,6 +2047,8 @@ def main():
         ARMY.update(rec['char'] for rec in recruits.values())
         ARMY.update(state['joining'])
         print(map_id, m['title'], f'{ch.w}x{ch.h}', len(m['units']), 'units', len(m.get('reinforcements', [])), 'groups')
+
+    unbeatable_before_light(maps, sources)
 
     # The game-wide terrain table: each code's most common variant; a map using another gets it as an override.
     info = {}

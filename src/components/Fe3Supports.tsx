@@ -23,7 +23,8 @@ export function Fe3Supports() {
           more wraps round to 0.
         </li>
         <li>
-          A support can go one way: of the game's {s.entries} pairings, {s.oneWay} give a bonus to one side only.
+          A support can go one way: of the game's {s.pairs} pairs, {s.oneWay} give a bonus one way only, and the two ways can differ (in{' '}
+          {s.unequal === 1 ? 'one pair' : `${s.unequal} pairs`}, the two give each other different bonuses).
         </li>
         <li>There's no weapon triangle to add it to: only terrain's avoid.</li>
       </ul>

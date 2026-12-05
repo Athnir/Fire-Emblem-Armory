@@ -306,7 +306,11 @@ describe("Mystery of the Emblem's joins and gifts", () => {
     // A talk swaps in its own record ($87:87A9 keeps only the tile and HP): the foe the game shows as Navarre in Book 2's Chapter 6,
     // by Navarre's name and portrait ($89:A38D: 0x12, 0x12), is Samuel ($88:8B28: 0x70, 0x82); the map names him so, and says how the
     // game shows him.
-    expect(FE3_ITEM_SOURCES['Aquarius']).toEqual([{ mapId: 'fe3-2-6', kind: 'kit-later', text: 'Carried by Samuel on joining' }])
+    // Defeated instead, he drops what his item slots hold ($83:AE1B), so that copy comes either way.
+    expect(FE3_ITEM_SOURCES['Aquarius']).toEqual([
+      { mapId: 'fe3-2-6', kind: 'kit-later', text: 'Carried by Samuel on joining' },
+      { mapId: 'fe3-2-6', kind: 'drop', text: 'Dropped by Samuel, if defeated instead of recruited' },
+    ])
     expect(map('fe3-2-6').units.find((u) => u.name === 'Samuel')).toMatchObject({
       type: 'named', note: "Lv 5 Mercenary. Shown as Navarre, with Navarre's portrait, until the talk.", talk: 'Recruit: talk with Caeda or Ogma',
     })
@@ -447,10 +451,11 @@ describe("Mystery of the Emblem's foes' AI", () => {
   })
 
   it('says who leaves the map, who comes to talk, and who never attacks (decision script 0x02)', () => {
-    expect(unit('fe3-1-7', 'Pyrathi')).toMatchObject({
-      note: 'Lv 1 Pirate. Makes for (30, 12) and leaves the map, never attacking.', goesTo: [[30, 12]],
-    })
-    expect(unit('fe3-1-7', 'Pyrathi').looter).toBeUndefined()
+    // Pyrathi is the pirates' band, worn in the armies' shared face: a foe Pirate, by its class.
+    const pirate = map('fe3-1-7').units.find((u) => u.name === 'Pirate' && u.goesTo)!
+    expect(pirate).toMatchObject({ note: 'Lv 1. Makes for (30, 12) and leaves the map, never attacking.', goesTo: [[30, 12]] })
+    expect(pirate.looter).toBeUndefined()
+    expect(FE3_ITEM_SOURCES['Silver Axe']).toContainEqual({ mapId: 'fe3-1-7', kind: 'drop', text: 'Dropped by a foe Pirate' })
     // Decision scripts' 0x13: walk to that character and start the talk.
     expect(unit('fe3-1-5', 'Rickard').note).toBe('Lv 1 Thief. Comes to Marth to talk.')
     expect(unit('fe3-1-13', 'Xane').note).toMatch(/Comes to Marth to talk\.$/)
@@ -548,8 +553,10 @@ describe("Mystery of the Emblem's weapons, hit and supports", () => {
     expect(w('Firestone')).toMatchObject({
       category: 'Dragonstone', mt: 12, hit: 80, wt: 20, range: '1-2', uses: 18, worth: 18000, effective: ['icedragon'],
     })
+    // Two Manakete classes ($88:A4B1): the Firestone is Bantu's and Tiki's, the other stones Tiki's alone.
+    expect(w('Icestone').rules![0]).toBe("Manaketes only: Tiki (Bantu's Manakete class can't use it)")
     expect(w('Firestone').rules!.slice(0, 3)).toEqual([
-      'Manaketes only',
+      'Manaketes only: Bantu and Tiki',
       'Turns a Manakete into a Fire Dragon for 5 turns plus a random 0 to half its Luck, its HP and max HP doubled (held at 52)',
       'Its dragon fights with Fire Breath',
     ])
@@ -635,5 +642,39 @@ describe("Mystery of the Emblem's maps, the user's notes (2026-11-23)", () => {
   it("draws the great staircase's left edge as stairs, and the stone before Book 2 Chapter 14's throne as a stone table", () => {
     for (let y = 15; y <= 19; y++) for (let x = 13; x <= 19; x++) expect(map('fe3-2-e2-3').decor?.[`${x},${y}`], `${x},${y}`).toBe('stairs')
     expect(map('fe3-2-14').decor?.['5,27']).toBe('table')
+  })
+})
+
+describe("Mystery of the Emblem, the audit's marks (2026-11-29)", () => {
+  const sources = (name: string) => FE3_ITEM_SOURCES[name].map((s) => `${s.mapId} ${s.kind} ${s.text}`)
+  const w = (name: string) => FE3_WEAPONS.find((x) => x.name === name)!
+
+  it("counts the units a seize scene loads and keeps as joining: Book 2's Linde and Caeda ($8C:8685, $8C:8741)", () => {
+    for (const name of ['Aura', 'Thunder', 'Resire']) expect(sources(name), name).toContain('fe3-2-2 kit-later Carried by Linde on joining')
+    expect(sources('Killer Lance')).toContain('fe3-2-4 kit-later Carried by Caeda on joining')
+  })
+
+  it("brings Book 2 Chapter 7's Fire Dragon into the slot turn 3's Armor Knights fill, as a group of its own ($8B:8282)", () => {
+    expect(sources('Firestone')).toContain('fe3-2-7 drop-later Dropped by a foe Fire Dragon, arriving mid-chapter')
+    expect(map('fe3-2-7').reinforcements?.some((g) => g.units.some((u) => u.name === 'Fire Dragon'))).toBe(true)
+  })
+
+  it("gives nothing for Hardin with the Darksphere before the Lightsphere can be had (Book 2's Chapter 14)", () => {
+    expect(sources('Gradivus')).toEqual(['fe3-1-16 drop Dropped by Camus', 'fe3-2-20 drop Dropped by Hardin'])
+    const hardin = map('fe3-2-8').units.find((u) => u.name === 'Hardin')!
+    expect(hardin.drops).toBeUndefined()
+    expect(hardin.note).toMatch(/can't be defeated here\.$/)
+  })
+
+  it("lists a recruitable foe's item slots as dropped if it's defeated instead, with its drop badge ($83:AE1B)", () => {
+    expect(sources('MagShield')).toContain('fe3-1-5 drop Dropped by Wendell, if defeated instead of recruited')
+    expect(map('fe3-1-5').units.find((u) => u.name === 'Wendell')?.drops).toEqual(['MagShield'])
+  })
+
+  it("heals with Physic as Heal does, prices Again per use, and counts the supports by pair", () => {
+    expect(w('Physic').effect).toBe("Restores 10 HP plus its user's Str to an ally at any distance.")
+    expect(w('Broken Axe').rules![0]).toMatch(/^What an axe becomes/)
+    expect(w('Again').sell).toBe(4990)
+    expect(FE3_SUPPORTS).toMatchObject({ entries: 29, pairs: 21, oneWay: 13, unequal: 1 })
   })
 })

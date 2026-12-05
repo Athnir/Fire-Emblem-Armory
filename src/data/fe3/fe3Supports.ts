@@ -3,8 +3,9 @@
  * Do not edit by hand.
  */
 
-/** What a support gives: the bonus amounts the table uses, how close the partner must be, how many entries the table has and
- * how many of them go one way only, what carrying the Geosphere gives every ally in reach, and where avoid is held and wraps. */
+/** What a support gives: the bonus amounts the table uses, how close the partner must be, how many entries the table has (one
+ * direction each), the pairs they make, how many go one way only and how many both ways with a bonus of their own each way, what
+ * carrying the Geosphere gives every ally in reach, and where avoid is held and wraps. */
 export const FE3_SUPPORTS = {
   "reach": 3,
   "bonuses": [
@@ -12,7 +13,9 @@ export const FE3_SUPPORTS = {
     10
   ],
   "entries": 29,
+  "pairs": 21,
   "oneWay": 13,
+  "unequal": 1,
   "geosphere": 10,
   "avoidCap": 100,
   "wraps": 128

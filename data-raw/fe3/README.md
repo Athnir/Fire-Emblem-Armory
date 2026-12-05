@@ -63,10 +63,12 @@ low nibble (9 = 1, A = 2, B = 1-2, C = 3-10), +12 the class list it's usable by,
 - **Broken weapons** (`$83:C054`): a sword, lance, bow or axe whose uses run out becomes the Broken one of its type (a tome or staff is
   used up), so each is listed from each book's first chapter. Aum's second record (5 uses where the first has 1) is "Aum (5 uses)",
   on the maps too.
-- **Selling** (`$87:9540`): half the value of the uses left, in tens (the price is kept in tens), rounded down, at least 10; an item
-  whose +11 has bit 7 set can't be sold (the Falchion and Starlight, which have no price either).
-- **Staves** (handlers at `$83:C4F3`, by item): Heal restores 10 + its user's Str, Mend 20 + Str, Recover the target's max HP,
-  Fortify 10 + Str to every ally; MagShield gives Res +7; Hammerne skips a weapon with no price or full uses; Silence stops tomes
+- **Selling** (`$87:9540`): half the value of the uses left, in tens (the price is kept in tens), rounded down, at least 10, the value
+  worked out per use with a use's share of the remainder in tenths (Again: 1,000 tens over 3 uses is 333 and 3 tenths a use, 999.9
+  tens, so 4,990 gold, not 5,000; every other weapon comes out the same as half its price); an item whose +11 has bit 7 set can't be
+  sold (the Falchion and Starlight, which have no price either).
+- **Staves** (handlers at `$83:C4F3`, by item): Heal restores 10 + its user's Str, Mend 20 + Str, Physic 10 + Str (its handler,
+  `$83:CE4F`, heals through Heal's routine, `$83:CEC2`), Recover the target's max HP, Fortify 10 + Str to every ally; MagShield gives Res +7; Hammerne skips a weapon with no price or full uses; Silence stops tomes
   (Imhullu aside) and staves for both armies. The rest of what each does, and their ranges, are Serenes Forest's (its Mystery of the
   Emblem staves page), matched to the ROM's level, uses and price first, in the app's own words. The ROM's Again costs 10000; Serenes
   says 9980.
@@ -137,7 +139,12 @@ low nibble (9 = 1, A = 2, B = 1-2, C = 3-10), +12 the class list it's usable by,
   What a foe has in its item slots, and its gold, are what it leaves when it falls (`$83:AE1B` stores them as the battle's spoils): the
   drops. Generic foes share character 0x45; their name id is their army's ("Galder"), one that three or more of a chapter's units
   share and none of your army has. A name whose every unit wears a person's own portrait is that person's several versions, not an
-  army: Gharnef's five doubles in Book 1's Chapter 18 (name 0x60, his portrait 0x4E) are named foes.
+  army: Gharnef's five doubles in Book 1's Chapter 18 (name 0x60, his portrait 0x4E) are named foes. A rarer name whose every unit
+  wears a portrait only the armies' units wear is an army's too: Book 1's Chapter 7's Pyrathi (0x52), the pirates' band, in the face
+  Galder's, Dolhr's and the Vikings' units wear (8), a foe Pirate. A recruit defeated instead drops its item slots too, so the weapon
+  page lists that copy both ways ("Dropped by Wendell, if defeated instead of recruited") and its marker has the drop badge. A foe
+  holding the Darksphere can't be harmed unless its foe holds the Lightsphere (`$83:C174`, `$83:B17F`, `$83:B7EC`), so before the
+  Lightsphere can be had in its book (Book 2's Chapter 14, its area event `$8B:849E`) it gives nothing: Hardin in Book 2's Chapter 8.
 - **Bosses**: the game's own list of boss name ids at `$93:FEB5` (checked by the loader at `$83:DF7D`), for both books. A talk recruit
   on it is the chapter's boss only when no one else on the list is (Sheena; not Lorenz in Book 1's Chapter 16).
 - **Your army's starting tiles** (`$89:C45C`, u16 by map): [count] then [row][column] pairs. Marth stands on the first.
@@ -155,7 +162,11 @@ Scripts are byte commands dispatched by `$87:81C9` through the table at `$87:81E
 - **Spawn slots** (command 0x1C: [slot][count][chance %][column][row][reinforcement unit]): at the start of every phase but yours
   ($87:9DB2), each slot with a count left rolls its chance and, if its tile is free, brings in its unit and counts down. The maps make
   one group of the slots one event fills alike (the same count, odds and stop: Book 1's Chapter 8's turn 15 fills eight), and one of
-  what an event loads at once; an area event's groups show its area, held to the playable grid.
+  what an event loads at once; an area event's groups show its area, held to the playable grid. Each event that fills a slot with a
+  count of its own is its own group: Book 2's Chapter 7's area event (`$8B:8282`) brings a Fire Dragon, with a Firestone, into the slot
+  turn 3's Armor Knights fill. A seize scene's own units of yours that it loads and never takes off join as the chapter ends, their
+  items counted from the next: Book 2's Chapter 2's Linde (`$8C:8685`: Aura, Thunder, Resire), Chapter 4's Caeda (`$8C:8741`: a Killer
+  Lance and an Iron Sword), Chapter 6's Wendell (nothing).
 - **Tile events** (`$8C:917C`, 10 bytes: [map][who: 0 your army, FF anyone][column][row][condition][kind][event id u16][u16]): kind 0
   a house, 1 a shop (its SHOP command: [shop][type: 0 armory, 1 vendor, 2 secret shop]), 2 the arena, 3 a village, 4 the seize tile,
   8 a secret shop (on an ordinary tile). Their scripts: u16 pointers at `$8C:8004` by event id (bank `$8C`). A record whose condition
@@ -276,7 +287,10 @@ by" items, which are the item slots.
 Not confirmed:
 - Which deaths lose the game besides Marth's: the defeat check wasn't traced (no chapter has a death event for Marth; the death
   routine's flag for name 0, `$83:AECB`, only keeps a fallen Marth's items from the spoils, `$93:E8E2`).
-- The staves' ranges are Serenes Forest's; the staff targeting code wasn't traced.
+- The staves' ranges are Serenes Forest's; the staff targeting code wasn't traced. The ROM's range code (+11's low nibble) is 1 for
+  Heal, Recover, Mend, Warp, MagShield and Hammerne and 4 for Physic and Rescue; Fortify, Silence, Aum, Unlock, Thief, Watch and Again
+  have 0, worked out in their own handlers: their ranges wait for the user's in-game check (the user's call, 2026-11-29: Serenes
+  Forest's until then).
 - Spawn slot counts: Book 1's Chapter 4 slots hold 16 each; the Fire Emblem Wiki says 17.
 - The openings' walks are played as described above; positions match the game in Chapter 1 (its work RAM at the first turn), the
   rest weren't checked in the emulator.

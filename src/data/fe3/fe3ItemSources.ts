@@ -319,6 +319,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Sirius on joining"
     },
     {
+      "mapId": "fe3-2-4",
+      "kind": "kit-later",
+      "text": "Carried by Caeda on joining"
+    },
+    {
       "mapId": "fe3-2-5",
       "kind": "kit-later",
       "text": "Carried by Rickard on joining"
@@ -1252,6 +1257,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Soldier"
     },
     {
+      "mapId": "fe3-1-5",
+      "kind": "drop",
+      "text": "Dropped by Rickard, if defeated instead of recruited"
+    },
+    {
       "mapId": "fe3-1-6",
       "kind": "drop",
       "text": "Dropped by a foe Thief"
@@ -1520,6 +1530,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe3-1-19",
       "kind": "chest",
       "text": "In a chest"
+    },
+    {
+      "mapId": "fe3-2-7",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Fire Dragon, arriving mid-chapter"
     },
     {
       "mapId": "fe3-2-8",
@@ -1815,6 +1830,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe3-1-11",
       "kind": "kit-later",
       "text": "Carried by Astram on joining"
+    },
+    {
+      "mapId": "fe3-1-11",
+      "kind": "drop",
+      "text": "Dropped by Astram, if defeated instead of recruited"
     },
     {
       "mapId": "fe3-1-12",
@@ -2120,6 +2140,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the vendor"
     },
     {
+      "mapId": "fe3-2-2",
+      "kind": "kit-later",
+      "text": "Carried by Linde on joining"
+    },
+    {
       "mapId": "fe3-2-9",
       "kind": "shop",
       "text": "Sold at the vendor"
@@ -2150,6 +2175,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe3-1-5",
       "kind": "kit-later",
       "text": "Carried by Wendell on joining"
+    },
+    {
+      "mapId": "fe3-1-5",
+      "kind": "drop",
+      "text": "Dropped by Wendell, if defeated instead of recruited"
     },
     {
       "mapId": "fe3-1-14",
@@ -2252,7 +2282,7 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe3-1-7",
       "kind": "drop",
-      "text": "Dropped by Pyrathi"
+      "text": "Dropped by a foe Pirate"
     },
     {
       "mapId": "fe3-2-3",
@@ -2455,6 +2485,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe3-1-9",
       "kind": "kit-later",
       "text": "Carried by Linde on joining"
+    },
+    {
+      "mapId": "fe3-2-2",
+      "kind": "kit-later",
+      "text": "Carried by Linde on joining"
     }
   ],
   "Silver Bow": [
@@ -2559,6 +2594,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe3-2-17",
       "kind": "kit-later",
       "text": "Carried by Sheena on joining"
+    },
+    {
+      "mapId": "fe3-2-17",
+      "kind": "drop",
+      "text": "Dropped by Sheena, if defeated instead of recruited"
     },
     {
       "mapId": "fe3-2-e1",
@@ -2857,6 +2897,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe3-2-8",
       "kind": "kit-later",
       "text": "Carried by Jeorge on joining"
+    },
+    {
+      "mapId": "fe3-2-8",
+      "kind": "drop",
+      "text": "Dropped by Jeorge, if defeated instead of recruited"
     }
   ],
   "Thoron": [
@@ -2989,6 +3034,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Warren on joining"
     },
     {
+      "mapId": "fe3-2-2",
+      "kind": "drop",
+      "text": "Dropped by Warren, if defeated instead of recruited"
+    },
+    {
       "mapId": "fe3-2-3",
       "kind": "hidden",
       "text": "Hidden on the map"
@@ -3073,6 +3123,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe3-1-16",
       "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe3-2-4",
+      "kind": "kit-later",
+      "text": "Carried by Caeda on joining"
     },
     {
       "mapId": "fe3-2-8",
@@ -3193,6 +3248,16 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe3-2-5",
       "kind": "kit-later",
       "text": "Carried by Rickard on joining"
+    },
+    {
+      "mapId": "fe3-2-5",
+      "kind": "drop",
+      "text": "Dropped by Rickard, if defeated instead of recruited"
+    },
+    {
+      "mapId": "fe3-2-6",
+      "kind": "drop",
+      "text": "Dropped by Rickard, if defeated instead of recruited"
     }
   ],
   "Swarm": [
@@ -3416,6 +3481,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe3-2-16",
       "kind": "kit-later",
       "text": "Carried by Astram on joining"
+    },
+    {
+      "mapId": "fe3-2-16",
+      "kind": "drop",
+      "text": "Dropped by Astram, if defeated instead of recruited"
     }
   ],
   "Killer Bow": [
@@ -3450,11 +3520,6 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe3-1-16",
       "kind": "drop",
       "text": "Dropped by Camus"
-    },
-    {
-      "mapId": "fe3-2-8",
-      "kind": "drop",
-      "text": "Dropped by Hardin"
     },
     {
       "mapId": "fe3-2-20",
@@ -3583,6 +3648,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by a foe Mage Dragon, arriving mid-chapter"
     },
     {
+      "mapId": "fe3-2-7",
+      "kind": "foe-later",
+      "text": "Carried by a foe Fire Dragon, arriving mid-chapter"
+    },
+    {
       "mapId": "fe3-2-11",
       "kind": "foe",
       "text": "Carried by a foe Flying Dragon"
@@ -3664,6 +3734,18 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "In a chest"
     }
   ],
+  "Resire": [
+    {
+      "mapId": "fe3-2-2",
+      "kind": "kit-later",
+      "text": "Carried by Linde on joining"
+    },
+    {
+      "mapId": "fe3-2-17",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    }
+  ],
   "Taurus": [
     {
       "mapId": "fe3-2-3",
@@ -3704,6 +3786,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe3-2-6",
       "kind": "kit-later",
       "text": "Carried by Samuel on joining"
+    },
+    {
+      "mapId": "fe3-2-6",
+      "kind": "drop",
+      "text": "Dropped by Samuel, if defeated instead of recruited"
     }
   ],
   "Scorpio": [
@@ -3714,11 +3801,6 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
     }
   ],
   "Darksphere": [
-    {
-      "mapId": "fe3-2-8",
-      "kind": "drop",
-      "text": "Dropped by Hardin"
-    },
     {
       "mapId": "fe3-2-20",
       "kind": "drop",
@@ -3737,6 +3819,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe3-2-8",
       "kind": "kit-later",
       "text": "Carried by Jeorge on joining"
+    },
+    {
+      "mapId": "fe3-2-8",
+      "kind": "drop",
+      "text": "Dropped by Jeorge, if defeated instead of recruited"
     }
   ],
   "Virgo": [
@@ -3786,6 +3873,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe3-2-10",
       "kind": "kit-later",
       "text": "Carried by Arlen on joining"
+    },
+    {
+      "mapId": "fe3-2-10",
+      "kind": "drop",
+      "text": "Dropped by Arlen, if defeated instead of recruited"
     }
   ],
   "Master Sword": [
@@ -3852,13 +3944,6 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe3-2-15",
       "kind": "foe",
       "text": "Carried by a foe Shooter"
-    }
-  ],
-  "Resire": [
-    {
-      "mapId": "fe3-2-17",
-      "kind": "drop",
-      "text": "Dropped by a foe Thief"
     }
   ],
   "Lifesphere": [

@@ -1034,7 +1034,8 @@ new game, so the same fixes don't have to be caught again. When the user settles
   - a red soldier for named foes, playable characters who fight you included (Fates' Benny and Charlotte in Revelation 14),
     except in Fates' joke grinding maps, where the whole cast turns up as foes (Beach Brawl, Royal Royale);
   - a plain red dot for common ones;
-  - a badge for item droppers;
+  - a badge for item droppers, a recruitable foe's too where it drops its items if defeated instead (the user's call, 2026-12-05:
+    Shadow Dragon and the Blade of Light's and Mystery of the Emblem's recruits);
   - a small torch badge for looters, units that go for villages and chests (every game), whose note says what they do and, where
     they leave the map after, the exits they head for; Radiant Dawn's arsonists (Part 3 Ch.9), who make for houses to set them
     alight, carry it too, with a legend line of their own. The GBA games' come from each unit's movement AI, read in the program
