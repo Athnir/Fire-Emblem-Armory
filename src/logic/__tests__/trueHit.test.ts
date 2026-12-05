@@ -52,6 +52,27 @@ describe('twoRnTrueHit (FE9 and the other 2RN games)', () => {
   })
 })
 
+describe("The Binding Blade's 2RN (each number a 16-bit random number / 655: 0-100)", () => {
+  it('sits up to 0.06 points under the plain 2RN, counted over every pair (0x08000DE4, 0x08000E5C)', () => {
+    expect(formatBasisPoints(trueHit('2rn-fe6', 80).trueHitBasisPoints)).toBe('92.16')
+    expect(formatBasisPoints(trueHit('2rn-fe6', 30).trueHitBasisPoints)).toBe('18.28')
+    expect(formatBasisPoints(trueHit('2rn-fe6', 50).trueHitBasisPoints)).toBe('50.44')
+    expect(trueHit('2rn-fe6', 0).trueHitBasisPoints).toBe(0)
+    expect(trueHit('2rn-fe6', 100).trueHitBasisPoints).toBe(10000)
+    for (let h = 0; h <= 100; h++) {
+      const gap = trueHit('2rn', h).trueHitBasisPoints - trueHit('2rn-fe6', h).trueHitBasisPoints
+      expect(gap, `displayed ${h}`).toBeGreaterThanOrEqual(0)
+      expect(gap, `displayed ${h}`).toBeLessThanOrEqual(6)
+    }
+  })
+
+  it('is the system The Binding Blade uses; Thracia says its hit is held 1-99', async () => {
+    const { GAMES } = await import('../../games')
+    expect(GAMES.find((g) => g.id === 'fe6')!.hitSystem).toBe('2rn-fe6')
+    expect(GAMES.find((g) => g.id === 'fe5')!.hitNote).toContain('between 1 and 99')
+  })
+})
+
 describe('oneRnTrueHit (Genealogy of the Holy War)', () => {
   it('is the displayed hit exactly, clamped to 0-100', () => {
     expect(oneRnTrueHit(80).trueHitBasisPoints).toBe(8000)

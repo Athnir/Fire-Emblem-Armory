@@ -24,6 +24,8 @@ Text at 0x15D48C, characters at 0x803D30, classes at 0x807110, items at 0x809B10
   0x3E, 0x85, 0x87, 0x8E, 0x91-0x94 (the legendary weapons: their `effectiveMultiplier`). The Stone tome's attack is set to 0
   (0x0802AB5E).
 - Monster weapons (claws, fangs, eyes) are their own category; they're outside the triangle.
+- **Hit:** two numbers 0-99, each (16-bit random x 100) >> 16 (0x08000C64), averaged and rounded down, a hit when that's below the hit
+  (0x08000CB8, the battle's roll at 0x0802A570): the true hit page's 2RN. Crit is one such number.
 
 ## Terrain
 

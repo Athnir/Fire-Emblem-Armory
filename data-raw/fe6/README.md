@@ -230,4 +230,7 @@ Wiki's chapter data (all 43 match), chests, villages and the sand's finds agains
 - **Supports** (`scripts/build-fe6-supports.py`): the affinity table at 0x0866350C, eight bytes per affinity (id, Atk, Def, Hit,
   Avoid, Crit, Dodge). For each partner within 3 tiles: both rows times the level (C 1, B 2, A 3), summed, then halved once and
   rounded down (0x08022E3C). Levels at 61, 121 and 201 points; five levels at most per unit.
-- **Hit:** two random numbers averaged (2RN), as the true hit page's 2RN system.
+- **Hit:** two random numbers averaged, rounded down, a hit when that's below the hit (0x08000E5C, the battle's roll at 0x080243E4).
+  Each number is a 16-bit random number divided by 655 (0x08000DE4, the signed divide at 0x0809DF4C), so it runs 0 to 100, 100 coming
+  up 36 times in 65,536: every true hit is up to 0.06 points under the plain two-number figure (`2rn-fe6`, a displayed 50 is 50.44%).
+  Crit is one such number (0x08000E38, the battle's at 0x080243A0), so a displayed crit c lands 655c times in 65,536.

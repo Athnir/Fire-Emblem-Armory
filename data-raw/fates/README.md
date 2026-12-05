@@ -61,6 +61,14 @@ Readers in `scripts/`:
   effective against (a bitmask: 1 fliers, 2 dragons, 4 beasts, 8 armour, 16 monsters; weapon-type
   targets come from the item's description).
 
+## The hit roll (`code.bin`)
+
+- `0x3a35a0` takes the displayed hit: up to 50 it's hit x 100; above, the angle (hit - 50) x 180 x 0.02 x 256/360 in single precision,
+  its sine from a 256-step table with a slope per step (`0x117cf8`, the table at `0x6452e0`), and hit x 100 + 40/3 x hit x sine,
+  truncated. It hits when one draw of 0-9999 (`0x44ae10`) is below that. The strike routine calls it for hit (`0x363848`) and rolls
+  crit with one draw of 0-99 (`0x3637f0`). Replayed step by step with the table, it gives what the app's `hybrid-fates` gives at every
+  displayed hit 0-100.
+
 ## The weapon triangle and weapon rank bonuses (`scripts/build-triangles.py` -> `src/data/weapons/fatesTriangle.ts`)
 
 Both tables are in `GameData.bin`, found from the program code. The code was read from a memory dump of the running game (Azahar), so

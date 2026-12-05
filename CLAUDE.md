@@ -90,7 +90,9 @@ new game, so the same fixes don't have to be caught again. When the user settles
   separate in Tellius. Healing jars reach only the 4 orthogonal tiles. Height gives +2 Mt and +50 Hit. The GBA games share an engine
   lineage but not every rule: effective Mt is ×3 in FE6, ×2 in FE7 (with the triangle's Mt), ×3 in FE8 but ×2 for its legendary
   weapons; FE6's reaver only reverses the triangle, FE7's and FE8's reverse and double it. FE6's Light Brand deals a flat 10 damage
-  from 2 tiles away (no crits); FE7's and FE8's magic swords are always fought against Res, and are magic (half Str, no crits, in the
+  from 2 tiles away (no crits), and its hit and crit numbers are a 16-bit random number divided by 655, so 0 to 100, which puts its
+  true hit up to 0.06 points under the other GBA games' 2RN (`2rn-fe6`; FE7's and FE8's are (random x 100) >> 16, 0-99, as even as
+  makes no difference at two decimals); FE7's and FE8's magic swords are always fought against Res, and are magic (half Str, no crits, in the
   magic triangle) only from 2 tiles away, the Runesword at any range. Thracia 776 triples Mt like FE6, but its
   triangle gives only the winner +5 hit and avoid (as FE4's does), and hit is one roll held between 1 and 99. Mystery of the Emblem has
   no triangle at all, triples Mt (held at 33), and rolls hit with a random byte scaled to 0-99, a hit at or below the displayed hit

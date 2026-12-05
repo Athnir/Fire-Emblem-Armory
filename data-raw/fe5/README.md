@@ -70,8 +70,10 @@ ids ended by 0), +0xB stat bonuses (pointer to 8 bytes: Str, Mag, Skl, Spd, Def,
 ## Battle (`scripts/build-triangles.py`, `scripts/build-fe5-supports.py`)
 
 - **Hit** (`$83:D3B7`): Skill x 2 + Luck + the weapon's Hit + the hit-and-avoid bonus; avoid (`$83:D3DD`) is terrain + the same bonus +
-  Luck + attack speed x 2. The adjusted hit is held between 1 and 99 (`$83:D42C`) and rolled once, against one random number
-  (`$83:A791`): true hit is the displayed hit.
+  Luck + attack speed x 2. The adjusted hit is held between 1 and 99 (`$83:D42C`), the value the forecast shows (`$80:D72D`), and
+  rolled once (`$83:A791`): a hit when one number 0-99 from the 55-value table (`$80:B116`) is below it, so true hit is the displayed
+  hit. A Luna that activates sets the strike's hit to 100 (`$83:D843`), as a Sol does (`$83:D86A`, only with a weapon of effect 0 or
+  6, none or draining): both always hit (the true hit page's note).
 - **The hit-and-avoid bonus** (`$83:E2F3`): supports, Charm, leadership, the triangle and terrain's own table (all 0).
 - **Triangle**: `$83:DBC4` checks the attacker's type against three signed bytes per type at `$83:DBEF`; `$83:E053` gives only the
   advantaged side +5 (`$83:E071`). Light and dark beat fire, thunder and wind.

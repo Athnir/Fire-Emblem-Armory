@@ -243,4 +243,5 @@ village isn't previewed until it's seen in the game.
 - **Supports** (`scripts/build-gba-supports.py`): FE6's routine at new addresses (the partner walk at 0x08026A18, the rows at
   0x08C9A1C0, the same seven affinities): both rows times the level for each partner within 3 tiles, summed, halved once. Levels at 81,
   161 and 241 points (0x08026690); five levels at most per unit (0x0802696C).
-- **Hit:** two random numbers averaged (2RN): 0x08000E84, called once, from the battle code at 0x080285C0.
+- **Hit:** two random numbers averaged (2RN): 0x08000E84, called once, from the battle code at 0x080285C0. Each number is (16-bit
+  random x 100) >> 16 (0x08000E04), the average rounded down, a hit when it's below the hit.

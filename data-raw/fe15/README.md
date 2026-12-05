@@ -181,7 +181,8 @@ Cipher Legends I and II replay Ram Valley and Novis Cemetery with new units).
 ## Mechanics checked in the program (`scripts/fe15_code.py`)
 
 - Hit (`0x30c7d8`, also `0x30c568`): one number 0-9999 (the game RNG, `0x63be78`) against the displayed hit x 100, from 50 up plus
-  40/3 x hit x sin((hit - 50) x 180 x 0.02 degrees): Fates' curve. The displayed hit is the side's hit (weapon Hit with its forge, `0x466268`,
+  40/3 x hit x sin((hit - 50) x 180 x 0.02 degrees): Fates' curve (0x30c5c0, in single precision, the sine from a 256-step table with
+  a slope per step at 0x5410c0, by 0x116b30; replayed step by step, it's the app's `hybrid-fates` at every displayed hit 0-100). The displayed hit is the side's hit (weapon Hit with its forge, `0x466268`,
   plus a stat and skills, `0x45207c`) minus the other side's avoid, plus the art's, held between 0 and 100 (`0x2eede8`).
 - Effectiveness (`0x2f0aa0`): a weapon effective against the target adds its Mt twice more (x3); an art effective against it adds its own
   Mt bonus twice more (the weapon's Mt isn't tripled).

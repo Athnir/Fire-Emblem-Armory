@@ -100,6 +100,10 @@ export const GAMES: Game[] = [
     title: 'Thracia 776',
     short: 'Thracia 776',
     hitSystem: '1rn',
+    // The hit is held between 1 and 99 ($83:D42C), as the forecast shows it ($80:D72D); a Luna that activates sets the strike's hit to
+    // 100 ($83:D843), and so does a Sol, which activates only with a weapon of no other effect or one that drains HP ($83:D86A).
+    hitNote:
+      'Every hit is held between 1 and 99, the one the forecast shows too, so it never shows 0 or 100. A Luna that activates always hits, and so does a Sol (which activates only with a weapon of no other effect, or one that drains HP).',
     load: () => import('./fe5').then((m) => m.default),
   },
   {
@@ -107,7 +111,7 @@ export const GAMES: Game[] = [
     number: 6,
     title: 'The Binding Blade',
     short: 'The Binding Blade',
-    hitSystem: '2rn',
+    hitSystem: '2rn-fe6',
     load: () => import('./fe6').then((m) => m.default),
   },
   {

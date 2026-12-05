@@ -23,7 +23,7 @@ const curve = (system: HitSystem) =>
 /** How each system rolls, in a sentence or two. */
 const EXPLAIN: Record<HitSystem, (game: string) => string> = {
   'hybrid-fates': (game) =>
-    `Below 50, ${game} rolls once and the displayed hit is exact. From 50 up, the real chance is higher than shown, by the most around a displayed 78 (+10.21). The same formula applies to enemy attacks, so a displayed 30 against you really is 30.`,
+    `Up to 50, ${game} rolls once and the displayed hit is exact. Above 50, the real chance is higher than shown, by the most around a displayed 78 (+10.21). The same formula applies to enemy attacks, so a displayed 30 against you really is 30.`,
   '1rn': (game) =>
     `${game} rolls a single number, so the displayed hit is exactly the chance to hit, for your attacks and the enemy's alike. Read in the game's own code: one draw of 0-99, a hit when it's below the displayed hit.`,
   '1rn-byte': (game) =>
@@ -34,6 +34,8 @@ const EXPLAIN: Record<HitSystem, (game: string) => string> = {
     `${game} rolls a single number: a random byte scaled to 0-100 (some numbers come up three times in 256, others twice, and 100 six times), and the attack hits when that number is at or below the displayed hit. So low hit rates land slightly more often than shown and high ones slightly less: a displayed 10 is really 10.94%, 50 is exactly 50%, and 99 only 97.66%. A displayed 0 never hits and 100 always does. Read in the game's own code; the same goes for enemy attacks.`,
   '2rn-mod100': (game) =>
     `${game} rolls two numbers and averages them (rounded down), so high hit rates land more often than shown and low ones less often: a displayed 80 is really 92.21%, a displayed 30 only 18.33%. Each number is a 16-bit random value mod 100, which makes 0-35 a little likelier, so every rate is up to 0.04 points above the plain two-number figure (a displayed 50 is 50.54%). Read in the game's own code; the same goes for enemy attacks. Crits roll a single number, so the displayed crit is exact.`,
+  '2rn-fe6': (game) =>
+    `${game} rolls two numbers and averages them (rounded down), so high hit rates land more often than shown and low ones less often: a displayed 80 is really 92.16%, a displayed 30 only 18.28%. Each number is a random number divided down to 0-100, 100 coming up rarely (36 times in 65,536), which lowers every rate by up to 0.06 points from the plain two-number figure (a displayed 50 is 50.44%). Read in the game's own code; the same goes for enemy attacks. Crits roll one such number, so a displayed crit lands a hair less often than shown (50 is 49.97%).`,
   '2rn': (game) =>
     `${game} rolls two numbers and averages them, so high hit rates land more often than shown and low ones less often: a displayed 80 is really 92.20%, a displayed 30 only 18.30%. The same goes for enemy attacks against you. Crits roll a single number, so the displayed crit is exact.`,
 }
@@ -105,7 +107,7 @@ export function TrueHitCalculator({ system, gameName, note }: { system: HitSyste
             <circle cx={x(result.displayed)} cy={y(truePct)} r={4} className="fill-violet-300 stroke-neutral-950" strokeWidth={1.5} />
           )}
         </svg>
-        <p className="mt-1 text-xs text-neutral-500">Dashed line: displayed = true. Green: what {gameName} actually rolls.</p>
+        <p className="mt-1 text-xs text-neutral-500">Dashed line: displayed = true. Solid line: what {gameName} actually rolls.</p>
       </section>
     </div>
   )
