@@ -454,8 +454,9 @@ describe("Thracia 776's foes worth capturing", () => {
     expect(unit('fe5-16a', 'Brook').steal).toEqual(['Master Lance', 'Armorslayer', 'Master Bow'])
     expect(unit('fe5-10', 'Largo').steal).toEqual(['Greatbow'])
     expect(unit('fe5-17b', 'Amalda').steal).toEqual(['Master Sword', "Bragi's Scroll"])
-    // Veld in the Endgame: captured by a unit with at least 12 Con (his own 6 and the Dark Bishop's 5); his Jörmungandr is common.
-    expect(unit('fe5-final', 'Veld').steal).toEqual(['Petrify'])
+    // Veld in the Endgame: captured by a unit with at least 12 Con (his own 6 and the Dark Bishop's 5); his Jörmungandr is common,
+    // and his Petrify becomes a Fenrir as it's taken ($83:B1A9), so it's nothing rare to take (the user's call).
+    expect(unit('fe5-final', 'Veld').steal).toBeUndefined()
     // Palman, Lobos, Truman (Tolman) and Weismann can be captured too, but hold only common weapons.
     for (const [id, name] of [['fe5-17b', 'Palman'], ['fe5-3', 'Lobos'], ['fe5-6', 'Tolman'], ['fe5-1', 'Weismann']])
       expect(unit(id, name).steal, name).toBeUndefined()
@@ -514,7 +515,10 @@ describe("Thracia 776's weapons, triangle and supports", () => {
     expect(FE5_ITEM_SOURCES['Forseti']).toContainEqual({ mapId: 'fe5-23', kind: 'kit-later', text: 'Carried by Ced on joining' })
     // The Loptrian Fang: Raydrik and Mus are at Con 20, and it weighs 20, which no thief's Con passes. The Shadow Sword: Chapter 5's
     // Mareeta, behind the arena door whose opening takes her away (Fire Emblem Wiki: stolen only through a glitch).
-    expect(FE5_LISTED.filter((x) => x.foeOnly).map((x) => x.name).sort()).toEqual(['Loptrian Fang', 'Shadow Sword'])
+    // The Venin weapons, Venin and Petrify become ordinary ones as they're taken ($83:B1A9): never yours either.
+    expect(FE5_LISTED.filter((x) => x.foeOnly).map((x) => x.name).sort()).toEqual(
+      ['Loptrian Fang', 'Petrify', 'Shadow Sword', 'Venin', 'Venin Axe', 'Venin Bow', 'Venin Edge', 'Venin Lance'],
+    )
     expect(FE5_ITEM_SOURCES['Shadow Sword']).toEqual([
       { mapId: 'fe5-5', kind: 'foe-held-later', text: 'Carried by Mareeta, a foe, arriving mid-chapter: neither capture nor Steal can take it' },
     ])
@@ -529,18 +533,76 @@ describe("Thracia 776's weapons, triangle and supports", () => {
     expect(FE5_ITEM_SOURCES["Thrud's Scroll"]).toEqual([
       { mapId: 'fe5-20', kind: 'foe', text: 'Carried by Bharat, a foe: a thief with more than 8 Spd can steal it' },
     ])
-    expect(FE5_ITEM_SOURCES['Venin Edge']).toContainEqual({
-      mapId: 'fe5-11', kind: 'foe', text: 'Carried by Kempf, a foe: a thief with more than 12 Spd and 6 Con can steal it',
-    })
     // Every foe's line says how, and one that can't be taken is only said where nothing else gives the item.
     for (const [name, list] of Object.entries(FE5_ITEM_SOURCES)) {
       const held = list.filter((s) => s.kind.startsWith('foe-held'))
       if (held.length) expect(held, name).toHaveLength(list.length)
       for (const s of list.filter((x) => x.kind.startsWith('foe')))
         expect(s.text, name).toMatch(
-          s.kind.startsWith('foe-held') ? /: neither capture nor Steal can take it$/ : /: (capture to take it|a thief .+ can steal it)$/,
+          s.kind.startsWith('foe-held')
+            ? /: (neither capture nor Steal can take it|taken, it becomes an? .+)$/
+            : /: (capture to take it|a thief .+ can steal it)$/,
         )
     }
+  })
+
+  it('never gives a Venin weapon: taken, it becomes the ordinary one ($83:B1A9), whose line the taking is', () => {
+    expect(FE5_ITEM_SOURCES['Venin Edge']).toContainEqual({
+      mapId: 'fe5-11', kind: 'foe-held', text: 'Carried by Kempf, a foe: taken, it becomes an Iron Sword',
+    })
+    expect(w('Venin Edge').rules).toContain('Taken from a foe (captured or stolen), it becomes an Iron Sword: you never hold one')
+    expect(w('Petrify').rules).toContain('Taken from a foe (captured or stolen), it becomes a Fenrir: you never hold one')
+    expect(FE5_ITEM_SOURCES['Fenrir']).toContainEqual({
+      mapId: 'fe5-final', kind: 'foe', text: 'Carried as a Petrify tome by Veld, a foe: capture to take it',
+    })
+    // No foe is marked for one (the user's call: they lose their effect as they're taken).
+    for (const m of FE5_MAPS) for (const u of allUnits(m)) expect(u.steal ?? [], u.name).not.toContain('Venin Edge')
+  })
+
+  it("keeps the Torch staff's sources apart from the vendors' one-use Torch, which shares its name", () => {
+    expect(FE5_ITEM_SOURCES['Torch'].map((s) => [s.mapId, s.kind])).toEqual([
+      ['fe5-11', 'chest'],
+      ['fe5-14x', 'kit'],
+    ])
+    expect(FE5_ITEM_SOURCES['Torch (item)']).toContainEqual({ mapId: 'fe5-8', kind: 'shop', text: 'Sold at the vendor' })
+  })
+
+  it('names the one visitor a gift needs, and says what an end gift waits on', () => {
+    expect(FE5_ITEM_SOURCES['Vouge']).toEqual([{ mapId: 'fe5-1', kind: 'village', text: 'Given at a house to Osian' }])
+    expect(FE5_ITEM_SOURCES['Brave Axe']).toContainEqual({ mapId: 'fe5-1', kind: 'village', text: 'Given at a house to Halvan' })
+    expect(FE5_ITEM_SOURCES['Dragonpike']).toContainEqual({ mapId: 'fe5-14', kind: 'village', text: 'Given at a house to Dean' })
+    // Chapter 7's end tests lasting flag 129, set in Chapter 3 by a visit of a unit carrying Cairpre (condition 0x14).
+    expect(FE5_ITEM_SOURCES['Warp']).toContainEqual({
+      mapId: 'fe5-7', kind: 'event-later',
+      text: 'Given to your army at the end of the chapter if a unit carrying Cairpre visited the house at (23, 10) in Chapter 3',
+    })
+    // Chapter 19's end tests 14 to 17, which the escapes set (SetFlagByCharacterTable, $8C:A2F4).
+    expect(FE5_ITEM_SOURCES['Master Seal']).toContainEqual({
+      mapId: 'fe5-19', kind: 'event-later', text: 'Given to your army at the end of the chapter if Chris and the three Civilians all escape',
+    })
+    // Chapter 23's end sets 14 only while Saias is carried and Leif's talk (flag 13) wasn't had ($FD:FA8D-$FD:FB1B).
+    expect(FE5_ITEM_SOURCES["Bragi's Blade"]).toEqual([
+      { mapId: 'fe5-23', kind: 'talk-later', text: 'Leif talks to Saias' },
+      {
+        mapId: 'fe5-23', kind: 'event-later',
+        text: "Given to Leif at the end of the chapter if Saias is being carried as it ends and Leif hasn't talked to Saias",
+      },
+    ])
+    // Chapter 15's church: Leif's visit runs the end script ($FD:AFB0), which gives the Restore once.
+    expect(FE5_ITEM_SOURCES['Restore'].filter((s) => s.mapId === 'fe5-15')).toEqual([
+      { mapId: 'fe5-15', kind: 'village-later', text: 'Given to Leif on visiting the church, which ends the chapter' },
+    ])
+  })
+
+  it("counts a talk's gift, an end gift and a talk recruit's gear from the next chapter, and names a generic by its class", () => {
+    expect(FE5_ITEM_SOURCES['Paragon Sword']).toEqual([{ mapId: 'fe5-9', kind: 'talk-later', text: 'Callion talks to Selphina' }])
+    expect(FE5_ITEM_SOURCES['Grafcalibur']).toContainEqual({ mapId: 'fe5-4x', kind: 'kit-later', text: 'Carried by Asbel on joining' })
+    expect(FE5_ITEM_SOURCES['Kingmaker']).toContainEqual({ mapId: 'fe5-12x', kind: 'kit-later', text: 'Carried by Perne on joining' })
+    for (const list of Object.values(FE5_ITEM_SOURCES))
+      for (const s of list) expect(s.kind, s.text).not.toMatch(/^(talk|event)$/)
+    // Chapter 13's 'Leonster' soldiers, an army's name: a Lance Knight's and a Bow Knight's.
+    expect(FE5_ITEM_SOURCES['Iron Lance']).toContainEqual({ mapId: 'fe5-13', kind: 'kit', text: 'Carried by a Lance Knight on joining' })
+    expect(FE5_ITEM_SOURCES['Steel Bow']).toContainEqual({ mapId: 'fe5-13', kind: 'kit', text: 'Carried by a Bow Knight on joining' })
   })
 
   it("counts a unit's starting items once per route, where it joins", () => {

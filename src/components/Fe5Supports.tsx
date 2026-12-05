@@ -20,6 +20,8 @@ export function Fe5Supports() {
           A support can go one way: of the game's {s.entries} pairings, {s.oneWay} give a bonus to one side only.
         </li>
         <li>It adds to the weapon triangle, leadership, Charm and terrain bonuses.</li>
+        {/* $83:E5D5-$83:E5D9: the defender's battle weapon is cleared when its attacker is one of its support givers. */}
+        <li>A unit never counterattacks a partner who gives it a support bonus (when a berserked ally, or a foe, attacks it).</li>
       </ul>
       <p className="text-xs text-neutral-500">Who supports whom belongs to the unit, so it's in the Roster's Supports tab.</p>
     </section>

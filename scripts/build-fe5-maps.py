@@ -92,6 +92,22 @@ def item_name(i):
     return ITEMS.get(i, f'item {i:#x}')
 
 
+def source_name(i):
+    """The name an item's source lines go under: its own, but an item that shares a weapon's or staff's name goes apart (the vendors'
+    one-use Torch, item 0x8F, from the Torch staff, 0x72), so the weapon page lists only the staff's."""
+    name = item_name(i)
+    if not r.item(i)['traits'] & (r.WEAPON | r.STAFF) and any(
+            j != i and n == name and r.item(j)['traits'] & (r.WEAPON | r.STAFF) for j, n in ITEMS.items()):
+        return f'{name} (item)'
+    return name
+
+
+def a_name(i):
+    """An item with its article, a tome called so ('an Iron Sword', 'a Petrify tome')."""
+    name = item_name(i) + (' tome' if r.TYPES[r.item(i)['type']] in ('Fire', 'Thunder', 'Wind', 'Light', 'Dark') else '')
+    return f"{'an' if name[0] in 'AEIOU' else 'a'} {name}"
+
+
 def name_of(c):
     return NAMES.get(c, f'#{c}')
 
@@ -800,6 +816,9 @@ LASTING_USE = {0, *range(2, 23, 2), *range(40, 59, 2)}
 # so few that "no shop sells it" alone would mark nearly every soldier (130 carry a Javelin, 118 a Jörmungandr). The counts break
 # between 16 (Meteor, the Devil Axe) and 12 (the Master Lance).
 FEW_CARRY = 15
+# What a taken item becomes (fe5_rom.taken_as, $83:B1A9): a Venin weapon, Venin or Petrify, captured or stolen, is the ordinary
+# weapon or Fenrir, so it's never a rare thing to take (Capture.loot), and the line of what a foe carries is the ordinary item's.
+TAKEN = r.taken_as()
 
 # --- Steal: what a thief can take from a foe it can't capture ---
 #
@@ -877,10 +896,11 @@ class Capture:
 
     def loot(self, u, entry):
         """The rare things (named as `carries` names them) a foe holds that capturing it takes: weapons and staves no shop sells,
-        and lasting items no shop keeps in stock. None for a foe a talk recruits: its items come with it."""
+        and lasting items no shop keeps in stock, but never one that turns into an ordinary item as it's taken (TAKEN: the Venin
+        weapons). None for a foe a talk recruits: its items come with it."""
         if not self.hostile(u) or (entry.get('talk') or '').startswith('Recruit'):
             return []
-        rare = list(dict.fromkeys(item_name(i) for i in u['items'] if i not in self.sold and lasting(i)))
+        rare = list(dict.fromkeys(item_name(i) for i in u['items'] if i not in self.sold and i not in TAKEN and lasting(i)))
         return rare if rare and self.can_capture(u) else []
 
     def can_capture(self, u):
@@ -1005,7 +1025,9 @@ def taken_when_opened(ch, present):
 
 def foe_source(source, map_id, u, entry, later, capture):
     """What a foe carries is yours once you capture it (capturing takes everything it holds), or a thief steals it. What neither can
-    take is said too ('foe-held'), so a weapon only such foes carry is listed as foe-only, with who carries it."""
+    take is said too ('foe-held'), so a weapon only such foes carry is listed as foe-only, with who carries it. An item that becomes
+    another as it's taken (TAKEN: a Venin weapon) is never yours: the line of taking it is the item it becomes, and it's listed
+    foe-only, saying what it becomes."""
     tail = ', arriving mid-chapter' if later else ''
     named = entry['type'] in ('boss', 'named') or entry['type'] == 'ally' and not entry.get('generic')
     if entry['type'] == 'ally':
@@ -1023,7 +1045,12 @@ def foe_source(source, map_id, u, entry, later, capture):
         else:
             kind, how = 'foe-held', 'neither capture nor Steal can take it'
         kind += '-later' if later else ''
-        source(i, map_id, kind if named else kind + '-generic', f'Carried by {who}: {how}', of=u['char'])
+        kind = kind if named else kind + '-generic'
+        if i in TAKEN and not kind.startswith('foe-held'):
+            source(TAKEN[i], map_id, kind, f'Carried as {a_name(i)} by {who}: {how}', of=u['char'])
+            source(i, map_id, 'foe-held' + kind[3:], f'Carried by {who}: taken, it becomes {a_name(TAKEN[i])}', of=u['char'])
+            continue
+        source(i, map_id, kind, f'Carried by {who}: {how}', of=u['char'])
 
 
 def few_carried(maps):
@@ -1066,8 +1093,13 @@ def build_units(ch, m, source, run, talks, capture, later=frozenset()):
                 m['corrinStart'] = to_app(u['tile'], h)
             else:
                 forced.append({'name': name_of(u['char']), 'tile': to_app(u['tile'], h)})
+            # A unit the game names only by its army goes by its class (Chapter 13's 'Leonster' Lance Knights and Bow Knights).
+            who = name_of(u['char'])
+            if is_generic(u['char']):
+                cls = CLASSES.get(class_id(u), '?')
+                who = f"{'an' if cls[0] in 'AEIOU' else 'a'} {cls}"
             for i in u['items']:
-                source(i, m['id'], 'kit', f"Carried by {name_of(u['char'])} on joining", who=u['char'])
+                source(i, m['id'], 'kit', f'Carried by {who} on joining', who=u['char'])
             continue
         e = with_loot(unit_entry(u, h, talks.get(name_of(u['char']))), u, capture)
         if raider_of(u):
@@ -1077,9 +1109,10 @@ def build_units(ch, m, source, run, talks, capture, later=frozenset()):
             e['note'] = f"{e['note']}. Out of sight in a closed room until the room opens"
         m['units'].append(e)
         if (e.get('talk') or '').startswith('Recruit'):
+            # A foe or the other army's unit a talk recruits during the battle: its gear counts from the next chapter.
             if e['name'] not in later:
                 for i in u['items']:
-                    source(i, m['id'], 'kit', f"Carried by {e['name']} on joining", who=u['char'])
+                    source(i, m['id'], 'kit-later', f"Carried by {e['name']} on joining", who=u['char'])
         elif capture.hostile(u):
             foe_source(source, m['id'], u, e, False, capture)
     if forced:
@@ -1219,8 +1252,25 @@ def words_of(run):
     return ', '.join([item_name(i) for i, _ in run.items] + [f'{g} gold' for g in run.gold])
 
 
+def gift_visitor(e):
+    """The visitor a location's gifts need: the definition's own, else one its script compares the acting unit with where no one else
+    gets anything (Chapter 15's church gives the Restore to Leif alone, $FD:AF9E), else None, where anyone will do."""
+    visitor = visitor_of(e['conds'])
+    if visitor or fe.Run(fe.World(active=NOBODY)).run(e['ptr']).items:
+        return visitor
+    for c in dict.fromkeys(a[1] for _, cmd, a in sorted(fe.reachable(e['ptr'])) if cmd in (0x0A, 0x0B) and a[0] == fe.SELECTED):
+        if fe.Run(fe.World(active=c)).run(e['ptr']).items:
+            return c
+    return None
+
+
 def build_locations(ch, m, source):
+    """The map's villages, houses, churches, chests, hidden items and shops, with what each gives; each gift's line names the one
+    visitor it needs ('Given at a house to Osian'). A visit that ends the chapter gives its items at the end ('Given to Leif on
+    visiting the church, which ends the chapter': Chapter 15's, whose visit runs the end script, $FD:AFB0); those items are
+    returned, so the end script's own run doesn't list them again."""
     h = m['height']
+    ended = set()
     by_tile = {}
     for e in ch.defs['location']:
         tile = coords_of(e['conds'])
@@ -1242,7 +1292,7 @@ def build_locations(ch, m, source):
         plain_if, special_if, items_if = [], {}, []
         joined = {}   # (who has to visit, or None; what an earlier chapter has to have done, or '') -> the characters it brings
         for e in events:
-            visitor = visitor_of(e['conds'])
+            visitor = gift_visitor(e)
             gate = [a[0] for c, a in e['conds'] if c == 0x0D and a[0] in LASTING_WORDS]
             need = lasting_need(e)
             run = fe.Run(fe.World(active=visitor or LEIF)).run(e['ptr'])
@@ -1254,8 +1304,10 @@ def build_locations(ch, m, source):
             more = minus([i for i, _ in full.items], got)
             w = words_of(run) if not gate else ''
             wx = ', '.join([item_name(i) for i in more] + [f'{g} gold' for g in minus(full.gold, [] if gate else run.gold)])
-            items += got
-            items_if += [(i, cond) for i in more]
+            items += [(i, visitor) for i in got]
+            items_if += [(i, cond, visitor) for i in more]
+            if run.ended:
+                ended |= {(i, visitor) for i in got}
             if phase_of(e['conds']) != 0x40:
                 # Who it makes yours, those that come once its own flag is set too, played for the one visitor whose visit leaves
                 # that flag set where the script clears it for anyone else (Chapter 14's house at (23, 24) keeps it only for Nanna,
@@ -1287,7 +1339,7 @@ def build_locations(ch, m, source):
             # A chest definition (VANILLA_CHEST: its tile in the ROM), or a chest tile: Chapter 24's Kia chest is under the roof of
             # the room a change opens.
             m['objects'].append({'type': 'chest', 'tile': app, 'contents': plain or ', '.join(special)})
-            for i in items:
+            for i, _ in items:
                 source(i, m['id'], 'chest', 'In a chest')
             continue
         parts = [f"{w} if visited by {' or '.join(dict.fromkeys(names))}" for w, names in special.items()]
@@ -1308,6 +1360,10 @@ def build_locations(ch, m, source):
                 if names:
                     notes.append(f"{' and '.join(names)} {'joins' if len(names) == 1 else 'join'} your army"
                                  + (f" if {' and if '.join(ifs)}" if ifs else '') + '.')
+            closers = list(dict.fromkeys(name_of(v) if v else 'Any' for gift, v in ended if (gift, v) in items))
+            if closers:
+                notes.append(f"{' or '.join(closers)}'s visit ends the chapter." if closers != ['Any'] else
+                             'A visit ends the chapter.')
             if t == HOUSE:
                 notes.append('(A house.)')
             elif t in (CHURCH, 42):
@@ -1315,16 +1371,20 @@ def build_locations(ch, m, source):
             if notes:
                 o['note'] = ' '.join(notes)
             m['objects'].append(o)
-            for i in items:
-                source(i, m['id'], 'village', place)
-            for i, c in items_if:
-                source(i, m['id'], 'village', f'{place}, if {c}')
+            for i, v in items:
+                if (i, v) in ended:
+                    source(i, m['id'], 'village-later', f"Given{f' to {name_of(v)}' if v else ''} on visiting the {PLACES[t]}, "
+                                                        'which ends the chapter')
+                else:
+                    source(i, m['id'], 'village', place + (f' to {name_of(v)}' if v else ''))
+            for i, c, v in items_if:
+                source(i, m['id'], 'village', place + (f' to {name_of(v)}' if v else '') + f', if {c}')
         elif items or items_if:
             m['objects'].append({'type': 'hidden', 'tile': app, 'area': app + app, 'contents': reward})
-            for i in items:
-                source(i, m['id'], 'hidden', 'Hidden on the map')
-            for i, c in items_if:
-                source(i, m['id'], 'hidden', f'Hidden on the map, if {c}')
+            for i, v in items:
+                source(i, m['id'], 'hidden', 'Hidden on the map' + (f', found by {name_of(v)}' if v else ''))
+            for i, c, v in items_if:
+                source(i, m['id'], 'hidden', 'Hidden on the map' + (f', found by {name_of(v)}' if v else '') + f', if {c}')
     for e in ch.defs['shop']:
         tile = coords_of(e['conds'])
         if not tile or not standable(ch, tile):
@@ -1347,6 +1407,7 @@ def build_locations(ch, m, source):
         escape = m['victory'].startswith('Escape')
         m['objectives'].append({'type': 'escape' if escape else 'arrive', 'tiles': [to_app(t, h) for t in marks],
                                 'label': 'Exit' if escape else 'Leif arrives here'})
+    return ended
 
 
 def objective_markers(ch):
@@ -1614,8 +1675,12 @@ def place_words(ch, conds, who=None, past=False):
         what, done = ('drawbridge', 'lowered') if t == DRAWBRIDGE else ('door', 'opened')
         return f"the {what} at {app_xy(ch, tile)} {'was' if past else 'is'} {done}"
     where = f"the {PLACES.get(t, 'tile')} at {app_xy(ch, tile)}"
+    carrying = next((a[0] for c, a in conds if c == 0x14), None)
     if who:
         return f"{name_of(who)} {'visited' if past else 'visits'} {where}"
+    if carrying:
+        # Condition 0x14: the acting unit carries the character (Chapter 3's houses, Cairpre and Jubel).
+        return f"a unit carrying {name_of(carrying)} {'visited' if past else 'visits'} {where}"
     return f"{where} {'was' if past else 'is'} visited"
 
 
@@ -2229,25 +2294,95 @@ def check_gaiden(chapters):
     assert ending_add(c[18], flags=set(sorted(houses)[:3])) == 0 and ending_add(c[18], flags=set(sorted(houses)[:2])) == 1
 
 
+NUMBERS = {2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six'}
+
+
+def chapter_escapes(ch):
+    """{flag: character} for the flags a unit's escape sets in this chapter: an escape's script calls SetFlagByCharacterTable
+    ($8C:A2F4) on a table of who sets which (escape_flags; Chapter 19's Chris and three Civilians, flags 14 to 17)."""
+    out = {}
+    for kind, defs in ch.defs.items():
+        if kind == 'shop':
+            continue
+        for e in defs:
+            table = None
+            for _, c, a in sorted(fe.reachable(e['ptr'])):
+                if c in (0x0F, 0x10, 0x11) and a[0] & 0xFFFF == fe.LONG_PARAM:
+                    table = a[1]
+                elif c in (0x1B, 0x1C, 0x1D) and fe.ASMC.get(a[0]) == 'SetFlagByCharacterTable' and table:
+                    for who, flag in fe.character_flags(table):
+                        out.setdefault(flag, who)
+    return out
+
+
+def people_words(chars):
+    """Characters in words, a kind several share counted ('Chris and the three Civilians')."""
+    names = {}
+    for c in chars:
+        names[name_of(c)] = names.get(name_of(c), 0) + 1
+    parts = [n if not is_generic_name(n) else f'the {NUMBERS[k]} {n}s' if k > 1 else f'the {n}' for n, k in names.items()]
+    parts.sort(key=lambda p: p.startswith('the '))
+    return parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + ' and ' + parts[-1]
+
+
+def is_generic_name(n):
+    return n in generic_names()
+
+
 def conditional_rewards(ch):
-    """Items the end script hands over only when flags it tests are set: [(item, who, the events that set them)]."""
-    tested = {a[0] for _, cmd, a in fe.script(ch.ev['ending']) if cmd == 0x0E}
-    plain = fe.Run(fe.World()).run(ch.ev['ending']).items
-    best = fe.Run(fe.World(flags=tested)).run(ch.ev['ending']).items
+    """Items the end script hands over only on conditions it checks: [(item, who, the conditions in words)]. A flag it tests is
+    said by what sets it: a lasting flag by an earlier chapter (LASTING_WORDS: Chapter 7's Warp, a unit carrying Cairpre visiting the
+    house at (23, 10) in Chapter 3, flag 129), the escapes of this chapter (chapter_escapes: Chapter 19's Master Seal, flags 14 to
+    17), the end script itself by what it checks first (Chapter 23's Bragi's Blade: it sets 14 only while Saias is carried, by your
+    army or another, and Leif's talk with him, flag 13, wasn't had, $FD:FA8D-$FD:FB1B), else the event of the chapter that sets it
+    (happened). The end script is played for the unit that sets it off, where a location definition on it names one (Leif reaching
+    Chapter 23's (15, 15)), so a gift to the acting unit names it."""
+    ending = ch.ev['ending']
+    steps = fe.script(ending)
+    tested = {a[0] for _, cmd, a in steps if cmd == 0x0E}
+    own = {a[0] for _, cmd, a in steps if cmd == 0x0C}
+    asked = {a[1] for _, cmd, a in steps if cmd in (0x0F, 0x10, 0x11) and a[0] & 0xFFFF == fe.TARGET}
+    active = next((visitor_of(e['conds']) for e in ch.defs['location'] if e['ptr'] == ending and visitor_of(e['conds'])), None)
+
+    def gives(flags=(), carried=()):
+        return fe.Run(fe.World(flags=set(flags), held=set(carried), active=active)).run(ending).items
+    escapes = chapter_escapes(ch)
+    plain = gives()
     out = []
-    for i, who in best:
+    for i, who in gives(tested):
         if (i, who) in plain:
             continue
-        need = [f for f in tested if (i, who) not in fe.Run(fe.World(flags=tested - {f})).run(ch.ev['ending']).items]
-        setters = []
+        need = [f for f in sorted(tested) if (i, who) not in gives(tested - {f})]
+        conds = []
+        out_of = [f for f in need if f in escapes and not f & LASTING]
+        if out_of:
+            people = [escapes[f] for f in out_of]
+            conds.append(f"{people_words(people)} {'escapes' if len(people) == 1 else 'all escape'}")
         for f in need:
-            for kind, defs in ch.defs.items():
-                if kind == 'shop':
-                    continue
-                for e in defs:
-                    if e['flag'] == f or any(cmd == 0x0C and a[0] == f for _, cmd, a in fe.reachable(e['ptr'])):
-                        setters.append(happened(ch, kind, e))
-        out.append((i, who, setters))
+            if f in out_of:
+                continue
+            if f & LASTING:
+                conds.append(LASTING_WORDS.get(f, 'a condition from an earlier chapter is met'))
+            elif f in own:
+                # Set by the end script: played with every character it asks about carried and no flag set, then each left out.
+                assert (i, who) in gives((), asked), (ch.n, f)
+                for c in sorted(asked):
+                    if (i, who) not in gives((), asked - {c}):
+                        conds.append(f'{name_of(c)} is being carried as it ends')
+                for g in sorted(tested - {f}):
+                    if (i, who) not in gives({g}, asked):
+                        kind, e = setter_of(ch, g)
+                        assert kind == 'talk', (ch.n, g, kind)
+                        a, b = next(a for c, a in e['conds'] if c in (0x00, 0x01))
+                        conds.append(f"{name_of(a)} hasn't talked to {name_of(b)}")
+            else:
+                for kind, defs in ch.defs.items():
+                    if kind == 'shop':
+                        continue
+                    for e in defs:
+                        if e['flag'] == f or any(cmd == 0x0C and a[0] == f for _, cmd, a in fe.reachable(e['ptr'])):
+                            conds.append(happened(ch, kind, e))
+        out.append((i, who, list(dict.fromkeys(conds))))
     return out
 
 
@@ -2312,11 +2447,11 @@ def main():
             if state['joining'].setdefault(who, (kind, words)) != (kind, words):
                 return
         entry = {'mapId': map_id, 'kind': kind, 'text': words}
-        lst = sources.setdefault(item_name(item), [])
+        lst = sources.setdefault(source_name(item), [])
         if entry not in lst:
             lst.append(entry)
         if who is not None or of is not None:
-            owner.setdefault((item_name(item), map_id, kind, words), who if who is not None else of)
+            owner.setdefault((source_name(item), map_id, kind, words), who if who is not None else of)
 
     chapters = [Chapter(n) for n in range(35)]
     check_gaiden(chapters)
@@ -2388,8 +2523,9 @@ def main():
         random_chests(ch, m, source, run)
         present = everyone(ch, run)
         talks, gifts, later = talks_of(ch, present)
+        # A talk's gift, and the end's, count from the next chapter (the ruleset).
         for i, a, b in gifts:
-            source(i, map_id, 'talk', f'{name_of(a)} talks to {name_of(b)}')
+            source(i, map_id, 'talk-later', f'{name_of(a)} talks to {name_of(b)}')
         m['starts'] = [to_app(t, h) for t in starts_of(ch, run)]
         # A unit with Steal is yours once one has joined on every route this chapter is on, or the opening places one on your side.
         thief = (all(any(has_steal(c) for c in joined[x]) for x in (['A', 'B'] if route == 'Story' else [route]))
@@ -2401,18 +2537,20 @@ def main():
         build_arrivals(ch, m, source, talks, set(run.world.flags), capture, later)
         hostile_notes(ch, m)
         build_recruits(ch, m, source, run)
-        build_locations(ch, m, source)
+        ended = build_locations(ch, m, source)
         lone_houses(m)
         settle_raiders(ch, m, raze_notes(m))
         if n in GAIDEN:
             m['notes'].append(GAIDEN[n])
         end = fe.Run(fe.World()).run(ch.ev['ending'])
         for i, who in end.items:
-            source(i, map_id, 'event', f"Given to {name_of(who) if who else 'your army'} at the end of the chapter")
-        for i, who, setters in conditional_rewards(ch):
-            cond = ' and '.join(dict.fromkeys(setters)) or 'a condition from an earlier chapter is met'
-            text = f"Given to {name_of(who) if who else 'your army'} at the end of the chapter if {cond}"
-            source(i, map_id, 'event', text)
+            # A visit that runs the end script gave it already (Chapter 15's church: build_locations).
+            if not any(x == i for x, _ in ended):
+                source(i, map_id, 'event-later', f"Given to {name_of(who) if who else 'your army'} at the end of the chapter")
+        for i, who, conds in conditional_rewards(ch):
+            assert conds, (map_id, item_name(i))
+            text = f"Given to {name_of(who) if who else 'your army'} at the end of the chapter if {' and '.join(conds)}"
+            source(i, map_id, 'event-later', text)
             m['notes'].append(f'{item_name(i)}: {text[0].lower() + text[1:]}.')
         for _, grp in end.loads:
             for u in grp:

@@ -78,6 +78,20 @@ def item(i):
     }
 
 
+# Taken by a Steal ($83:EF19) or moved to another unit's items (a captive's: $85:AFAC, $8A:B384), $83:B1A9 swaps an item on the list
+# at $88:8223 for its partner at $88:822B, uses held to the new item's: the Venin weapons and Petrify become ordinary ones.
+TAKEN_FROM, TAKEN_TO = 0x888223, 0x88822B
+
+
+def taken_as():
+    """{item: what it turns into when taken} ($83:B1A9)."""
+    out, k = {}, 0
+    while (i := u8(TAKEN_FROM + k)) and TAKEN_FROM + k < TAKEN_TO:
+        out[i] = u8(TAKEN_TO + k)
+        k += 1
+    return out
+
+
 def class_(c):
     a = CLASSES + 36 * (c - 1)
     o = lo(a)

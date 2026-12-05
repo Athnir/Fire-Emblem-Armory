@@ -213,7 +213,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-4x",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Asbel on joining"
     },
     {
@@ -268,12 +268,12 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-12x",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Trude on joining"
     },
     {
       "mapId": "fe5-12x",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Perne on joining"
     },
     {
@@ -323,7 +323,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-24",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Galzus on joining"
     }
   ],
@@ -421,7 +421,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-16b",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Shannam on joining"
     }
   ],
@@ -433,7 +433,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-24",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Galzus on joining"
     }
   ],
@@ -455,7 +455,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-4x",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Asbel on joining"
     },
     {
@@ -613,7 +613,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe5-1",
       "kind": "village",
-      "text": "Given at a house"
+      "text": "Given at a house to Osian"
     }
   ],
   "Life Ring": [
@@ -637,7 +637,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe5-1",
       "kind": "village",
-      "text": "Given at a house"
+      "text": "Given at a house to Halvan"
     }
   ],
   "Speed Ring": [
@@ -694,12 +694,17 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-7",
-      "kind": "kit",
+      "kind": "foe",
+      "text": "Carried by a foe Myrmidon: capture to take it"
+    },
+    {
+      "mapId": "fe5-7",
+      "kind": "kit-later",
       "text": "Carried by Shiva on joining"
     },
     {
       "mapId": "fe5-19",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Conomor on joining"
     },
     {
@@ -737,7 +742,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe5-13",
       "kind": "kit",
-      "text": "Carried by Leonster on joining"
+      "text": "Carried by a Bow Knight on joining"
     },
     {
       "mapId": "fe5-14",
@@ -750,7 +755,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     }
   ],
-  "Torch": [
+  "Torch (item)": [
     {
       "mapId": "fe5-2x",
       "kind": "foe",
@@ -758,7 +763,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-4",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Dalsin on joining"
     },
     {
@@ -777,19 +782,9 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the vendor"
     },
     {
-      "mapId": "fe5-11",
-      "kind": "chest",
-      "text": "In a chest"
-    },
-    {
       "mapId": "fe5-12",
       "kind": "shop",
       "text": "Sold at the vendor"
-    },
-    {
-      "mapId": "fe5-14x",
-      "kind": "kit",
-      "text": "Carried by Linoan on joining"
     },
     {
       "mapId": "fe5-15",
@@ -845,7 +840,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-19",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Amalda on joining"
     },
     {
@@ -1188,8 +1183,13 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Battle Axe": [
     {
       "mapId": "fe5-4",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Dalsin on joining"
+    },
+    {
+      "mapId": "fe5-4",
+      "kind": "foe",
+      "text": "Carried by a foe Armored Axe: capture to take it"
     }
   ],
   "Slim Sword": [
@@ -1217,7 +1217,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Ced's Scroll": [
     {
       "mapId": "fe5-4x",
-      "kind": "talk",
+      "kind": "talk-later",
       "text": "Karin talks to Ced"
     }
   ],
@@ -1400,7 +1400,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Grafcalibur": [
     {
       "mapId": "fe5-4x",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Asbel on joining"
     }
   ],
@@ -1435,9 +1435,14 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Petrify": [
     {
+      "mapId": "fe5-5",
+      "kind": "foe-held",
+      "text": "Carried by Veld, a foe: neither capture nor Steal can take it"
+    },
+    {
       "mapId": "fe5-final",
-      "kind": "foe",
-      "text": "Carried by Veld, a foe: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by Veld, a foe: taken, it becomes a Fenrir tome"
     }
   ],
   "Hel": [
@@ -1667,7 +1672,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe5-12",
       "kind": "village",
-      "text": "Given at a house, if Rosa escaped in Chapter 11x"
+      "text": "Given at a house to Olwen, if Rosa escaped in Chapter 11x"
     },
     {
       "mapId": "fe5-17a",
@@ -1678,8 +1683,8 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Warp": [
     {
       "mapId": "fe5-7",
-      "kind": "event",
-      "text": "Given to your army at the end of the chapter if a condition from an earlier chapter is met"
+      "kind": "event-later",
+      "text": "Given to your army at the end of the chapter if a unit carrying Cairpre visited the house at (23, 10) in Chapter 3"
     },
     {
       "mapId": "fe5-17a",
@@ -1747,7 +1752,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-16a",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Ilios on joining"
     },
     {
@@ -1762,12 +1767,17 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-19",
-      "kind": "kit",
+      "kind": "foe",
+      "text": "Carried by Wolfe, a foe: a thief with more than 8 Spd and 15 Con can steal it"
+    },
+    {
+      "mapId": "fe5-19",
+      "kind": "kit-later",
       "text": "Carried by Amalda on joining"
     },
     {
       "mapId": "fe5-24",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Galzus on joining"
     }
   ],
@@ -1816,13 +1826,13 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-17b",
-      "kind": "event",
+      "kind": "event-later",
       "text": "Given to your army at the end of the chapter"
     },
     {
       "mapId": "fe5-19",
-      "kind": "event",
-      "text": "Given to your army at the end of the chapter if a condition from an earlier chapter is met"
+      "kind": "event-later",
+      "text": "Given to your army at the end of the chapter if Chris and the three Civilians all escape"
     },
     {
       "mapId": "fe5-20",
@@ -1883,7 +1893,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe5-13",
       "kind": "kit",
-      "text": "Carried by Leonster on joining"
+      "text": "Carried by a Lance Knight on joining"
     },
     {
       "mapId": "fe5-17a",
@@ -1894,53 +1904,53 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Venin Axe": [
     {
       "mapId": "fe5-7",
-      "kind": "foe",
-      "text": "Carried by a foe Berserker: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by a foe Berserker: taken, it becomes an Iron Axe"
     },
     {
       "mapId": "fe5-8",
-      "kind": "foe",
-      "text": "Carried by a foe Warrior: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by a foe Warrior: taken, it becomes an Iron Axe"
     },
     {
       "mapId": "fe5-8",
-      "kind": "foe",
-      "text": "Carried by a foe Brigand: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by a foe Brigand: taken, it becomes an Iron Axe"
     },
     {
       "mapId": "fe5-8",
-      "kind": "foe-later",
-      "text": "Carried by a foe Brigand, arriving mid-chapter: capture to take it"
+      "kind": "foe-held-later",
+      "text": "Carried by a foe Brigand, arriving mid-chapter: taken, it becomes an Iron Axe"
     },
     {
       "mapId": "fe5-11",
-      "kind": "foe",
-      "text": "Carried by a foe Armored Axe: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by a foe Armored Axe: taken, it becomes an Iron Axe"
     },
     {
       "mapId": "fe5-12",
-      "kind": "foe",
-      "text": "Carried by Colho, a foe: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by Colho, a foe: taken, it becomes an Iron Axe"
     },
     {
       "mapId": "fe5-15",
-      "kind": "foe-later",
-      "text": "Carried by a foe Warrior, arriving mid-chapter: capture to take it"
+      "kind": "foe-held-later",
+      "text": "Carried by a foe Warrior, arriving mid-chapter: taken, it becomes an Iron Axe"
     },
     {
       "mapId": "fe5-16b",
-      "kind": "foe",
-      "text": "Carried by a foe Berserker: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by a foe Berserker: taken, it becomes an Iron Axe"
     },
     {
       "mapId": "fe5-23",
-      "kind": "foe",
-      "text": "Carried by a foe General: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by a foe General: taken, it becomes an Iron Axe"
     },
     {
       "mapId": "fe5-24",
-      "kind": "foe",
-      "text": "Carried by a foe Hero: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by a foe Hero: taken, it becomes an Iron Axe"
     }
   ],
   "Antitoxin": [
@@ -1988,7 +1998,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-12x",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Trude on joining"
     },
     {
@@ -2067,53 +2077,53 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Venin Bow": [
     {
       "mapId": "fe5-8",
-      "kind": "foe",
-      "text": "Carried by a foe Warrior: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by a foe Warrior: taken, it becomes an Iron Bow"
     },
     {
       "mapId": "fe5-8",
-      "kind": "foe",
-      "text": "Carried by a foe Hunter: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by a foe Hunter: taken, it becomes an Iron Bow"
     },
     {
       "mapId": "fe5-8",
-      "kind": "foe-later",
-      "text": "Carried by a foe Hunter, arriving mid-chapter: capture to take it"
+      "kind": "foe-held-later",
+      "text": "Carried by a foe Hunter, arriving mid-chapter: taken, it becomes an Iron Bow"
     },
     {
       "mapId": "fe5-8x",
-      "kind": "foe",
-      "text": "Carried by a foe Hunter: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by a foe Hunter: taken, it becomes an Iron Bow"
     },
     {
       "mapId": "fe5-11x",
-      "kind": "foe",
-      "text": "Carried by a foe Archer: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by a foe Archer: taken, it becomes an Iron Bow"
     },
     {
       "mapId": "fe5-13",
-      "kind": "foe",
-      "text": "Carried by Liszt, a foe: a thief with more than 9 Spd and 6 Con can steal it"
+      "kind": "foe-held",
+      "text": "Carried by Liszt, a foe: taken, it becomes an Iron Bow"
     },
     {
       "mapId": "fe5-15",
-      "kind": "foe",
-      "text": "Carried by Seil, a foe: a thief with more than 16 Spd and 6 Con can steal it"
+      "kind": "foe-held",
+      "text": "Carried by Seil, a foe: taken, it becomes an Iron Bow"
     },
     {
       "mapId": "fe5-24",
-      "kind": "foe",
-      "text": "Carried by a foe Sniper: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by a foe Sniper: taken, it becomes an Iron Bow"
     },
     {
       "mapId": "fe5-24x",
-      "kind": "foe-later",
-      "text": "Carried by a foe Sniper, arriving mid-chapter: capture to take it"
+      "kind": "foe-held-later",
+      "text": "Carried by a foe Sniper, arriving mid-chapter: taken, it becomes an Iron Bow"
     },
     {
       "mapId": "fe5-final",
-      "kind": "foe",
-      "text": "Carried by a foe Armored Bow: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by a foe Armored Bow: taken, it becomes an Iron Bow"
     }
   ],
   "Ridersbane": [
@@ -2241,7 +2251,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Paragon Sword": [
     {
       "mapId": "fe5-9",
-      "kind": "talk",
+      "kind": "talk-later",
       "text": "Callion talks to Selphina"
     }
   ],
@@ -2317,7 +2327,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-18",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Xavier on joining"
     },
     {
@@ -2346,7 +2356,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-12x",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Tina on joining"
     },
     {
@@ -2479,7 +2489,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-16a",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Ilios on joining"
     },
     {
@@ -2591,23 +2601,23 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Venin Lance": [
     {
       "mapId": "fe5-11",
-      "kind": "foe",
-      "text": "Carried by a foe Armored Lance: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by a foe Armored Lance: taken, it becomes an Iron Lance"
     },
     {
       "mapId": "fe5-21",
-      "kind": "foe-later",
-      "text": "Carried by a foe Lance Knight, arriving mid-chapter: capture to take it"
+      "kind": "foe-held-later",
+      "text": "Carried by a foe Lance Knight, arriving mid-chapter: taken, it becomes an Iron Lance"
     },
     {
       "mapId": "fe5-21",
-      "kind": "foe-later",
-      "text": "Carried by a foe Soldier, arriving mid-chapter: capture to take it"
+      "kind": "foe-held-later",
+      "text": "Carried by a foe Soldier, arriving mid-chapter: taken, it becomes an Iron Lance"
     },
     {
       "mapId": "fe5-final",
-      "kind": "foe",
-      "text": "Carried by a foe Armored Lance: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by a foe Armored Lance: taken, it becomes an Iron Lance"
     }
   ],
   "Thoron": [
@@ -2618,7 +2628,12 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-16a",
-      "kind": "kit",
+      "kind": "foe",
+      "text": "Carried by Kempf, a foe: a thief with more than 12 Spd and 9 Con can steal it"
+    },
+    {
+      "mapId": "fe5-16a",
+      "kind": "kit-later",
       "text": "Carried by Ilios on joining"
     },
     {
@@ -2670,28 +2685,40 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Venin Edge": [
     {
       "mapId": "fe5-11",
-      "kind": "foe",
-      "text": "Carried by Kempf, a foe: a thief with more than 12 Spd and 6 Con can steal it"
+      "kind": "foe-held",
+      "text": "Carried by Kempf, a foe: taken, it becomes an Iron Sword"
     },
     {
       "mapId": "fe5-14x",
-      "kind": "foe",
-      "text": "Carried by Eichner, a foe: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by Eichner, a foe: taken, it becomes an Iron Sword"
     },
     {
       "mapId": "fe5-15",
-      "kind": "foe-later",
-      "text": "Carried by a foe Thief, arriving mid-chapter: capture to take it"
+      "kind": "foe-held-later",
+      "text": "Carried by a foe Thief, arriving mid-chapter: taken, it becomes an Iron Sword"
     },
     {
       "mapId": "fe5-16a",
-      "kind": "foe",
-      "text": "Carried by Kempf, a foe: a thief with more than 12 Spd and 6 Con can steal it"
+      "kind": "foe-held",
+      "text": "Carried by Kempf, a foe: taken, it becomes an Iron Sword"
     },
     {
       "mapId": "fe5-16b",
-      "kind": "foe",
-      "text": "Carried by a foe Dancer: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by a foe Dancer: taken, it becomes an Iron Sword"
+    }
+  ],
+  "Torch": [
+    {
+      "mapId": "fe5-11",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe5-14x",
+      "kind": "kit",
+      "text": "Carried by Linoan on joining"
     }
   ],
   "Sleep": [
@@ -2752,21 +2779,21 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Kingmaker": [
     {
       "mapId": "fe5-12x",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Perne on joining"
     }
   ],
   "Thief": [
     {
       "mapId": "fe5-12x",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Tina on joining"
     }
   ],
   "Unlock": [
     {
       "mapId": "fe5-12x",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Tina on joining"
     },
     {
@@ -2792,7 +2819,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Brave Bow": [
     {
       "mapId": "fe5-13",
-      "kind": "talk",
+      "kind": "talk-later",
       "text": "Selphina talks to Glade"
     }
   ],
@@ -2846,7 +2873,12 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-19",
-      "kind": "kit",
+      "kind": "foe",
+      "text": "Carried by a foe General: capture to take it"
+    },
+    {
+      "mapId": "fe5-19",
+      "kind": "kit-later",
       "text": "Carried by Conomor on joining"
     }
   ],
@@ -2863,12 +2895,12 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-18",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Xavier on joining"
     },
     {
       "mapId": "fe5-24",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Galzus on joining"
     }
   ],
@@ -2929,7 +2961,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe5-14",
       "kind": "village",
-      "text": "Given at a house"
+      "text": "Given at a house to Dean"
     }
   ],
   "Fenrir": [
@@ -2961,12 +2993,22 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe5-24x",
       "kind": "foe",
+      "text": "Carried as a Venin tome by Dark Bishop, a foe: capture to take it"
+    },
+    {
+      "mapId": "fe5-24x",
+      "kind": "foe",
       "text": "Carried by a foe Sorcerer: capture to take it"
     },
     {
       "mapId": "fe5-final",
       "kind": "foe",
       "text": "Carried by a foe Sorcerer: capture to take it"
+    },
+    {
+      "mapId": "fe5-final",
+      "kind": "foe",
+      "text": "Carried as a Petrify tome by Veld, a foe: capture to take it"
     }
   ],
   "Rewarp": [
@@ -3024,13 +3066,8 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe5-15",
-      "kind": "village",
-      "text": "Given at a church"
-    },
-    {
-      "mapId": "fe5-15",
-      "kind": "event",
-      "text": "Given to your army at the end of the chapter"
+      "kind": "village-later",
+      "text": "Given to Leif on visiting the church, which ends the chapter"
     },
     {
       "mapId": "fe5-16b",
@@ -3070,7 +3107,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Sol Manual": [
     {
       "mapId": "fe5-16a",
-      "kind": "kit",
+      "kind": "kit-later",
       "text": "Carried by Ilios on joining"
     }
   ],
@@ -3246,7 +3283,7 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Member Card": [
     {
       "mapId": "fe5-18",
-      "kind": "event",
+      "kind": "event-later",
       "text": "Given to your army at the end of the chapter"
     }
   ],
@@ -3296,20 +3333,20 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Blessed Sword": [
     {
       "mapId": "fe5-22",
-      "kind": "talk",
+      "kind": "talk-later",
       "text": "Olwen talks to Reinhardt"
     }
   ],
   "Bragi's Blade": [
     {
       "mapId": "fe5-23",
-      "kind": "talk",
+      "kind": "talk-later",
       "text": "Leif talks to Saias"
     },
     {
       "mapId": "fe5-23",
-      "kind": "event",
-      "text": "Given to your army at the end of the chapter if the tile at (15, 15) has been visited by Leif"
+      "kind": "event-later",
+      "text": "Given to Leif at the end of the chapter if Saias is being carried as it ends and Leif hasn't talked to Saias"
     }
   ],
   "Forseti": [
@@ -3353,8 +3390,8 @@ export const FE5_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Venin": [
     {
       "mapId": "fe5-24x",
-      "kind": "foe",
-      "text": "Carried by Dark Bishop, a foe: capture to take it"
+      "kind": "foe-held",
+      "text": "Carried by Dark Bishop, a foe: taken, it becomes a Fenrir tome"
     }
   ]
 }

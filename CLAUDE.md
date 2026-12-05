@@ -181,7 +181,10 @@ new game, so the same fixes don't have to be caught again. When the user settles
     all come later on its route or are on another route only (Misha's Ridersbane in 17A doesn't drop Chapter 8's captures), and a foe
     that joins at the chapter's end brings the copy it's captured with, counted once, as it joins (the look-over, 2026-11-26). A green
     army the chapter makes hostile to yours (the chapter record's +0x2A bit 2: Chapters 14 and 17A) stays green, as the game draws it,
-    each of its units saying it's hostile to yours and not to the enemy, and counts as a foe for capture.
+    each of its units saying it's hostile to yours and not to the enemy, and counts as a foe for capture. An item that turns into
+    another as it's taken (`$83:B1A9`: the Venin weapons and Venin into the iron ones or Fenrir, Petrify into Fenrir) is foe-only,
+    its foes' lines saying what it becomes, the taking credited to that item, and no foe's gem badge names it (the user's call,
+    2026-12-05: they lose their effect as they're taken).
   - Mystery of the Emblem: no stealing; a foe drops what's in its item slots (and its gold), never its weapon slots.
   - Awakening: no stealing (its skill list, SkillData's RSID_ names, has no steal skill); a foe drops what its placement record marks
     to drop.

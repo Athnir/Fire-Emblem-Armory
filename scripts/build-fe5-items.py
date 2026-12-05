@@ -16,7 +16,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fe5_names import character_names, generic_names, item_names  # noqa: E402
-from fe5_rom import BALLISTA, BROKEN, STAFF, TYPES, UNBREAKABLE, WEAPON, R, item, lo, u16, u8  # noqa: E402
+from fe5_rom import BALLISTA, BROKEN, STAFF, TYPES, UNBREAKABLE, UNSELLABLE, WEAPON, R, item, lo, taken_as, u16, u8  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'data', 'fe5', 'fe5Weapons.ts')
 RANKS = {50: 'E', 100: 'D', 150: 'C', 200: 'B', 250: 'A'}
@@ -26,13 +26,15 @@ SKILLS3 = {0x01: 'Wrath', 0x02: 'Astra', 0x04: 'Luna', 0x08: 'Sol', 0x10: 'Parag
 BRAVE = 0x40  # skills3: strikes twice
 # Weapon effects (+0x12, an offset into the table at $83:E0xx), from their routines.
 EFFECTS = {
-    2: 'Poisons the target on a hit, but only when an enemy or another army wields it',
-    4: 'May turn on its wielder: a (21 − Luck)% chance',
+    # Each status routine first skips a target with the Immortal bit (skills 3, 0x80): poison $83:E112, berserk $83:E213, sleep
+    # $83:E257; the Devil Axe's $83:E141 never turns on its wielder against one.
+    2: "Poisons the target on a hit, but only when an enemy or another army wields it, and never a unit that can't die",
+    4: "May turn on its wielder: a (21 − Luck)% chance, but never against a unit that can't die",
     6: 'Restores the HP of the damage it deals to its wielder',
     8: 'Petrifies the target on a hit',
     10: 'Leaves the target with 1 HP',
-    12: 'Berserks the target on a hit, except on a throne or gate',
-    14: 'Puts the target to sleep on a hit, except on a throne or gate',
+    12: "Berserks the target on a hit, except on a throne or gate or a unit that can't die",
+    14: "Puts the target to sleep on a hit, except on a throne or gate or a unit that can't die",
 }
 # Class ids in an effectiveness list (bank $B0) -> the app's targets.
 ARMOUR, CAVALIER, PEGASUS, DRACO = 0x1A, 0x01, 0x10, 0x12
@@ -46,19 +48,29 @@ STAVES = {
     'Rescue': ('Rescue', 'B', 3, 2000, "Brings an ally to the user's side."),
     'Warp': ('Warp', 'A', 3, 2000, 'Sends an adjacent ally to any tile it can stand on.'),
     'Restore': ('Rest', 'C', 5, 3200, "Cures an ally's status, except stone."),
-    'Silence': ('Silence', 'B', 3, 1400, 'Stops an enemy using magic and staves; not on a throne or gate.'),
-    'Sleep': ('Sleep', 'C', 3, 1700, 'Puts an enemy to sleep; not on a throne or gate.'),
+    'Silence': ('Silence', 'B', 3, 1400, "Stops an enemy using magic and staves; not on a throne or gate, nor a unit that can't die."),
+    'Sleep': ('Sleep', 'C', 3, 1700, "Puts an enemy to sleep; not on a throne or gate, nor a unit that can't die."),
     'Torch': ('Torch', 'D', 5, 2200, "Lights 10 tiles around the user in fog, 1 fewer each turn."),
     'Return': ('Return', 'A', 3, None, 'Lets an ally escape the map (unused).'),
     'Hammerne': ('Repair', None, 5, None, "Repairs an ally's weapon or staff."),
     'Thief': ('Thief', None, 4, None, "Steals an enemy's weapon, staff or item."),
     'Watch': ('Watch', 'C', 4, 1800, 'Unused: meant to show what roofs hide.'),
-    'Berserk': ('Berserk', 'A', 3, 2000, 'Berserks an enemy; not on a throne or gate.'),
-    'Unlock': ('Unlock', None, 3, None, 'Opens a door or chest.'),
+    'Berserk': ('Berserk', 'A', 3, 2000, "Berserks an enemy; not on a throne or gate, nor a unit that can't die."),
+    'Unlock': ('Unlock', None, 3, None, 'Opens a door, drawbridge or chest the user can see.'),
     'Ensorcel': ('M Up', 'C', 5, 2200, "Raises an ally's Magic by 7, 1 less each turn."),
     'Rewarp': ('Rewarp', 'A', 5, 1200, 'Sends the user to any tile it can stand on.'),
     'Kia': ('Kia', None, 5, None, "Cures an ally's stone status."),
 }
+# Where a staff reaches, by its use effect (+0x11, through $87:AE5A to its targeting routine): the item record's range byte is never
+# read. The four tiles beside the caster ($83:9969): Heal, Mend, Recover ($87:B838), Warp ($87:BA1E), Restore ($87:B9B9), Hammerne
+# ($87:C282), Ensorcel ($87:BA65), Kia ($87:C715); anyone of the caster's side on the map ($83:9825): Physic and Fortify ($87:B8A9),
+# Rescue ($87:BAC8); any foe on the map ($83:989F): Silence, Sleep, Berserk ($87:C78B), Thief ($87:C803); the caster: Torch, Rewarp
+# ($87:B2AC); every door, drawbridge and chest the user can see: Unlock ($87:C3E1). Return and Watch are unused: their byte kept.
+STAFF_RANGES = {60: '1', 62: '1', 64: '1', 66: 'Any', 68: 'Any', 70: 'Any', 72: '1', 74: '1', 76: 'Any', 78: 'Any', 80: 'Self',
+                84: '1', 86: 'Any', 90: 'Any', 92: 'Sight', 94: '1', 96: 'Self', 104: '1'}
+# UNSELLABLE (trait 0x40): the sell menu greys it out with no price ($85:A123) and refuses it ($85:CA3E).
+VULNERARY_USE = 0x20   # a non-staff item's use effect: Use from the item menu ($87:AC25) sets HP to its max ($87:BF8F)
+LOPTRIAN_FANG, BRAGIS_BLADE = 0x0C, 0x0D   # $83:D365, by item id
 
 
 def class_list(p):
@@ -103,6 +115,7 @@ def rng(r):
 def main():
     names = item_names()
     people = character_names()
+    turns_into = taken_as()
     out, seen = [], {}
     for i in range(1, 0xA0):
         it = item(i)
@@ -137,13 +150,24 @@ def main():
             rules.append(EFFECTS[it['weapon_effect']])
         if it['traits'] & UNBREAKABLE:
             rules.append('Never breaks')
+        if it['use_effect'] == VULNERARY_USE and not it['traits'] & STAFF:
+            rules.append("Can be used from the item menu to restore all of its wielder's HP, as a Vulnerary does")
+        if i == LOPTRIAN_FANG:
+            rules.append("Halves the attack of anyone fighting its wielder, unless they use Bragi's Blade")
+        if i == BRAGIS_BLADE:
+            rules.append('Not halved by the Loptrian Fang')
+        if i in turns_into:
+            rules.append(f"Taken from a foe (captured or stolen), it becomes {'an' if names[turns_into[i]][0] in 'AEIOU' else 'a'} "
+                         f"{names[turns_into[i]]}: you never hold one")
+        if it['traits'] & UNSELLABLE:
+            rules.append("Can't be sold")
         b = lo(0xB00000 | it['bonuses'])
         bonus = R[b:b + 8]
         stats = {STATS[k]: v for k, v in enumerate(bonus) if v}
         w = {
             'id': name.lower().replace("'", '').replace(' ', '-').replace('(', '').replace(')', '').replace('á', 'a').replace('ö', 'o'),
             'name': name, 'romId': i, 'category': cat, 'rank': rank, 'range': rng(it['range']),
-            'uses': None if it['uses'] < 0 else it['uses'], 'worth': it['price'] or None,
+            'uses': None if it['uses'] < 0 else it['uses'], 'worth': None if it['traits'] & UNSELLABLE else it['price'] or None,
             'effective': targets(it['effective']), 'rules': rules, 'stats': stats,
         }
         if skills:
@@ -152,6 +176,7 @@ def main():
             sname, srank, suses, sprice, effect = STAVES[name]
             assert suses == it['uses'] and (srank is None or srank == rank) and (sprice is None or sprice == it['price']), (name, sname)
             w['effect'] = effect
+            w['range'] = STAFF_RANGES.get(it['use_effect'], w['range'])
         else:
             w.update({'mt': it['mt'] if it['mt'] >= 0 else None, 'hit': it['hit'], 'crit': it['crit'], 'wt': it['wt']})
         out.append(w)

@@ -40,7 +40,23 @@ ids ended by 0), +0xB stat bonuses (pointer to 8 bytes: Str, Mag, Skl, Spd, Def,
 - **Magic swords** (trait 2, `$83:CF77` on): at 2 range the attack takes the item's second type and counts as a tome: the wielder's
   Magic adds to Mt, the target defends with its Magic (Thracia 776 has no Resistance), and Con doesn't lighten it.
 - **Weapon effects**: poison (only when the wielder isn't on your side: `$83:E106` checks the attacker's allegiance), the Devil Axe's
-  backfire ((21 - Luck)%), life steal, petrify, Hel's 1 HP, berserk and sleep (neither on a throne or gate).
+  backfire ((21 - Luck)%), life steal, petrify, Hel's 1 HP, berserk and sleep (neither on a throne or gate). Poison, berserk and sleep
+  first skip a unit that can't die (skills 3, 0x80: `$83:E112`, `$83:E213`, `$83:E257`), and the Devil Axe never turns on its wielder
+  against one (`$83:E141`); the status staves' targeting skips one too.
+- **The Loptrian Fang** halves the attack of anyone fighting its wielder, but Bragi's Blade's (`$83:D365`, by item id).
+- **The Light Brand** (use effect 0x20, not a staff): Use from the item menu (`$87:AC25`) sets its wielder's HP to its max
+  (`$87:BF8F`), as a Vulnerary's.
+- **Can't be sold** (trait 0x40): the sell menu greys it out with no price (`$85:A123`) and refuses it (`$85:CA3E`), so it has no
+  "Sells for".
+- **Taken, it becomes another** (`$83:B1A9`, run on the item a Steal takes, `$83:EF19`, and on items moved to another unit's list, a
+  captive's, `$85:AFAC`, `$8A:B384`): an item on the list at `$88:8223` turns into its partner at `$88:822B`, its uses held to the new
+  item's: the Venin Edge, Lance, Axe, Bow and Ballista into the iron ones, Venin and Petrify into Fenrir (`fe5_rom.taken_as`). So you
+  never hold one.
+- **A staff's reach** is its use effect's (+0x11, through `$87:AE5A` to its targeting routine); the record's range byte is never read:
+  the four tiles beside the caster (`$83:9969`: Heal, Mend, Recover `$87:B838`, Warp `$87:BA1E`, Restore `$87:B9B9`, Hammerne
+  `$87:C282`, Ensorcel `$87:BA65`, Kia `$87:C715`), anyone of the caster's side on the map (`$83:9825`: Physic and Fortify `$87:B8A9`,
+  Rescue `$87:BAC8`), any foe on the map (`$83:989F`: Silence, Sleep, Berserk `$87:C78B`, Thief `$87:C803`), the caster (Torch,
+  Rewarp, `$87:B2AC`), and every door, drawbridge and chest the user can see (Unlock, `$87:C3E1`). Return and Watch are unused.
 - **Skills** on items: +0x13 Adept 1, Charm 2, Miracle 8, Vantage 0x10, Accost 0x20, Pavise 0x40, Nihil 0x80; +0x14 Wrath 1, Astra 2,
   Luna 4, Sol 8, Paragon 0x10, Brave 0x40 (strikes twice).
 - Bragi's Blade's list of wielders (`$B0:99FA`: Nanna, Diarmuid, Fergus) has no end marker, so it runs on into Light Brand's (Leif):
@@ -248,6 +264,23 @@ lists, the ending script and the preparations groups.
   her items, like a held foe's who joins at the end (Lifis, Salem), count from the next chapter.
 - **Defeat**: Leif's death; Ced's in Chapter 23 (the death-quote handler, `$99:807C`); and in Chapters 9, 13, 14 and 20 an enemy
   reaching a tile (an enemy-phase event there calls the game over, `$80:C29D`).
+- **Gifts, and when they count** (the ruleset): a talk's gift, the end script's and the gear of a unit a talk recruits during the
+  battle (it starts as a foe or the other army's: Dalsin, Asbel, Shiva, Trude, Perne, Tina, Ilios, Shannam, Xavier, Conomor, Amalda,
+  Galzus) count from the next chapter ('talk-later', 'event-later', 'kit-later'). A gift for one visitor names it ("Given at a house to
+  Osian"): the definition's own visitor (condition 6 on the acting unit, `$0E6F`: Osian's Vouge, Halvan's Brave Axe, Dean's
+  Dragonpike, Olwen's Magic Ring), or the one its script compares the acting unit with where no one else gets anything
+  (`gift_visitor`). A visit that runs the end script gives its items as the chapter ends, said once ("Given to Leif on visiting the
+  church, which ends the chapter": Chapter 15's church, whose definition at `$FD:AF9E` jumps to the end script at `$FD:AFB0` for
+  Leif), and its note says whose visit ends the chapter. The end script's own conditions are read from it (`conditional_rewards`): a
+  lasting flag by what set it (Chapter 7's Warp, flag 129, which Chapter 3's house at (23, 10) sets for a unit carrying Cairpre,
+  condition 0x14: `place_words`); flags an escape sets (Chapter 19's Master Seal: 14 to 17, the table at `$FD:D776` for Chris and
+  the three Civilians, `chapter_escapes`); a flag the end script sets itself, by the checks before it, played with each character it
+  asks about carried and each other flag set (Chapter 23's end, run by Leif reaching (15, 15) at `$FD:FA4E`, sets 14 at `$FD:FB1B`
+  only while Saias is carried, CountAllUnitsRescuedByPlayerOrNPC at `$FD:FA8D`, and Leif's talk with him, flag 13, wasn't had,
+  `$FD:FB09`; then gives Bragi's Blade to the acting unit, `$FD:FC7E`). An item that shares a weapon's or staff's name goes apart
+  (`source_name`: the vendors' one-use Torch, item 0x8F, is "Torch (item)", so the Torch staff, 0x72, keeps only Chapter 11's chest
+  and Linoan). A unit of yours the game names only by its army goes by its class (Chapter 13's Leonster Lance Knights and Bow
+  Knights).
 
 ## Capture: the foes worth capturing (`steal` on the maps)
 
@@ -301,8 +334,12 @@ comes in the same chapter or before on every route its chapter is on (`foe_lines
 a '-later' line counts from after its chapter). So Misha's Ridersbane, yours from the end of 17A, leaves its capture lines from
 Chapter 8 on, and her Wind Sword leaves 16B's on route B. A foe that joins at the chapter's end (Lifis in 2x, Salem in Chapter 12)
 brings the copy it's captured with: counted once, as it joins. What neither can take is said only where nothing else gives the item
-('foe-held': it names who carries a foe-only weapon). Two weapons are foe-only: the Loptrian Fang (Raydrik and Mus, at Con 20; it
-weighs 20) and the Shadow Sword.
+('foe-held': it names who carries a foe-only weapon). An item that turns into another as it's taken (`TAKEN`, Items above: the Venin
+weapons, Venin and Petrify) is never yours: its foes' lines are 'foe-held' ("Carried by Kempf, a foe: taken, it becomes an Iron
+Sword"), the taking is credited to what it becomes ("Carried as a Petrify tome by Veld, a foe: capture to take it", on Fenrir, where
+nothing else gives it as early), and no foe is marked for it (`Capture.loot`; the user's call: they lose their effect). So the
+foe-only weapons are the Loptrian Fang (Raydrik and Mus, at Con 20; it weighs 20), the Shadow Sword, the four Venin weapons, Venin
+and Petrify.
 
 **What's rare.** A weapon or staff is rare when no shop sells it (Thracia 776 has no forge); an item is rare when it lasts and no shop
 keeps it in stock. The shops counted are every armory and vendor of every chapter (a shop definition whose tile is an Armory, 26, or
@@ -326,8 +363,6 @@ Not confirmed:
 - Steal: that the item a foe has equipped can be taken like the rest (the menu lists every item and checks only its weight; the
   take itself wasn't traced), and that an autolevelled foe's lowest Spd roll is its class's base (as for Con). A steal line says
   what it needs, not whether one of your thieves has it by that chapter (Eisenhau's Greatlance in Chapter 7 needs 19 Con).
-- The staves' range: 1-10 as the item records give it (Serenes says "All"); the staff targeting code wasn't traced, but for Unlock's,
-  which reaches every door, drawbridge and chest its user can see (`$87:C3E1`).
 - The gaiden conditions of Chapters 8, 11, 21 and 24 are phrased from their checks and the Fire Emblem Wiki, but tested only in part.
 - Map changes:
   - Where movement AI 0x28 takes the civilian Chapter 24 picks on turn 5 (the Fire Emblem Wiki: to the Kia room's door), and how its
