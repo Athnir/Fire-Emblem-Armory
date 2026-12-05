@@ -171,8 +171,9 @@ def foe_entry(ch, rec, kind, talk=None):
     items = [item_name(i - 1) for i in rec[3:5] if i]
     if items:
         out['carries'] = items
-    # A defeated foe drops its second item to the unit that beat it (6:$AD79 keeps it as the battle's drop, 6:$935E gives it).
-    if rec[4] and not talk:
+    # A defeated foe drops its second item to the unit that beat it (6:$AD79 keeps it as the battle's drop, 6:$935E gives it), a
+    # recruit defeated instead too (the user's call, 2026-12-05: its drop badge as any foe's).
+    if rec[4]:
         out['drops'] = [item_name(rec[4] - 1)]
     if talk:
         out['talk'] = talk

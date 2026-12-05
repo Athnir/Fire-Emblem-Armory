@@ -99,7 +99,9 @@ describe("Shadow Dragon and the Blade of Light's weapons", () => {
     expect(weapon('Falchion')?.foeOnly).toBeUndefined()
     // Gazzak wields a Steel Axe and drops his Vulnerary (seen in Mesen).
     expect(map('fe1-1').units.find((u) => u.type === 'boss')).toMatchObject({ name: 'Gazzak', drops: ['Vulnerary'] })
-    // A recruit defeated instead drops its second item too, so that copy comes either way.
+    // A recruit defeated instead drops its second item too, so that copy comes either way, and its marker has the drop badge.
+    expect(allUnits(map('fe1-18')).find((u) => u.name === 'Est')?.drops).toEqual(['Mercurius'])
+    expect(map('fe1-5').units.find((u) => u.name === 'Wendell')?.drops).toEqual(['Barrier'])
     expect(FE1_ITEM_SOURCES.Mercurius).toEqual([
       { mapId: 'fe1-18', kind: 'kit-later', text: 'Carried by Est on joining' },
       { mapId: 'fe1-18', kind: 'drop-later', text: 'Dropped by Est, arriving mid-chapter, if defeated instead of recruited' },
