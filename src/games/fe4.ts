@@ -26,10 +26,11 @@ const parts: GameParts = {
     ],
     leadership: {
       byStars: FE4_BONUSES.leadership.map((v) => ({ hit: v, avoid: v })),
-      // The bonus loop skips only units of an army hostile to the commander's ($84:DB9F through $84:C15F), and every army's commander
-      // (unit flag 0x100, $84:D990) has one.
+      // $84:DB52 adds leadership only from the receiver's own army's commander ($84:DBF4 against $84:9FC4, the unit with flag 0x100 in
+      // its own army, $84:C461), 1 to 3 tiles away; another army's commander never gives it, allied or not (the hostility test at
+      // $84:DB9F is the Charm's and the lover's). Every army's commander (unit flag 0x100, $84:D990) has one.
       rules: [
-        `A unit gets a commander's leadership bonus while the commander is within ${FE4_BONUSES.reach} tiles (counting steps), unless their armies are hostile to each other.`,
+        `A unit gets its own army's commander's leadership bonus while the commander is within ${FE4_BONUSES.reach} tiles (counting steps).`,
         "Every army's commander gets their own leadership bonus wherever they are (your lord, on your side).",
         'It adds to the triangle and anything else; nothing is rounded.',
       ],

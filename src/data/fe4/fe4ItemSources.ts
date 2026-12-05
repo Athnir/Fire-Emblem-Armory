@@ -495,7 +495,7 @@ export const FE4_ITEM_SOURCES: Record<string, Fe4ItemSource[]> = {
     {
       "mapId": "fe4-6",
       "kind": "talk-later",
-      "text": "Lana talks to Julia"
+      "text": "Lana or Muirne talks to Julia"
     },
     {
       "mapId": "fe4-7",
@@ -1132,7 +1132,7 @@ export const FE4_ITEM_SOURCES: Record<string, Fe4ItemSource[]> = {
     {
       "mapId": "fe4-7",
       "kind": "talk-later",
-      "text": "Patty talks to Seliph"
+      "text": "Patty or Daisy talks to Seliph"
     },
     {
       "mapId": "fe4-8",
@@ -1471,6 +1471,11 @@ export const FE4_ITEM_SOURCES: Record<string, Fe4ItemSource[]> = {
       "text": "Carried by Vaja, a foe, arriving mid-chapter"
     },
     {
+      "mapId": "fe4-5",
+      "kind": "foe-later",
+      "text": "Carried by a foe Fire Mage, arriving mid-chapter"
+    },
+    {
       "mapId": "fe4-10",
       "kind": "foe-later",
       "text": "Carried by a foe Fire Mage, arriving mid-chapter"
@@ -1523,6 +1528,11 @@ export const FE4_ITEM_SOURCES: Record<string, Fe4ItemSource[]> = {
       "mapId": "fe4-9",
       "kind": "foe-later",
       "text": "Carried by Arion, a foe, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe4-final",
+      "kind": "foe-later",
+      "text": "Carried by Arion, a foe, arriving mid-chapter"
     }
   ],
   "Recover Ring": [
@@ -1558,7 +1568,7 @@ export const FE4_ITEM_SOURCES: Record<string, Fe4ItemSource[]> = {
     {
       "mapId": "fe4-7",
       "kind": "talk-later",
-      "text": "Shannan talks to Patty"
+      "text": "Shannan talks to Patty or Daisy"
     }
   ],
   "Barrier Blade": [
@@ -1601,6 +1611,11 @@ export const FE4_ITEM_SOURCES: Record<string, Fe4ItemSource[]> = {
       "mapId": "fe4-8",
       "kind": "kit-later",
       "text": "Carried by Ced or Hawk on joining"
+    },
+    {
+      "mapId": "fe4-final",
+      "kind": "event",
+      "text": "Given to Julia at the start of the enemy phase after you seize Friege, if she has no weapon she can attack with"
     }
   ],
   "Thief Bracelet": [

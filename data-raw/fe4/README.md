@@ -82,7 +82,15 @@ Read from the ROM alone (no network): the item table, the holy weapons' records 
 - **Effects:** a magic sword from 2 tiles away is swapped for its spell whole ($84:DB25): Mt, Hit, Wt and type are the spell's, Mag
   against Res, in the magic triangle. A status sword, after a hit, has a (30 - the foe's Res)% chance ($84:E8C0-E8CE). Brave doubles
   the strikes ($84:E2FD). A siege weapon can't be countered ($84:D9CF clears the target's weapon); that its user can't move after is
-  in no effect-5 check read (unconfirmed, so not said). Loptous halves the foe's attack unless it wields Naga ($84:DAF0-DB21); Hel
+  in no effect-5 check read (unconfirmed, so not said: the reach display draws only the 3-10 ring for a unit holding one, $87:BA0B, and
+  the Mov routine has no check, $84:9D61; on the user's in-game list, data-raw/final-pass.md). A status sword's chance, 30 - Mdef, is
+  worked out as a 16-bit number ($84:E8C7) and compared unsigned with the 0-99 roll ($84:EF9C), so past 30 Mdef it always lands (base
+  stats stop at 30; holy weapon and ring bonuses go on top, $84:9CED). The drain handler for effects 2 and 3 ($84:EC80, by the table at
+  $84:E49F) skips the defender's Pavise roll ($84:E5ED) the plain, magic sword and status sword handlers make, and Hel's ($84:E904)
+  skips it and the crit roll. The weapon page calls the sixth stat Mdef, as the game does (the user's call, 2026-11-29). In the Final
+  Chapter, scene 0x195 (army 5's phase after Friege is seized, flag 2) calls $86:C6A2 (scene op 0x45): Julia (unit 0x2B) with no
+  weapon she can attack with ($84:FE8F) is given instance 94, a Lightning ($84:F1F0). Talk triggers 0x15 and 0x16 take a child and its
+  substitute as one ($86:8864, $86:9C95), so their gifts name both. Loptous halves the foe's attack unless it wields Naga ($84:DAF0-DB21); Hel
   sets HP to 1 ($84:E904); the Lands Sword and Nosferatu drain ($84:EC80); the Prayer Sword is women's ($84:A3E5 = 1, $84:F61E).
   Weapons give skills only while equipped ($87:A2EF, $84:F42A). The skill names are the patch's spellings, checked in its text.
 - **Staves:** $87:E86A heals 10 + the caster's Mag (Heal, Physic, Fortify), twice that (Mend), or 80 (Recover: no unit has more HP).

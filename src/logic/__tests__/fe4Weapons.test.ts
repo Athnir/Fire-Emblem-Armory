@@ -30,8 +30,16 @@ describe("Genealogy of the Holy War's weapons", () => {
   it('reads the special rules from the code: brave, a magic sword from range, status effects, effectiveness', () => {
     expect(get('Brave Sword').rules).toEqual(['Strikes twice in a row.'])
     // $84:DB25 swaps the whole item for the spell from 2 tiles away.
-    expect(get('Flame Brand').rules).toEqual(["From 2 tiles away it attacks as Elfire: the spell's Mt, Hit and Wt, Mag against Res, in the magic triangle."])
-    expect(get('Berserk Edge').rules).toEqual(["After a hit, a (30 - the foe's Res)% chance to inflict berserk."])
+    // Mdef, as the game calls the stat (the user's call, 2026-11-29).
+    expect(get('Flame Brand').rules).toEqual(["From 2 tiles away it attacks as Elfire: the spell's Mt, Hit and Wt, Mag against Mdef, in the magic triangle."])
+    // $84:E8C7 and $84:EF9C: 30 - Mdef as a 16-bit number compared unsigned, so past 30 Mdef it always lands.
+    expect(get('Berserk Edge').rules).toEqual([
+      "After a hit, a (30 - the foe's Mdef)% chance to inflict berserk.",
+      'A foe with more than 30 Mdef always gets it: the game reads the negative chance as a sure one.',
+    ])
+    // The drain handler ($84:EC80) and Hel's ($84:E904) skip the Pavise roll; Hel's the crit roll too.
+    expect(get('Lands Sword').rules).toContain('Pavise never stops it.')
+    expect(get('Hel').rules).toContain('It never crits, and Pavise never stops it.')
     // $84:E27F: crit 100 against what it's effective on, and a crit doubles the whole attack ($84:E6A9).
     expect(get('Ridersbane').rules).toEqual(['Against them every hit is a critical, the whole attack doubled, unless the foe has Nihil.'])
   })

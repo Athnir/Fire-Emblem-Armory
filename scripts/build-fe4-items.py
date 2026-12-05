@@ -44,9 +44,9 @@ STAVES = {
     8: 'Brings an ally next to the caster.',
     10: "Cures an ally's status.",
     11: 'Brings a fallen ally back to life; used in the home castle.',
-    12: "Silences a foe, if the caster's Mag is higher than its Res.",
-    13: "Puts a foe to sleep, if the caster's Mag is higher than its Res.",
-    14: "Berserks a foe, if the caster's Mag is higher than its Res.",
+    12: "Silences a foe, if the caster's Mag is higher than its Mdef.",
+    13: "Puts a foe to sleep, if the caster's Mag is higher than its Mdef.",
+    14: "Berserks a foe, if the caster's Mag is higher than its Mdef.",
 }
 
 
@@ -116,21 +116,29 @@ def main():
             e, arg = it['effect'], it['effect_arg']
             if e in (1, 2):
                 # From 2 tiles away $84:DB25 swaps the whole item for the spell.
-                rules.append(f"From 2 tiles away it attacks as {names[arg]}: the spell's Mt, Hit and Wt, Mag against Res, in the magic triangle.")
+                rules.append(f"From 2 tiles away it attacks as {names[arg]}: the spell's Mt, Hit and Wt, Mag against Mdef, in the magic triangle.")
             if e in (2, 3):
                 rules.append('Drains HP: the damage it deals heals the user.')
+                # The drain handler ($84:EC80, by the effect table at $84:E49F) skips the defender's Pavise roll ($84:E5ED) that the
+                # plain, magic sword and status sword handlers make.
+                rules.append('Pavise never stops it.')
             elif e == 4:
                 rules.append('Strikes twice in a row.')   # $84:E2FD doubles the strikes
             elif e == 5:
                 rules.append("Attacks from far off and can't be countered.")   # $84:D9CF clears the target's weapon
             elif e == 6:
-                rules.append(f"After a hit, a (30 - the foe's Res)% chance to inflict {STATUS[arg]}.")   # $84:E8C0
+                rules.append(f"After a hit, a (30 - the foe's Mdef)% chance to inflict {STATUS[arg]}.")   # $84:E8C0
+                # $84:E8C7 works out 30 - Mdef as a 16-bit number and $84:EF9C compares the 0-99 roll with it unsigned, so a foe with
+                # Mdef 31 or more (base stats stop at 30, holy weapon and ring bonuses go on top: $84:9CED) always gets it.
+                rules.append('A foe with more than 30 Mdef always gets it: the game reads the negative chance as a sure one.')
             elif e == 7:
                 rules.append(f"Halves the foe's attack, unless the foe wields {names[0x50]}.")   # $84:DAF0
             elif e == 8:
                 rules.append(f"Takes away {names[arg]}'s halving of its wielder's attack.")
             elif e == 9:
                 rules.append("Reduces the foe's HP to 1.")   # $84:E904
+                # Its handler skips both the Pavise roll and the crit roll.
+                rules.append('It never crits, and Pavise never stops it.')
             elif e == 0x0A:
                 rules.append('Women only.')   # $84:F61E: the unit's $84:A3E5 must be 1
             else:

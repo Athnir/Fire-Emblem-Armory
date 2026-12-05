@@ -11,7 +11,7 @@ const CONFIG: ChapterWeaponsConfig = {
   story: FE4_STORY,
   categories: ['Sword', 'Lance', 'Axe', 'Bow', 'Fire', 'Thunder', 'Wind', 'Light', 'Dark', 'Staff'],
   magic: new Set(['Fire', 'Thunder', 'Wind', 'Light', 'Dark']),
-  statNames: { str: 'Str', mag: 'Mag', skl: 'Skl', spd: 'Spd', lck: 'Lck', def: 'Def', mdf: 'Mdf', mov: 'Mov' },
+  statNames: { str: 'Str', mag: 'Mag', skl: 'Skl', spd: 'Spd', lck: 'Lck', def: 'Def', mdf: 'Mdef', mov: 'Mov' },
   rankLabel: (w) => (w.rank === 'Holy' ? 'Holy weapon' : `Rank ${w.rank}`),
   shopName: 'home castle',
   // The generations as the Roster names them (the user's call, 2026-11-26).
@@ -23,7 +23,8 @@ const CONFIG: ChapterWeaponsConfig = {
     return (
       <p className="text-neutral-500">
         {repair !== undefined && `Repairing it costs ${repair.toLocaleString()} gold per use spent (half with Bargain). `}
-        From its 50th kill on, one of your units wielding it gets Skl + kills - 50 crit, Critical or not.
+        {/* A staff never fights, so it never counts kills ($87:E163; $84:FD98 reads the weapon in battle). */}
+        {w.category !== 'Staff' && 'From its 50th kill on, one of your units wielding it gets Skl + kills - 50 crit, Critical or not.'}
       </p>
     )
   },

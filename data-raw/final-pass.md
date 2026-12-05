@@ -52,3 +52,18 @@ game when the chapter comes up.
 | The Sacred Stones | Ephraim's Chapter 15 | Whether the chapter is lost if Eirika falls (unconfirmed, as before) |
 | New Mystery | Chapter 1, Gordin or Draug | That a deployment slot with flag 0x80 brings its unit in (answer Yes at Prologue III and look for Gordin) |
 | Awakening | Paralogue 10, Severa | Whether she walks to Holland from the start (her AI) or only after Chrom's or Cordelia's talk (the wiki) |
+
+## The second audit's checks (2026-11-29)
+
+What the audit's findings couldn't settle from the files and code; each stays in the apps as it is until the user looks in the game.
+
+| Game | Where | What to check |
+| --- | --- | --- |
+| Shadow Dragon and the Blade of Light | A Ballistician | Whether a ballista ever attacks twice: Serenes Forest says never, but the follow-up check (15:$CB04) reads only attack speed (the user: "we can check this later") |
+| Gaiden | The Dragon Tower's Falchion and Gradivus chests (rooms 40, 36) | Which army reaches them, and from which chapter (the user hasn't played that far: "mark this to check later") |
+| Mystery of the Emblem | Fortify, Silence, Aum, Unlock, Thief, Watch, Again | Their ranges: the game works them out in each staff's own code (range code 0); the app shows Serenes Forest's until then |
+| Genealogy | A Meteor, Bolting, Blizzard or Fenrir foe (Chapters 5, 8, the Final Chapter) | Whether its wielder ever moves: the reach display draws only its 3-10 ring ($87:BA0B), the Mov routine has no check ($84:9D61) |
+| Genealogy | Chapter 7 and 8's home castle | Whether it sells the Second generation's own copies besides the recruits' (Ch.7 Iron Sword, two Iron Blades, Slim Sword, Slim Lance; Ch.8 with Hawk: his Lightning and the shop's) |
+| Genealogy | Chapter 7, Leif | Whether he joins with an Iron Sword (instance 2 has no holder the files show) |
+
+The Navarre row above: the second audit read the swap in the code ($87:87F0, $87:881D), so the Roster now says 19/19.

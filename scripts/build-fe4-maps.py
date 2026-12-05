@@ -39,6 +39,9 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT_DIR = os.path.join(ROOT, 'src', 'data', 'fe4')
 
 CHAPTER_TABLE = 0x89FC3   # 12 x 3-byte SNES pointers to the chapter records
+# $86:C6A2, which a Final Chapter scene calls (op 0x45): LDA #$002B (Julia), the weapon check ($84:FE8F), LDA #$005E (instance 94, a
+# Lightning), JSL $84:F1F0 (give it).
+JULIA_LIGHTNING_CODE = (bytes.fromhex('a92b00'), bytes.fromhex('228ffe84'), bytes.fromhex('a95e00'), bytes.fromhex('22f0f184'))
 CLASSES = 0x38FCD         # 31 bytes each, 72 entries
 MOVE_COSTS = 0x3987D      # u16 offsets from here: one row of 26 terrain ids per movement type
 AVOID = 0x39A25           # one signed byte per terrain id: the walkers' table ($83:9A25)
@@ -1336,8 +1339,11 @@ def build_units(heights, classes, tables, grids):
                     (x1, y1) = tile(a[2], a[3])
                     text = f"Found by {unit_name(a[0] | a[1] << 8)} at ({x1}, {y1})"
                 elif kind == 'talk':
+                    # 0x15 takes the talker's child or substitute as one, 0x16 both sides ($86:8864 maps a child and its substitute to
+                    # one unit, $86:9C95): the gift names both, as the kit lines do ('Patty or Daisy talks to Seliph').
                     frm = a[0] | a[1] << 8
-                    text = f"{'Anyone' if frm == 0xFFFF else unit_name(frm)} talks to {unit_name(a[2] | a[3] << 8)}"
+                    talker = 'Anyone' if frm == 0xFFFF else who_words(either(frm, t['op'] in (0x15, 0x16)))
+                    text = f"{talker} talks to {who_words(either(a[2] | a[3] << 8, t['op'] == 0x16))}"
                 else:
                     c = d.trigger(t)
                     text = f"Given to {unit_name(who)} when {c}" if c and who != 0xFFFF else f"Given to {unit_name(who)} during the chapter"
@@ -1437,9 +1443,19 @@ def build_units(heights, classes, tables, grids):
         # row are one sentence ("turns hostile after ..., or when Ethlyn is defeated").
         changes.sort(key=lambda c_: c_[3][0] == 'trigger')
         stance = {1: 'hostile', 2: 'friendly', 3: 'neutral'}
+        for b in d.blocks:
+            if b['op'] != 0x30:
+                continue
+            flow = ev.scene_flow(ev.scene_pointer(b['args'][1] | b['args'][2] << 8))
+            if any(op == 0x45 and a[:3] == bytes.fromhex('a2c686') for op, a, _ in flow.values()):
+                assert all(x in R[0x06C6A2:0x06C6A2 + 64] for x in JULIA_LIGHTNING_CODE), 'the routine at $86:C6A2'
+                c = d.when(b)
+                found.append((ev.instance_type(0x5E), later('event'),
+                              f"Given to Julia {c + ', ' if c else ''}if she has no weapon she can attack with"))
         for u in units + [x for g in groups for x in g['units']] + arrivals_:
             a, came = u.pop('_army', None), u.get('_came', 0)
             cur = 3 if u.get('neutral') else 2 if u.get('ally') or u.get('type') == 'ally' else 1
+            start = cur   # as it comes: an army hostile then, friendly or neutral later, still gives its foe lines
             own = made_at[came].get(a, 0)
             runs = []   # [relation, [whens]]
             for n_, a_, r_, e, epoch in changes:
@@ -1457,7 +1473,7 @@ def build_units(heights, classes, tables, grids):
             if runs:
                 text = '; '.join(f"turns {stance[r_]} {', or '.join(cs)}" for r_, cs in runs)
                 u['note'] = ' '.join(x for x in (u.get('note') and u['note'].rstrip('.') + '.', text[0].upper() + text[1:] + '.') if x)
-            u['_hostile'] = cur == 1 or any(r_ == 1 for r_, _ in runs)
+            u['_hostile'] = start == 1 or any(r_ == 1 for r_, _ in runs)
 
         # What foes carry and drop, from the units of every army hostile to yours when it comes or once it turns: one standing on the
         # map at the start counts in this chapter, one that arrives mid-chapter from the next ('-later'). What a foe carries is only

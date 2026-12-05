@@ -77,10 +77,29 @@ describe("Genealogy of the Holy War's item sources, from its scripts, shop lists
     expect(FE4_LISTED.filter((w) => w.foeOnly).map((w) => w.name)).toEqual([
       'Gungnir', 'Helswath', 'Valflame', 'Meteor', 'Mjölnir', 'Bolting', 'Blizzard', 'Jörmungandr', 'Fenrir', 'Hel', 'Loptous',
     ])
-    expect(at('Gungnir', 'foe-later')).toEqual(['Ch.5 Carried by Travant, a foe, arriving mid-chapter', 'Ch.9 Carried by Arion, a foe, arriving mid-chapter'])
+    // An army that comes hostile and turns friendly later still carries its weapons as foes (the Final Chapter's Arion, before Altena's
+    // talk; Chapter 5's Fire Mages, before they turn neutral).
+    expect(at('Gungnir', 'foe-later')).toEqual([
+      'Ch.5 Carried by Travant, a foe, arriving mid-chapter',
+      'Ch.9 Carried by Arion, a foe, arriving mid-chapter',
+      'Final Carried by Arion, a foe, arriving mid-chapter',
+    ])
+    expect(at('Meteor', 'foe-later')).toContain('Ch.5 Carried by a foe Fire Mage, arriving mid-chapter')
     expect(at('Blizzard', 'foe')).toEqual(['Ch.4 Carried by a foe Mage Fighter', 'Ch.4 Carried by a foe Wind Mage'])
     for (const [item, list] of Object.entries(FE4_ITEM_SOURCES)) {
       if (list.some((x) => !x.kind.startsWith('foe'))) expect(list.filter((x) => x.kind.startsWith('foe')), item).toEqual([])
     }
+  })
+
+  it("names a child and its substitute in the talks either can have, and gives Julia her Lightning in the Final Chapter", () => {
+    const texts = (item: string) => FE4_ITEM_SOURCES[item].map((s) => s.text)
+    // Triggers 0x15 and 0x16 take a child and its substitute as one ($86:8864, $86:9C95).
+    expect(texts('Balmung')).toContain('Shannan talks to Patty or Daisy')
+    expect(texts('Brave Sword')).toContain('Patty or Daisy talks to Seliph')
+    // Scene 0x195 calls $86:C6A2: instance 94 to Julia if she has no weapon she can attack with.
+    expect(FE4_ITEM_SOURCES.Lightning).toContainEqual({
+      mapId: 'fe4-final', kind: 'event',
+      text: 'Given to Julia at the start of the enemy phase after you seize Friege, if she has no weapon she can attack with',
+    })
   })
 })
