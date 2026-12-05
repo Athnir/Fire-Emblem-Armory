@@ -2255,7 +2255,10 @@ GAIDEN = {
     5: 'Opens if every civilian escapes in Chapter 4.',
     10: "Opens if Chapter 8's boss, Lemay, is captured and held at the end, with Dagdar and Tanya in your army (they left with Marty "
         'after Chapter 3 unless they were with you at its end).',
-    14: 'Opens if Chapter 11 is cleared within 30 turns with Fred alive, once Leif has set off the trap in the courtyard.',
+    # Chapter 11's end skips 11x on turn 30 or later, or without flag 144: Fred's escape, or the end's own while he's on the other
+    # army, alive and not captured ($99:D48E, $99:D4FD).
+    14: 'Opens if Chapter 11 is cleared in fewer than 30 turns with Fred escaped, or alive and not captured at its end, once Leif has '
+        'set off the trap in the courtyard.',
     16: 'Opens if Chapter 12 is cleared in fewer than 20 turns.',
     19: "Opens if at least three of the city's houses are visited in Chapter 14 (Homer's doesn't count).",
     29: 'Opens if any of your units has been captured, and not rescued, by the end of Chapter 21.',
