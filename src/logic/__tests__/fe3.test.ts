@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FE3_ITEM_SOURCES } from '../../data/fe3/fe3ItemSources'
+import { FE3_ITEMS } from '../../data/fe3/fe3Items'
 import { FE3_LISTED } from '../../data/fe3/fe3Listed'
 import { FE3_MAPS } from '../../data/fe3/fe3Maps'
 import { FE3_STORY } from '../../data/fe3/fe3MapSet'
@@ -538,15 +539,12 @@ describe("Mystery of the Emblem's weapons, hit and supports", () => {
     expect(w('Levin Sword').rules![0]).toContain('Mt alone')
     expect(w('Falchion')).toMatchObject({ uses: null, effective: ['dragons-all'] })
     expect(w('Wyrmslayer').effective).toEqual(['dragons-most'])
-    // Iote's Shield and the Lightsphere switch effectiveness off ($83:B364).
-    for (const x of FE3_WEAPONS.filter((x) => x.effective?.length)) {
-      expect(x.rules, x.name).toContain("No effect against a unit holding Iote's Shield or the Lightsphere")
-    }
+    // Iote's Shield and the Lightsphere switch effectiveness off ($83:B364): said on them (the Items tab), not on the weapons.
     // A tome is Str + Mt against Res, with no terrain avoid; the Levin Sword's type has the tome bit, so it's magic too.
     expect(w('Fire').rules).toEqual(expect.arrayContaining(["Its attack is its wielder's Str plus its Mt",
       'Fought against Res, and terrain gives the foe no avoid against it', "Your unit can't hurt the Shadow Dragon with it"]))
     expect(w('Levin Sword')).toMatchObject({ magic: true })
-    expect(w('Devil Sword').rules![0]).toContain('none while it holds the Lightsphere')
+    expect(w('Devil Sword').rules![0]).toBe("May turn on your unit wielding it: a (21 − Luck)% chance each strike (a foe's never does)")
   })
 
   it('lists the dragonstones with their breath, the ballistae, the broken weapons, and what a shop pays', () => {
@@ -676,5 +674,40 @@ describe("Mystery of the Emblem, the audit's marks (2026-11-29)", () => {
     expect(w('Broken Axe').rules![0]).toMatch(/^What an axe becomes/)
     expect(w('Again').sell).toBe(4990)
     expect(FE3_SUPPORTS).toMatchObject({ entries: 29, pairs: 21, oneWay: 13, unequal: 1 })
+  })
+})
+
+describe("Mystery of the Emblem's Items tab (the user's call, 2026-12-06)", () => {
+  const item = (name: string) => FE3_ITEMS.find((x) => x.name === name)!
+
+  it('lists what using or holding each item does, read in the code, and something gives each one', () => {
+    for (const x of FE3_ITEMS) expect(FE3_ITEM_SOURCES[x.name]?.length, x.name).toBeGreaterThan(0)
+    expect(item('Vulnerary')).toMatchObject({ uses: 3, worth: 300, effect: 'Restores 10 HP.' })
+    expect(item('Boots').effect).toBe('Raises Move by 4 for good, up to 12.')
+    expect(item('Angelic Robe').effect).toContain('up to 52')
+    expect(item('Bishop Ring').effect).toBe('Promotes a unit of Lv 10 or more: Cleric or Mage to Bishop.')
+    expect(item('Knight Crest').effect).toContain('a Cavalier dismounted indoors too')
+    expect(item('Chest Key').effect).toBe('Opens a chest its user stands on.')
+    // The star shards' growths ($83:BDCC), Capricorn passed over, the Starsphere +30 to every growth.
+    expect(item('Aries').effect).toBe("While held, its holder's growth rates change: Luck +40%.")
+    expect(item('Cancer').effect).toBe("While held, its holder's growth rates change: Str -10%, Def +50%.")
+    expect(item('Capricorn').effect).toContain('passes it over')
+    expect(item('Starsphere').effect).toContain('30 higher')
+    // Two records the patch calls Geosphere: Book 1's, used for an earthquake, and Book 2's orb.
+    expect(item('Geosphere (3 uses)')).toMatchObject({ uses: 3, category: 'Consumable' })
+    expect(item('Geosphere').category).toBe('Held item')
+    expect(FE3_ITEM_SOURCES['Geosphere (3 uses)']).toEqual([{ mapId: 'fe3-1-15', kind: 'chest', text: 'In a chest' }])
+    // Book 2's Chapter 14 gives the Lightsphere, and the Starsphere for the shards, from the next chapter.
+    expect(FE3_ITEM_SOURCES['Starsphere']).toContainEqual({
+      mapId: 'fe3-2-14', kind: 'event-later', text: 'Given when Marth stops on (19, 24), if your army holds all twelve shards',
+    })
+    // The story's items stay out.
+    expect(FE3_ITEMS.some((x) => ['Binding Shield', 'Emblem'].includes(x.name))).toBe(false)
+  })
+
+  it("says what the Lightsphere and Iote's Shield do on them, not on the weapons they touch", () => {
+    expect(item('Lightsphere').effect).toContain('no weapon is effective against its holder')
+    expect(item("Iote's Shield").effect).toBe('While held, no weapon is effective against its holder.')
+    for (const w of FE3_WEAPONS) expect((w.rules ?? []).join(' '), w.name).not.toMatch(/Lightsphere|Iote/)
   })
 })

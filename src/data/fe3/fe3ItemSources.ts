@@ -3349,16 +3349,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "In a chest"
     }
   ],
-  "Geosphere": [
+  "Geosphere (3 uses)": [
     {
       "mapId": "fe3-1-15",
       "kind": "chest",
       "text": "In a chest"
-    },
-    {
-      "mapId": "fe3-2-16",
-      "kind": "drop",
-      "text": "Dropped by a foe Thief"
     }
   ],
   "Dragon Whip": [
@@ -3418,6 +3413,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe3-1-15",
       "kind": "chest",
       "text": "In a chest"
+    },
+    {
+      "mapId": "fe3-2-14",
+      "kind": "event-later",
+      "text": "Given when Marth stops on (19, 24), if your army holds all twelve shards"
     }
   ],
   "Lightsphere": [
@@ -3425,6 +3425,11 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe3-1-15",
       "kind": "chest",
       "text": "In a chest"
+    },
+    {
+      "mapId": "fe3-2-14",
+      "kind": "event-later",
+      "text": "Given when Marth stops on (19, 24)"
     }
   ],
   "Divinestone": [
@@ -3946,6 +3951,13 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by a foe Shooter"
     }
   ],
+  "Geosphere": [
+    {
+      "mapId": "fe3-2-16",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    }
+  ],
   "Lifesphere": [
     {
       "mapId": "fe3-2-18",
@@ -3995,6 +4007,13 @@ export const FE3_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe3-2-e2-3",
       "kind": "foe-later",
       "text": "Carried by a foe Earth Dragon, arriving mid-chapter"
+    }
+  ],
+  "Binding Shield": [
+    {
+      "mapId": "fe3-2-20",
+      "kind": "event-later",
+      "text": "Given once Hardin is defeated, if your army holds the Lifesphere, Lightsphere, Starsphere, Geosphere and Darksphere"
     }
   ],
   "Aum (5 uses)": [

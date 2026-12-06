@@ -45,7 +45,8 @@ low nibble (9 = 1, A = 2, B = 1-2, C = 3-10), +12 the class list it's usable by,
   Shadow Dragon (class 0x2A, `$83:B111`).
 - **Effectiveness** (`$83:B380`, `$83:B395`): Mt (held at 33) is tripled; the attack is held at 99. The lists: u16 pointers at
   `$88:A633` by the item's +13 (60 entries, the weapons), each a list of class ids ended by FF. None against a unit holding Iote's
-  Shield or the Lightsphere (`$83:B364`, the flags `$83:C11F` sets from its item slots).
+  Shield or the Lightsphere (`$83:B364`, the flags `$83:C11F` sets from its item slots), which those items say (the Items tab), not
+  the weapons.
 - **Locks** (`$83:EF20`): a weapon whose level has bit 7 set is for the name ids in its list (u16 pointers at `$88:A48E`, ended by
   FF). Otherwise the unit's weapon level must reach it.
 - **Who can use it** (`$83:EEB4`): every item has its own list of class ids (u16 pointers at `$88:A4B1`, by +12, ended by FF). The Lady
@@ -72,6 +73,36 @@ low nibble (9 = 1, A = 2, B = 1-2, C = 3-10), +12 the class list it's usable by,
   (Imhullu aside) and staves for both armies. The rest of what each does, and their ranges, are Serenes Forest's (its Mystery of the
   Emblem staves page), matched to the ROM's level, uses and price first, in the app's own words. The ROM's Again costs 10000; Serenes
   says 9980.
+
+## Items (the Items tab: `scripts/build-fe3-items.py` -> `src/data/fe3/fe3Items.ts`)
+
+What isn't a weapon, a staff, a dragonstone or a breath, each read in the code (the comment over `build_items` has every address).
+Using one runs its handler from the staves' table (`$83:C4F3`, by id − 0x40) on the unit buffer at `$7F:4400` (+3 HP, +4 max HP, +8
+Move, +9 Str, +A Skill, +B Spd, +C Def, +D Res, +E Luck, +F weapon level, +13 a Res bonus, +14 the class a unit dismounted indoors rides
+as, +16 its name); an item's +2 is the level it needs (`$83:EF2D`: 10 for the promotion items).
+- **Vulnerary** 10 HP. **Holy Water** the Res bonus made 7, 1 off it and off Res at its army's phase start (`$93:DEC8`).
+- **Keys**: the Door Key a door beside its user (`$83:E73A`, the offsets at `$83:83C3`), the Bridge Key a drawbridge, the Chest Key the
+  chest its user stands on (`$83:E886`); a Thief needs none for doors and drawbridges. The Silver Key and the Aum Shard nothing gives.
+- **Stat boosters** (`$83:D0F0` on): Power Ring Str +4, Dragon Shield Def +3, Secret Book Skill +5, Speed Ring Spd +5, Talisman Res +3,
+  Goddess Icon Luck +5, Manual weapon level +5, each to 20; Boots Move +4 to 12; Angelic Robe max HP +7 to 52, a Manakete's to 26.
+- **Promotion items** (`$83:D3B8`): the pairs at `$83:FDE0` (Cavalier to Paladin, Armor Knight to General, Pegasus Knight to Dragon
+  Knight, Mage, Mage (F) and Cleric to Bishop, Archer to Sniper, Hunter to Horseman, Mercenary to Hero), for the classes of each item's
+  user list; a Knight (a Cavalier or Pegasus Knight dismounted indoors) uses the Knight Crest or Dragon Whip by the class it rides
+  as (`$83:EFC9`, `$83:F000`); Xane (name 0x28) none; Merric's Bishop Ring makes him class 0x1B, his own Bishop.
+- **Geosphere**: two records the patch names alike. 0x6B, Book 1's (Chapter 15's chest), has 3 uses, an earthquake (`$83:D5FA`): every
+  unit on the map but the fliers (classes 9, 0x0A, 0x28) and the Shadow and Divine Dragons loses 5 + a random 0 to (21 − Luck) / 2 HP,
+  never below 1; the app calls it "Geosphere (3 uses)" (`fe3_names.item_names`). 0x3C, Book 2's orb, has none. Either, held, gives a
+  unit of its holder's army fighting within 3 tiles 10 hit, avoid, crit and crit avoid (`$83:B9E1`).
+- **Held** (`$83:C11F`'s flags by side): Iote's Shield no effectiveness against its holder; the Lightsphere the same, its own crit
+  avoid 100 (`$83:B575`), no terrain avoid for the foe it fights (`$83:B427`), no Devil weapon turning on it (`$83:B1B0`), and its
+  foe's Darksphere no use; the Darksphere nothing hurting its holder but a Lightsphere's (`$83:C174`, `$83:B17F`); the Starsphere no
+  weapon use spent in battle (`$83:B7FA`) and 30 on every growth; the Lifesphere all HP at its army's phase start (`$93:DEE9`); the
+  star shards each its growths (`$83:BDCC`, 8 signed bytes a shard in the order Str, Def, Skill, Spd, Luck, Res, max HP, weapon level,
+  read by the eight growth routines from `$83:BAF5`, added over the four item slots, a growth held at 0); Capricorn (0x79) the routine
+  passes over (`$83:BD88` takes 0x6E-0x78 alone), so it changes nothing; the Silver Card halves the prices for the unit holding it
+  (`$87:932B`), and a secret shop's record wants the unit on it to hold the Member Card (condition type 0, item 0x7C).
+- **Sources**: Book 2's Chapter 14's event at (19, 24) gives the Lightsphere, and the Starsphere for all twelve shards, from the next
+  chapter (`gift_notes` makes them sources). The Binding Shield and the Emblem (the story's) stay out of the tab.
 
 ## Battle and supports (`scripts/build-fe3-supports.py`)
 

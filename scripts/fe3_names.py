@@ -127,7 +127,8 @@ def character_names():
 @functools.lru_cache(maxsize=None)
 def item_names():
     """By item id. The staves' storage names add "Staff" ("Heal Staff"), which the menu doesn't: it's dropped. "SwordSlayer" is
-    spelled as the patch's dialogue spells it. Aum's second record (item 0x50, 5 uses where the first has 1) is "Aum (5 uses)"."""
+    spelled as the patch's dialogue spells it. Aum's second record (item 0x50, 5 uses where the first has 1) is "Aum (5 uses)", and the
+    Geosphere's (0x6B: Book 1's, 3 uses and an earthquake to use, where 0x3C, Book 2's orb, has none) "Geosphere (3 uses)"."""
     out = {}
     for i in range(0x7F):
         n = storage_name(i)
@@ -136,6 +137,8 @@ def item_names():
         out[i] = {'SwordSlayer': 'Swordslayer'}.get(n, n)
     assert out[0x50] == 'Aum' and list(out.values()).count('Aum') == 2, out[0x50]
     out[0x50] = 'Aum (5 uses)'
+    assert out[0x3C] == out[0x6B] == 'Geosphere', (out[0x3C], out[0x6B])
+    out[0x6B] = 'Geosphere (3 uses)'
     return out
 
 

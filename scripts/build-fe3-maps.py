@@ -1721,9 +1721,10 @@ def leavers(ch):
     return out
 
 
-def gift_notes(ch, carried=()):
+def gift_notes(ch, carried=(), gifts=None):
     """Notes for what the area, death and turn events hand out (items, not weapons: the spheres, the Binding Shield): who gets it,
-    and on what (IF_NO_ITEM: the items the army must hold; TAKE_ITEM: what it takes)."""
+    and on what (IF_NO_ITEM: the items the army must hold; TAKE_ITEM: what it takes). `gifts`, where given, collects each item with the
+    words of its source line (the Items tab: 'Given when Marth stops on (19, 24), if your army holds all twelve shards')."""
     out, first = [], opening_events(ch)
     every = set(range(r.ITEM_COUNT))
     for kind, words, ptr, extra in script_sources(ch.n):
@@ -1749,6 +1750,12 @@ def gift_notes(ch, carried=()):
         else:
             when = f"At the start of the {phase_words(words['phase'])} on turn {words['turn']}"
         extra_items = [i for i in given if i not in plain]
+        if gifts is not None:
+            given_when = 'Given ' + when[0].lower() + when[1:]
+            for i in plain:
+                gifts.append((i, given_when))
+            for i in extra_items:
+                gifts.append((i, f'{given_when}, if your army holds {group_words(needs)[0]}'))
         if to_words == name_of(MARTH) and when.startswith('When Marth'):
             to_words = 'he'
         text = when + ', '
@@ -1952,7 +1959,11 @@ def main():
             m['objectives'].append({'type': 'seize', 'tiles': [ch.app(*seize)], 'label': label + (f', {words}' if words else '')})
         parts = [x.strip() for x in m['victory'].split('  ') if x.strip()]
         m['victory'] = parts[0] + ''.join(f', then {x[0].lower() + x[1:]}' for x in parts[1:])
-        m['notes'] += gift_notes(ch, run.units)
+        gifts = []
+        m['notes'] += gift_notes(ch, run.units, gifts)
+        # What the events hand out is a source too (the Items tab: Book 2's Chapter 14's spheres), counted from the next chapter.
+        for i, words in gifts:
+            source(i, map_id, later('event', ch.n), words)
         for f, gone in unset:
             if all('tile' in u for u in gone):
                 where = or_words(['({}, {})'.format(*u['tile']) for u in gone])

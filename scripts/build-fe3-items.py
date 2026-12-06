@@ -1,13 +1,14 @@
 """
-Builds src/data/fe3/fe3Weapons.ts: Mystery of the Emblem's weapons and staves, read from the game's own item table (the user's clean
-ROM, scripts/fe3_rom.py), named from the translation patch (scripts/fe3_names.py). Run:
+Builds src/data/fe3/fe3Weapons.ts and fe3Items.ts: Mystery of the Emblem's weapons and staves, and its other items (the Items tab),
+read from the game's own item table (the user's clean ROM, scripts/fe3_rom.py), named from the translation patch
+(scripts/fe3_names.py). Run:
     python scripts/build-fe3-items.py
 
 Items: 14-byte records at $88:A6E9 (data-raw/fe3/README.md). What the fields do was read in the game's code: the hit and avoid
 ($83:B400: a tome's type bit, or a staff's, leaves the target's terrain avoid out), the damage ($83:B4D7: Str + Mt, the Levin Sword's
 Mt alone; $83:B52E: against Def, Res for a tome's type bit, and a breath's against nothing unless the target fights with a breath
 too), effectiveness tripling Mt ($83:B380, the class lists at $88:A633; none against a unit holding Iote's Shield or the Lightsphere,
-$83:B364 and the flags $83:C11F sets), the weapon level or personal lock ($83:EF20, the lock lists at $88:A48E) and the classes that
+$83:B364 and the flags $83:C11F sets from its item slots, said on those items), the weapon level or personal lock ($83:EF20, the lock lists at $88:A48E) and the classes that
 may use each item ($83:EEB4, the lists at $88:A4B1), what a weapon becomes at 0 uses ($83:C054), the sale price ($87:9540), and the
 weapons the battle code treats by id ($83:B1A3 the Devil weapons, $83:B4B4 the Levin Sword, $83:C102 the EXP doublers, $83:B28D
 Imhullu and Starlight, $83:B720 Dulam, $83:B8CD Resire, $83:B111 the Shadow Dragon against tomes, $83:B15E Dark Breath).
@@ -26,6 +27,7 @@ import fe3_rom as r  # noqa: E402
 from fe3_names import character_names, class_names, item_names  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'data', 'fe3', 'fe3Weapons.ts')
+ITEMS_OUT = os.path.join(os.path.dirname(OUT), 'fe3Items.ts')
 CATEGORY = {'Sword': 'Sword', 'Lance': 'Lance', 'Axe': 'Axe', 'Bow': 'Bow', 'Tome': 'Tome', 'Staff': 'Staff', 'Ballista': 'Ballista'}
 LEVIN, DEVIL_SWORD, DEVIL_AXE = 0x09, 0x05, 0x22
 EXP_DOUBLERS = {0x0A, 0x17, 0x1D}
@@ -111,6 +113,156 @@ def sell_price(price, uses):
     return max(10, uses * (per * 10 + rest * 10 // uses) // 20 * 10)
 
 
+# --- The Items tab: what isn't a weapon, a staff, a stone or a breath, by what the code does with it ---
+#
+# Using an item: its handler is the staves' table's ($83:C4F3, by item id - 0x40), on the unit in the buffer at $7F:4400 (+1 class,
+# +2 level, +3 HP, +4 max HP, +8 Move, +9 Str, +A Skill, +B Spd, +C Def, +D Res, +E Luck, +F weapon level, +13 the Res bonus, +14 the
+# class a unit dismounted indoors rides as, +16 its name). Its +2, a weapon's level, is the level a unit must have for an item
+# ($83:EF2D: Lv 10 for the promotion items, 1 for the rest).
+#   0x57 the Vulnerary ($83:C7A7): HP + 10, held at max HP.
+#   0x58 the Door Key ($83:ED91 -> $83:E79F): a door (kind 5 of $8C:9AD3) on a tile beside the unit (the offsets at $83:83C3).
+#   0x5A the Bridge Key ($83:E64F): a drawbridge. 0x5B the Chest Key ($83:ED96 -> $83:E886): a chest (kind 7) on the unit's own tile.
+#     A Thief opens doors and lowers drawbridges with none ($83:E776, $83:E626). 0x59, the Silver Key, nothing in the game gives.
+#   0x5C-0x64 the stat boosters ($83:D0F0 on): the field raised, held at 20 (the Boots' Move at 12; a stat already past it stays);
+#     0x61, the Angelic Robe ($83:D22B), max HP + 7 to 52, a Manakete's (class 0x0F or 0x1C, whose dragon doubles it) to 26.
+#   0x65 Holy Water ($83:D356): the Res bonus (+13) made 7, Res raised by what that adds; the start of its army's phase takes 1 off
+#     both ($93:DEC8).
+#   0x66-0x6A the promotion items ($83:D3B8, $83:FD2B): the class becomes its pair's at $83:FDE0, Lv 1; the classes each may be
+#     used by are its user list ($88:A4B1), and $83:EF9B's checks: a Knight (classes 5 and 6, a Cavalier or a Pegasus Knight dismounted
+#     indoors, +14 its mounted class) uses the Knight Crest or the Dragon Whip by that class and is promoted from it ($83:D400); a
+#     Hunter that is a dismounted Horseman can't use Orion's Bolt; Xane (name 0x28) none of them.
+#   0x6B the Geosphere's earthquake ($83:D5FA): every unit on the map but the fliers (classes 9, 0x0A, 0x28) and the Shadow and
+#     Divine Dragons (0x2A, 0x2B) loses 5 + a random 0 to (21 - Luck) / 2 HP ($83:F687: a random byte times the count, its high
+#     byte), never below 1.
+# Held (the flags $83:C11F sets from a battle unit's items, $0AA3 by side, and the rest by item):
+#   either Geosphere (0x3C, 0x6B): a unit of its holder's army fighting within 3 tiles of it gets 10 more hit, avoid, crit and crit
+#     avoid ($83:B9E1, $83:BA41);
+#   the Lifesphere (0x6C): all HP at the start of its army's phase ($93:DEE9);
+#   Iote's Shield (0x6D, flag 0x10): no weapon is effective against its holder ($83:B364);
+#   the Lightsphere (0x7D, flags 0x11): no effectiveness either; the foe it fights gets no terrain avoid ($83:B427); its own crit avoid
+#     is 100 ($83:B575); its Devil weapon never turns on it ($83:B1B0); and it lets its holder hurt a foe holding the Darksphere;
+#   the Darksphere (0x3E, flag 0x04 unless the other side holds the Lightsphere, $83:C174): nothing hurts its holder ($83:B17F);
+#   the Starsphere (0x7E, flag 0x02): its weapon spends no use in battle ($83:B7FA), and every growth rate is 30 higher ($83:BD75);
+#   the star shards (0x6E-0x78): each its own growth changes ($83:BDCC, 8 signed bytes a shard: Str, Def, Skill, Spd, Luck, Res,
+#     max HP, weapon level; the eight growth routines from $83:BAF5), added up over the holder's four item slots, a growth held at 0;
+#     Capricorn (0x79) the routine passes over ($83:BD88: below 0x79 only), so it changes nothing;
+#   the Silver Card (0x7B): halves a shop's prices for the unit holding it ($87:932B, $87:AA78: its weapon or item slots);
+#   the Member Card (0x7C): a secret shop's record wants the unit standing on it to hold it (condition 4, type 0: $87:AAA7).
+# Left out: the Binding Shield and the Emblem (the story's), the Aum Shard and the Silver Key (nothing gives them).
+VULNERARY, DOOR_KEY, SILVER_KEY, BRIDGE_KEY, CHEST_KEY, HOLY_WATER = 0x57, 0x58, 0x59, 0x5A, 0x5B, 0x65
+BOOSTERS, ANGELIC_ROBE, PROMOTIONS = range(0x5C, 0x65), 0x61, range(0x66, 0x6B)
+ORB_GEOSPHERE, DARKSPHERE, USED_GEOSPHERE, LIFESPHERE, IOTE = 0x3C, 0x3E, 0x6B, 0x6C, 0x6D
+SHARDS, CAPRICORN, SILVER_CARD, MEMBER_CARD, LIGHTSPHERE, STARSPHERE = range(0x6E, 0x79), 0x79, 0x7B, 0x7C, 0x7D, 0x7E
+ITEM_HANDLERS, HANDLER_BASE = 0x83C4F3, 0x40
+FIELD_WORDS = {0x8: 'Move', 0x9: 'Str', 0xA: 'Skill', 0xB: 'Spd', 0xC: 'Def', 0xD: 'Res', 0xE: 'Luck', 0xF: 'weapon level'}
+SHARD_TABLE, SHARD_STATS = 0x83BDCC, ['Str', 'Def', 'Skill', 'Spd', 'Luck', 'Res', 'max HP', 'weapon level']
+PROMOTION_PAIRS = 0x83FDE0
+DISMOUNTED = {0x66: 'Cavalier', 0x69: 'Pegasus Knight'}  # $83:EFC9, $83:F000: a Knight (5, 6) by the class it rides as
+SPHERE_TRADE = 'fe3-2-20'
+GEO_WORDS = 'A unit of its holder\'s army fighting within 3 tiles of it gets 10 more hit, avoid, crit and crit avoid'
+SPHERES = {ORB_GEOSPHERE, DARKSPHERE, LIFESPHERE, LIGHTSPHERE, STARSPHERE}
+TRADE_RULE = "In Book 2's Chapter 20, Hardin's fall takes it, with the other four spheres, for the Binding Shield"
+HELD = {
+    ORB_GEOSPHERE: GEO_WORDS + '.',
+    LIFESPHERE: 'At the start of each of its army\'s phases, its holder recovers all its HP.',
+    IOTE: 'While held, no weapon is effective against its holder.',
+    LIGHTSPHERE: 'While held, no weapon is effective against its holder, it takes no critical hits, the foe it fights gets no avoid '
+                 'from its terrain, its Devil weapon never turns on it, and it can hurt a foe holding the Darksphere.',
+    DARKSPHERE: 'While held, nothing can hurt its holder but a foe holding the Lightsphere.',
+    STARSPHERE: 'While held, every growth rate of its holder is 30 higher, and its weapon spends no uses in battle.',
+    SILVER_CARD: 'Halves the prices at a shop for the unit holding it.',
+}
+
+
+def booster(i):
+    """(field, amount, cap) of a stat booster, read off its handler: LDA $7F44ff / PHA / CLC / ADC #n / CMP #cap+1."""
+    h = 0x830000 | r.u16(ITEM_HANDLERS + 2 * (i - HANDLER_BASE))
+    code = r.R[r.lo(h):r.lo(h) + 0x40]
+    k = next(k for k in range(len(code) - 9) if code[k] == 0xAF and code[k + 2:k + 4] == bytes([0x44, 0x7F]) and
+             code[k + 4:k + 7] == bytes([0x48, 0x18, 0x69]))
+    assert code[k + 8] == 0xC9, hex(h)
+    return code[k + 1], code[k + 7], code[k + 9] - 1
+
+
+def promotion_words(i, classes):
+    pairs, a = {}, PROMOTION_PAIRS
+    while r.u8(a) != 0xFF:
+        pairs[r.u8(a)] = r.u8(a + 1)
+        a += 2
+    by_target = {}
+    for c in r.users(i):
+        if c in pairs:
+            by_target.setdefault(classes[pairs[c]].replace(' (F)', ''), []).append(classes[c].replace(' (F)', ''))
+    words = ', '.join(f"{' or '.join(dict.fromkeys(froms))} to {to}" for to, froms in by_target.items())
+    text = f'Promotes a unit of Lv {r.item(i)["rank"]} or more: {words}'
+    if i in DISMOUNTED:
+        text += f' (a {DISMOUNTED[i]} dismounted indoors too)'
+    return text + '.'
+
+
+def shard_words(i):
+    o = r.lo(SHARD_TABLE) + 8 * (i - SHARDS.start)
+    gains = [(s, v - 256 if v > 127 else v) for s, v in zip(SHARD_STATS, r.R[o:o + 8]) if v]
+    return 'While held, its holder\'s growth rates change: ' + ', '.join(f'{s} {v:+d}%' for s, v in gains) + '.'
+
+
+def build_items(names, classes):
+    out = []
+    for i in [*range(VULNERARY, STARSPHERE + 1), ORB_GEOSPHERE, DARKSPHERE]:
+        if i in (SILVER_KEY, 0x7A):
+            continue  # nothing gives them
+        it, rules, rules_from = r.item(i), [], {}
+        if i == VULNERARY:
+            category, effect = 'Consumable', 'Restores 10 HP.'
+        elif i == DOOR_KEY:
+            category, effect = 'Key', 'Opens a door beside its user (a Thief needs none).'
+        elif i == BRIDGE_KEY:
+            category, effect = 'Key', 'Lowers a drawbridge (a Thief needs none).'
+        elif i == CHEST_KEY:
+            category, effect = 'Key', 'Opens a chest its user stands on.'
+        elif i == ANGELIC_ROBE:
+            category, effect = 'Stat booster', "Raises max HP by 7 for good, up to 52 (a Manakete's, whose dragon doubles it, up to 26)."
+        elif i in BOOSTERS:
+            field, by, cap = booster(i)
+            category, effect = 'Stat booster', f'Raises {FIELD_WORDS[field]} by {by} for good, up to {cap}.'
+        elif i == HOLY_WATER:
+            category = 'Consumable'
+            effect = "Raises its user's Res by 7, 1 less each turn; used again, it only tops the bonus back up to 7."
+        elif i in PROMOTIONS:
+            category, effect = 'Promotion item', promotion_words(i, classes)
+        elif i == USED_GEOSPHERE:
+            category = 'Consumable'
+            effect = ('An earthquake: every unit on the map, of every army, loses 5 HP plus a random 0 to (21 − its Luck) ÷ 2, never '
+                      'below 1 HP; fliers and the Shadow and Divine Dragons are spared.')
+            rules.append(GEO_WORDS)
+        elif i in SHARDS:
+            category, effect = 'Held item', shard_words(i)
+        elif i == CAPRICORN:
+            category, effect = 'Held item', 'Changes no growth rate: the growth routine passes it over.'
+        elif i == MEMBER_CARD:
+            category, effect = 'Key', 'Lets the unit holding it buy at a secret shop.'
+        elif i in HELD:
+            category, effect = 'Held item', HELD[i]
+        else:
+            continue  # the shards' own Starsphere aside, nothing else between: the Lifesphere and the rest are HELD
+        if i in SPHERES:
+            rules.append(TRADE_RULE)
+            rules_from[TRADE_RULE] = {'mapId': SPHERE_TRADE}
+        name = names[i]
+        w = {
+            'id': name.lower().replace("'", '').replace(' ', '-').replace('(', '').replace(')', ''),
+            'name': name, 'romId': i, 'category': category, 'rank': '', 'range': '',
+            'uses': None if it['uses'] == 0xFF else it['uses'], 'worth': it['price'] if it['price'] < 655350 else None,
+            'effect': effect, 'rules': rules,
+        }
+        if w['worth'] and sell_price(w['worth'], it['uses']) != w['worth'] // 2:
+            w['sell'] = sell_price(w['worth'], it['uses'])
+        if rules_from:
+            w['rulesFrom'] = rules_from
+        out.append(w)
+    return out
+
+
 def stones():
     """{stone id: (the dragon class it makes, that dragon's breath)}."""
     return {r.u8(STONES + k): (r.u8(DRAGON_CLASSES + k), r.u8(BREATHS + k)) for k in range(7)}
@@ -181,8 +333,7 @@ def main():
             rules.append("Fought against Res, and terrain gives the foe no avoid against it")
             rules.append('Your unit can\'t hurt the Shadow Dragon with it')
         if i in (DEVIL_SWORD, DEVIL_AXE):
-            rules.append('May turn on your unit wielding it: a (21 − Luck)% chance each strike, none while it holds the Lightsphere '
-                         "(a foe's never does)")
+            rules.append("May turn on your unit wielding it: a (21 − Luck)% chance each strike (a foe's never does)")
         if i in EXP_DOUBLERS:
             rules.append('Doubles the EXP its wielder gains')
         if i == STARLIGHT:
@@ -196,8 +347,6 @@ def main():
         if it['uses'] == 0xFF:
             rules.append('Never breaks')
         effective = targets(r.effective(stat_from['id']))
-        if effective:
-            rules.append("No effect against a unit holding Iote's Shield or the Lightsphere")
         rng = stat_from['range']
         w = {
             'id': name.lower().replace("'", '').replace(' ', '-').replace('(', '').replace(')', ''),
@@ -240,6 +389,21 @@ def main():
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(lines) + '\n')
     print('wrote', len(out), 'weapons and staves')
+    items = build_items(names, classes)
+    lines = [
+        "import type { ChapterWeapon } from '../../components/ChapterWeapons'",
+        '',
+        '/*',
+        " * GENERATED by scripts/build-fe3-items.py from Mystery of the Emblem's own item table and item code (the ROM), named from the",
+        ' * translation patch. Do not edit by hand. The Items tab: what isn\'t a weapon, a staff, a dragonstone or a breath.',
+        ' */',
+        'export const FE3_ITEMS: ChapterWeapon[] = [',
+    ]
+    lines += ['  ' + json.dumps(w, ensure_ascii=False) + ',' for w in items]
+    lines.append(']')
+    with open(ITEMS_OUT, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(lines) + '\n')
+    print('wrote', len(items), 'items')
 
 
 if __name__ == '__main__':

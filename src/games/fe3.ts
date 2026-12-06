@@ -4,6 +4,7 @@ import type { ChapterWeaponsConfig } from '../components/ChapterWeapons'
 import { Fe3Supports } from '../components/Fe3Supports'
 import { MapViewer } from '../components/MapViewer'
 import { FE3_ITEM_SOURCES } from '../data/fe3/fe3ItemSources'
+import { FE3_ITEMS } from '../data/fe3/fe3Items'
 import { FE3_LISTED } from '../data/fe3/fe3Listed'
 import { FE3_MAP_SET, FE3_STORY } from '../data/fe3/fe3MapSet'
 import type { ChapterMap } from '../data/maps/types'
@@ -27,9 +28,21 @@ const WEAPONS: ChapterWeaponsConfig = {
   routeName,
 }
 
+/** The Items tab: what isn't a weapon, a staff, a dragonstone or a breath, where something in the game gives it. */
+const ITEMS: ChapterWeaponsConfig = {
+  ...WEAPONS,
+  weapons: FE3_ITEMS.filter((w) => FE3_ITEM_SOURCES[w.name]?.length),
+  categories: ['Consumable', 'Stat booster', 'Promotion item', 'Key', 'Held item'],
+  magic: new Set(),
+  effectiveMultiplier: undefined,
+  rankLabel: () => '',
+  itemsMode: true,
+}
+
 /** Mystery of the Emblem's screens and data: loaded on their own the first time the game is picked. It has no weapon triangle. */
 const parts: GameParts = {
   weapons: () => createElement(ChapterWeapons, { config: WEAPONS }),
+  items: () => createElement(ChapterWeapons, { config: ITEMS }),
   maps: () => createElement(MapViewer, { set: FE3_MAP_SET }),
   supports: Fe3Supports,
   triangle: null,
