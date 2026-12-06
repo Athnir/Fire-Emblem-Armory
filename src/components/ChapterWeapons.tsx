@@ -62,6 +62,9 @@ export interface ItemSource {
   difficulties?: string[]
   /** A shop line that sells only so many (Shadow Dragon's limited stock): how many. */
   limited?: number
+  /** A chance, not a fixed place (random loot, Fates' scout maps' shiny spots): listed, but under the spoiler block an item never
+   * first turns up from it (the user's call, 2026-12-06). */
+  random?: true
   /** The maps one of which the story must have come through for the line to hold (a shared chapter's route-only gear: Yoder's
    * Maltet or Mulagir in The Binding Blade's Chapter 21); under the spoiler block it holds only on such a route. */
   via?: string[]
@@ -106,6 +109,9 @@ export interface ChapterWeaponsConfig {
   }
   /** Anything the game adds below a weapon's sources (Awakening's forge); `modifier`, the pick from `modifiers`. */
   extra?: (w: ChapterWeapon, modifier?: WeaponModifier) => ReactNode
+  /** The Items tab (the user's call, 2026-12-06): the same page for non-weapon items, with their uses and price in place of a weapon's
+   * numbers, and what they give while held. */
+  itemsMode?: true
 }
 
 /** What a modifier adds to a weapon (Engage's engravings: Mt, Wt, Hit, Crit, Avoid, Dodge). */
@@ -211,8 +217,9 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
   // Only the difficulty picked in the bar: a weapon none of whose sources hold on it isn't listed, like one behind a switch.
   const sourcesOf = (w: ChapterWeapon) =>
     (bySource[w.name] ?? []).filter((s) => !hidden(s) && onDifficulty(difficulty, s.difficulties) && (!reach.story || onStory(reach.story, s.via)))
-  /** The first chapter a weapon turns up in (its story index), or Infinity if no source has been read for it. */
-  const firstAt = (w: ChapterWeapon) => Math.min(Infinity, ...sourcesOf(w).map(sourceAt))
+  /** The first chapter a weapon turns up in (its story index), or Infinity if no source has been read for it. A random source (a
+   * chance) never counts as the first. */
+  const firstAt = (w: ChapterWeapon) => Math.min(Infinity, ...sourcesOf(w).filter((s) => !s.random).map(sourceAt))
   /** Whether this chapter's shop sells the weapon. */
   /** A shop that stays open once reached (The Sacred Stones' world map towns): kind 'town-shop-later'. */
   const townShop = (s: ItemSource) => s.kind.startsWith('town-shop')
@@ -240,6 +247,7 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
   const hasCrit = all.some((w) => w.crit !== undefined)
   const hasWt = all.some((w) => w.wt !== undefined)
   const hasRank = all.some((w) => w.rank)
+  const items = !!config.itemsMode
   // A game whose shops sell nothing (Echoes: no gold) has no stock to filter by.
   const hasShops = Object.values(bySource).some((l) => l.some((s) => s.kind === 'shop' || townShop(s)))
   const hasLimited = Object.values(bySource).some((l) => l.some((s) => s.limited))
@@ -332,7 +340,7 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search weapon name…"
+          placeholder={items ? 'Search item name…' : 'Search weapon name…'}
           className="flex-1 rounded border border-neutral-700 bg-neutral-900 px-2 py-1"
         />
       </div>
@@ -347,12 +355,21 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
             <thead>
               <tr className="border-b border-neutral-700 text-left text-neutral-400">
                 <th className="py-1 pl-2 pr-1 sm:pr-3">Name</th>
-                {hasRank && <th className={NUM}>Rank</th>}
-                <th className={NUM}>Mt</th>
-                <th className={NUM}>Hit</th>
-                {hasCrit && <th className={NUM}>Crit</th>}
-                {hasWt && <th className={NUM}>Wt</th>}
-                <th className={NUM}>Rng</th>
+                {items ? (
+                  <>
+                    <th className={NUM}>Uses</th>
+                    <th className={NUM}>Price</th>
+                  </>
+                ) : (
+                  <>
+                    {hasRank && <th className={NUM}>Rank</th>}
+                    <th className={NUM}>Mt</th>
+                    <th className={NUM}>Hit</th>
+                    {hasCrit && <th className={NUM}>Crit</th>}
+                    {hasWt && <th className={NUM}>Wt</th>}
+                    <th className={NUM}>Rng</th>
+                  </>
+                )}
               </tr>
             </thead>
             <tbody>
@@ -371,18 +388,27 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
                       <span className="ml-1 rounded bg-amber-900 px-1 text-[10px] uppercase text-amber-200">limited</span>
                     )}
                   </td>
-                  {hasRank && <td className={`${NUM} text-neutral-400`}>{w.rank}</td>}
-                  <td className={NUM}>{w.mt ?? '—'}</td>
-                  <td className={NUM}>{w.hit ?? '—'}</td>
-                  {hasCrit && <td className={NUM}>{w.crit ?? '—'}</td>}
-                  {hasWt && <td className={NUM}>{w.wt ?? '—'}</td>}
-                  <td className={`${NUM} whitespace-nowrap`}>{rangeText(w.range)}</td>
+                  {items ? (
+                    <>
+                      <td className={NUM}>{w.uses ?? '—'}</td>
+                      <td className={NUM}>{w.worth ? w.worth.toLocaleString() : '—'}</td>
+                    </>
+                  ) : (
+                    <>
+                      {hasRank && <td className={`${NUM} text-neutral-400`}>{w.rank}</td>}
+                      <td className={NUM}>{w.mt ?? '—'}</td>
+                      <td className={NUM}>{w.hit ?? '—'}</td>
+                      {hasCrit && <td className={NUM}>{w.crit ?? '—'}</td>}
+                      {hasWt && <td className={NUM}>{w.wt ?? '—'}</td>}
+                      <td className={`${NUM} whitespace-nowrap`}>{rangeText(w.range)}</td>
+                    </>
+                  )}
                 </tr>
               ))}
               {filtered.length === 0 && (
                 <tr>
                   <td colSpan={7} className="py-4 text-center text-neutral-500">
-                    No weapons match the current filters.
+                    No {items ? 'items' : 'weapons'} match the current filters.
                   </td>
                 </tr>
               )}
@@ -454,7 +480,7 @@ function Detail({
     </div>
   )
   const bonuses = Object.entries(w.stats ?? {})
-  const staff = w.category === 'Staff'
+  const staff = w.category === 'Staff' || !!config.itemsMode
   const sells = w.sell ?? Math.floor((w.worth ?? 0) / 2)
   const price =
     !w.worth || (config.selling === false && !inShop)
@@ -508,7 +534,7 @@ function Detail({
         {!staff && w.crit !== undefined && stat('Crit', w.crit, delta('crit'))}
         {!staff && hasWt && stat('Wt', w.wt ?? '—', delta('wt'), true)}
         {w.range && stat('Rng', rangeText(w.range))}
-        {hasUses && stat('Uses', w.uses ?? '∞')}
+        {hasUses && (!config.itemsMode || w.uses) && stat('Uses', w.uses ?? '∞')}
         {hasPrices && price}
         {w.exp !== undefined && stat('EXP', w.exp)}
       </div>
@@ -532,7 +558,7 @@ function Detail({
       {w.skills && w.skills.length > 0 && <p className="text-neutral-300">Gives the {w.skills.join(' and ')} skill while it is equipped.</p>}
       {bonuses.length > 0 && (
         <p className="text-neutral-300">
-          <span className="text-neutral-500">While equipped: </span>
+          <span className="text-neutral-500">{config.itemsMode ? 'While held: ' : 'While equipped: '}</span>
           {bonuses.map(([k, v]) => `${config.statNames[k] ?? k} ${signed(v ?? 0)}`).join(', ')}
         </p>
       )}

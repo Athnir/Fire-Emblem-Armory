@@ -22,6 +22,9 @@ export interface GameInfo {
 /** A game's screens and data. These are big, so each game's are their own file, loaded when the game is first picked. */
 export interface GameParts {
   weapons?: ComponentType
+  /** The Items tab: every non-weapon item the player can come across (the user's call, 2026-12-06). Absent until a game's items are
+   * read, so it has no tab. */
+  items?: ComponentType
   maps?: ComponentType
   /** How supports boost units, and how the boosts add up. `null`: the game has nothing like supports, so the tab is left out. */
   supports?: ComponentType | null

@@ -5,6 +5,7 @@ import { FE6_MAPS } from '../../data/fe6/fe6Maps'
 import { FE6_FORK, FE6_STORY } from '../../data/fe6/fe6MapSet'
 import { FE6_MOVE_CLASSES, FE6_TERRAIN } from '../../data/fe6/fe6Terrain'
 import { FE6_WEAPONS } from '../../data/fe6/fe6Weapons'
+import { FE6_ITEMS } from '../../data/fe6/fe6Items'
 import type { ChapterMap, Difficulty, ReinforcementGroup } from '../../data/maps/types'
 import { FE6_SUPPORTS } from '../../data/fe6/fe6Supports'
 import { gbaSupportBonus } from '../gbaSupports'
@@ -426,7 +427,8 @@ describe("The Binding Blade's weapons", () => {
     expect(w('Eclipse').rules).toEqual(expect.arrayContaining(["Can't land critical hits", 'Never strikes twice']))
     // Classes 32-35 only: Cavaliers and Paladins, not every mounted unit.
     expect(w('Horseslayer').effective).toEqual(['cavalier'])
-    expect(w('Iron bow').rules).toContain('Not effective against a unit holding a Delphi shield')
+    // What the Delphi shield does is said on the shield (the Items tab), not on the bows (the user's call, 2026-12-06).
+    expect(w('Iron bow').rules ?? []).not.toContain('Not effective against a unit holding a Delphi shield')
     expect(w('Divinestone').rules).toContain('Dragons only')
     expect(w('Hammerne').rules![0]).toContain('not Hammerne itself or a dragonstone')
     // Two items the patch names Torch: the staff goes as "Torch (staff)".
@@ -499,5 +501,30 @@ describe("The Binding Blade's maps, the user's notes (2026-11-23)", () => {
 
   it("hangs its shops' signs on a dark board, the sword, potion or card bright (the user: every game's, its frozen maps too)", () => {
     expect(FE6_MAPS.every((m) => m.clearSigns)).toBe(true)
+  })
+})
+
+describe("The Binding Blade's Items tab (the user's call, 2026-12-06)", () => {
+  const item = (name: string) => FE6_ITEMS.find((x) => x.name === name)!
+
+  it('lists every non-weapon item, each by what the item code does', () => {
+    expect(new Set(FE6_ITEMS.map((x) => x.category))).toEqual(new Set(['Consumable', 'Stat booster', 'Promotion item', 'Key', 'Held item', 'Treasure']))
+    expect(item('Vulnerary')).toMatchObject({ uses: 3, effect: 'Restores 10 HP.' })
+    expect(item('Elixir').effect).toBe('Restores all HP.')
+    expect(item('Angelic robe').effect).toBe("Raises max HP by 7 for good, up to the class's cap.")
+    expect(item('Hero crest').effect).toBe('Promotes a unit of Lv 10 or more that is one of these: Mercenaries, Myrmidons, Fighters, Brigands and Pirates.')
+    expect(item('Lockpick').effect).toContain('only a thief')
+    expect(item('Silver card').effect).toContain('Halves the prices')
+    expect(item('Red gem').category).toBe('Treasure')
+    // The Delphi shield says what it cancels.
+    expect(item('Delphi shield').effect).toBe("While it's held, bows and Aircalibur aren't effective against its holder.")
+    // No gold, and nothing unnamed.
+    expect(FE6_ITEMS.some((x) => x.name === 'Gold')).toBe(false)
+  })
+
+  it("keeps the vendors' Torch apart from the staff, and says a thief can steal an item only foes hold early", () => {
+    expect(FE6_ITEM_SOURCES['Torch'].some((s) => s.kind === 'shop')).toBe(true)
+    expect(FE6_ITEM_SOURCES['Delphi shield']).toContainEqual({ mapId: 'fe6-13', kind: 'foe', text: 'Carried by Narcian, a foe: a thief can steal it' })
+    for (const x of FE6_ITEMS) if (FE6_ITEM_SOURCES[x.name]) expect(FE6_ITEM_SOURCES[x.name].length, x.name).toBeGreaterThan(0)
   })
 })

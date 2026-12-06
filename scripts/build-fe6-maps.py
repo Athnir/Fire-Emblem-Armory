@@ -1443,6 +1443,13 @@ def write_sources(sources):
     # weapons and foes drop nothing, so it never reaches you), difficulty by difficulty: its line keeps the difficulties no line of
     # the item but a foe's holds on (a line without `difficulties` holds on both), and goes where none are left. Named foes' too,
     # as The Blazing Blade's and The Sacred Stones' (gba_maps.write_sources).
+    # A non-weapon item a foe holds is a thief's to steal (any enemy's, no Speed check: the README), so its line says so and stays
+    # wherever nothing else gives the item as early (a chapter's own number, an x chapter after it, an arrival's from the next).
+    items = {item_name(i) for i in range(1, 128) if rom.item(i)['type'] == 9}
+    order = {i: n + (0.5 if i.endswith('x') else 0) for _, i, n, _, _ in STORY}
+
+    def at(s):
+        return order.get(s['mapId'], 99) + (0.75 if 'later' in s['kind'] else 0)
     out = {}
     for name, lst in sources.items():
         covered = {d for s in lst if not s['kind'].startswith('foe') for d in s.get('difficulties', DIFFS)}
@@ -1450,6 +1457,17 @@ def write_sources(sources):
         for s in lst:
             if not s['kind'].startswith('foe'):
                 out[name].append(s)
+                continue
+            if name in items:
+                earlier = {d for o in lst if not o['kind'].startswith('foe') and at(o) <= at(s) for d in o.get('difficulties', DIFFS)}
+                left = [d for d in s.get('difficulties', DIFFS) if d not in earlier]
+                if left:
+                    line = {k: v for k, v in s.items() if k != 'difficulties'}
+                    line['kind'] = s['kind'].replace('-generic', '')
+                    line['text'] = f"{s['text']}: a thief can steal it"
+                    if len(left) < len(DIFFS):
+                        line['difficulties'] = left
+                    out[name].append(line)
                 continue
             left = [d for d in s.get('difficulties', DIFFS) if d not in covered]
             if left:

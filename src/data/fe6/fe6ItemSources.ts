@@ -3110,12 +3110,12 @@ export const FE6_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe6-13",
       "kind": "foe",
-      "text": "Carried by Narcian, a foe"
+      "text": "Carried by Narcian, a foe: a thief can steal it"
     },
     {
       "mapId": "fe6-16",
       "kind": "foe",
-      "text": "Carried by Narcian, a foe"
+      "text": "Carried by Narcian, a foe: a thief can steal it"
     }
   ],
   "Eckesachs": [

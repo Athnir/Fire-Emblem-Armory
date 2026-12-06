@@ -263,6 +263,21 @@ new game, so the same fixes don't have to be caught again. When the user settles
 - **Effective weapons show their boosted Mt.**
 - **Foe-only classes are left out of class lists** (Stoneborn).
 
+## Items
+
+- **Every game has an Items tab beside Weapons & forging** (the user's calls, 2026-12-06): every non-weapon item the player can come
+  across, with what it does read from the game's code and data (its uses, what it heals or raises, who it promotes, what it opens), its
+  price, and where it turns up, as a weapon's datasheet. In it: consumables (Vulneraries, Elixirs, torches, antidotes), stat boosters,
+  promotion items, keys and lockpicks, held or equipped items (rings, shields, growth scrolls and shards), and treasure to sell (gems,
+  gold bars). Not in it: gifts, meals, ingredients, cosmetic accessories, story and event items, items the player never sees (a boss's
+  own), and skill scrolls and manuals (the Roster treats them as skills, saying the item teaches them).
+- **What an item does to others goes on the item, not on the weapons it touches** (the user's call): the Delphi shield says it cancels
+  the bows' and Aircalibur's effectiveness against its holder; the bows say nothing of it.
+- **Under the spoiler block an item is listed from its first fixed source** (a shop, a chest, a village, a drop, a recruit's gear),
+  never from a random one (Fates' scout maps' shiny spots, random loot), which its datasheet still lists.
+- **Rolled out game by game** (the user's call): the six games the audit had passed (FE1-FE6) first, each later game's items as the
+  audit reaches it.
+
 ## Battalions (Three Houses)
 
 - **Battalions are a tab of their own, never in the weapon list** (the user's call): every battalion something gives you, and those

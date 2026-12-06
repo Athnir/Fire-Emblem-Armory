@@ -13,9 +13,10 @@ import { reachOf, SEES_ALL, walkFork } from './logic/spoiler'
 import { saveBlock, saveProgress, saveRoutes, savedBlock, savedProgress, savedRoutes } from './logic/spoilerStore'
 import type { Difficulty } from './data/maps/types'
 
-type Tool = 'weapons' | 'battalions' | 'trueHit' | 'triangle' | 'maps' | 'supports'
+type Tool = 'weapons' | 'items' | 'battalions' | 'trueHit' | 'triangle' | 'maps' | 'supports'
 const TOOLS: { id: Tool; label: string }[] = [
   { id: 'weapons', label: 'Weapons & forging' },
+  { id: 'items', label: 'Items' },
   { id: 'battalions', label: 'Battalions' },
   { id: 'trueHit', label: 'True hit' },
   { id: 'triangle', label: 'Weapon triangle' },
@@ -23,7 +24,7 @@ const TOOLS: { id: Tool; label: string }[] = [
   { id: 'supports', label: 'Supports' },
 ]
 /** Tools that show what the story hands out, so the spoiler block has to know the game's chapters. */
-const NEEDS_STORY: Tool[] = ['weapons', 'battalions', 'maps']
+const NEEDS_STORY: Tool[] = ['weapons', 'items', 'battalions', 'maps']
 
 const GAME_KEY = 'fe-armory-game'
 const DIFFICULTY_KEY = 'fe-armory-difficulty'
@@ -70,7 +71,8 @@ function App() {
     (t) =>
       !(t.id === 'supports' && parts?.supports === null) &&
       !(t.id === 'triangle' && parts?.triangle === null) &&
-      !(t.id === 'battalions' && !parts?.battalions),
+      !(t.id === 'battalions' && !parts?.battalions) &&
+      !(t.id === 'items' && !parts?.items),
   )
   const tool = tools.some((t) => t.id === picked) ? picked : 'weapons'
   // One difficulty per game, picked in the bar: every page shows only its data, and changing it keeps the page you're on.
@@ -147,6 +149,7 @@ function App() {
   const Maps = parts?.maps
   const Supports = parts?.supports
   const Battalions = parts?.battalions
+  const Items = parts?.items
   // Weapons and maps show what the story hands out, so a game with no chapter order yet can't be shown under the block.
   const held = block && !!parts && !story && NEEDS_STORY.includes(tool)
 
@@ -257,7 +260,7 @@ function App() {
           <ReachContext.Provider value={reach}>
             {held && (
               <p className="rounded border border-neutral-800 p-4 text-neutral-400">
-                The spoiler block isn't set up for {game.short} yet, so its {tool === 'maps' ? 'maps' : tool === 'battalions' ? 'battalions' : 'weapons'} stay hidden. Turn the
+                The spoiler block isn't set up for {game.short} yet, so its {tool === 'maps' ? 'maps' : tool === 'battalions' ? 'battalions' : tool === 'items' ? 'items' : 'weapons'} stay hidden. Turn the
                 block off to see them.
               </p>
             )}
@@ -267,6 +270,7 @@ function App() {
             {!held && tool === 'maps' && (Maps ? <Maps key={game.id} /> : <ComingSoon what="maps" game={game.short} />)}
             {!held && tool === 'weapons' && (Weapons ? <Weapons key={game.id} /> : <ComingSoon what="weapons" game={game.short} />)}
             {!held && tool === 'battalions' && Battalions && <Battalions key={game.id} />}
+            {!held && tool === 'items' && Items && <Items key={game.id} />}
             {tool === 'triangle' &&
               (parts.triangle ? <TriangleTab key={game.id} rules={parts.triangle} /> : <ComingSoon what="weapon triangle details" game={game.short} />)}
             {tool === 'supports' && (Supports ? <Supports key={game.id} /> : <ComingSoon what="supports" game={game.short} />)}

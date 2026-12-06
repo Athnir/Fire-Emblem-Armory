@@ -5,15 +5,32 @@ import { Fe6Weapons } from '../components/Fe6Weapons'
 import { FE6_ITEM_SOURCES } from '../data/fe6/fe6ItemSources'
 import { FE6_LISTED } from '../data/fe6/fe6Listed'
 import { FE6_SUPPORTS } from '../data/fe6/fe6Supports'
-import { FE6_FORK, FE6_MAP_SET } from '../data/fe6/fe6MapSet'
+import { FE6_FORK, FE6_MAP_SET, FE6_STORY } from '../data/fe6/fe6MapSet'
 import { FE6_TRIANGLE } from '../data/fe6/fe6Triangle'
+import { FE6_ITEMS } from '../data/fe6/fe6Items'
+import { ChapterWeapons } from '../components/ChapterWeapons'
+import type { ChapterWeaponsConfig } from '../components/ChapterWeapons'
 import { onStory, turnsUpAt, walkFork } from '../logic/spoiler'
 import { onDifficulty } from '../components/Difficulty'
 import type { GameParts } from '.'
 
+/** The Items tab: every non-weapon item something in the game hands out or a foe holds (a thief can steal it). */
+const ITEMS: ChapterWeaponsConfig = {
+  weapons: FE6_ITEMS.filter((w) => FE6_ITEM_SOURCES[w.name]?.length),
+  sources: FE6_ITEM_SOURCES,
+  story: FE6_STORY,
+  categories: ['Consumable', 'Stat booster', 'Promotion item', 'Key', 'Held item', 'Treasure'],
+  magic: new Set(),
+  statNames: {},
+  rankLabel: () => '',
+  shopName: 'shops',
+  itemsMode: true,
+}
+
 /** The Binding Blade's screens and data: loaded on their own the first time the game is picked. */
 const parts: GameParts = {
   weapons: Fe6Weapons,
+  items: () => createElement(ChapterWeapons, { config: ITEMS }),
   maps: Fe6Maps,
   supports: () => createElement(GbaSupports, { data: FE6_SUPPORTS }),
   triangle: {

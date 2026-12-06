@@ -65,6 +65,29 @@ ROM.
   in code). The Poison bow
   has no poison effect in the table.
 
+## Items: the Items tab (`scripts/build-fe6-items.py` -> `src/data/fe6/fe6Items.ts`)
+
+Every item of type 9 the patch names, but Gold (111, the chests' gold) and the unnamed drawbridge key, by what the item code does
+(the use: a switch on the item id less 15 at 0x08027FB8, its table at 0x08027FD8; the check: 0x08022FE0, its table at 0x08022FFC):
+
+- **Stat boosters** (use 18-26, 0x08027E4C): the item's bonus list (+0xC) added to the unit, held at the class's caps; usable only while
+  it would raise something (0x080237F4).
+- **Promotion items** (27-31, 0x08027CCC): Lv 10 or more and the unit's class in the item's list (0x08023770: 0x086615E2 the Hero crest,
+  0x086615EA the Knight crest, 0x086615EF Orion's bolt, 0x086615F4 the Elysian whip, 0x086615F8 the Guiding ring).
+- **Keys**: the Chest key opens a chest the unit stands on (terrain 0x21, 0x080236C4); the Door key a door beside it (0x08023700); the
+  Lockpick a chest, door or drawbridge, for a unit with ability 0x04 (the thieves, 0x08023728). The Member card lets its holder into a
+  secret shop.
+- **Consumables**: the Vulnerary 10 HP (0x08016C88); the Elixir all HP (0x08027B2C); Pure water sets the barrier (+0x2F high nibble) to
+  7 (0x08027B98), added to Res (0x080184C4) and one less each turn (0x08017FEC), not while it's 7 (0x08023678); the Torch sets the light
+  (+0x2F low nibble) to 4 (0x08027BD4), one less each turn, only in fog (0x0802368C); the Antitoxin clears the status, only on a
+  poisoned unit (0x080236B0).
+- **Held items**: the Silver card halves a shop's prices for its holder (0x0809755A, 0x08097568); the Delphi shield cancels the bows'
+  and Aircalibur's effectiveness against its holder (0x08016A4E), said on the shield, not on the bows (the user's call).
+- **Treasure**: the gems, kept only for their price.
+
+Where each turns up is the weapons' source list (`build-fe6-maps.py`); a foe's item is a thief's to steal (any enemy's, no Speed
+check), so its line says so and stays wherever nothing else gives the item as early.
+
 ## Terrain
 
 - 51 terrain ids; names at 0x60D00C (plain strings). Each class (72-byte records at 0x60A0E8) points at its movement cost row
