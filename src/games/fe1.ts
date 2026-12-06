@@ -3,6 +3,7 @@ import { ChapterWeapons } from '../components/ChapterWeapons'
 import type { ChapterWeaponsConfig } from '../components/ChapterWeapons'
 import { MapViewer } from '../components/MapViewer'
 import { FE1_ITEM_SOURCES } from '../data/fe1/fe1ItemSources'
+import { FE1_ITEMS } from '../data/fe1/fe1Items'
 import { FE1_LISTED } from '../data/fe1/fe1Listed'
 import { FE1_MAP_SET, FE1_STORY } from '../data/fe1/fe1MapSet'
 import type { GameParts } from '.'
@@ -24,10 +25,22 @@ const WEAPONS: ChapterWeaponsConfig = {
   selling: false,
 }
 
+/** The Items tab: every item that isn't a weapon or a staff, where something in the game gives it. */
+const ITEMS: ChapterWeaponsConfig = {
+  ...WEAPONS,
+  weapons: FE1_ITEMS.filter((w) => FE1_ITEM_SOURCES[w.name]?.length),
+  categories: ['Consumable', 'Stat booster', 'Promotion item', 'Key', 'Held item'],
+  magic: new Set(),
+  effectiveMultiplier: undefined,
+  rankLabel: () => '',
+  itemsMode: true,
+}
+
 /** Shadow Dragon and the Blade of Light's screens and data: loaded on their own the first time the game is picked. It has no
  * supports and no weapon triangle: neither the hit nor the damage routine has a term for either. */
 const parts: GameParts = {
   weapons: () => createElement(ChapterWeapons, { config: WEAPONS }),
+  items: () => createElement(ChapterWeapons, { config: ITEMS }),
   maps: () => createElement(MapViewer, { set: FE1_MAP_SET }),
   supports: null,
   triangle: null,

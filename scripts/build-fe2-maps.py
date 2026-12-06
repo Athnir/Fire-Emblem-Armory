@@ -292,6 +292,9 @@ def main():
 
     def source(item, map_id, kind, words):
         entry = {'mapId': map_id, 'kind': kind, 'text': words}
+        if words.startswith('Sometimes '):
+            # A chance (15:$F225's drop by kind): never what an item first turns up from under the spoiler block (the Items tab).
+            entry['random'] = True
         lst = sources.setdefault(D.item_name(item), [])
         if entry not in lst:
             lst.append(entry)

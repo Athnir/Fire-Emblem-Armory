@@ -4,6 +4,7 @@ import { FE2_LISTED } from '../../data/fe2/fe2Listed'
 import { FE2_MAPS } from '../../data/fe2/fe2Maps'
 import { FE2_BLOCK, FE2_MAP_SET } from '../../data/fe2/fe2MapSet'
 import { FE2_TERRAIN } from '../../data/fe2/fe2Terrain'
+import { FE2_ITEMS } from '../../data/fe2/fe2Items'
 import { FE2_WEAPONS } from '../../data/fe2/fe2Weapons'
 import { GAMES, MISSING_GAMES } from '../../games'
 import { trueHit } from '../trueHit'
@@ -11,6 +12,11 @@ import { trueHit } from '../trueHit'
 const map = (id: string) => FE2_MAPS.find((m) => m.id === id)!
 const rowCodes = (row: string) => row.match(/../g) ?? []
 const weapon = (name: string) => FE2_WEAPONS.find((w) => w.name === name)!
+/** A shield or ring (the Items tab): what it does, its effect first. */
+const held = (name: string) => {
+  const x = FE2_ITEMS.find((w) => w.name === name)!
+  return [x.effect!.replace(/\.$/, ''), ...(x.rules ?? [])]
+}
 const count = (id: string) =>
   map(id).units.reduce<Record<string, number>>((n, u) => ({ ...n, [u.name]: (n[u.name] ?? 0) + 1 }), {})
 
@@ -69,12 +75,16 @@ describe("Gaiden's weapons against Serenes Forest's tables", () => {
     }
     // Serenes Forest's items: the shields' Def, the rings and shields that heal (the turn's start, 3:$9185: any item of special 10;
     // the Gradivus too, which Serenes leaves out).
-    expect(weapon('Leather Shield').rules).toContain('Def +3 against weapons')
-    expect(weapon('Steel Shield').rules).toContain('Def +5 against weapons')
-    expect(weapon('Silver Shield').rules).toContain('Def +7 against weapons')
-    expect(weapon('Dracoshield').rules).toContain('Def +13 against weapons, Res +13 against spells and the Lightning Sword')
-    expect(weapon('Hexlock Shield').rules).toContain("A spell's hit against its holder is 10")
-    const heals = FE2_WEAPONS.filter((w) => w.rules?.includes('Its holder recovers 5 HP at the start of each turn')).map((w) => w.name)
+    expect(held('Leather Shield')).toContain('Def +3 against weapons')
+    expect(held('Steel Shield')).toContain('Def +5 against weapons')
+    expect(held('Silver Shield')).toContain('Def +7 against weapons')
+    expect(held('Dracoshield')).toContain('Def +13 against weapons, Res +13 against spells and the Lightning Sword')
+    expect(held('Hexlock Shield')).toContain("A spell's hit against its holder is 10")
+    const heal = 'Its holder recovers 5 HP at the start of each turn'
+    const heals = [
+      ...FE2_WEAPONS.filter((w) => w.rules?.includes(heal)).map((w) => w.name),
+      ...FE2_ITEMS.filter((w) => held(w.name).includes(heal)).map((w) => w.name),
+    ]
     expect(heals.sort()).toEqual(
       ['Blessed Lance', 'Gradivus', 'Astra', 'Sol', 'Luna', 'Blessed Sword', 'Falchion', 'Royal Sword', 'Blessed Bow', 'Blessed Shield',
         'Dracoshield', 'Blessed Ring', 'Angel Ring', 'Speed Ring', 'Mage Ring', 'Prayer Ring'].sort(),
@@ -263,5 +273,16 @@ describe("Gaiden's maps, the user's notes (2026-11-23)", () => {
     // The castle's own floor stays castle floor, and no other map has castle floor between a stone bridge's ends.
     expect(at('fe2-4a-6', 2, 25)).toBe('b0')
     expect(FE2_MAPS.filter((m) => codes(m.id).includes('nc')).map((m) => m.id)).toEqual(['fe2-4a-6'])
+  })
+})
+
+describe("Gaiden's Items tab (the user's call, 2026-12-06)", () => {
+  it('holds its shields and rings, off the weapon page, and a random drop is marked as a chance', () => {
+    expect(FE2_ITEMS.map((w) => w.name)).toHaveLength(11)
+    expect(FE2_ITEMS.every((w) => w.category === 'Held item')).toBe(true)
+    expect(FE2_LISTED.some((w) => FE2_ITEMS.some((x) => x.name === w.name))).toBe(false)
+    const random = Object.values(FE2_ITEM_SOURCES).flat().filter((s) => s.text.startsWith('Sometimes '))
+    expect(random.length).toBeGreaterThan(0)
+    expect(random.every((s) => s.random)).toBe(true)
   })
 })

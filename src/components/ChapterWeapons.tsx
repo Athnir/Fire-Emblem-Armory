@@ -62,8 +62,8 @@ export interface ItemSource {
   difficulties?: string[]
   /** A shop line that sells only so many (Shadow Dragon's limited stock): how many. */
   limited?: number
-  /** A chance, not a fixed place (random loot, Fates' scout maps' shiny spots): listed, but under the spoiler block an item never
-   * first turns up from it (the user's call, 2026-12-06). */
+  /** A chance, not a fixed place (random loot, Fates' scout maps' shiny spots): listed, but under the spoiler block an item on the
+   * Items tab never first turns up from it (the user's call, 2026-12-06). */
   random?: true
   /** The maps one of which the story must have come through for the line to hold (a shared chapter's route-only gear: Yoder's
    * Maltet or Mulagir in The Binding Blade's Chapter 21); under the spoiler block it holds only on such a route. */
@@ -217,9 +217,16 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
   // Only the difficulty picked in the bar: a weapon none of whose sources hold on it isn't listed, like one behind a switch.
   const sourcesOf = (w: ChapterWeapon) =>
     (bySource[w.name] ?? []).filter((s) => !hidden(s) && onDifficulty(difficulty, s.difficulties) && (!reach.story || onStory(reach.story, s.via)))
-  /** The first chapter a weapon turns up in (its story index), or Infinity if no source has been read for it. A random source (a
-   * chance) never counts as the first. */
-  const firstAt = (w: ChapterWeapon) => Math.min(Infinity, ...sourcesOf(w).filter((s) => !s.random).map(sourceAt))
+  /** The first chapter a weapon turns up in (its story index), or Infinity if no source has been read for it. On the Items tab a
+   * random source (a chance) never counts as the first (the user's call, 2026-12-06); the weapon pages keep counting it (Gaiden's
+   * Astra, Sol and Luna come only so). */
+  const firstAt = (w: ChapterWeapon) =>
+    Math.min(Infinity, ...sourcesOf(w).filter((s) => !(s.random && config.itemsMode)).map(sourceAt))
+  /** The sources the datasheet shows: under the spoiler block, this chapter's shop lines and what's been reached by now. */
+  const shownSources = (w: ChapterWeapon) =>
+    sourcesOf(w)
+      .filter((s) => !reach.on || (s.kind === 'shop' ? reach.here(s.mapId) : sourceAt(s) <= reach.at))
+      .sort((a, b) => sourceAt(a) - sourceAt(b))
   /** Whether this chapter's shop sells the weapon. */
   /** A shop that stays open once reached (The Sacred Stones' world map towns): kind 'town-shop-later'. */
   const townShop = (s: ItemSource) => s.kind.startsWith('town-shop')
@@ -248,6 +255,9 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
   const hasWt = all.some((w) => w.wt !== undefined)
   const hasRank = all.some((w) => w.rank)
   const items = !!config.itemsMode
+  // A game whose items have no uses or prices (Gaiden's shields and rings) shows neither column.
+  const itemUses = all.some((w) => w.uses != null)
+  const itemPrices = all.some((w) => w.worth != null)
   // A game whose shops sell nothing (Echoes: no gold) has no stock to filter by.
   const hasShops = Object.values(bySource).some((l) => l.some((s) => s.kind === 'shop' || townShop(s)))
   const hasLimited = Object.values(bySource).some((l) => l.some((s) => s.limited))
@@ -357,8 +367,8 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
                 <th className="py-1 pl-2 pr-1 sm:pr-3">Name</th>
                 {items ? (
                   <>
-                    <th className={NUM}>Uses</th>
-                    <th className={NUM}>Price</th>
+                    {itemUses && <th className={NUM}>Uses</th>}
+                    {itemPrices && <th className={NUM}>Price</th>}
                   </>
                 ) : (
                   <>
@@ -390,8 +400,8 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
                   </td>
                   {items ? (
                     <>
-                      <td className={NUM}>{w.uses ?? '—'}</td>
-                      <td className={NUM}>{w.worth ? w.worth.toLocaleString() : '—'}</td>
+                      {itemUses && <td className={NUM}>{w.uses ?? '—'}</td>}
+                      {itemPrices && <td className={NUM}>{buyingPrice(w, config, shownSources(w), reach.on)?.toLocaleString() ?? '—'}</td>}
                     </>
                   ) : (
                     <>
@@ -424,9 +434,7 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
               key={selected.id}
               weapon={selected}
               config={config}
-              sources={sourcesOf(selected)
-                .filter((s) => !reach.on || (s.kind === 'shop' ? reach.here(s.mapId) : sourceAt(s) <= reach.at))
-                .sort((a, b) => sourceAt(a) - sourceAt(b))}
+              sources={shownSources(selected)}
               modifierId={modifierId}
               onModifier={setModifierId}
             />
@@ -437,6 +445,14 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
       </div>
     </>
   )
+}
+
+/** The buying price the page may say (the Items table's Price column): only while a shop of yours stocks it under the spoiler
+ * block, and never where no shop of yours sells it in a game that can't sell items. */
+function buyingPrice(w: ChapterWeapon, config: ChapterWeaponsConfig, sources: ItemSource[], on: boolean): number | null {
+  const inShop = sources.some((s) => s.kind === 'shop' || s.kind.startsWith('town-shop'))
+  if (!w.worth || (config.selling === false && !inShop)) return null
+  return !on || inShop ? w.worth : null
 }
 
 function Detail({
@@ -490,7 +506,7 @@ function Detail({
         : stat('Sells for', sells.toLocaleString())
   const hasWt = config.weapons.some((x) => x.wt !== undefined)
   const hasUses = config.weapons.some((x) => x.uses !== undefined)
-  const hasPrices = config.weapons.some((x) => x.worth !== undefined)
+  const hasPrices = config.weapons.some((x) => (config.itemsMode ? x.worth != null : x.worth !== undefined))
   const rankText = config.rankLabel(w)
   const signed = (v: number) => (v < 0 ? `${v}` : `+${v}`)
   return (

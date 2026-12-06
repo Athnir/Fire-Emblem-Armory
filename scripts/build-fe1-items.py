@@ -1,5 +1,6 @@
 """
-Builds src/data/fe1/fe1Weapons.ts: Shadow Dragon and the Blade of Light's weapons and staves, read from the cartridge's own item
+Builds src/data/fe1/fe1Weapons.ts and fe1Items.ts: Shadow Dragon and the Blade of Light's weapons and staves, and its other items (the
+Items tab), read from the cartridge's own item
 arrays (scripts/fe1_rom.py), named from the Switch release's own text (scripts/fe1_names.py). Run:
     python scripts/build-fe1-items.py
 
@@ -10,8 +11,8 @@ class uses), the range flags (15:$D9C3, the Use bit too), the Devil weapons ($CE
 battle effects that keep a foe from striking (the effect number at 15:$D967, read from 15:$D1AA), the dragonstones' change (6:$AE48),
 the Mercurius's level-ups (15:$D116), the Triangle Attack's sure critical (6:$9266, cleared at 15:$CBCF), what using a weapon does
 (6:$95B5), and the staves' handlers (15:$D156, by the same effect number).
-Left out: the dragons' forms (records with names the game never shows in English and no stats) and everything that isn't a weapon or a
-staff.
+Left out: the dragons' forms (records with names the game never shows in English and no stats). The other items, by what using or
+holding each does in the code, are below (ITEM_USES).
 """
 import json
 import os
@@ -22,6 +23,7 @@ import fe1_rom as R  # noqa: E402
 import fe1_names as N  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'data', 'fe1', 'fe1Weapons.ts')
+ITEMS_OUT = os.path.join(os.path.dirname(OUT), 'fe1Items.ts')
 
 # The equip check's item types (6:$A3D1: the first item number, + 1, past each) -> the weapon page's category.
 TYPE_BOUNDS = 0xA3D1
@@ -131,6 +133,89 @@ def triangle_attack_from():
     assert set(joins) == set(TRIANGLE), joins
     n, later = max(joins.values())
     return {'mapId': f'fe1-{n}', **({'later': True} if later else {})}
+
+
+# --- The Items tab: the items past the staves, by what the code does with each ---
+#
+# Using an item (the Item command's Use, 6:$95B5, by the item's value, its number + 1):
+#   0x40, the Vulnerary: 10 HP, held at the unit's max HP (6:$9653);
+#   0x41, Pure Water: Res (+15) set to 7 (6:$95F0), 1 less each turn (6:$A234); nothing while bit 7, a Talisman's lasting 7, is set;
+#   0x42-0x44, the keys (6:$9690): a door (tile 0x3D) or a raised drawbridge (0x40) on the four tiles beside the unit, the Door Key the
+#     one, the Bridge Key the other, the Master Key either, only for a Thief (class 9, 6:$96AA);
+#   0x46-0x4F, the stat boosters (6:$978C): the unit's field at 15:$E3AF raised by 15:$E3B9, held at 15:$E3C3; no use where it
+#     changes nothing (6:$97B2). The Talisman's +135 sets Res to 7 with bit 7, which no turn lowers;
+#   0x50-0x54, the promotion items (6:$97DA): a unit of Lv 10 or more of the class at 6:$989D or 6:$98A2 becomes 6:$98A7's;
+#   0x55, the Geosphere (6:$98BB): after the quake, one roll of 4-12 (random(9) + 4) for your army ($6A90) and one of 8-15 for the
+#     foes ($7078), each unit losing it less its Luck (+11), never below 1 HP (6:$9975).
+# Held (no Use bit): the Starsphere makes a battle spend no weapon use (15:$D34C counts it in your unit's items, $0482; 15:$CEC6), the
+# Lightsphere clears the foe's terrain Avoid ($0311, 15:$D343; the hit routine at 15:$CC05 reads it), the VIP Card opens the secret
+# shops and the Silver Card halves the prices ($05F5 bits 0 and 7, set at 6:$8F40 for the unit selected; 11:$A2C2, 6:$9A4A). A village
+# in Chapter 22 takes both spheres for Starlight (3:$9BD4).
+FIRST_ITEM, VULNERARY, PURE_WATER, DOOR_KEY, BRIDGE_KEY, MASTER_KEY = 63, 63, 64, 65, 66, 67
+GEOSPHERE, STARSPHERE, VIP_CARD, SILVER_CARD, LIGHTSPHERE = 84, 87, 88, 89, 90
+BOOSTERS, PROMOTIONS, TALISMAN = range(69, 79), range(79, 84), 70
+BOOST_FIELD, BOOST_BY, BOOST_CAP = 0xE3AF, 0xE3B9, 0xE3C3
+PROMOTE_FROM, PROMOTE_FROM_TOO, PROMOTE_TO = 0x989D, 0x98A2, 0x98A7
+FIELD_WORDS = {4: 'max HP', 7: 'Str', 8: 'Skill', 9: 'weapon level', 10: 'Spd', 11: 'Luck', 12: 'Def', 13: 'Move'}
+SPHERE_TRADE = 22
+ITEM_USES = {
+    VULNERARY: ('Consumable', 'Restores 10 HP.'),
+    PURE_WATER: ('Consumable', "Raises its user's Res to 7, 1 less each turn; does nothing for a unit a Talisman has given a lasting 7."),
+    DOOR_KEY: ('Key', 'Opens a door beside its user.'),
+    BRIDGE_KEY: ('Key', 'Lowers a raised drawbridge beside its user.'),
+    MASTER_KEY: ('Key', 'Opens a door or lowers a drawbridge beside its user; only a Thief can use it.'),
+    GEOSPHERE: ('Consumable', 'An earthquake: every unit of your army loses one roll of 4 to 12 HP and every foe one roll of 8 to 15, each '
+                              'less its own Luck; no one drops below 1 HP.'),
+    STARSPHERE: ('Held item', 'While your unit holds it, the weapon it fights with spends no uses.'),
+    VIP_CARD: ('Key', 'Lets the unit holding it buy at a secret shop.'),
+    SILVER_CARD: ('Held item', 'Halves the prices at a shop for the unit holding it.'),
+    LIGHTSPHERE: ('Held item', 'While your unit holds it, the foe it fights gets no Avoid from its terrain.'),
+}
+
+
+def build_items():
+    out = []
+    for i in range(FIRST_ITEM, R.ITEMS):
+        it = R.item(i)
+        name = N.name(it['name_codes'])
+        if name is None or name == 'None':
+            continue  # unused records
+        rules, rules_from = [], {}
+        if i in BOOSTERS:
+            k = i - BOOSTERS.start
+            field, by, cap = (R.u8(R.FIXED, a + k) for a in (BOOST_FIELD, BOOST_BY, BOOST_CAP))
+            category = 'Stat booster'
+            if i == TALISMAN:
+                assert (field, by, cap) == (15, 0x87, 0x87)
+                effect = 'Raises Res to a lasting 7, which no turn lowers.'
+            else:
+                effect = f'Raises {FIELD_WORDS[field]} by {by} for good, up to {cap}.'
+        elif i in PROMOTIONS:
+            k = i - PROMOTIONS.start
+            olds = list(dict.fromkeys(R.u8(6, a + k) for a in (PROMOTE_FROM, PROMOTE_FROM_TOO)))
+            category = 'Promotion item'
+            olds_text = " or ".join(class_name(c) for c in olds)
+            effect = (f"Promotes {'an' if olds_text[0] in 'AEIOU' else 'a'} {olds_text} of Lv 10 or more to "
+                      f'{class_name(R.u8(6, PROMOTE_TO + k))}.')
+        elif i in ITEM_USES:
+            category, effect = ITEM_USES[i]
+        else:
+            raise AssertionError(f'item {i} ({name}) has no use read')
+        if i in (STARSPHERE, LIGHTSPHERE):
+            other = N.name(R.item(LIGHTSPHERE if i == STARSPHERE else STARSPHERE)['name_codes'])
+            trade = f'A village in Chapter {SPHERE_TRADE} takes it, with the {other}, for Starlight'
+            rules.append(trade)
+            # Under the spoiler block it waits for the chapter, as a weapon's rule about later chapters does.
+            rules_from[trade] = {'mapId': f'fe1-{SPHERE_TRADE}'}
+        w = {
+            'id': name.lower().replace("'", '').replace(' ', '-'), 'name': name, 'romId': i, 'category': category, 'rank': '',
+            'range': '', 'uses': None if it['uses'] == 0xFF else it['uses'],
+            'worth': None if it['price'] in (0, 0xFF) else it['price'] * 10, 'effect': effect, 'rules': rules,
+        }
+        if rules_from:
+            w['rulesFrom'] = rules_from
+        out.append(w)
+    return out
 
 
 def recruit_uses(i):
@@ -248,6 +333,22 @@ def main():
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(lines) + '\n')
     print('wrote', len(out), 'weapons and staves')
+    items = build_items()
+    lines = [
+        "import type { ChapterWeapon } from '../../components/ChapterWeapons'",
+        '',
+        '/*',
+        " * GENERATED by scripts/build-fe1-items.py from Shadow Dragon and the Blade of Light's own item arrays and item code (the",
+        " * cartridge), named from the Switch release's own text. Do not edit by hand. The Items tab: every item that isn't a weapon or a",
+        ' * staff.',
+        ' */',
+        'export const FE1_ITEMS: ChapterWeapon[] = [',
+    ]
+    lines += ['  ' + json.dumps(w, ensure_ascii=False) + ',' for w in items]
+    lines.append(']')
+    with open(ITEMS_OUT, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(lines) + '\n')
+    print('wrote', len(items), 'items')
 
 
 if __name__ == '__main__':

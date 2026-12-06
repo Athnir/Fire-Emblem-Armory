@@ -189,6 +189,29 @@ MMC4: bank n at $8000-$BFFF, bank 15 fixed at $C000-$FFFF. Addresses below are b
 - **Range** (15:$D9C3, by item): bit 1 next to the foe, bit 2 two tiles away (swords 0x0A, bows 0x0C, the Javelin, Hand Axe and
   tomes 0x0E). No weapon triangle: nothing compares the two weapons' types.
 
+## Items (the Items tab: `build-fe1-items.py` into `src/data/fe1/fe1Items.ts`)
+
+Every record past the staves (63-91) with a name; five are unnamed and never placed (68; 75, a booster of field +14 by 5 to 15; 85, 86, 91). The
+Item command's Use (6:$95B5) goes by the item's value (its number + 1):
+- **Vulnerary** (0x40, 6:$9653): 10 HP, held at max HP. **Pure Water** (0x41, 6:$95F0): Res set to 7, 1 less each turn (6:$A234);
+  nothing while Res has bit 7 (a Talisman's).
+- **Keys** (0x42-0x44, 6:$9690): above, under Doors and drawbridges.
+- **Stat boosters** (0x46-0x4F, 6:$978C): the unit's field at 15:$E3AF (by value − 0x46) raised by 15:$E3B9, held at 15:$E3C3, and
+  no use where nothing changes (6:$97B2): the Dracoshield Def +3, the Boots Move +4 (to 12), the Manual weapon level +5, the Secret
+  Book Skill +5, the Power Ring Str +4, the Speed Ring Spd +6, the Goddess Icon Luck +7 (each to 20), the Seraph Robe max HP +9 (to
+  52); the Talisman's +135 (held at 135) sets Res to 7 with bit 7, which the turn's drop leaves alone.
+- **Promotion items** (0x50-0x54, 6:$97DA): Lv 10 or more (+2) and the class (+1) at 6:$989D or 6:$98A2 (by value − 0x50) gives the
+  class at 6:$98A7: Paladin's Honor Cavalier to Paladin, Hero Crest Mercenary to Hero, Bishop's Ring Mage or Curate to Bishop, Orion's
+  Bolt Archer to Sniper, Skydrake Whip Pegasus Knight to Wyvern Knight.
+- **Geosphere** (0x55, 6:$98BB): after the screen shakes, one roll of random(9) + 4 (4-12) for every unit of your army ($6A90) and one
+  of random(8) + 8 (8-15) for every foe ($7078), each unit losing it less its own Luck (+11), never below 1 HP (6:$9975).
+- **Held** (no Use): the Starsphere (value 0x58) counted in your unit's items before a battle (15:$D34C, $0482) skips spending its
+  weapon's use (15:$CEC6, the `dec $0324` at 15:$CF03); the Lightsphere (0x5B, 15:$D343) zeroes the foe's terrain Avoid ($0311, which
+  the hit routine reads at 15:$CC05); the VIP Card and Silver Card above, under Shops. Chapter 22's village takes both spheres for
+  Starlight (3:$9BD4).
+- Prices are the price array's (in tens); 255 is none (the boosters, the Master Key, the Geosphere, the spheres and the cards), and as
+  on the weapon page a price is given only where a shop sells the item.
+
 Checked against Fire Emblem Wiki: the secret shops' places and stock match (its chapter pages and its Secret shop page), but for
 two slips there, where the game wins:
 - Star and Savior (Chapter 17) lists the Pure Water, Vulnerary, Door Key and Bridge Key under the secret shop. They're the vendor's at

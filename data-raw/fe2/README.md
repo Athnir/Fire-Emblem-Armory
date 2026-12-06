@@ -9,7 +9,8 @@ data the scripts derive.
 Addresses are bank:$addr, bank 15 fixed at $C000-$FFFF. A far call is `lda #bank / sta $4A (function) / jsr $CA94`.
 
 Scripts: `scripts/fe2_rom.py` (the Unit Planner's reader: banks and the patch's text), `scripts/fe2_data.py` (every table below),
-`scripts/build-fe2-items.py` (weapons, shields, rings), `scripts/build-fe2-maps.py` (terrain, battles, item sources).
+`scripts/build-fe2-items.py` (the weapons for the weapon page; the shields and rings, the only items that aren't weapons, for the Items
+tab), `scripts/build-fe2-maps.py` (terrain, battles, item sources).
 
 ## Names
 
@@ -118,7 +119,8 @@ Eyeball). The Gradivus heals its holder too (special 10), which Serenes leaves o
   15:$F23E's (2, 4, 7, 10). The table keys on the foe's own number, so Luna's #71 is the Fiend (魔人), a Baron to the class table,
   named so (fe2_data.FOE_KINDS). The chapters' random armies (8:$9D38) and the monsters a boss's death gathers at a spawn point
   (death events of kind 0) give these drops too, said on their battle ("if the chapter picks its army") and on the spawn's world
-  node ("among the monsters that gather here once Garth falls"); the Dragon Cr (node 36), whose Necrodragons #75-79 raise its
+  node ("among the monsters that gather here once Garth falls"); each such line is marked `random` (a chance), which the Items tab
+  never lists a shield or ring from under the spoiler block, as the weapon page still does its weapons; the Dragon Cr (node 36), whose Necrodragons #75-79 raise its
   level, has no battle map, so its gatherings' Dracoshields give no line.
 
 ## Towns and dungeons (bank 13)

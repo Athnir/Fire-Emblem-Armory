@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FE1_ITEM_SOURCES } from '../../data/fe1/fe1ItemSources'
+import { FE1_ITEMS } from '../../data/fe1/fe1Items'
 import { FE1_LISTED } from '../../data/fe1/fe1Listed'
 import { FE1_MAPS } from '../../data/fe1/fe1Maps'
 import { FE1_STORY } from '../../data/fe1/fe1MapSet'
@@ -237,5 +238,26 @@ describe("Shadow Dragon and the Blade of Light's hit roll", () => {
     expect(trueHit('1rn-byte-fifths', 50).trueHitBasisPoints).toBe(5000)
     expect(trueHit('1rn-byte-fifths', 99).trueHitBasisPoints).toBe(9766)
     expect(trueHit('1rn-byte-fifths', 100).trueHitBasisPoints).toBe(10000)
+  })
+})
+
+describe("Shadow Dragon and the Blade of Light's Items tab (the user's call, 2026-12-06)", () => {
+  const item = (name: string) => FE1_ITEMS.find((x) => x.name === name)!
+
+  it('lists every item past the staves, each by what the item code does, and something gives each one', () => {
+    expect(FE1_ITEMS).toHaveLength(24)
+    for (const x of FE1_ITEMS) expect(FE1_ITEM_SOURCES[x.name]?.length, x.name).toBeGreaterThan(0)
+    expect(item('Vulnerary')).toMatchObject({ uses: 5, effect: 'Restores 10 HP.' })
+    expect(item('Seraph Robe').effect).toBe('Raises max HP by 9 for good, up to 52.')
+    expect(item('Boots').effect).toBe('Raises Move by 4 for good, up to 12.')
+    expect(item('Manual').effect).toBe('Raises weapon level by 5 for good, up to 20.')
+    expect(item('Talisman').effect).toContain('lasting 7')
+    expect(item("Bishop's Ring").effect).toBe('Promotes a Mage or Curate of Lv 10 or more to Bishop.')
+    expect(item('Master Key').effect).toContain('only a Thief')
+    expect(item('Geosphere').effect).toContain('4 to 12')
+    // The spheres' trade waits for Chapter 22 under the spoiler block.
+    expect(item('Starsphere').rulesFrom).toBeDefined()
+    // Nothing unnamed, and no weapon or staff.
+    expect(FE1_ITEMS.some((x) => x.name === 'None' || x.category === 'Staff')).toBe(false)
   })
 })

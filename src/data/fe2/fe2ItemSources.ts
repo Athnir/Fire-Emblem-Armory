@@ -11,47 +11,56 @@ export const FE2_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe2-1-1",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Brigand holding nothing"
+      "text": "Sometimes dropped by a foe Brigand holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-1-2",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Brigand holding nothing"
+      "text": "Sometimes dropped by a foe Brigand holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-1-3",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Brigand holding nothing"
+      "text": "Sometimes dropped by a foe Brigand holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-2-2",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Brigand holding nothing"
+      "text": "Sometimes dropped by a foe Brigand holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-2-3",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Brigand holding nothing"
+      "text": "Sometimes dropped by a foe Brigand holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-2-4",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Brigand holding nothing"
+      "text": "Sometimes dropped by a foe Brigand holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-2-7",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Brigand holding nothing"
+      "text": "Sometimes dropped by a foe Brigand holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-3c-1",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Brigand holding nothing"
+      "text": "Sometimes dropped by a foe Brigand holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-3c-6",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Brigand holding nothing"
+      "text": "Sometimes dropped by a foe Brigand holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-4a-8",
@@ -61,12 +70,14 @@ export const FE2_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe2-3c-6",
       "kind": "drop-later",
-      "text": "Sometimes dropped by a foe Brigand holding nothing, among the monsters that gather here once Garth falls"
+      "text": "Sometimes dropped by a foe Brigand holding nothing, among the monsters that gather here once Garth falls",
+      "random": true
     },
     {
       "mapId": "fe2-d9",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Brigand holding nothing"
+      "text": "Sometimes dropped by a foe Brigand holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-3c-1",
@@ -107,7 +118,8 @@ export const FE2_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe2-4c-2",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Necrodragon holding nothing (if the chapter picks its army)"
+      "text": "Sometimes dropped by a foe Necrodragon holding nothing (if the chapter picks its army)",
+      "random": true
     },
     {
       "mapId": "fe2-4c-5",
@@ -117,34 +129,40 @@ export const FE2_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe2-4c-3",
       "kind": "drop-later",
-      "text": "Sometimes dropped by a foe Necrodragon holding nothing, among the monsters that gather here once Garcia falls"
+      "text": "Sometimes dropped by a foe Necrodragon holding nothing, among the monsters that gather here once Garcia falls",
+      "random": true
     },
     {
       "mapId": "fe2-d2",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Necrodragon holding nothing"
+      "text": "Sometimes dropped by a foe Necrodragon holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-d20",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Necrodragon holding nothing"
+      "text": "Sometimes dropped by a foe Necrodragon holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-d21",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Necrodragon holding nothing"
+      "text": "Sometimes dropped by a foe Necrodragon holding nothing",
+      "random": true
     }
   ],
   "Steel Shield": [
     {
       "mapId": "fe2-2-1",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Revenant holding nothing"
+      "text": "Sometimes dropped by a foe Revenant holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-3c-2",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Revenant holding nothing (if the chapter picks its army)"
+      "text": "Sometimes dropped by a foe Revenant holding nothing (if the chapter picks its army)",
+      "random": true
     },
     {
       "mapId": "fe2-3c-5",
@@ -154,27 +172,32 @@ export const FE2_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe2-d0",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Revenant holding nothing"
+      "text": "Sometimes dropped by a foe Revenant holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-d1",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Revenant holding nothing"
+      "text": "Sometimes dropped by a foe Revenant holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-d7",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Revenant holding nothing"
+      "text": "Sometimes dropped by a foe Revenant holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-d10",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Revenant holding nothing"
+      "text": "Sometimes dropped by a foe Revenant holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-d14",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Revenant holding nothing"
+      "text": "Sometimes dropped by a foe Revenant holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-3c-6",
@@ -193,12 +216,14 @@ export const FE2_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe2-3a-1",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Witch holding nothing"
+      "text": "Sometimes dropped by a foe Witch holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-3a-6",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Witch holding nothing"
+      "text": "Sometimes dropped by a foe Witch holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-3c-4",
@@ -208,47 +233,56 @@ export const FE2_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe2-3c-5",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Witch holding nothing"
+      "text": "Sometimes dropped by a foe Witch holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-3c-6",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Witch holding nothing"
+      "text": "Sometimes dropped by a foe Witch holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-3c-7",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Witch holding nothing"
+      "text": "Sometimes dropped by a foe Witch holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-4a-3",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Witch holding nothing"
+      "text": "Sometimes dropped by a foe Witch holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-4c-4",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Witch holding nothing"
+      "text": "Sometimes dropped by a foe Witch holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-4a-5",
       "kind": "drop-later",
-      "text": "Sometimes dropped by a foe Witch holding nothing, among the monsters that gather here once Shizas falls"
+      "text": "Sometimes dropped by a foe Witch holding nothing, among the monsters that gather here once Shizas falls",
+      "random": true
     },
     {
       "mapId": "fe2-d11",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Witch holding nothing"
+      "text": "Sometimes dropped by a foe Witch holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-d26",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Witch holding nothing"
+      "text": "Sometimes dropped by a foe Witch holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-d28",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Witch holding nothing"
+      "text": "Sometimes dropped by a foe Witch holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-3c-6",
@@ -260,7 +294,8 @@ export const FE2_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe2-3c-2",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Bonewalker holding nothing (if the chapter picks its army)"
+      "text": "Sometimes dropped by a foe Bonewalker holding nothing (if the chapter picks its army)",
+      "random": true
     },
     {
       "mapId": "fe2-3c-7",
@@ -270,54 +305,64 @@ export const FE2_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe2-4c-2",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Bonewalker holding nothing (if the chapter picks its army)"
+      "text": "Sometimes dropped by a foe Bonewalker holding nothing (if the chapter picks its army)",
+      "random": true
     },
     {
       "mapId": "fe2-d0",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Bonewalker holding nothing"
+      "text": "Sometimes dropped by a foe Bonewalker holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-d1",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Bonewalker holding nothing"
+      "text": "Sometimes dropped by a foe Bonewalker holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-d10",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Bonewalker holding nothing"
+      "text": "Sometimes dropped by a foe Bonewalker holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-d15",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Bonewalker holding nothing"
+      "text": "Sometimes dropped by a foe Bonewalker holding nothing",
+      "random": true
     }
   ],
   "Astra": [
     {
       "mapId": "fe2-3c-2",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Gargoyle holding nothing (if the chapter picks its army)"
+      "text": "Sometimes dropped by a foe Gargoyle holding nothing (if the chapter picks its army)",
+      "random": true
     },
     {
       "mapId": "fe2-4c-2",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Gargoyle holding nothing (if the chapter picks its army)"
+      "text": "Sometimes dropped by a foe Gargoyle holding nothing (if the chapter picks its army)",
+      "random": true
     },
     {
       "mapId": "fe2-d4",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Gargoyle holding nothing"
+      "text": "Sometimes dropped by a foe Gargoyle holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-d10",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Gargoyle holding nothing"
+      "text": "Sometimes dropped by a foe Gargoyle holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-d13",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Gargoyle holding nothing"
+      "text": "Sometimes dropped by a foe Gargoyle holding nothing",
+      "random": true
     }
   ],
   "Mage Ring": [
@@ -341,37 +386,44 @@ export const FE2_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe2-4c-4",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Fiend holding nothing"
+      "text": "Sometimes dropped by a foe Fiend holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-4c-5",
       "kind": "drop-later",
-      "text": "Sometimes dropped by a foe Fiend holding nothing, among the monsters that gather here once Dolth falls"
+      "text": "Sometimes dropped by a foe Fiend holding nothing, among the monsters that gather here once Dolth falls",
+      "random": true
     },
     {
       "mapId": "fe2-d3",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Fiend holding nothing"
+      "text": "Sometimes dropped by a foe Fiend holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-d19",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Fiend holding nothing"
+      "text": "Sometimes dropped by a foe Fiend holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-d26",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Fiend holding nothing"
+      "text": "Sometimes dropped by a foe Fiend holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-d28",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Fiend holding nothing"
+      "text": "Sometimes dropped by a foe Fiend holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-d30",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Fiend holding nothing"
+      "text": "Sometimes dropped by a foe Fiend holding nothing",
+      "random": true
     }
   ],
   "Tentacle": [
@@ -385,12 +437,14 @@ export const FE2_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe2-d27",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Mogall holding nothing"
+      "text": "Sometimes dropped by a foe Mogall holding nothing",
+      "random": true
     },
     {
       "mapId": "fe2-d28",
       "kind": "drop",
-      "text": "Sometimes dropped by a foe Mogall holding nothing"
+      "text": "Sometimes dropped by a foe Mogall holding nothing",
+      "random": true
     }
   ],
   "Lightning Sword": [
