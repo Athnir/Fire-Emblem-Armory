@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { FE4_ITEMS } from '../../data/fe4/fe4Items'
+import { FE4_ITEM_SOURCES } from '../../data/fe4/fe4ItemSources'
 import { FE4_WEAPONS } from '../../data/fe4/fe4Weapons'
 
 const get = (name: string) => FE4_WEAPONS.find((w) => w.name === name)!
@@ -56,5 +58,24 @@ describe("Genealogy of the Holy War's weapons", () => {
     // A cast earns price / uses / 20 + 10 ($84:F99D); heals are 10 + the caster's Mag ($87:E86A).
     expect(get('Fortify Staff')).toMatchObject({ exp: 85, effect: "Restores 10 + the caster's Mag HP to every ally in range." })
     expect(get('Iron Sword').repair).toBe(20)
+  })
+})
+
+describe("Genealogy of the Holy War's Items tab (the user's call, 2026-12-06)", () => {
+  const ring = (name: string) => FE4_ITEMS.find((x) => x.name === name)!
+
+  it('lists its sixteen rings by what the stat and skill code does with each', () => {
+    expect(FE4_ITEMS).toHaveLength(16)
+    for (const x of FE4_ITEMS) expect(FE4_ITEM_SOURCES[x.name]?.length, x.name).toBeGreaterThan(0)
+    // $84:F1E8 turns a ring's +5 into its stat's bit; each stat routine adds 5 past the cap, the Move routine 3.
+    expect(ring('Speed Ring').effect).toBe("Raises its holder's Spd by 5, past the cap of 30, from anywhere in its items; a second Speed Ring adds nothing.")
+    expect(ring('Barrier Ring').effect).toContain('Mdef by 5')
+    expect(ring('Leg Ring').effect).toContain('Mov by 3,')
+    expect(ring('Heal Bracelet').effect).toContain('Renewal')
+    expect(ring('Knight Ring').effect).toContain('Canto')
+    expect(ring('Bargain Bracelet').effect).toContain('halving what it pays')
+    expect(ring('Return Ring').worth).toBe(20000)
+    // Travant's Recover Ring is only a foe's: Genealogy's Steal takes gold alone.
+    expect(FE4_ITEM_SOURCES['Recover Ring'].every((s) => s.kind.startsWith('foe'))).toBe(true)
   })
 })

@@ -1,5 +1,5 @@
 import { Fe4Maps } from '../components/Fe4Maps'
-import { Fe4Weapons } from '../components/Fe4Weapons'
+import { Fe4Items, Fe4Weapons } from '../components/Fe4Weapons'
 import { FE4_BONUSES } from '../data/fe4/fe4Bonuses'
 import { FE4_ITEM_SOURCES } from '../data/fe4/fe4ItemSources'
 import { FE4_LISTED } from '../data/fe4/fe4Listed'
@@ -10,6 +10,7 @@ import { turnsUpAt } from '../logic/spoiler'
 /** Genealogy of the Holy War's screens and data: loaded on their own the first time the game is picked. */
 const parts: GameParts = {
   weapons: Fe4Weapons,
+  items: Fe4Items,
   maps: Fe4Maps,
   // No support levels; the Charm and lover bonuses that stand in for them are a unit's own (the Roster's).
   supports: null,

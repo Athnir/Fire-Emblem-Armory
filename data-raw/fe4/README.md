@@ -28,7 +28,14 @@ One u16 per item id (0x00-0x88), an offset counted from 0x3E9D0 itself. Weapons 
 | +0x10 | Effective against: 0x01 horseback, 0x02 fliers (every bow), 0x08 armour |
 | +0x11, +0x12 | Special effect and its argument: 1 a spell from 2 tiles away (its item id), 2 drains HP and the spell, 3 drains HP, 4 brave, 5 siege (can't be countered), 6 status (4 silence, 5 sleep, 6 berserk), 7 halves the foe's attack (Loptous), 8 negates it (Naga), 9 Hel, 0x0A women only |
 
-Rings are 10 bytes (ids 0x6A-0x79) and aren't in the weapon list.
+Rings are 10 bytes (ids 0x6A-0x79) and aren't in the weapon list: they're the Items tab's (`build-fe4-items.py` ->
+`src/data/fe4/fe4Items.ts`, the game's only items that are neither weapons nor staves). A ring works from anywhere in its holder's
+items: its +5 (1-7) picks a stat, which `$84:F1E8` turns into a bit of the unit's ring mask (+0x0A, set by `$84:97CD` as the ring is
+taken, cleared by `$84:97E5` as it goes), and each stat's routine adds 5 for its bit once the base is held at 30 (`$84:9B2B` Str,
+`$84:9B86` Mag, `$84:9BE1` Skl, `$84:9C3C` Spd, `$84:9CA8` Def, `$84:9D14` Mdef), the Move routine 3 for the Leg Ring's (`$84:9D71`); one
+bit a stat, so a second ring of a kind adds nothing. Its +8 and +9 are skill bits (`$87:A2EF`, the table at `$87:A280`): +8 0x01 Steal,
+0x08 Miracle, 0x10 Critical, 0x20 Renewal, 0x40 Paragon; +9 0x01 Recover, 0x02 Bargain, 0x04 Return, 0x08 Pursuit, 0x10 Canto (the
+patch's names). The Recover Ring is Travant's alone in Chapter 5 (a foe's: Steal takes gold only), so the tab marks it foe-only.
 
 ## English names: `scripts/fe4_names.py`
 

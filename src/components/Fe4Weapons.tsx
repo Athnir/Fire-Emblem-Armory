@@ -1,4 +1,5 @@
 import { FE4_ITEM_SOURCES } from '../data/fe4/fe4ItemSources'
+import { FE4_ITEMS } from '../data/fe4/fe4Items'
 import { FE4_LISTED } from '../data/fe4/fe4Listed'
 import { FE4_STORY } from '../data/fe4/fe4MapSet'
 import { ChapterWeapons } from './ChapterWeapons'
@@ -33,4 +34,22 @@ const CONFIG: ChapterWeaponsConfig = {
 /** Genealogy of the Holy War's weapons, read from the game's own item table: a filterable list and a detail panel. */
 export function Fe4Weapons() {
   return <ChapterWeapons config={CONFIG} />
+}
+
+/** The Items tab: the rings, where something gives one or a foe carries one (marked foe-only where only a foe does: Genealogy's
+ * Steal takes gold alone). */
+const ITEMS: ChapterWeaponsConfig = {
+  ...CONFIG,
+  weapons: FE4_ITEMS.filter((w) => FE4_ITEM_SOURCES[w.name]?.length).map((w) =>
+    FE4_ITEM_SOURCES[w.name].every((s) => s.kind.startsWith('foe')) ? { ...w, foeOnly: true } : w,
+  ),
+  categories: ['Held item'],
+  magic: new Set(),
+  rankLabel: () => '',
+  extra: undefined,
+  itemsMode: true,
+}
+
+export function Fe4Items() {
+  return <ChapterWeapons config={ITEMS} />
 }
