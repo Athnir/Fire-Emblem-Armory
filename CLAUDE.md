@@ -277,7 +277,8 @@ new game, so the same fixes don't have to be caught again. When the user settles
   never from a random one (Fates' scout maps' shiny spots, random loot), which its datasheet still lists.
 - **The Vulnerary is listed at the shops that sell it and the visits that give it alone** (the user's call, 2026-12-06: so common its
   every drop and carrier made a massive list; ChapterWeapons' `trimmed`); what it does stays. An item whose "Where it turns up" passes
-  10 lines (each row one line: all of one kind in one story is one row) is told to the user, as it may get the same treatment.
+  10 lines (each row one line: all of one kind in one story is one row) is told to the user, as it may get the same treatment (The
+  Blazing Blade's Door key, Elixir and Torch: the user's call, 2026-12-06).
 - **Rolled out game by game** (the user's call): the six games the audit had passed (FE1-FE6) first, each later game's items as the
   audit reaches it.
 
