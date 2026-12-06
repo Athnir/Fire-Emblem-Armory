@@ -6683,5 +6683,17 @@ export const FE7_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "kind": "foe",
       "text": "Carried by Dragon, a foe"
     }
+  ],
+  "Afa's Drops": [
+    {
+      "mapId": "fe7-e-22",
+      "kind": "event-later",
+      "text": "Given at the end of the chapter, with your tactician in the game"
+    },
+    {
+      "mapId": "fe7-h-23",
+      "kind": "event-later",
+      "text": "Given at the end of the chapter, with your tactician in the game"
+    }
   ]
 }

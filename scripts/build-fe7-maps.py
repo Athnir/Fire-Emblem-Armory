@@ -1009,6 +1009,7 @@ def reward_of(ch, ptr):
 
 
 SHOP = {0x13: 'Armory', 0x14: 'Vendor', 0x15: 'Secret shop'}
+AFAS_DROPS = 0x88
 GOLD_ITEM = 0x76
 
 
@@ -1269,6 +1270,13 @@ def main():
     gm.mark_steals(maps, item_name, lambda i: R[r.cfg['items'] + 36 * i + gm.USE_EFFECT], GAME)
     gm.write_maps(GAME, TITLE, SCRIPT, maps)
     gm.mark_difficulties(sources, held, every)
+    # What the files don't show handing over: Afa's Drops, which the end of Eliwood's Chapter 22 / Hector's 23 (ROM chapter 29, its
+    # end script's calls to 0x08015591 and the proc 0x08083181, behind 0x0807D325 and 0x08079EFD: not traced) gives with the tactician
+    # in the game (Fire Emblem Wiki's Afa's Drops page).
+    for map_id in ('fe7-e-22', 'fe7-h-23'):
+        assert any(m['id'] == map_id for m in maps), map_id
+        sources.setdefault(item_name(AFAS_DROPS), []).append(
+            {'mapId': map_id, 'kind': 'event-later', 'text': 'Given at the end of the chapter, with your tactician in the game'})
     gm.write_sources(GAME, TITLE, SCRIPT, sources, diffs=DIFFS)
 
 

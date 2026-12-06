@@ -528,6 +528,7 @@ describe("The Blazing Blade's audit marks (2026-12-05) and Items tab (2026-12-06
     expect(item('Fell contract').effect).toBe('Promotes a unit of Lv 10 or more: Thief to Assassin.')
     expect(item('Delphi shield').effect).toContain('Rienfleche')
     expect(item('Chest key (5 uses)').uses).toBe(5)
+    expect(FE7_ITEM_SOURCES["Afa's Drops"].map((s) => s.mapId)).toEqual(['fe7-e-22', 'fe7-h-23'])
     expect(item('Red gem').category).toBe('Treasure')
     expect(FE7_ITEMS.some((x) => ['Gold', '3, 000 G', 'Emblem seal', 'Dance'].includes(x.name))).toBe(false)
   })

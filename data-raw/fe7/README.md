@@ -57,8 +57,10 @@ and difficulty throughout. `scripts/gba_rom.py` reads FE7 and FE8 alike.
 Every item that isn't a weapon or a staff, by its use check (0x08026CF6: the item id - 0x4A, the table at 0x08026D10) and its use
 (0x0802D02E, the table at 0x0802D04C); the comment over `FE7_BOOSTERS` has each routine.
 - **Stat boosters**: the item's bonus list added, held at the class's caps. **Afa's Drops** sets the unit's state bit 0x2000
-  (0x0802CD40), 5 more to every growth at each level-up after (0x080296A4). Nothing found in the scripts or the code hands Afa's
-  Drops over (no 0x5B or 0x5C command names item 0x88, and no routine makes one), so the tab doesn't list it until its source is found.
+  (0x0802CD40), 5 more to every growth at each level-up after (0x080296A4). No 0x5B or 0x5C command names item 0x88: Fire Emblem
+  Wiki gives it at the end of Eliwood's Chapter 22 and Hector's 23 (ROM chapter 29), with the tactician in the game, which the
+  maps generator adds as a source (`AFAS_DROPS`); that end script calls 0x08015591 and the proc 0x08083181 behind the checks
+  0x0807D325 and 0x08079EFD, not traced.
 - **Promotion items** (0x08027400): Lv 10 or more and a class in the item's list (the table at 0x0802742C): the Hero crest Mercenary,
   Myrmidon and Fighter; the Knight crest Cavalier and Knight; Orion's bolt Archer and Nomad; the Elysian whip Pegasus Knight and
   Wyvern Rider; the Guiding ring Monk, Cleric, Mage, Shaman and Troubadour; the Earth seal every base class but the Pirate and Thief;
