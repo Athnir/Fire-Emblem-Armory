@@ -4,6 +4,7 @@ import type { ChapterWeaponsConfig } from '../components/ChapterWeapons'
 import { Fe5Supports } from '../components/Fe5Supports'
 import { MapViewer } from '../components/MapViewer'
 import { FE5_ITEM_SOURCES } from '../data/fe5/fe5ItemSources'
+import { FE5_ITEMS } from '../data/fe5/fe5Items'
 import { FE5_LISTED } from '../data/fe5/fe5Listed'
 import { FE5_FORK, FE5_MAP_SET, FE5_STORY } from '../data/fe5/fe5MapSet'
 import { FE5_TRIANGLE } from '../data/fe5/fe5Triangle'
@@ -29,11 +30,26 @@ const WEAPONS: ChapterWeaponsConfig = {
   routeName,
 }
 
+/** The Items tab: what isn't a weapon or a staff, the skill manuals aside, where something gives it or a foe carries it (foe-only
+ * where no foe carrying it can be captured or robbed of it, as the weapons). */
+const ITEMS: ChapterWeaponsConfig = {
+  ...WEAPONS,
+  weapons: FE5_ITEMS.filter((w) => FE5_ITEM_SOURCES[w.name]?.length).map((w) =>
+    FE5_ITEM_SOURCES[w.name].every((s) => s.kind.startsWith('foe-held')) ? { ...w, foeOnly: true } : w,
+  ),
+  categories: ['Consumable', 'Stat booster', 'Promotion item', 'Key', 'Held item'],
+  magic: new Set(),
+  effectiveMultiplier: undefined,
+  rankLabel: () => '',
+  itemsMode: true,
+}
+
 const stars = [0, 1, 2, 3, 4, 5]
 
 /** Thracia 776's screens and data: loaded on their own the first time the game is picked. */
 const parts: GameParts = {
   weapons: () => createElement(ChapterWeapons, { config: WEAPONS }),
+  items: () => createElement(ChapterWeapons, { config: ITEMS }),
   maps: () => createElement(MapViewer, { set: FE5_MAP_SET }),
   supports: Fe5Supports,
   triangle: {

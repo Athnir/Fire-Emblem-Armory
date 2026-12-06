@@ -2,6 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { MapGrid } from '../../components/MapViewer'
+import { FE5_ITEMS } from '../../data/fe5/fe5Items'
 import { FE5_ITEM_SOURCES } from '../../data/fe5/fe5ItemSources'
 import { FE5_LISTED } from '../../data/fe5/fe5Listed'
 import { FE5_MAPS } from '../../data/fe5/fe5Maps'
@@ -782,5 +783,24 @@ describe("Thracia 776's maps, the user's notes (2026-11-23)", () => {
 
   it("hangs its shops' signs on a dark board, the sword, potion or card bright (the user: every game's, its frozen maps too)", () => {
     expect(FE5_MAPS.every((m) => m.clearSigns)).toBe(true)
+  })
+})
+
+describe("Thracia 776's Items tab (the user's call, 2026-12-06)", () => {
+  const item = (name: string) => FE5_ITEMS.find((x) => x.name === name)!
+
+  it('lists what each item does by its use effect, and something gives each one', () => {
+    for (const x of FE5_ITEMS) expect(FE5_ITEM_SOURCES[x.name]?.length, x.name).toBeGreaterThan(0)
+    // The Vulnerary fills HP ($87:BF8F); the rings are one level-up roll at 300% or so ($88:8297), held at their caps.
+    expect(item('Vulnerary')).toMatchObject({ uses: 3, worth: 600, effect: 'Restores all HP.' })
+    expect(item('Life Ring').effect).toBe('Raises max HP by 7 for good, up to 80.')
+    expect(item('Leg Ring').effect).toBe('Raises Mov by 2 for good, up to 20.')
+    expect(item('Lockpick').effect).toContain('only a unit with Steal')
+    expect(item('Torch (item)').effect).toBe('In fog, lights the area round its user.')
+    expect(item('Stamina Drink').effect).toContain('fatigue')
+    expect(item("Od's Scroll").effect).toContain('Skl +30%')
+    expect(item('Member Card').category).toBe('Key')
+    // The skill manuals are the Roster's (they teach skills), and the Master Crown nothing gives.
+    expect(FE5_ITEMS.some((x) => x.name.endsWith(' Manual') || x.name === 'Master Crown')).toBe(false)
   })
 })

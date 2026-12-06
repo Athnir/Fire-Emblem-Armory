@@ -62,10 +62,29 @@ ids ended by 0), +0xB stat bonuses (pointer to 8 bytes: Str, Mag, Skl, Spd, Def,
 - Bragi's Blade's list of wielders (`$B0:99FA`: Nanna, Diarmuid, Fergus) has no end marker, so it runs on into Light Brand's (Leif):
   Leif can wield it. Valflame's and Loptous' lists are empty. Lil' Manster gives Valflame and Mjölnir rank A and Loptous rank E; the
   clean ROM's locks are used.
-- Left out: the ballistae (trait 1), the broken items, and everything that isn't a weapon or staff. Forseti's second record, the same
-  tome that never breaks, is "Forseti (unbreakable)".
+- Left out: the ballistae (trait 1), the broken items, and everything that isn't a weapon or staff (the Items tab's, below). Forseti's
+  second record, the same tome that never breaks, is "Forseti (unbreakable)".
 - The staves' effects aren't in the records: they're Serenes Forest's (its Thracia 776 staves page), matched to the ROM's rank, uses
   and price first, in the app's own words. Serenes gives Return 1810 gold; the ROM's price is 2000.
+
+## Items (the Items tab: `build-fe5-items.py` -> `src/data/fe5/fe5Items.ts`)
+
+What isn't a weapon or a staff, by its use effect (+0x11): effect / 2 picks a record at `$87:AE5A` of five long pointers, the check
+that offers Use (carry set) and the routine that does it (the comment over `ITEM_USES` has every address).
+- **Rings** (2-18): one level-up roll with the growths of their row at `$88:8297` (kept / 4: 75 is 300%, so +3; the Life Ring's 175 is
+  +7 HP; the Magic, Shield and Leg Rings' 50 are +2), held at `$87:BCAD`'s caps (20; max HP 80), offered while the stat is under it.
+- **Master Seal** (20): Lv 10 or more and a class in the promotion table by character (`$88:82F1`, `$83:A9A6`). The Master Crown (22)
+  nothing gives.
+- **Keys** (24-30): the Chest Key a chest (terrain 0x21 or 0x2B) on the user's own tile, the Door Key a door (0x20) and the Bridge Key a
+  drawbridge (0x24) on the four tiles beside it (`$83:9969`), the Lockpick any of the three for a unit with Steal (+0x1C bit 0x02).
+- **Vulnerary** (32): HP made max HP (`$87:BF8F`). **Pure Water** (34): the Magic bonus (+0x16) made 7, added to Magic as a battle
+  unit is built (`$83:9164`), offered while it isn't 7; how it fades wasn't traced. **Torch** (36): the unit's light (+0x17) made 10,
+  offered only in fog (`$0E17`, set at `$84:948F` from the chapter's vision) and while it isn't 10. **Antitoxin** (38): poison (status
+  3, +0x15) cleared. **Stamina Drink** (102): fatigue (+0x14) cleared, never offered to Leif (character 1).
+- **No Use** (0, `$87:A34D`): the scrolls, their growth bonuses at `$88:8054` (10 bytes: the item, then HP, Str, Mag, Skl, Spd, Def,
+  Con, Lck and Mov, signed) counted from anywhere in the holder's items and added up (`$83:DDE0`); the Member Card, which the Secret
+  Shop command asks for (`$87:8B59`).
+- **Left out**: the skill manuals (40-58, `$87:BD9C`): they teach skills, the Roster's.
 
 ## Battle (`scripts/build-triangles.py`, `scripts/build-fe5-supports.py`)
 
