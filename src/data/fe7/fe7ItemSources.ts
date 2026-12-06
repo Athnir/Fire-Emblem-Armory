@@ -3025,11 +3025,6 @@ export const FE7_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe7-e-18",
       "kind": "drop",
-      "text": "Dropped by a foe Thief"
-    },
-    {
-      "mapId": "fe7-e-18",
-      "kind": "drop",
       "text": "Dropped by a foe Pirate",
       "difficulties": [
         "Hard"
@@ -3042,11 +3037,6 @@ export const FE7_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "difficulties": [
         "Normal"
       ]
-    },
-    {
-      "mapId": "fe7-e-21",
-      "kind": "shop",
-      "text": "Sold at the secret shop"
     },
     {
       "mapId": "fe7-h-13",
@@ -3066,11 +3056,6 @@ export const FE7_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe7-h-19",
       "kind": "drop",
-      "text": "Dropped by a foe Thief"
-    },
-    {
-      "mapId": "fe7-h-19",
-      "kind": "drop",
       "text": "Dropped by a foe Pirate",
       "difficulties": [
         "Hard"
@@ -3083,11 +3068,6 @@ export const FE7_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "difficulties": [
         "Normal"
       ]
-    },
-    {
-      "mapId": "fe7-h-22",
-      "kind": "shop",
-      "text": "Sold at the secret shop"
     }
   ],
   "Silver lance": [
@@ -3731,7 +3711,7 @@ export const FE7_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     }
   ],
-  "Chest key": [
+  "Chest key (5 uses)": [
     {
       "mapId": "fe7-e-16",
       "kind": "drop",
@@ -3759,14 +3739,6 @@ export const FE7_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the secret shop"
     },
     {
-      "mapId": "fe7-e-25-kenneth",
-      "kind": "drop",
-      "text": "Dropped by a foe Sage",
-      "difficulties": [
-        "Normal"
-      ]
-    },
-    {
       "mapId": "fe7-e-25-jerme",
       "kind": "drop",
       "text": "Dropped by a foe Sniper",
@@ -3792,11 +3764,6 @@ export const FE7_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe7-h-20",
-      "kind": "kit-later",
-      "text": "Carried by Legault on joining"
-    },
-    {
-      "mapId": "fe7-h-20",
       "kind": "shop",
       "text": "Sold at the secret shop"
     },
@@ -3806,25 +3773,12 @@ export const FE7_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the secret shop"
     },
     {
-      "mapId": "fe7-h-27-kenneth",
-      "kind": "drop",
-      "text": "Dropped by a foe General",
-      "difficulties": [
-        "Normal"
-      ]
-    },
-    {
       "mapId": "fe7-h-27-jerme",
       "kind": "drop",
       "text": "Dropped by a foe Sniper",
       "difficulties": [
         "Normal"
       ]
-    },
-    {
-      "mapId": "fe7-h-30",
-      "kind": "drop",
-      "text": "Dropped by a foe Thief"
     }
   ],
   "Silver sword": [
@@ -4520,6 +4474,28 @@ export const FE7_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     }
   ],
+  "Torch (staff)": [
+    {
+      "mapId": "fe7-e-18",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe7-e-21",
+      "kind": "shop",
+      "text": "Sold at the secret shop"
+    },
+    {
+      "mapId": "fe7-h-19",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe7-h-22",
+      "kind": "shop",
+      "text": "Sold at the secret shop"
+    }
+  ],
   "Light rune": [
     {
       "mapId": "fe7-e-19",
@@ -5183,6 +5159,34 @@ export const FE7_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe7-h-final",
       "kind": "chest",
       "text": "In a chest"
+    }
+  ],
+  "Chest key": [
+    {
+      "mapId": "fe7-e-25-kenneth",
+      "kind": "drop",
+      "text": "Dropped by a foe Sage",
+      "difficulties": [
+        "Normal"
+      ]
+    },
+    {
+      "mapId": "fe7-h-20",
+      "kind": "kit-later",
+      "text": "Carried by Legault on joining"
+    },
+    {
+      "mapId": "fe7-h-27-kenneth",
+      "kind": "drop",
+      "text": "Dropped by a foe General",
+      "difficulties": [
+        "Normal"
+      ]
+    },
+    {
+      "mapId": "fe7-h-30",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
     }
   ],
   "Member card": [
@@ -5946,6 +5950,18 @@ export const FE7_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe7-h-24-linus",
       "kind": "village",
       "text": "Given at a village"
+    }
+  ],
+  "Spear (Vaida's)": [
+    {
+      "mapId": "fe7-e-24",
+      "kind": "foe",
+      "text": "Carried by Vaida, a foe"
+    },
+    {
+      "mapId": "fe7-h-26",
+      "kind": "foe",
+      "text": "Carried by Vaida, a foe"
     }
   ],
   "Hammerne": [

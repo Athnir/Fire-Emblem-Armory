@@ -65,5 +65,8 @@ What the audit's findings couldn't settle from the files and code; each stays in
 | Genealogy | A Meteor, Bolting, Blizzard or Fenrir foe (Chapters 5, 8, the Final Chapter) | Whether its wielder ever moves: the reach display draws only its 3-10 ring ($87:BA0B), the Mov routine has no check ($84:9D61) |
 | Genealogy | Chapter 7 and 8's home castle | Whether it sells the Second generation's own copies besides the recruits' (Ch.7 Iron Sword, two Iron Blades, Slim Sword, Slim Lance; Ch.8 with Hawk: his Lightning and the shop's) |
 | Genealogy | Chapter 7, Leif | Whether he joins with an Iron Sword (instance 2 has no holder the files show) |
+| The Blazing Blade | Victory or Death (Eliwood 30, Hector 32), the village at (12, 21) | Whether it can still be visited for Set's Litany: the opening lays rubble over it (map change 1) but sets no flag (data-raw/fe7/README.md) |
+| The Blazing Blade | A dropping foe holding two usable items | Whether it drops the one before its last once it has used the last (the AI moves the item it uses to the first slot, 0x080352E2): if so, list both drops |
+| The Blazing Blade | Lyn's Chapter 7, its first turn | Nils's level: the opening loads him at Lv 3 (0x08CC69C0); the wikis say Lv 1 (the user: "lets check this") |
 
 The Navarre row above: the second audit read the swap in the code ($87:87F0, $87:881D), so the Roster now says 19/19.

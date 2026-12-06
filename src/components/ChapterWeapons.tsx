@@ -112,6 +112,9 @@ export interface ChapterWeaponsConfig {
   /** The Items tab (the user's call, 2026-12-06): the same page for non-weapon items, with their uses and price in place of a weapon's
    * numbers, and what they give while held. */
   itemsMode?: true
+  /** On the Items tab, items whose sources are cut to the shops that sell them and the visits that give them (the user's call,
+   * 2026-12-06: the Vulnerary, so common its every drop and carrier made a massive list). The Vulnerary when unset. */
+  trimmed?: string[]
 }
 
 /** What a modifier adds to a weapon (Engage's engravings: Mt, Wt, Hit, Crit, Avoid, Dodge). */
@@ -154,6 +157,7 @@ const TARGET: Record<string, { sprite: Sprite; label: string }> = {
   wyvern: { sprite: DRAGON_HEAD, label: 'dragons and wyverns' },
   monster: { sprite: MONSTER, label: 'monsters' },
   swordfighter: { sprite: SWORD_ICON, label: 'myrmidons and swordmasters' },
+  'fe7-swordfighter': { sprite: SWORD_ICON, label: "Myrmidons, Swordmasters, Mercenaries, Heroes and Lyn's Blade Lord" },
   // Mystery of the Emblem's lists name their classes.
   'dragons-all': { sprite: DRAGON_HEAD, label: 'every dragon (a Manakete once changed) and Dragon Knights' },
   'dragons-most': { sprite: DRAGON_HEAD, label: 'dragons (not Earth or Shadow Dragons; a Manakete once changed) and Dragon Knights' },
@@ -215,8 +219,15 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
   // The modifier picked on the datasheet (an engraving), kept while you look from weapon to weapon.
   const [modifierId, setModifierId] = useState('')
   // Only the difficulty picked in the bar: a weapon none of whose sources hold on it isn't listed, like one behind a switch.
+  const trimmed = new Set(config.itemsMode ? (config.trimmed ?? ['Vulnerary']) : [])
   const sourcesOf = (w: ChapterWeapon) =>
-    (bySource[w.name] ?? []).filter((s) => !hidden(s) && onDifficulty(difficulty, s.difficulties) && (!reach.story || onStory(reach.story, s.via)))
+    (bySource[w.name] ?? []).filter(
+      (s) =>
+        !hidden(s) &&
+        onDifficulty(difficulty, s.difficulties) &&
+        (!reach.story || onStory(reach.story, s.via)) &&
+        (!trimmed.has(w.name) || s.kind === 'shop' || s.kind.startsWith('town-shop') || s.kind === 'village'),
+    )
   /** The first chapter a weapon turns up in (its story index), or Infinity if no source has been read for it. On the Items tab a
    * random source (a chance) never counts as the first (the user's call, 2026-12-06); the weapon pages keep counting it (Gaiden's
    * Astra, Sol and Luna come only so). */

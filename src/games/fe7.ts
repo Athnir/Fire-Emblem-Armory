@@ -4,6 +4,7 @@ import type { ChapterWeaponsConfig } from '../components/ChapterWeapons'
 import { GbaSupports } from '../components/GbaSupports'
 import { MapViewer } from '../components/MapViewer'
 import { FE7_ITEM_SOURCES } from '../data/fe7/fe7ItemSources'
+import { FE7_ITEMS } from '../data/fe7/fe7Items'
 import { FE7_LISTED } from '../data/fe7/fe7Listed'
 import { FE7_FORK, FE7_MAP_SET, FE7_ROUTE_NAME, FE7_STORY } from '../data/fe7/fe7MapSet'
 import { FE7_SUPPORTS } from '../data/fe7/fe7Supports'
@@ -26,9 +27,22 @@ const WEAPONS: ChapterWeaponsConfig = {
   routeName: FE7_ROUTE_NAME,
 }
 
+/** The Items tab: every item that isn't a weapon or a staff, where something in the game gives it or a foe holds it (a thief can
+ * steal it), the Vulnerary at the shops alone (ChapterWeapons' `trimmed`). */
+const ITEMS: ChapterWeaponsConfig = {
+  ...WEAPONS,
+  weapons: FE7_ITEMS.filter((w) => FE7_ITEM_SOURCES[w.name]?.length),
+  categories: ['Consumable', 'Stat booster', 'Promotion item', 'Key', 'Held item', 'Treasure'],
+  magic: new Set(),
+  effectiveMultiplier: undefined,
+  rankLabel: () => '',
+  itemsMode: true,
+}
+
 /** The Blazing Blade's screens and data: loaded on their own the first time the game is picked. */
 const parts: GameParts = {
   weapons: () => createElement(ChapterWeapons, { config: WEAPONS }),
+  items: () => createElement(ChapterWeapons, { config: ITEMS }),
   maps: () => createElement(MapViewer, { set: FE7_MAP_SET }),
   supports: () => createElement(GbaSupports, { data: FE7_SUPPORTS }),
   triangle: {

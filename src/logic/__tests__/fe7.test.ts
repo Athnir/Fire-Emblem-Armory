@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { FE7_ITEMS } from '../../data/fe7/fe7Items'
 import { FE7_ITEM_SOURCES } from '../../data/fe7/fe7ItemSources'
 import { FE7_LISTED } from '../../data/fe7/fe7Listed'
 import { FE7_MAPS } from '../../data/fe7/fe7Maps'
@@ -333,7 +334,10 @@ describe("The Blazing Blade's weapons, triangle and supports", () => {
       "Strikes with light magic from 2 tiles away (Light in the weapon triangle): half the wielder's Str adds to its Mt, rounded up, " +
         "and it can't land critical hits",
       'The target defends with its Res at either range',
+      // The EXP routine gives none for a strike with magic (0x08029B4E).
+      'Gives no weapon EXP from 2 tiles away',
     ])
+    expect(w('Runesword').rules).toContain('Gives no weapon EXP')
     expect(w('Wind sword').rules?.[0]).toMatch(/^Strikes with anima magic from 2 tiles away \(Anima in the weapon triangle\)/)
     // The Runesword is dark magic at any range.
     expect(w('Runesword').rules?.[0]).toBe(
@@ -491,5 +495,40 @@ describe("The Blazing Blade's look-over fixes (the user's marks, 2026-11-26)", (
   it("names the Final Chapter's two maps by their goals, the game's own text", () => {
     expect([map('fe7-e-final').title, map('fe7-e-final-2').title]).toEqual(['Light (Defeat the dark druid, Nergal)', 'Light (Defeat the ancient fire dragon)'])
     expect(map('fe7-h-19x-2').heading).toBe('Ch.19x pt 2')
+  })
+})
+
+describe("The Blazing Blade's audit marks (2026-12-05) and Items tab (2026-12-06)", () => {
+  const w = (name: string) => FE7_WEAPONS.find((x) => x.name === name)!
+  const item = (name: string) => FE7_ITEMS.find((x) => x.name === name)!
+
+  it('reads the locks, the Swordslayer, Eclipse and the healing staves in the code', () => {
+    expect(w('Wo Dao').rules).toContain('Myrmidons, Swordmasters and Lyn (Lord, Blade Lord) only')
+    expect(w('Flametongue').rules).toContain('Fire Dragons only')
+    expect(w('Swordslayer').effective).toEqual(['fe7-swordfighter'])
+    expect(w('Eclipse').rules).toEqual(expect.arrayContaining(["Can't land critical hits", "Can't make a follow-up attack"]))
+    expect(w('Fortify').effect).toBe('Restores Mag + 10 HP to every ally within range.')
+    expect(w('Mend').effect).toBe('Restores Mag + 20 HP to an adjacent ally.')
+  })
+
+  it("tells the Torch staff from the Torch and Vaida's Spear from the Spear", () => {
+    // The staff: the secret shops and the Dread Isle's Thieves alone; the villages and the rest give the one-use Torch.
+    expect([...new Set(FE7_ITEM_SOURCES['Torch (staff)'].map((s) => s.kind))].sort()).toEqual(['drop', 'shop'])
+    expect(FE7_ITEM_SOURCES['Torch'].some((s) => s.kind === 'village')).toBe(true)
+    expect(FE7_ITEM_SOURCES["Spear (Vaida's)"]).toContainEqual({ mapId: 'fe7-e-24', kind: 'foe', text: 'Carried by Vaida, a foe' })
+    expect(FE7_LISTED.find((x) => x.name === "Spear (Vaida's)")?.foeOnly).toBe(true)
+  })
+
+  it('lists every other item by what the item code does', () => {
+    expect(item('Vulnerary')).toMatchObject({ uses: 3, effect: 'Restores 10 HP.' })
+    expect(item('Elixir').effect).toContain('all HP')
+    expect(item('Heaven seal').effect).toContain("never the story's own lord")
+    expect(item('Earth seal').effect).toContain('Brigand to Berserker')
+    expect(item('Ocean seal').effect).toBe('Promotes a unit of Lv 10 or more: Pirate to Berserker.')
+    expect(item('Fell contract').effect).toBe('Promotes a unit of Lv 10 or more: Thief to Assassin.')
+    expect(item('Delphi shield').effect).toContain('Rienfleche')
+    expect(item('Chest key (5 uses)').uses).toBe(5)
+    expect(item('Red gem').category).toBe('Treasure')
+    expect(FE7_ITEMS.some((x) => ['Gold', '3, 000 G', 'Emblem seal', 'Dance'].includes(x.name))).toBe(false)
   })
 })

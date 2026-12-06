@@ -25,7 +25,9 @@ and difficulty throughout. `scripts/gba_rom.py` reads FE7 and FE8 alike.
 
 - Attribute bits (+8), the same in FE8: 0x01 weapon, 0x02 magic, 0x04 staff, 0x08 unbreakable, 0x10 unsellable (the legendary weapons),
   0x20 brave, 0x40 magic sword (below), 0x80 can't be countered (ballistae, Bolting, Purge, Eclipse), 0x100 reaver, 0x200 can't be repaired,
-  0x400 Manaketes only, 0x1000 Myrmidons and Swordmasters, 0x4000 Delphi shield (no flier effectiveness), 0x8000 Iron rune,
+  0x400 a lock to class ability 0x40000 (the two Fire Dragon classes: "Fire Dragons only"), 0x1000 a lock to class ability 0x20000
+  (Myrmidons, Swordmasters, and Lyn's Lord and Blade Lord: CanUnitUseWeapon, 0x080161A4, checked against the class table by the
+  generator), 0x4000 Delphi shield (no flier effectiveness), 0x8000 Iron rune,
   0x20000 the target's Def or Res counts as 0 (Luna), 0x40000 Eliwood, 0x80000 Hector, 0x100000 Lyn, 0x200000 Athos.
 - Weapon effects (+0x1F), read in the battle code (0x08028F3A and on): 1 poison, 2 drains HP, 3 deals half the target's current HP
   rounded up (Eclipse; FE6's leaves 1 HP), 4 Devil axe (hurts the wielder at 31 − Luck %; FE6's 21).
@@ -37,9 +39,48 @@ and difficulty throughout. `scripts/gba_rom.py` reads FE7 and FE8 alike.
   at range 1; the triangle reads that type (0x0802A180). Where the copy is set, 0x08028EEC takes half the wielder's Str (rounded down)
   back off the attack and sets crit to 0, so half the Str counts, rounded up, and no crits. The target's defence (0x08028A98) reads the
   item's own attributes, 0x40 or magic meaning Res, so all three are fought against Res at either range.
+- **The audit's marks (2026-12-05)**: Eclipse (effect 3) gets crit 0 (0x08028F5E) and no follow-up (0x080290A2); a strike with magic
+  gives no weapon EXP (0x08029B4E: the battle's 0x40 or 0x400), so the Light Brand gains none from 2 tiles and the Runesword none at
+  all; the Swordslayer's list (0x08C97EAD) names Mercenaries, Heroes and Lyn's Blade Lord besides Myrmidons and Swordmasters
+  (`fe7-swordfighter`); the healing staves by the amount routine (0x08016B68, its table at 0x08016B8C): Heal and Physic Mag + 10, Mend
+  Mag + 20, Recover Mag + 80 (all), Fortify Mag + 10 to every ally in range (0x0802C852), held at 80, in place of the help text.
+- **Items the game gives one name** (`gba_rom.SAME_NAME`, read by both generators): the Torch staff (0x55) is "Torch (staff)", apart
+  from the one-use Torch (0x6F) the villages, Dart and most foes give (only the secret shops and the Dread Isle's Thieves have the
+  staff); Vaida's stat-boosting spear (0x77, HP +17 and more) is "Spear (Vaida's)", foe-only, carried in Unfulfilled Heart; the
+  five-use Chest key (0x78) is "Chest key (5 uses)", apart from the one-use one (0x68).
 - Left out: the ballistae, and items nothing gives or carries (`src/data/fe7/fe7Listed.ts`).
 - Not confirmed: the lock bits, read off the items that carry them. A weapon only foes carry and none drops is marked foe-only
   (thieves take only items: the steal check, below).
+
+## Items (the Items tab: `build-gba-items.py`'s `build_items_fe7` -> `src/data/fe7/fe7Items.ts`)
+
+Every item that isn't a weapon or a staff, by its use check (0x08026CF6: the item id - 0x4A, the table at 0x08026D10) and its use
+(0x0802D02E, the table at 0x0802D04C); the comment over `FE7_BOOSTERS` has each routine.
+- **Stat boosters**: the item's bonus list added, held at the class's caps. **Afa's Drops** sets the unit's state bit 0x2000
+  (0x0802CD40), 5 more to every growth at each level-up after (0x080296A4). Nothing found in the scripts or the code hands Afa's
+  Drops over (no 0x5B or 0x5C command names item 0x88, and no routine makes one), so the tab doesn't list it until its source is found.
+- **Promotion items** (0x08027400): Lv 10 or more and a class in the item's list (the table at 0x0802742C): the Hero crest Mercenary,
+  Myrmidon and Fighter; the Knight crest Cavalier and Knight; Orion's bolt Archer and Nomad; the Elysian whip Pegasus Knight and
+  Wyvern Rider; the Guiding ring Monk, Cleric, Mage, Shaman and Troubadour; the Earth seal every base class but the Pirate and Thief;
+  the Fell contract the Thief; the Ocean seal the Pirate; the Heaven seal by story (0x0802752C, the chapter state's +0x1B): Lyn's and
+  Hector's Lords in Eliwood's story (0x08C97F16), Eliwood's and Lyn's in Hector's (0x08C97F21), never the story's own lord.
+- **Healing**: the Vulnerary 10 HP, the Elixir 80 (the heal routine, 0x08016B68; HP is held at 60), offered while HP isn't full
+  (0x080272E4); Pure water the barrier (+0x31's high nibble) to 7 (0x0802CA64), offered while it isn't 7 (0x08027308); the Torch the
+  light (+0x31's low nibble) to 4 (0x0802CAA0), offered only in fog and while it isn't 4 (0x0802731C); the Antitoxin cures poison.
+- **Keys** (0x0802CB24): the Chest keys a chest its user stands on, the Door key a door beside it, the Lockpick either, a thief's.
+- **The Mine and the Light rune** are laid on a tile (a trap, 0x0802BACC, type 0x0B; a rune, 0x0802C1E8). **The four dance rings**
+  (0x0802CF80): the dancer's target gets status 5 (Filla's Might), 6 (Ninis's Grace), 7 (Thor's Ire) or 8 (Set's Litany) for the turn
+  (0x08017600); what each status adds wasn't found in the battle code, so the tab quotes their help text (attack; Def and Res; crit;
+  avoid).
+- **No use**: the Delphi shield (the bow list, 0x08C97ED2: the bows, ballistae, Rienfleche and the Wind sword, isn't effective against
+  its holder, 0x08016866); the Member card (the secret shop asks for it, 0x08078624); the Silver card (a shop halves its prices for
+  the unit holding it, 0x080B1D56); the Iron rune (its help text, "Negates enemies' critical attacks": not traced); the gems.
+- **Left out**: Gold and the 3,000 G and 5,000 G items, the Emblem seal, Dance and Play, and the three 60-use Vulneraries no one gives.
+- **Set's Litany**: its one gift is Victory or Death's village at (11, 9) (its script, 0x08CBEC0C, gives it to any visitor, with other
+  words for Nils), but the chapter's opening lays map change 1 over that village (rough ground, terrain 37) without setting its flag,
+  so whether it can still be visited is an in-game check (data-raw/final-pass.md); the tab doesn't list it until then.
+- **The Vulnerary** is listed at the shops that sell it alone (the user's call, 2026-12-06: so common its every drop and carrier made
+  a massive list). Past 10 lines on the tab: the Door key (32), the Elixir (20) and the Torch (11), told to the user.
 
 ## Terrain
 

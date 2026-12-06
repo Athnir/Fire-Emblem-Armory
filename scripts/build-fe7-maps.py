@@ -40,7 +40,7 @@ R = r.R
 AI = gba_ai.Ai('fe7', R)
 NAMES = r.character_names()
 CLASSES = r.class_names()
-ITEMS = r.item_names()
+ITEMS = r.item_names_apart()  # the Torch staff and Vaida's Spear told apart (gba_rom.SAME_NAME)
 
 LYN = list(range(0, 12))
 ELIWOOD = [12, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30, 31, 32, 34, 35, 36, 37, 38, 39, 40, 42, 43, 44, 46, 47]

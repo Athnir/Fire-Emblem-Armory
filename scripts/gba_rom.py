@@ -173,6 +173,10 @@ class Rom:
     def item_names(self):
         return self.names(self.cfg['items'], ITEM_SIZE, self.item_count())
 
+    def item_names_apart(self):
+        """The item names with the ones the game gives two items told apart (SAME_NAME), as every generator lists them."""
+        return {**self.item_names(), **SAME_NAME.get(self.game, {})}
+
     def class_names(self):
         return self.names(self.cfg['classes'], CLASS_SIZE, self.class_count())
 
@@ -225,6 +229,12 @@ class Rom:
         """Chapter n's map as terrain ids, rows from the top."""
         tiles, terrain = self.tiles(n)
         return [[terrain(t) for t in row] for row in tiles]
+
+
+# Items the game gives one name, each listed apart (the user's calls: the Torch staff is "Torch (staff)", apart from the one-use
+# Torch, 2026-12-05; Vaida's stat-boosting spear, item 0x77, apart from the Spear, the audit, 2026-12-05). The Sacred Stones' wait
+# for its audit.
+SAME_NAME = {'fe7': {0x55: 'Torch (staff)', 0x77: "Spear (Vaida's)", 0x78: 'Chest key (5 uses)'}}
 
 
 @functools.lru_cache(maxsize=None)
