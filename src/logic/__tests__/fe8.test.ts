@@ -389,7 +389,7 @@ describe("The Sacred Stones' story under the spoiler block", () => {
 describe("The Sacred Stones' weapons, triangle and supports", () => {
   it('reads the item table: the legendary weapons double Mt where the rest triple it', () => {
     const w = (name: string) => FE8_WEAPONS.find((x) => x.name === name)!
-    expect(w('Sieglinde')).toMatchObject({ effectiveMultiplier: 2, effective: ['dragon', 'monster'] })
+    expect(w('Sieglinde')).toMatchObject({ effectiveMultiplier: 2, effective: ['fe8-monsters'] })
     expect(w('Rapier').effectiveMultiplier).toBeUndefined()
     expect(w('Rapier').rules).toContain('Eirika only')
   })
@@ -400,6 +400,7 @@ describe("The Sacred Stones' weapons, triangle and supports", () => {
       "Strikes with anima magic from 2 tiles away (Anima in the weapon triangle): half the wielder's Str adds to its Mt, rounded up, " +
         "and it can't land critical hits",
       'The target defends with its Res at either range',
+      'Gives no weapon EXP from 2 tiles away',
     ])
     expect(w('Light Brand').rules?.[1]).toBe('The target defends with its Res at either range')
     expect(w('Runesword').rules?.[0]).toMatch(/^Strikes with dark magic \(Dark in the weapon triangle\)/)
@@ -408,7 +409,81 @@ describe("The Sacred Stones' weapons, triangle and supports", () => {
   it('lists only what turns up, marking what only foes carry', () => {
     for (const x of FE8_LISTED) expect(FE8_ITEM_SOURCES[x.name]?.length, x.name).toBeGreaterThan(0)
     expect(FE8_LISTED.find((x) => x.name === 'Iron Sword')!.foeOnly).toBeUndefined()
-    expect(FE8_LISTED.find((x) => x.name === 'Wind Sword')!.foeOnly).toBe(true)
+    expect(FE8_LISTED.find((x) => x.name === 'Sharp Claw')!.foeOnly).toBe(true)
+  })
+
+  it("follows the code where the audit found the datasheets off (the user's marks, 2026-12-05)", () => {
+    const w = (name: string) => FE8_WEAPONS.find((x) => x.name === name)!
+    // The unsellable bit (0x10, 0x080B527C): no price, can't be sold.
+    expect(w('Rapier')).toMatchObject({ worth: null })
+    expect(w('Rapier').rules).toContain("Can't be sold")
+    expect(w('Reginleif').worth).toBeNull()
+    // Locks by the class table: the 0x1000 lock's Assassins and Eirika; the 0x400 lock needs no rank (0x080166C8).
+    expect(w('Shamshir').rules).toContain('Myrmidons, Swordmasters, Assassins and Eirika only')
+    expect(w('Wretched Air').rank).toBe('Prf')
+    expect(w('Sharp Claw').rules?.some((x) => x.startsWith('Manaketes, Revenants') && !x.includes('Demon King'))).toBe(true)
+    // Effectiveness by each list: the bows' names only two monsters, the Swordslayer's Mercenaries and Heroes too.
+    for (const b of ['Iron Bow', 'Longbow', 'Wind Sword']) expect(w(b).effective).toEqual(['fe8-fliers'])
+    expect(w('Nidhogg').effective).toEqual(['flying', 'fe8-monsters'])
+    expect(w('Swordslayer').effective).toEqual(['fe8-swordfighter'])
+    // Eclipse and Stone: no crits and no follow-up; the magic swords' EXP; Nightmare's record bonuses never apply.
+    expect(w('Eclipse').rules).toEqual(expect.arrayContaining(["Can't land critical hits", "Can't make a follow-up attack"]))
+    expect(w('Stone').rules).toContain("Can't make a follow-up attack")
+    expect(w('Runesword').rules).toContain('Gives no weapon EXP')
+    expect(w('Nightmare').stats).toEqual({})
+    // The healing staves by the code's amounts.
+    expect(w('Fortify').effect).toBe('Restores Mag + 10 HP to every ally within range.')
+    expect(w('Heal').effect).toBe('Restores Mag + 10 HP to an adjacent ally.')
+    // The Torch staff apart from the one-use Torch.
+    expect(w('Torch (staff)').category).toBe('Staff')
+    const src = (name: string) => FE8_ITEM_SOURCES[name] ?? []
+    expect(src('Torch (staff)').map((s) => s.mapId)).toEqual(['fe8-eirika-10', 'fe8-eirika-11', 'fe8-ephraim-10', 'fe8-5'])
+    expect(src('Torch').some((s) => s.mapId === 'fe8-5' && s.kind === 'village')).toBe(true)
+  })
+
+  it("finds what the audit found missing: Eirika's Chapter 14 chests, the random chests, drops and the postgame's gear", () => {
+    const src = (name: string) => FE8_ITEM_SOURCES[name] ?? []
+    const at = (name: string, mapId: string, kind: string) => src(name).filter((s) => s.mapId === mapId && s.kind === kind)
+    // The six chests in the rooms under their roofs.
+    for (const i of ['Hammerne', 'Dragonspear', 'Spear', 'Energy Ring', 'Guiding Ring']) expect(at(i, 'fe8-eirika-14', 'chest'), i).toHaveLength(1)
+    expect(map('fe8-eirika-14').objects.filter((o) => o.type === 'chest')).toHaveLength(6)
+    // The end gift to Joshua, or to Eirika.
+    expect(at('Audhulma', 'fe8-eirika-14', 'event-later')[0].text).toBe(
+      "Given to Joshua at the end of the chapter (to Eirika if Joshua isn't alive)",
+    )
+    // A dropping foe's item before its last, once it has used the last.
+    expect(at('Dragon Axe', 'fe8-eirika-15', 'drop')[0].text).toBe('Dropped by a foe Berserker, once it has used its Hand Axe')
+    expect(FE8_LISTED.find((x) => x.name === 'Sleep')!.foeOnly).toBeUndefined()
+    expect(FE8_LISTED.find((x) => x.name === 'Berserk')!.foeOnly).toBeUndefined()
+    // The Tower's and the Ruins' random chests, with their chances.
+    expect(at('Dragon Axe', 'fe8-ruins-8', 'chest')[0]).toMatchObject({ text: 'Sometimes in a chest (40%)', random: true })
+    expect(at('Member Card', 'fe8-ruins-10', 'chest')[0]).toMatchObject({ text: 'Sometimes in a chest (10%)', random: true })
+    // The random monsters' drops: a Tower 8 Cyclops's Wind Sword (class 0x7C's second sets), on a skirmish too.
+    expect(at('Wind Sword', 'fe8-tower-8', 'drop')[0]).toMatchObject({ text: 'Potential drop from a repeatable map', random: true })
+    expect(src('Dragon Axe').some((s) => s.mapId.startsWith('fe8-skirmish-') && s.random)).toBe(true)
+    expect(src('Spear').some((s) => s.mapId === 'fe8-eirika-final' && s.text === 'Potential drop from a random monster')).toBe(true)
+    // The postgame's recruits, after the story.
+    expect(at('Wind Sword', 'fe8-tower-8', 'kit-later')[0]).toMatchObject({
+      text: 'Carried by Ismaire, who joins after the story once this floor is cleared', afterStory: true,
+    })
+    expect(src('Naglfar').every((s) => s.afterStory)).toBe(true)
+    expect(FE8_LISTED.find((x) => x.name === 'Wind Sword')!.foeOnly).toBeUndefined()
+    expect(FE8_LISTED.find((x) => x.name === 'Naglfar')!.foeOnly).toBeUndefined()
+  })
+
+  it("opens the Tower's floors as their end scripts allow, the Ruins after Chapter 19 (the user's note: the actual unlocks)", () => {
+    expect(map('fe8-tower-1').opensAfter).toBe('Ch.8')
+    expect(map('fe8-tower-2').opensAfter).toBe('Ch.9')
+    // Chapter 14's end sets the 7th floor's flag (0x76): not 15, as Fire Emblem Wiki has it.
+    expect(map('fe8-tower-7').opensAfter).toBe('Ch.14')
+    expect(map('fe8-tower-8').opensAfter).toBe('Ch.15')
+    for (let k = 1; k <= 10; k++) expect(map(`fe8-ruins-${k}`).opensAfter).toBe('Ch.19')
+    const eirika = walkFork(FE8_FORK, 'eirika').story
+    const after = (id: string) => eirika.maps.findIndex((m) => m.id === id) + 1
+    expect(eirika.opensAt!('fe8-tower-1')).toBe(after('fe8-8'))
+    expect(eirika.opensAt!('fe8-tower-7')).toBe(after('fe8-eirika-14'))
+    expect(eirika.opensAt!('fe8-ruins-1')).toBe(after('fe8-eirika-19'))
+    expect(walkFork(FE8_FORK, '').story.opensAt!('fe8-tower-1')).toBe(Infinity)
   })
 
   it('reads the world map towns\' shops, open from the chapter after the town\'s', () => {

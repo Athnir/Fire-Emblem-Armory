@@ -14,7 +14,8 @@ function chapterName(m: ChapterMap) {
   return `Chapter ${h.slice(3)}`
 }
 
-const words = { name: chapterName, short: (m: ChapterMap) => m.heading ?? `Ch.${m.chapter}` }
+/** A skirmish's short name is 'Skirmish' (a weapon's row lists the skirmishes once, whichever location and line-up). */
+const words = { name: chapterName, short: (m: ChapterMap) => (m.route === 'Skirmish' ? 'Skirmish' : (m.heading ?? `Ch.${m.chapter}`)) }
 /** Without the block both routes are listed at once, so a route's chapter says whose it is. */
 const wordsWithRoute = {
   name: (m: ChapterMap) => (m.route === 'Eirika' || m.route === 'Ephraim' ? `${chapterName(m)}, ${m.route}'s route` : chapterName(m)),
@@ -51,12 +52,17 @@ function upToSplit(maps: ChapterMap[]): StoryOrder {
   return { ...storyOrder(maps, words), opensAt: (id) => skirmish(id) ?? Infinity }
 }
 
-/** A route to its end: the Tower and the Ruins open once it's cleared (the game opens them along the way; when isn't read yet), a
- * skirmish with its location, the other route's chapters never. */
+/** A route to its end: a Tower or Ruins floor opens with the chapter after the one its `opensAfter` names (the Tower from Chapter 9,
+ * a floor a chapter; the Ruins from Chapter 20), a skirmish with its location, the other route's chapters never. */
 function toTheEnd(maps: ChapterMap[], route: string): StoryOrder {
-  const side = new Set(SIDE.map((m) => m.id))
+  const index = new Map(maps.map((m, i) => [m.heading, i]))
+  const side = new Map(SIDE.map((m) => [m.id, m.opensAfter]))
   const skirmish = skirmishOpens(maps, maps.length - 1, route)
-  return { ...storyOrder(maps, words), opensAt: (id) => (side.has(id) ? maps.length - 1 : (skirmish(id) ?? Infinity)) }
+  const sideOpens = (after?: string) => {
+    const at = after === undefined ? undefined : index.get(after)
+    return at === undefined ? maps.length - 1 : Math.min(at + 1, maps.length - 1)
+  }
+  return { ...storyOrder(maps, words), opensAt: (id) => (side.has(id) ? sideOpens(side.get(id)) : (skirmish(id) ?? Infinity)) }
 }
 
 /** The Sacred Stones as the spoiler block walks it: the Prologue to Chapter 8, then Eirika's route or Ephraim's. */

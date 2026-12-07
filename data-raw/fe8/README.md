@@ -23,7 +23,31 @@ Text at 0x15D48C, characters at 0x803D30, classes at 0x807110, items at 0x809B10
 - **Effectiveness triples Mt** (with the triangle's +1 or −1, the attack routine at 0x0802AABC), but **doubles it** for the eight items
   0x3E, 0x85, 0x87, 0x8E, 0x91-0x94 (the legendary weapons: their `effectiveMultiplier`). The Stone tome's attack is set to 0
   (0x0802AB5E).
-- Monster weapons (claws, fangs, eyes) are their own category; they're outside the triangle.
+- Monster weapons (claws, fangs, breath) are their own category (type 11); they're outside the triangle. The Mogalls' eyes and the
+  Gorgons' tomes are type 7, dark magic, in the triangle like any dark tome (the table at 0x0859BA90, read at 0x0802C7D0).
+- **The audit's marks (2026-12-05)**, all read in the code:
+  - **Unsellable** (attribute 0x10: the Rapier, Reginleif, the sacred weapons, Latona, the Dragonstone): the shop's sell check
+    (0x080B527C) refuses it, so it has no price and says "Can't be sold".
+  - **Locks** (CanUnitUseWeapon 0x08016574, against the class ability): 0x1000 against 0x20000, which the Myrmidons, Swordmasters,
+    Assassins, Eirika's Lord and Great Lord (classes 2 and 4, not Ephraim's) and the sword Bonewalker and Wight have; 0x400 against
+    0x40000 (the Manaketes, Revenants, Entombed, Baels, Elder Baels, Mauthe Doogs, Gwyllgis, Mogalls, Arch Mogalls, Gorgons, Draco
+    Zombies and the Demon King; not the Bonewalkers, Wights, Cyclopes, Tarvos, Maelduins, Gargoyles or Deathgoyles), and a weapon
+    with it is usable at once, before the rank check (0x080166C8), so it needs no rank (Wretched Air's A has no effect). The wording
+    leaves out the foe-only monster classes of 0x1000 and the final boss of 0x400.
+  - **Effectiveness by each list**: the bows' (0x088ADF2A, the Wind Sword's, Alacalibur's and the ballistae's too) names the pegasi,
+    the wyverns, the Gargoyle, the Deathgoyle, the Manakete and the Draco Zombie, no other monster; the sacred weapons' (0x088ADF39)
+    every monster class, the Manakete and the Phantom; Nidhogg's and the Beacon Bow's (0x088ADEF1) the same with the pegasi and
+    wyverns; the Swordslayer's (0x088ADED7) the Myrmidons, Swordmasters, Mercenaries and Heroes.
+  - **Eclipse** (effect 3) gets crit 0 (0x0802AE3E); the follow-up check refuses effect 3 and the Stone tome (0x0802AFF6). **No weapon
+    EXP** while a magic sword's 0x40 is set (0x0802C108): the Light Brand and the Wind Sword from 2 tiles, the Runesword always. **Stat
+    bonuses** come only from the equipped weapon (0x08019150-0x080192A4, through 0x08016B28, which returns weapons alone), so
+    Nightmare's Def +5 and Res +5 never apply: its datasheet has no stat line and says so.
+  - **The healing staves** by the amount routine (0x08016FB8): Heal and Physic Mag + 10, Mend Mag + 20, Recover 80, Fortify Mag + 10 to
+    each target of the area heal (0x0802F196), held at 80, in place of the help text ("Restores all HP" for Fortify). HP is held at
+    60 for your units and 120 for foes (0x080181C8).
+- **Items the game gives one name** (`gba_rom.SAME_NAME`, read by both generators): the Torch staff (0x56) is "Torch (staff)", apart
+  from the one-use Torch (0x70) the Chapter 5 village (0x089F2234) and the vendors give (the staff: the Serafew vendor, Ephraim's
+  Chapter 10 village, Eirika's Chapter 10 Priest's drop, L'Arachel's gear); the five-use Chest Key (0x79) is "Chest Key (5 uses)".
 - **Hit:** two numbers 0-99, each (16-bit random x 100) >> 16 (0x08000C64), averaged and rounded down, a hit when that's below the hit
   (0x08000CB8, the battle's roll at 0x0802A570): the true hit page's 2RN. Crit is one such number.
 
@@ -143,9 +167,47 @@ three of the enemies for a skirmish on the chapter's map; the opening and ending
   unit of the other army left; what only the second gives is said with the condition read from its checks (the characters whose death
   loses it, each tried dead in turn; how many of the other army it needs left). Chapter 6's Orion's Bolt, Ephraim's Chapter 10's Knight
   Crest, Chapter 17's Rescue, Chapter 19's Light Brand.
+- **The drop** is the foe's last item when it falls (0x0803292E, through 0x08018D34: items[count - 1]). The AI moves the item it uses
+  to the first slot (EquipUnitItemSlot 0x08016BC0, called at 0x0803A0CA and 0x0803A332), so a dropping foe whose last item is a
+  weapon or staff it can use (its character's or class's rank in it) drops the item before it once it has used the last: Chapter
+  15's Berserker its Dragon Axe once it has thrown its Hand Axe, Ephraim's Chapter 14 Bishop its Sleep after Shine, Eirika's
+  Chapter 15 Troubadour, Eirika's Chapter 14 Priest and Ephraim's Chapter 15 Troubadour their Sleep or Berserk after Mend (Fire
+  Emblem Wiki lists exactly these). A line says so ("Dropped by a foe Berserker, once it has used its Hand Axe"), and the unit's note.
+- **A gift to a unit the script checks**: an end script that asks whether its unit is alive (0x33 variant 2) and gives the gift to
+  another otherwise says so: Eirika's Chapter 14, Audhulma and Excalibur to Joshua, else to Eirika (0x089F5FB8).
+- **Chests under roofs**: a location event on a tile no unit enters is left out only where every one of the chapter's map changes
+  leaves it a wall (Tower of Valni 1's armory and vendor at (0, 17) and (1, 17)); Eirika's Chapter 14's six chests stand on roof
+  tiles (terrain 34) its doors' changes lift (Hammerne, Dragonspear, Spear, Energy Ring, Guiding Ring, 10,000 gold).
 - **Buried items** (Chapter 15's desert): area events that call a shared script (0x089EE61C): a Thief or a Rogue always finds the item,
   anyone else when a random number from 0 to 99 is at most their Luck; only your units (0x089EE1B8).
 - **The Tower of Valni and the Lagdou Ruins** are mostly random monsters: shown where they stand, as "Random monster".
+- **When their floors open** (the user's note on the audit: the actual unlocks): every visit starts on floor 1 (the node's chapter,
+  +4 / +5: 0x24, 0x2E; 0x080BB5B0), and each floor's end asks "Proceed to next floor?" (0x089EE920; text 0x8FD): yes goes on (0x2A
+  variant 3), no back to the world map. A Tower floor's end first checks a flag (0x089EE8F0, the flag in s2): until it's set, the army
+  goes back to the world map without asking. The story's end scripts set them on both routes: 0x71 at Chapter 9's end, 0x72 at 10's,
+  0x73 at 11's, 0x74 at 12's, 0x75 at 13's, 0x76 at 14's (0x089F6190, just before it goes to Chapter 15), 0x77 at 15's; floor N's end
+  checks 0x70 + N. So floor 2 opens once Chapter 9 is cleared, a floor a chapter, floor 7 once Chapter 14 is (Fire Emblem Wiki: 15)
+  and floor 8 once Chapter 15 is. The Ruins' floors check nothing. When the two nodes appear isn't read (the world map's own
+  scripts): Fire Emblem Wiki's, the Tower once Chapter 8 is cleared, the Ruins once Chapter 19 is. Each floor says so in its notes,
+  and its `opensAfter` opens it under the spoiler block.
+- **Random chests** (the Tower's floors 5 and 6, the Ruins' 3, 4, 5, 7, 8 and 10): location events of type 5 with the chest command
+  0x14, whose pointer is a u16 list, the item in the low byte and its chance in the high byte, summing to 100, ended by 0; the
+  chest opener rolls 0-99 against the running total (0x08084246). Lines "Sometimes in a chest (40%)", marked random.
+- **The random monsters' items** (LoadUnit 0x08017AC4): the record's class (+1) is a pool (0x08078324: 12 bytes at 0x088D2060, five
+  classes and their weights), its level the record's give or take 2 (0x080782EC, weights at 0x088D2058, held at 1-20). Its two items
+  come from its class's record (0x08078350: 0x20 bytes at 0x088D2440 up to class 0xFF: the class; five first-item sets, five second-item
+  sets; their weights; each set's row of item chances at 0x088D22C7), each set five items at 0x088D21C8. A weighted pick is a random
+  0-99 against the running total (0x080782A8): none where the weights fall short; a second set of 0 is none. It drops its second item
+  unless it has none or its first is a poison weapon (0x08017B28-0x08017B4C). Every item a monster of the pool may drop is a line
+  "Potential drop from a repeatable map" (the user's words) on its floor or skirmish, marked random; the Final Chapter's every-turn
+  monsters' are "Potential drop from a random monster". A skirmish's short name is "Skirmish", so a row names the skirmishes once.
+- **The postgame's recruits**: once the game is complete (the play state's +0x14 bit 4), a routine (0x08037D68) walks a table
+  (0x080D8018: a flag, then a one-unit group) and loads each unit whose flag is set, with its items (LoadUnit), unless it's already
+  yours. Six flags come from the floors' end scripts (0x089EE184, set while the play state's +0x14 bit 0x20 is, after the story):
+  Caellach Tower 3 (0x67), Orson Tower 6 (0x69), Ismaire Tower 8 (0x6E), Glen Ruins 5 (0x68), Valter Ruins 7 (0x6A), Fado Ruins 10
+  (0x6D). No script sets the other four, so their conditions are Serenes Forest's: Riev (0x6B) 200 foes in one run of the Ruins,
+  Hayden (0x6C) of the Tower, Selena (0x6F) the Tower's 8th floor three times, Lyon (0x70) the Ruins' 10th three times. Their gear
+  (the Wind Sword, Naglfar and the rest) is a line on the floor, `afterStory`: under the block it counts from the story's last chapter.
 
 ## The world map (`world_map_shops` in `scripts/build-fe8-maps.py`)
 
@@ -216,7 +278,7 @@ Not confirmed:
 - Who the defeat condition names: the route's lord, the other twin where the chapter puts them on its map as yours, and the character
   the chapter record says to protect. The game-over check wasn't traced.
 - That a world map town's shops open once its chapter is cleared.
-- That a dropping unit drops its last item (as The Blazing Blade's do; FE8's drop code wasn't traced).
-- What the random monsters carry and drop, and when the Tower and the Ruins open (shown once the story is cleared). Shadowkiller, Bright
-  Lance, Fiendcleaver, Beacon Bow and Alacalibur turn up in no shop, chest, gift or fixed unit, so they're not listed yet.
-- Skirmishes (the Creature Campaign's random battles on the world map) aren't shown.
+- When the Tower's and the Ruins' nodes first appear on the world map (Fire Emblem Wiki's), and the four postgame recruits whose flags
+  no script sets (Serenes Forest's).
+- Shadowkiller, Bright Lance, Fiendcleaver and Beacon Bow (only a Japanese transfer-data event gives them, Fire Emblem Wiki) and Stone
+  Shard and Alacalibur turn up in no shop, chest, random chest, monster table, gift or unit, so they're not listed.

@@ -36,7 +36,9 @@ R = r.R
 AI = gba_ai.Ai('fe8', R)
 NAMES = r.character_names()
 CLASSES = r.class_names()
-ITEMS = r.item_names()
+# The items the game gives one name told apart (gba_rom.SAME_NAME: the Torch staff, 0x56, is 'Torch (staff)', the one-use Torch 0x70
+# the villages and vendors give; the five-use Chest Key), so a line can't go to the wrong one.
+ITEMS = r.item_names_apart()
 
 EIRIKA, EPHRAIM = 1, 15
 # The story as the chapter records list it, with the headings the game shows (the records' titles have no numbers): everyone plays
@@ -107,6 +109,80 @@ def drops(u):
     """The item a foe drops: its last, when its record's tile has the drop bit (bit 13, 0x2000: the unit's state gets 0x1000 as it's
     made, 0x08017CC4)."""
     return u['items'][-1:] if u.get('drop') else []
+
+
+def unit_ranks(u):
+    """A unit's weapon ranks, by type: the higher of its character's (+0x14) and its class's (+0x2C)."""
+    c, k = char_record(u['char']), r.cfg['classes'] + 84 * class_of(u)
+    return [max(R[c + 0x14 + t], R[k + 0x2C + t]) for t in range(8)]
+
+
+def drop_after_use(u):
+    """(the item it drops instead, the item it uses first) for a dropping foe whose last item is a weapon or staff it can use: the
+    drop is the last item when it falls (0x0803292E, through 0x08018D34), and the AI moves the item it uses to the first slot
+    (EquipUnitItemSlot 0x08016BC0, from 0x0803A0CA and 0x0803A332), so the item before it becomes the last (the audit, 2026-12-05:
+    Chapter 15's Berserker drops its Dragon Axe once it has thrown its Hand Axe)."""
+    if not u.get('drop') or len(u['items']) < 2:
+        return None
+    last = r.item(u['items'][-1])
+    if not last['attributes'] & 0x05 or last['type'] > 7 or unit_ranks(u)[last['type']] < max(1, last['rank']):
+        return None
+    return u['items'][-2], u['items'][-1]
+
+
+# The random monsters' classes and items (LoadUnit 0x08017AC4, the audit, 2026-12-05): a random monster's record class (+1) is a pool
+# (0x08078324: 12 bytes at 0x088D2060, five classes and their weights), its level the record's, 2 to 4 off it by weights (0x080782EC).
+# Its two items come from its class's record (0x08078350: 0x20 bytes at 0x088D2440 up to class 0xFF: the class, five first-item sets,
+# five second-item sets, their weights, then each set's row of item chances at 0x088D22C7), each set five items at 0x088D21C8; a
+# weighted pick is a random 0-99 against the running total of the weights (0x080782A8), none where they fall short, and a second set
+# of 0 is none. It drops its second item, unless it has none or its first is a poison weapon (0x08017B28-0x08017B4C).
+MONSTER_POOLS, MONSTER_ITEMS, MONSTER_SETS, MONSTER_CHANCES = 0x8D2060, 0x8D2440, 0x8D21C8, 0x8D22C7
+# A random monster's possible drop on the maps fought again (the Tower of Valni, the Lagdou Ruins, the skirmishes: the user's words,
+# 2026-12-05), and on a story map (the Final Chapter's every-turn monsters).
+REPEATABLE_DROP = 'Potential drop from a repeatable map'
+RANDOM_DROP = 'Potential drop from a random monster'
+
+
+def random_drop_words(m):
+    return REPEATABLE_DROP if m['route'] in ('Extra', 'Skirmish') else RANDOM_DROP
+
+
+def pool_classes(pool):
+    b = MONSTER_POOLS + 12 * pool
+    return [R[b + k] for k in range(5) if R[b + 5 + k]]
+
+
+def monster_item_record(c):
+    o = MONSTER_ITEMS
+    while R[o] != 0xFF:
+        if R[o] == c:
+            return o
+        o += 0x20
+    return None
+
+
+def monster_items(c, second):
+    """Every item a random monster of class c can get as its first (or second) item."""
+    o = monster_item_record(c)
+    if o is None:
+        return set()
+    sets, weights, rows = (6, 0x10, 0x1A) if second else (1, 0xB, 0x15)
+    out = set()
+    for k in range(5):
+        s = R[o + sets + k]
+        if R[o + weights + k] and s:
+            row = MONSTER_CHANCES + 5 * R[o + rows + k]
+            out |= {R[MONSTER_SETS + 5 * s + j] for j in range(5) if R[row + j]}
+    return out
+
+
+def monster_drops(pool):
+    """What a random monster of a pool can drop: its class's second items, where its first item can be one that isn't poison."""
+    out = set()
+    for c in pool_classes(pool):
+        if any(r.item(i)['weapon_effect'] != 1 for i in monster_items(c, False)):
+            out |= monster_items(c, True)
+    return sorted(out)
 
 
 def levels(entry, u):
@@ -488,6 +564,15 @@ def build_units(ch, m, source):
                 source(i, m['id'], 'drop', f"Dropped by a foe {CLASSES.get(class_of(u), '?')}", ds=ds)
             for i in u['items']:
                 source(i, m['id'], 'foe-generic', f"Carried by a foe {CLASSES.get(class_of(u), '?')}", ds=ds)
+        elif u['side'] == 'enemy':
+            for i in monster_drops(u['class']):
+                source(i, m['id'], 'drop', random_drop_words(m), ds=ds, random=True)
+        if u['side'] == 'enemy' and not u.get('monster') and drop_after_use(u):
+            # The item before its last, once it has used the last (drop_after_use).
+            instead, used = drop_after_use(u)
+            who = e['name'] if e['type'] in ('boss', 'named') and personal(u['char']) else f"a foe {CLASSES.get(class_of(u), '?')}"
+            source(instead, m['id'], 'drop', f'Dropped by {who}, once it has used its {item_name(used)}', ds=ds)
+            e['note'] = f"{e['note']}; drops its {item_name(instead)} instead once it has used its {item_name(used)}"
     if forced:
         m['forced'] = forced
     build_arrivals(ch, m, source, talks)
@@ -717,6 +802,11 @@ def build_arrivals(ch, m, source, talks):
                 groups.append(g)
                 for u, entry in zip(foes, g['units']):
                     if u.get('monster'):
+                        # On a map fought again one row with its floor's own monsters; on a story map seen from the next chapter.
+                        kind = 'drop' if random_drop_words(m) == REPEATABLE_DROP else 'drop-later'
+                        for d in ds:
+                            for i in monster_drops(u['class']):
+                                source(i, m['id'], kind, random_drop_words(m), ds=[d], random=True)
                         continue
                     if (entry.get('talk') or '').startswith('Recruit'):
                         for i, d in carried[id(u)]:
@@ -831,13 +921,22 @@ def build_locations(ch, m, source):
     h = m['height']
     seize, seen = [], set()
     grid = r.grid(ch.entry)
+    # The map with every one of its changes made: a chest in a room under its roof (Eirika's Chapter 14's six, on roof tiles until
+    # their doors open) is reached once a change lifts the roof.
+    tiles, terrain_of = r.tiles(ch.entry)
+    opened = [[terrain_of(t) for t in row] for row in tiles]
+    gba_doors.apply(ch.changes, opened, terrain_of, list(ch.changes))
+
+    def wall(g, x, y):
+        return gm.GAME_TERRAIN[GAME][g[y][x]][0] == '#'
     for e in ch.locations:
         x, y, cmd = e['b'][0], e['b'][1], e['b'][2]
         key = (e['type'], x, y, cmd)
         if key in seen:
             continue
-        if y >= len(grid) or x >= len(grid[0]) or gm.GAME_TERRAIN[GAME][grid[y][x]][0] == '#':
-            # On a tile no unit can enter (Tower of Valni 1's armory and vendor in its walled-off corner): never reached.
+        if y >= len(grid) or x >= len(grid[0]) or (wall(grid, x, y) and wall(opened, x, y)):
+            # On a tile no unit can enter, whatever opens (Tower of Valni 1's armory and vendor in its walled-off corner): never
+            # reached.
             continue
         seen.add(key)
         tile = gm.to_app((x, y), h)
@@ -852,6 +951,18 @@ def build_locations(ch, m, source):
                 contents = item_name(item)
                 source(item, m['id'], 'chest', 'In a chest')
             m['objects'].append({'type': 'chest', 'tile': tile, 'contents': contents})
+        elif t == 5 and cmd == CHEST and r.is_ptr(e['ptr']):
+            # A random chest (the Tower's and the Ruins'): a u16 list, the item in the low byte and its chance in the high byte, ended by
+            # 0; the chest opener rolls 0-99 against the running total (0x08084246).
+            o, picks = r.off(e['ptr']), []
+            while r.u16(o):
+                picks.append((r.u16(o) & 0xFF, r.u16(o) >> 8))
+                o += 2
+            assert sum(c for _, c in picks) == 100, (m['id'], picks)
+            m['objects'].append({'type': 'chest', 'tile': tile, 'contents': ', '.join(f'{item_name(i)} ({c}%)' for i, c in picks),
+                                 'note': "Its item is picked at random as it's opened, by these chances."})
+            for i, c in picks:
+                source(i, m['id'], 'chest', f'Sometimes in a chest ({c}%)', random=True)
         elif t == 8:
             m['objects'].append({'type': 'door', 'tile': tile})
         elif t == 10 and cmd in SHOP:
@@ -908,8 +1019,17 @@ def build_locations(ch, m, source):
     # (everyone it asks about alive, enough of the other army left) says on what, read from the script's own checks.
     end = ch.run(ch.ev['end'])
     best = ch.run(ch.ev['end'], best=True)
+    # A gift whose script asks whether its unit is alive (0x33 variant 2) and gives it to another otherwise says so (Eirika's Chapter
+    # 14: Audhulma and Excalibur to Joshua, else to Eirika, 0x089F5FB8).
+    checked = list(dict.fromkeys(args[0] for p in script_tree(ch.ev['end']) for _, cmd, sub, args in fe.script(p)
+                                 if cmd == 0x33 and sub == 2))
     for i, who in end.items:
-        source(i, m['id'], 'event-later', f'Given to {NAMES.get(who, "your army")} at the end of the chapter')
+        text = f'Given to {NAMES.get(who, "your army")} at the end of the chapter'
+        if who in checked:
+            alt = [w for j, w in ch.run(ch.ev['end'], dead={who}).items if j == i and w != who]
+            if alt:
+                text += f" (to {NAMES.get(alt[0], 'your army')} if {NAMES.get(who)} isn't alive)"
+        source(i, m['id'], 'event-later', text)
     extra = [(i, who) for i, who in best.items if (i, who) not in end.items]
     if extra:
         for i, who in extra:
@@ -1065,7 +1185,7 @@ def share_words(shares):
     return ', '.join(words[:-1]) + ' or ' + words[-1]
 
 
-def skirmish_maps(used_terrain):
+def skirmish_maps(used_terrain, source):
     """The world map's skirmishes: at a node whose chapter has them, the monsters fight on that chapter's map, destroyed. The world
     map keeps one index for the battle (0x03005280 + 0xC9, by its +0xCC), which picks your deploy tiles (the event data's +0x30, +0x34,
     +0x38: 0x08083348) and the enemies (+0x3C, +0x40, +0x44: 0x080833B0) alike, so each line-up is a map. In a skirmish (0x080BD068
@@ -1092,9 +1212,13 @@ def skirmish_maps(used_terrain):
         for k in range(3):
             army = fe.unit_group(ev['skirmish_army'][k])
             units = []
+            map_id = f'fe8-skirmish-{slug}{suffix}-{k + 1}'
             for u in fe.unit_group(ev['skirmish_enemies'][k]):
                 u = dict(u, tile=u['end'])
                 e = unit_entry(entry, u, h)
+                if u.get('monster'):
+                    for i in monster_drops(u['class']):
+                        source(i, map_id, 'drop', REPEATABLE_DROP, random=True)
                 for key in ('_ai', '_char'):
                     e.pop(key, None)
                 if e['type'] == 'boss':
@@ -1106,7 +1230,7 @@ def skirmish_maps(used_terrain):
                 units.append(e)
             maybe = any(u.get('optional') for u in fe.unit_group(ev['skirmish_enemies'][k]))
             out.append({
-                'id': f'fe8-skirmish-{slug}{suffix}-{k + 1}', 'route': 'Skirmish', 'availableIn': routes,
+                'id': map_id, 'route': 'Skirmish', 'availableIn': routes,
                 'chapter': 0, 'title': f'{name}, line-up {k + 1}', 'width': w, 'height': h,
                 'grid': [''.join(encode(GAME, c) for c in row) for row in letters], 'skirmishOf': str(entry),
                 'fills': ground_fills(entry, tiles, terrain_of, letters),
@@ -1140,6 +1264,102 @@ def ground_fills(entry, tiles, terrain_of, letters):
                             [[encode(GAME, c) for c in row] for row in letters])
 
 
+# When the Tower of Valni's and the Lagdou Ruins' floors open. Every visit starts on floor 1 (the node's chapter, +4 / +5: 0x24, 0x2E;
+# 0x080BB5B0), and each floor's end asks 'Proceed to next floor?' (0x089EE920): yes goes on to the next floor, no back to the world
+# map. A Tower floor's end first checks a flag (0x089EE8F0, the flag in s2): until it's set, the army goes back to the world map
+# without the question. The story's end scripts set them: 0x71 at Chapter 9's end, 0x72 at 10's, up to 0x77 at 15's (both routes'),
+# so floor 2 opens once Chapter 9 is cleared, floor 7 once Chapter 14 is (not 15, as Fire Emblem Wiki has it) and floor 8 once
+# Chapter 15 is. The Ruins' floors check nothing. When the two nodes appear on the world map isn't read (the world map's own
+# scripts): Fire Emblem Wiki's, the Tower once Chapter 8 is cleared, the Ruins once Chapter 19 is.
+TOWER_FLAG_CHECK, NEXT_FLOOR = 0x089EE8F0, 0x089EE920
+TOWER_OPENS, RUINS_OPENS = 'Ch.8', 'Ch.19'
+FLOOR_ORDINAL = {1: '1st', 2: '2nd', 3: '3rd'}
+
+
+def floor_flags():
+    """{Tower floor entry: the flag its end checks before going on}, from the end scripts (s2 set before the call)."""
+    out = {}
+    for entry, _ in TOWER:
+        s2 = None
+        for _, cmd, _, args in fe.script(fe.events_of(entry)['end']):
+            if cmd == 0x05 and args[0] == 2:
+                s2 = args[1] | args[2] << 16
+            elif cmd == 0x0A and (args[1] | args[2] << 16) == TOWER_FLAG_CHECK:
+                out[entry] = s2
+    return out
+
+
+def flag_chapters():
+    """{flag: the heading of the story chapter whose end script sets it (0x02 variant 9), the same on both routes}."""
+    out = {}
+    for entry, _, route, _, heading in story():
+        if route not in ('Eirika', 'Ephraim'):
+            continue
+        for p in script_tree(fe.events_of(entry)['end']):
+            for _, cmd, sub, args in fe.script(p):
+                if cmd == 0x02 and sub == 9 and 0x71 <= args[0] <= 0x77:
+                    assert out.get(args[0], heading) == heading, (hex(args[0]), heading)
+                    out[args[0]] = heading
+    return out
+
+
+def floor_openings():
+    """{map id: (the heading of the chapter once cleared it opens, its note)} for the Tower's and the Ruins' floors."""
+    flags, chapters = floor_flags(), flag_chapters()
+    out = {}
+    for k, (entry, head) in enumerate(TOWER):
+        mid = f"fe8-{head.lower().replace(' ', '-')}"
+        if k == 0:
+            out[mid] = (TOWER_OPENS, f"The Tower of Valni opens on the world map once Chapter {TOWER_OPENS[3:]} is cleared. Every visit "
+                                     "starts on this floor; each floor's end asks whether to go on to the next, once that floor is open.")
+        else:
+            ch = chapters[flags[TOWER[k - 1][0]]]
+            out[mid] = (ch, f"Opens once Chapter {ch[3:]} is cleared: the {FLOOR_ORDINAL.get(k, f'{k}th')} floor's end goes on to it "
+                            "only from then (until then, back to the world map).")
+    for k, (entry, head) in enumerate(RUINS):
+        mid = f"fe8-{head.lower().replace(' ', '-')}"
+        out[mid] = (RUINS_OPENS, f"The Lagdou Ruins open on the world map once Chapter {RUINS_OPENS[3:]} is cleared. Every visit starts "
+                                 "on the 1st floor; each floor's end asks whether to go on to the next." if k == 0 else
+                    f"Opens with the Ruins, once Chapter {RUINS_OPENS[3:]} is cleared: reached from the "
+                    f"{FLOOR_ORDINAL.get(k, f'{k}th')} floor, whose end asks whether to go on.")
+    return out
+
+
+# The postgame's recruits (the audit, 2026-12-05): once the game is complete (the play state's +0x14 bit 4), a routine (0x08037D68)
+# walks a table (0x080D8018: a flag, then a unit group) and loads the unit of each flag that's set, with its items (LoadUnit),
+# unless it's already yours. The flags of six come from the floors' end scripts (0x089EE184: set while the play state's +0x14 bit
+# 0x20 is, after the story); the other four's aren't set by any script, so their conditions are Serenes Forest's (its recruitment
+# page, as the Roster has them).
+POSTGAME_TABLE, POSTGAME_FLAG_SETTER = 0x0D8018, 0x089EE184
+POSTGAME_OTHER = {
+    0x6B: ('fe8-ruins-10', 'once 200 or more foes are defeated in one run of the Lagdou Ruins'),
+    0x6C: ('fe8-tower-8', 'once 200 or more foes are defeated in one run of the Tower of Valni'),
+    0x6F: ('fe8-tower-8', "once the Tower of Valni's 8th floor is cleared three times"),
+    0x70: ('fe8-ruins-10', "once the Lagdou Ruins' 10th floor is cleared three times"),
+}
+
+
+def postgame_recruits():
+    """[(map id, character, items, the condition in words)]."""
+    by_flag = {}
+    for entry, head in TOWER + RUINS:
+        s2 = None
+        for _, cmd, _, args in fe.script(fe.events_of(entry)['end']):
+            if cmd == 0x05 and args[0] == 2:
+                s2 = args[1] | args[2] << 16
+            elif cmd == 0x0A and (args[1] | args[2] << 16) == POSTGAME_FLAG_SETTER:
+                by_flag[s2] = (f"fe8-{head.lower().replace(' ', '-')}", 'once this floor is cleared')
+    out, k = [], 0
+    while r.u16(POSTGAME_TABLE + 8 * k):
+        flag = r.u16(POSTGAME_TABLE + 8 * k)
+        u = fe.unit_group(r.u32(POSTGAME_TABLE + 8 * k + 4))[0]
+        map_id, when = by_flag.get(flag) or POSTGAME_OTHER[flag]
+        out.append((map_id, u['char'], u['items'], when))
+        k += 1
+    assert len(out) == 10 and set(POSTGAME_OTHER) <= {r.u16(POSTGAME_TABLE + 8 * j) for j in range(k)}
+    return out
+
+
 def story():
     """(entry, map id, route, mode, heading) for every map: the shared chapters, Eirika's route, Ephraim's, then the side maps."""
     out = []
@@ -1162,14 +1382,15 @@ def main():
     joining = {}
     held = {}  # (item, map id, kind, words) -> the difficulties the line holds on
 
-    def source(item, map_id, kind, words, who=None, ds=None):
-        """`ds`: the difficulties of the placed unit the line comes from (None: all three, as for anything else)."""
+    def source(item, map_id, kind, words, who=None, ds=None, random=False):
+        """`ds`: the difficulties of the placed unit the line comes from (None: all three, as for anything else); `random`: a chance,
+        not a fixed place (a random chest, a random monster's drop)."""
         if who is not None:
             if who in joined[route]:
                 return
             if joining.setdefault(who, (kind, words)) != (kind, words):
                 return
-        entry = {'mapId': map_id, 'kind': kind, 'text': words}
+        entry = {'mapId': map_id, 'kind': kind, 'text': words, **({'random': True} if random else {})}
         lst = sources.setdefault(item_name(item), [])
         if entry not in lst:
             lst.append(entry)
@@ -1298,8 +1519,22 @@ def main():
             m.setdefault('decor', {})[f'{x},{y}'] = kind
         # Its fences as its art draws them, and its villages as the buildings in them.
         gm.art_looks(GAME, tileset, after, grid, m)
+        if route == 'Extra':
+            opens_after, note = floor_openings()[map_id]
+            m['opensAfter'] = opens_after
+            m['notes'].insert(0, note)
         maps.append(m)
         print(map_id, m['title'], f'{w}x{h}', len(m['units']), 'units', len(m.get('reinforcements', [])), 'groups')
+
+    # The postgame's recruits, each with the gear its record gives (postgame_recruits): yours after the story, so a line counts from the
+    # story's last chapter at the earliest (`afterStory`).
+    for map_id, c, items, when in postgame_recruits():
+        for i in items:
+            entry_ = {'mapId': map_id, 'kind': 'kit-later', 'text': f'Carried by {NAMES[c]}, who joins after the story {when}',
+                      'afterStory': True}
+            lst = sources.setdefault(item_name(i), [])
+            if entry_ not in lst:
+                lst.append(entry_)
 
     # The world map's town shops: open from the chapter after the one played there (not confirmed), on each route that passes
     # through the town, for the rest of the game.
@@ -1321,7 +1556,7 @@ def main():
     # The world map's skirmishes, each listed from the chapter that's played at its node, which says its destroyed version is there.
     ids_by_entry = {(route, entry): map_id for entry, map_id, route, _, _ in story()}
     by_id = {mp['id']: mp for mp in maps}
-    for sk in skirmish_maps(used_terrain):
+    for sk in skirmish_maps(used_terrain, source):
         entry = int(sk.pop('skirmishOf'))
         place, ruined = sk.pop('_place'), sk.pop('_destroyed')
         # Melkaen Coast's chapter (57) is a skirmish's alone: no story chapter is played there.

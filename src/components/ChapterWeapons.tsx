@@ -65,6 +65,9 @@ export interface ItemSource {
   /** A chance, not a fixed place (random loot, Fates' scout maps' shiny spots): listed, but under the spoiler block an item on the
    * Items tab never first turns up from it (the user's call, 2026-12-06). */
   random?: true
+  /** It holds only once the story is cleared (The Sacred Stones' postgame recruits, who join as a floor is cleared after the story):
+   * under the spoiler block it counts from the story's last chapter at the earliest. */
+  afterStory?: true
   /** The maps one of which the story must have come through for the line to hold (a shared chapter's route-only gear: Yoder's
    * Maltet or Mulagir in The Binding Blade's Chapter 21); under the spoiler block it holds only on such a route. */
   via?: string[]
@@ -158,6 +161,10 @@ const TARGET: Record<string, { sprite: Sprite; label: string }> = {
   monster: { sprite: MONSTER, label: 'monsters' },
   swordfighter: { sprite: SWORD_ICON, label: 'myrmidons and swordmasters' },
   'fe7-swordfighter': { sprite: SWORD_ICON, label: "Myrmidons, Swordmasters, Mercenaries, Heroes and Lyn's Blade Lord" },
+  // The Sacred Stones' lists name their classes: its bows' only two monsters, its sacred weapons' every one with the Phantoms.
+  'fe8-fliers': { sprite: WING, label: 'fliers (pegasi, wyverns, Gargoyles, Deathgoyles), Manaketes and Draco Zombies' },
+  'fe8-monsters': { sprite: MONSTER, label: 'monsters, Manaketes and Phantoms' },
+  'fe8-swordfighter': { sprite: SWORD_ICON, label: 'Myrmidons, Swordmasters, Mercenaries and Heroes' },
   // Mystery of the Emblem's lists name their classes.
   'dragons-all': { sprite: DRAGON_HEAD, label: 'every dragon (a Manakete once changed) and Dragon Knights' },
   'dragons-most': { sprite: DRAGON_HEAD, label: 'dragons (not Earth or Shadow Dragons; a Manakete once changed) and Dragon Knights' },
@@ -209,7 +216,10 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
   const story = reach.story ?? config.story
   /** The story index a source counts from: a unit that arrives mid-chapter ('-later': a foe's drop or weapon, a joiner's gear) counts
    * from the next chapter, once it's been seen. A side map's (a paralogue's) counts from the chapter that opens it. */
-  const sourceAt = (s: ItemSource) => turnsUpAt(story, s.mapId, s.kind.endsWith('-later'))
+  const sourceAt = (s: ItemSource) => {
+    const at = turnsUpAt(story, s.mapId, s.kind.endsWith('-later'))
+    return s.afterStory ? Math.max(at, story.maps.length - 1) : at
+  }
   const optional = config.optional ?? []
   const [shownOptional, setShownOptional] = useState<string[]>([])
   const sides = useSideStories()

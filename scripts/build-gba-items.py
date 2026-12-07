@@ -33,15 +33,23 @@ MAGIC_SWORD = 0x40      # a magic sword (MAGIC_SWORDS)
 NO_COUNTER = 0x80       # ballistae and the long-range tomes
 REAVER = 0x100          # reverses the triangle and doubles it (the triangle routine: FE7 0x0802A120, FE8 0x0802C76C)
 NEGATE_DEFENCE = 0x20000  # the target's Def or Res counts as 0 (Luna; Flametongue, Wretched Air)
-# An item's lock bit is checked against its wielder's class ability (CanUnitUseWeapon, FE7 0x080161A4): FE7's 0x400 against
-# 0x40000 (the two Fire Dragon classes alone), 0x1000 against 0x20000 (Myrmidons, Swordmasters, and Lyn's Lord and Blade Lord);
-# LOCK_CLASSES checks each against the class table. A lock lets the weapon be used before the rank check.
+# An item's lock bit is checked against its wielder's class ability (CanUnitUseWeapon, FE7 0x080161A4, FE8 0x08016574): 0x400
+# against 0x40000 (FE7: the two Fire Dragon classes alone; FE8: the Manaketes and some monsters, not the Bonewalkers, Wights,
+# Cyclopes, Tarvos, Maelduins, Gargoyles or Deathgoyles), 0x1000 against 0x20000 (FE7: Myrmidons, Swordmasters, and Lyn's Lord and
+# Blade Lord; FE8: Myrmidons, Swordmasters, Assassins, Eirika's Lord and Great Lord, and the sword Bonewalker and Wight); LOCK_CLASSES
+# checks each against the class table. The monster classes are foe-only, and a weapon's notes never name the final boss (the Demon
+# King): both left out of the wording. FE8's 0x400 lock lets the weapon be used at once, before the rank check (0x080166C8), so it
+# needs no rank; its other locks still need it.
 LOCKS = {
     'fe7': {0x400: 'Fire Dragons only', 0x1000: 'Myrmidons, Swordmasters and Lyn (Lord, Blade Lord) only', 0x40000: 'Eliwood only',
             0x80000: 'Hector only', 0x100000: 'Lyn only', 0x200000: 'Athos only'},
-    'fe8': {0x400: 'Monsters and Manaketes only', 0x1000: 'Myrmidons and Swordmasters only', 0x40000: 'Eirika only',
-            0x80000: 'Ephraim only'},
+    'fe8': {0x400: 'Manaketes, Revenants, Entombed, Baels, Elder Baels, Mauthe Doogs, Gwyllgis, Mogalls, Arch Mogalls, Gorgons and '
+                   'Draco Zombies only',
+            0x1000: 'Myrmidons, Swordmasters, Assassins and Eirika only', 0x40000: 'Eirika only', 0x80000: 'Ephraim only'},
 }
+FE8_MONSTER_LOCK = 0x400
+# FE8's unsellable bit: the shop's sell check (0x080B527C) refuses an item with it, so it has no price and can't be sold.
+FE8_UNSELLABLE = 0x10
 # Weapon effects (+0x1F), from the battle code (FE7 0x08028F3A and on, FE8 0x0802AE1A and on).
 EFFECTS = {
     1: 'Poisons the target on a hit',
@@ -63,20 +71,36 @@ MAGIC_SWORDS = {
     'fe8': {0x10: 'Light', 0x11: 'Dark', 0xA1: 'Anima'},
 }
 RUNESWORD = 0x11  # magic at any range
-LOCK_CLASSES = {'fe7': {0x400: (0x40000, {'Fire Dragon'}), 0x1000: (0x20000, {'Lord', 'Blade Lord', 'Myrmidon', 'Swordmaster'})}}
+LOCK_CLASSES = {
+    'fe7': {0x400: (0x40000, {'Fire Dragon'}), 0x1000: (0x20000, {'Lord', 'Blade Lord', 'Myrmidon', 'Swordmaster'})},
+    'fe8': {0x400: (0x40000, {'Manakete', 'Revenant', 'Entombed', 'Bael', 'Elder Bael', 'Mauthe Doog', 'Gwyllgi', 'Mogall',
+                              'Arch Mogall', 'Gorgon', 'Draco Zombie', 'Demon King'}),
+            0x1000: (0x20000, {'Lord', 'Great Lord', 'Myrmidon', 'Swordmaster', 'Assassin', 'Bonewalker', 'Wight'})},
+}
+# Of the four Lord classes only Eirika's (2, 4) have FE8's 0x20000; Ephraim's (1, 3) don't.
+FE8_EIRIKA_CLASSES = {2, 4}
 # The Blazing Blade's battle code (the audit, 2026-12-05): Eclipse (effect 3) gets crit 0 (0x08028F5E) and no follow-up attack
 # (0x080290A2); a strike with magic (the battle's 0x40 or 0x400) gives no weapon EXP (0x08029B4E), so the Light Brand gains none from
 # 2 tiles and the Runesword (whose 0x40 is never cleared) none at all outside the arena.
 FE7_ECLIPSE, FE7_LIGHT_BRAND = 0x47, 0x10
-# The healing staves: the amount routine (0x08016B68, its jump table at 0x08016B8C) gives Heal 10, Mend 20, Recover 80, Physic 10 and
-# Fortify 10, adds the user's Mag and holds it at 80; the area heal (0x0802C852) gives every target that amount. The code's amounts
-# replace the help text, which says Fortify restores all HP (the ruleset: the code wins).
-FE7_HEALS = {
+# The Sacred Stones' battle code (the audit, 2026-12-05): Eclipse (effect 3) gets crit 0 (0x0802AE3E); the follow-up check refuses
+# effect 3 and the Stone tome (0x0802AFF6); no weapon EXP while a magic sword's 0x40 is set (0x0802C108): the Light Brand and the
+# Wind Sword from 2 tiles, the Runesword always. Stat bonuses come only from the equipped weapon (0x08019150-0x080192A4, through
+# 0x08016B28, which returns weapons alone), so a staff's (Nightmare's Def +5 and Res +5) never apply.
+FE8_ECLIPSE = 0x48
+# The healing staves: the amount routine (FE7 0x08016B68, its jump table at 0x08016B8C; FE8 0x08016FB8) gives Heal 10, Mend 20,
+# Recover 80, Physic 10 and Fortify 10, adds the user's Mag and holds it at 80; the area heal (FE7 0x0802C852, FE8 0x0802F196) gives
+# every target that amount. The code's amounts replace the help text, which says Fortify restores all HP (the ruleset: the code
+# wins). Recover's 80: FE7's units stop at 60 HP; FE8's of yours too, but its foes at 120 (0x080181C8).
+HEALS = {
     'Heal': 'Restores Mag + 10 HP to an adjacent ally.',
     'Mend': 'Restores Mag + 20 HP to an adjacent ally.',
-    'Recover': "Restores all HP to an adjacent ally (Mag + 80, more than any unit's max of 60).",
     'Physic': 'Restores Mag + 10 HP to an ally within range.',
     'Fortify': 'Restores Mag + 10 HP to every ally within range.',
+}
+RECOVER = {
+    'fe7': "Restores all HP to an adjacent ally (Mag + 80, more than any unit's max of 60).",
+    'fe8': 'Restores 80 HP to an adjacent ally (all HP to a unit of yours, whose HP stops at 60).',
 }
 
 
@@ -90,6 +114,14 @@ def category(g, it, name):
 def targets(classes, names, g=None):
     """An effectiveness list of class ids -> the app's targets."""
     named = {names.get(c, '') for c in classes}
+    if g == 'fe8' and 'Revenant' in named:
+        # The Sacred Stones' sacred weapons' list (0x088ADF39: every monster class, Manakete and Phantom), and Nidhogg's and the
+        # Beacon Bow's (0x088ADEF1: the same with the pegasi and wyverns).
+        return (['flying'] if any('Peg' in n for n in named) else []) + ['fe8-monsters']
+    if g == 'fe8' and 'Gargoyle' in named:
+        # Its bows' list (0x088ADF2A, the Wind Sword's and the ballistae's too): pegasi, wyverns, Gargoyles, Deathgoyles, Manakete and
+        # Draco Zombie, no other monster (the audit, 2026-12-05).
+        return ['fe8-fliers']
     out = []
     if any('Peg' in n or 'Falco' in n for n in named):
         out.append('flying')
@@ -103,7 +135,9 @@ def targets(classes, names, g=None):
         out.append('monster')
     if any(n in named for n in ('Myrmidon', 'Swordmaster')):
         # The Blazing Blade's Swordslayer list (0x08C97EAD) names Mercenaries, Heroes and Lyn's Blade Lord too.
-        out.append('fe7-swordfighter' if g == 'fe7' and {'Mercenary', 'Hero', 'Blade Lord'} <= named else 'swordfighter')
+        # The Sacred Stones' (0x088ADED7) names Mercenaries and Heroes.
+        out.append('fe7-swordfighter' if g == 'fe7' and {'Mercenary', 'Hero', 'Blade Lord'} <= named else
+                   'fe8-swordfighter' if g == 'fe8' and {'Mercenary', 'Hero'} <= named else 'swordfighter')
     return out
 
 
@@ -121,6 +155,8 @@ def build(g):
     for bit, (ability, expected) in LOCK_CLASSES.get(g, {}).items():
         have = {cls.get(c) for c in range(1, r.class_count()) if r.class_(c)['abilities'] & ability}
         assert have == expected, (g, hex(bit), have)
+    if g == 'fe8':
+        assert {c for c in range(1, 5) if r.class_(c)['abilities'] & 0x20000} == FE8_EIRIKA_CLASSES
     weapons = []
     for i in range(1, r.item_count()):
         it = r.item(i)
@@ -135,7 +171,7 @@ def build(g):
         lo, hi = it['range']
         rng = f'{lo}-Mag/2' if hi == 0 else 'Any' if hi == 0xF and lo == 0xF else str(lo) if lo == hi else f'{lo}-{hi}'
         stats = {}
-        if it['stat_bonus']:
+        if it['stat_bonus'] and not (g == 'fe8' and cat == 'Staff'):
             o = r.off(it['stat_bonus'])
             stats = {k: (v - 256 if v > 127 else v) for k, v in zip(STATS, r.R[o:o + len(STATS)]) if v}
         rules = []
@@ -163,8 +199,20 @@ def build(g):
         if g == 'fe7' and it['weapon_effect'] == 3:
             assert i == FE7_ECLIPSE, i
             rules += ["Can't land critical hits", "Can't make a follow-up attack"]
-        if g == 'fe7' and a & MAGIC_SWORD:
+        if g == 'fe8' and it['weapon_effect'] == 3:
+            assert i == FE8_ECLIPSE, i
+            rules += ["Can't land critical hits", "Can't make a follow-up attack"]
+        if g == 'fe8' and i == FE8_STONE:
+            rules.append("Can't make a follow-up attack")
+        if a & MAGIC_SWORD:
             rules.append('Gives no weapon EXP' if i == RUNESWORD else 'Gives no weapon EXP from 2 tiles away')
+        if g == 'fe8' and cat == 'Staff' and it['stat_bonus']:
+            o = r.off(it['stat_bonus'])
+            bonus = [f'{k.capitalize()} +{v}' for k, v in zip(STATS, r.R[o:o + len(STATS)]) if v]
+            rules.append(f"Its record's {' and '.join(bonus)} never apply: only an equipped weapon's count, and a staff is never "
+                         'equipped')
+        if g == 'fe8' and a & FE8_UNSELLABLE:
+            rules.append("Can't be sold")
         rules += [label for bit, label in LOCKS[g].items() if a & bit]
         eff = r.class_list(it['effective']) if it['effective'] else []
         tg = targets(eff, cls, g)
@@ -175,10 +223,10 @@ def build(g):
             'name': name if name not in [x['name'] for x in weapons] else f'{name} ({i})',
             'romId': i,
             'category': cat,
-            'rank': rank(it['rank']),
+            'rank': 'Prf' if g == 'fe8' and a & FE8_MONSTER_LOCK else rank(it['rank']),
             'range': rng,
             'uses': None if (a & UNBREAKABLE or not it['uses']) else it['uses'],
-            'worth': it['uses'] * it['cost'] or None,
+            'worth': None if g == 'fe8' and a & FE8_UNSELLABLE else it['uses'] * it['cost'] or None,
             'effective': tg,
             'rules': rules,
             'stats': stats,
@@ -189,8 +237,10 @@ def build(g):
         if cat == 'Staff':
             # The description says what the staff does; a legendary one's (0x10, Latona) is flavour, so its use line instead.
             w['effect'] = r.text(it['use_id'] if a & 0x10 and it['use_id'] else it['desc_id'])
-            if g == 'fe7' and name in FE7_HEALS:
-                w['effect'] = FE7_HEALS[name]
+            if name in HEALS:
+                w['effect'] = HEALS[name]
+            elif name == 'Recover':
+                w['effect'] = RECOVER[g]
         else:
             # Eclipse's Mt is a placeholder (255): its effect sets the damage.
             w.update({'mt': None if it['mt'] == 255 else it['mt'], 'hit': it['hit'], 'crit': it['crit'], 'wt': it['wt']})

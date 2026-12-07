@@ -232,9 +232,12 @@ class Rom:
 
 
 # Items the game gives one name, each listed apart (the user's calls: the Torch staff is "Torch (staff)", apart from the one-use
-# Torch, 2026-12-05; Vaida's stat-boosting spear, item 0x77, apart from the Spear, the audit, 2026-12-05). The Sacred Stones' wait
-# for its audit.
-SAME_NAME = {'fe7': {0x55: 'Torch (staff)', 0x77: "Spear (Vaida's)", 0x78: 'Chest key (5 uses)'}}
+# Torch, 2026-12-05, in both games; Vaida's stat-boosting spear, item 0x77, apart from the Spear, the audit, 2026-12-05). The
+# 60-use Vulneraries (FE8 0xA2-0xA4) no one gives keep the name: nothing lists them.
+SAME_NAME = {
+    'fe7': {0x55: 'Torch (staff)', 0x77: "Spear (Vaida's)", 0x78: 'Chest key (5 uses)'},
+    'fe8': {0x56: 'Torch (staff)', 0x79: 'Chest Key (5 uses)'},
+}
 
 
 @functools.lru_cache(maxsize=None)

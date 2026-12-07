@@ -76,6 +76,12 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Wight"
     },
     {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (10%)",
+      "random": true
+    },
+    {
       "mapId": "fe8-5",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Serafew (world map)"
@@ -121,6 +127,36 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-17",
       "kind": "kit-later",
       "text": "Carried by Syrene on joining"
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (25%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "kit-later",
+      "text": "Carried by Glen, who joins after the story once this floor is cleared",
+      "afterStory": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "kit-later",
+      "text": "Carried by Orson, who joins after the story once this floor is cleared",
+      "afterStory": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "kit-later",
+      "text": "Carried by Valter, who joins after the story once this floor is cleared",
+      "afterStory": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "kit-later",
+      "text": "Carried by Fado, who joins after the story once this floor is cleared",
+      "afterStory": true
     },
     {
       "mapId": "fe8-eirika-19",
@@ -340,6 +376,108 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Maelduin"
     },
     {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-5",
       "kind": "town-shop-later",
       "text": "Sold at the vendor in Serafew (world map)"
@@ -383,6 +521,204 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the vendor in Rausten Court (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Iron Axe": [
@@ -407,6 +743,11 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     },
     {
+      "mapId": "fe8-6",
+      "kind": "drop",
+      "text": "Dropped by a foe Fighter, once it has used its Halberd"
+    },
+    {
       "mapId": "fe8-eirika-9",
       "kind": "shop",
       "text": "Sold at the armory"
@@ -415,6 +756,11 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-eirika-17",
       "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe8-ephraim-9",
+      "kind": "drop",
+      "text": "Dropped by Gheb, once it has used its Killer Axe"
     },
     {
       "mapId": "fe8-ephraim-10",
@@ -665,6 +1011,17 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     },
     {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ephraim-10",
+      "kind": "drop",
+      "text": "Dropped by a foe Cavalier, once it has used its Horseslayer"
+    },
+    {
       "mapId": "fe8-ephraim-10",
       "kind": "shop",
       "text": "Sold at the armory"
@@ -678,6 +1035,66 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-17",
       "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     },
     {
       "mapId": "fe8-2",
@@ -703,6 +1120,150 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-17",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Narube River (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Heal": [
@@ -720,6 +1281,11 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-eirika-9",
       "kind": "shop",
       "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe8-eirika-10",
+      "kind": "drop",
+      "text": "Dropped by a foe Priest, once it has used its Torch (staff)"
     },
     {
       "mapId": "fe8-eirika-12",
@@ -814,6 +1380,54 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     },
     {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-5",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Serafew (world map)"
@@ -827,6 +1441,186 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-10",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Bethroen (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Hatchet": [
@@ -873,6 +1667,11 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     },
     {
+      "mapId": "fe8-ephraim-13",
+      "kind": "drop",
+      "text": "Dropped by a foe Fighter, once it has used its Halberd"
+    },
+    {
       "mapId": "fe8-ephraim-15",
       "kind": "drop",
       "text": "Dropped by a foe Berserker"
@@ -881,6 +1680,30 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-17",
       "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     },
     {
       "mapId": "fe8-2",
@@ -906,6 +1729,186 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-17",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Narube River (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Red Gem": [
@@ -915,9 +1918,165 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Given at a village"
     },
     {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-14",
       "kind": "drop",
       "text": "Dropped by a foe Druid"
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (8%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "chest",
+      "text": "Sometimes in a chest (10%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "chest",
+      "text": "Sometimes in a chest (30%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "kit-later",
+      "text": "Carried by Orson, who joins after the story once this floor is cleared",
+      "afterStory": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Elixir": [
@@ -992,6 +2151,12 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Cyclops"
     },
     {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-11",
       "kind": "kit-later",
       "text": "Carried by Dozla on joining"
@@ -1052,6 +2217,120 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Cyclops"
     },
     {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-eirika-9",
       "kind": "town-shop-later",
       "text": "Sold at the vendor in Port Kiris (world map)"
@@ -1090,6 +2369,204 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the vendor in Rausten Court (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Pure Water": [
@@ -1134,6 +2611,108 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the vendor"
     },
     {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-eirika-11",
       "kind": "town-shop-later",
       "text": "Sold at the vendor in Caer Pelyn (world map)"
@@ -1172,6 +2751,204 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the vendor in Rausten Court (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Slim Sword": [
@@ -1231,6 +3008,18 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-17",
       "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (20%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "chest",
+      "text": "Sometimes in a chest (20%)",
+      "random": true
     },
     {
       "mapId": "fe8-2",
@@ -1330,6 +3119,108 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Gargoyle"
     },
     {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-eirika-9",
       "kind": "town-shop-later",
       "text": "Sold at the vendor in Port Kiris (world map)"
@@ -1378,6 +3269,204 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the vendor in Rausten Court (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Door Key": [
@@ -1916,6 +4005,12 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the vendor"
     },
     {
+      "mapId": "fe8-ruins-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (20%)",
+      "random": true
+    },
+    {
       "mapId": "fe8-eirika-9",
       "kind": "town-shop-later",
       "text": "Sold at the vendor in Port Kiris (world map)"
@@ -1993,6 +4088,12 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Wight"
     },
     {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-10",
       "kind": "drop",
       "text": "Dropped by a foe Cavalier"
@@ -2013,6 +4114,108 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Wight"
     },
     {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (22%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "chest",
+      "text": "Sometimes in a chest (25%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-eirika-17",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Narube River (world map)"
@@ -2031,6 +4234,204 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Rausten Court (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Steel Lance": [
@@ -2090,6 +4491,18 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Wight"
     },
     {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (20%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "chest",
+      "text": "Sometimes in a chest (20%)",
+      "random": true
+    },
+    {
       "mapId": "fe8-5",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Serafew (world map)"
@@ -2147,6 +4560,66 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     },
     {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (20%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "chest",
+      "text": "Sometimes in a chest (20%)",
+      "random": true
+    },
+    {
       "mapId": "fe8-5",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Serafew (world map)"
@@ -2170,6 +4643,186 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-17",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Narube River (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Armorslayer": [
@@ -2182,6 +4835,240 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-14",
       "kind": "drop",
       "text": "Dropped by a foe Mercenary"
+    },
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "chest",
+      "text": "Sometimes in a chest (10%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Dragonshield": [
@@ -2201,6 +5088,66 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Ewan on joining"
     },
     {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-eirika-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
@@ -2209,6 +5156,24 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Secret Book": [
@@ -2223,9 +5188,81 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "In a chest"
     },
     {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-10",
       "kind": "drop",
       "text": "Dropped by a foe Fleet"
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     },
     {
       "mapId": "fe8-eirika-19",
@@ -2236,6 +5273,60 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Torch": [
@@ -2250,29 +5341,111 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the vendor"
     },
     {
-      "mapId": "fe8-eirika-10",
-      "kind": "drop",
-      "text": "Dropped by a foe Priest"
-    },
-    {
-      "mapId": "fe8-eirika-11",
-      "kind": "kit-later",
-      "text": "Carried by L'Arachel on joining"
-    },
-    {
-      "mapId": "fe8-ephraim-10",
-      "kind": "village",
-      "text": "Given at a village"
-    },
-    {
       "mapId": "fe8-ephraim-10",
       "kind": "shop",
       "text": "Sold at the vendor"
     },
     {
-      "mapId": "fe8-5",
-      "kind": "town-shop-later",
-      "text": "Sold at the vendor in Serafew (world map)"
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     },
     {
       "mapId": "fe8-eirika-9",
@@ -2283,6 +5456,204 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-10",
       "kind": "town-shop-later",
       "text": "Sold at the vendor in Bethroen (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Reginleif": [
@@ -2302,6 +5673,30 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-8",
       "kind": "chest",
       "text": "In a chest"
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (25%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "kit-later",
+      "text": "Carried by Glen, who joins after the story once this floor is cleared",
+      "afterStory": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "kit-later",
+      "text": "Carried by Hayden, who joins after the story once 200 or more foes are defeated in one run of the Tower of Valni",
+      "afterStory": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "kit-later",
+      "text": "Carried by Fado, who joins after the story once this floor is cleared",
+      "afterStory": true
     },
     {
       "mapId": "fe8-eirika-19",
@@ -2344,6 +5739,18 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-20",
       "kind": "drop",
       "text": "Dropped by a foe Wight"
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (10%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "chest",
+      "text": "Sometimes in a chest (23%)",
+      "random": true
     }
   ],
   "Flux": [
@@ -2450,6 +5857,12 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     },
     {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-10",
       "kind": "kit-later",
       "text": "Carried by Cormag on joining"
@@ -2463,6 +5876,120 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-17",
       "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (22%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "chest",
+      "text": "Sometimes in a chest (25%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     },
     {
       "mapId": "fe8-eirika-17",
@@ -2483,6 +6010,204 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Rausten Court (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Poison Axe": [
@@ -2562,6 +6287,12 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-17",
       "kind": "shop",
       "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (22%)",
+      "random": true
     },
     {
       "mapId": "fe8-eirika-9",
@@ -2689,6 +6420,270 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-10",
       "kind": "drop",
       "text": "Dropped by a foe Cavalier"
+    },
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "chest",
+      "text": "Sometimes in a chest (10%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Halberd": [
@@ -2698,9 +6693,284 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Fighter"
     },
     {
+      "mapId": "fe8-eirika-12",
+      "kind": "drop",
+      "text": "Dropped by a foe Maelduin, once it has used its Steel Bow"
+    },
+    {
       "mapId": "fe8-ephraim-13",
       "kind": "drop",
       "text": "Dropped by a foe Fighter"
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "chest",
+      "text": "Sometimes in a chest (10%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Orion's Bolt": [
@@ -2720,6 +6990,12 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the secret shop"
     },
     {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-14",
       "kind": "shop",
       "text": "Sold at the secret shop"
@@ -2728,6 +7004,54 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "shop",
       "text": "Sold at the secret shop"
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     },
     {
       "mapId": "fe8-ephraim-14",
@@ -2753,6 +7077,60 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Energy Ring": [
@@ -2762,9 +7140,80 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Ewan on joining"
     },
     {
+      "mapId": "fe8-eirika-14",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
       "mapId": "fe8-ephraim-13",
       "kind": "drop",
       "text": "Dropped by a foe Troubadour"
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     },
     {
       "mapId": "fe8-ephraim-14",
@@ -2790,6 +7239,60 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Knight Crest": [
@@ -2844,6 +7347,54 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the secret shop"
     },
     {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-14",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Grado Keep (world map), with a Member Card"
@@ -2867,6 +7418,24 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Longbow": [
@@ -2881,6 +7450,12 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Wight"
     },
     {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-14",
       "kind": "drop",
       "text": "Dropped by a foe Sniper"
@@ -2889,6 +7464,114 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-20",
       "kind": "drop",
       "text": "Dropped by a foe Wight"
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "chest",
+      "text": "Sometimes in a chest (10%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     },
     {
       "mapId": "fe8-eirika-17",
@@ -2909,6 +7592,204 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Rausten Court (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Elysian Whip": [
@@ -2948,6 +7829,24 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the secret shop"
     },
     {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-14",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Grado Keep (world map), with a Member Card"
@@ -2971,6 +7870,24 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Angelic Robe": [
@@ -2995,6 +7912,72 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "In a chest"
     },
     {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-14",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Grado Keep (world map), with a Member Card"
@@ -3018,6 +8001,24 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Heavy Spear": [
@@ -3035,6 +8036,270 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-9",
       "kind": "drop",
       "text": "Dropped by a foe Cavalier"
+    },
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "chest",
+      "text": "Sometimes in a chest (10%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Axereaver": [
@@ -3069,6 +8334,66 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Wight"
     },
     {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-14",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Grado Keep (world map), with a Member Card"
@@ -3092,6 +8417,204 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Rausten Court (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Ocean Seal": [
@@ -3126,6 +8649,42 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the secret shop"
     },
     {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-14",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Grado Keep (world map), with a Member Card"
@@ -3149,6 +8708,24 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Elfire": [
@@ -3191,6 +8768,30 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-17",
       "kind": "shop",
       "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (25%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "chest",
+      "text": "Sometimes in a chest (27%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (25%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "kit-later",
+      "text": "Carried by Selena, who joins after the story once the Tower of Valni's 8th floor is cleared three times",
+      "afterStory": true
     },
     {
       "mapId": "fe8-eirika-11",
@@ -3255,6 +8856,30 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "In a chest"
     },
     {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-eirika-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
@@ -3263,6 +8888,24 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Shine": [
@@ -3310,6 +8953,12 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-17",
       "kind": "shop",
       "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (22%)",
+      "random": true
     },
     {
       "mapId": "fe8-eirika-9",
@@ -3396,6 +9045,18 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Innes on joining"
     },
     {
+      "mapId": "fe8-ruins-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (25%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "kit-later",
+      "text": "Carried by Hayden, who joins after the story once 200 or more foes are defeated in one run of the Tower of Valni",
+      "afterStory": true
+    },
+    {
       "mapId": "fe8-eirika-19",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Rausten Court (world map)"
@@ -3418,9 +9079,153 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by L'Arachel on joining"
     },
     {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "chest",
+      "text": "Sometimes in a chest (2%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-ruins-5",
       "kind": "drop",
       "text": "Dropped by a foe Maelduin"
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "chest",
+      "text": "Sometimes in a chest (20%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "chest",
+      "text": "Sometimes in a chest (90%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "kit-later",
+      "text": "Carried by Hayden, who joins after the story once 200 or more foes are defeated in one run of the Tower of Valni",
+      "afterStory": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Hero Crest": [
@@ -3450,6 +9255,12 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the secret shop"
     },
     {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-10",
       "kind": "village",
       "text": "Given at a village"
@@ -3475,6 +9286,54 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the secret shop"
     },
     {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-14",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Grado Keep (world map), with a Member Card"
@@ -3498,6 +9357,60 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Goddess Icon": [
@@ -3512,6 +9425,66 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Tethys on joining"
     },
     {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-eirika-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
@@ -3520,6 +9493,60 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Guiding Ring": [
@@ -3532,6 +9559,11 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-eirika-14",
       "kind": "shop",
       "text": "Sold at the secret shop"
+    },
+    {
+      "mapId": "fe8-eirika-14",
+      "kind": "chest",
+      "text": "In a chest"
     },
     {
       "mapId": "fe8-eirika-17",
@@ -3569,6 +9601,36 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the secret shop"
     },
     {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-14",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Grado Keep (world map), with a Member Card"
@@ -3592,6 +9654,60 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Divine": [
@@ -3614,6 +9730,24 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-17",
       "kind": "shop",
       "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (25%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "chest",
+      "text": "Sometimes in a chest (28%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (25%)",
+      "random": true
     },
     {
       "mapId": "fe8-eirika-15",
@@ -3678,6 +9812,54 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Wight"
     },
     {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-14",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Grado Keep (world map), with a Member Card"
@@ -3701,6 +9883,186 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Rausten Court (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Killer Axe": [
@@ -3735,6 +10097,96 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     },
     {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (22%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "chest",
+      "text": "Sometimes in a chest (25%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-eirika-17",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Narube River (world map)"
@@ -3753,6 +10205,204 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Rausten Court (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Shamshir": [
@@ -3762,9 +10412,69 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Marisa on joining"
     },
     {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-12",
       "kind": "kit-later",
       "text": "Carried by Marisa on joining"
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "kit-later",
+      "text": "Carried by Ismaire, who joins after the story once this floor is cleared",
+      "afterStory": true
     },
     {
       "mapId": "fe8-eirika-19",
@@ -3775,43 +10485,94 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    }
+  ],
+  "Torch (staff)": [
+    {
+      "mapId": "fe8-eirika-10",
+      "kind": "drop",
+      "text": "Dropped by a foe Priest"
+    },
+    {
+      "mapId": "fe8-eirika-11",
+      "kind": "kit-later",
+      "text": "Carried by L'Arachel on joining"
+    },
+    {
+      "mapId": "fe8-ephraim-10",
+      "kind": "village",
+      "text": "Given at a village"
+    },
+    {
+      "mapId": "fe8-5",
+      "kind": "town-shop-later",
+      "text": "Sold at the vendor in Serafew (world map)"
     }
   ],
   "Sleep": [
     {
-      "mapId": "fe8-eirika-10",
-      "kind": "foe",
-      "text": "Carried by a foe Priest"
-    },
-    {
-      "mapId": "fe8-eirika-13",
-      "kind": "foe",
-      "text": "Carried by a foe Priest"
-    },
-    {
       "mapId": "fe8-eirika-15",
-      "kind": "foe",
-      "text": "Carried by a foe Troubadour"
-    },
-    {
-      "mapId": "fe8-ephraim-9",
-      "kind": "foe",
-      "text": "Carried by a foe Priest"
-    },
-    {
-      "mapId": "fe8-ephraim-13",
-      "kind": "foe",
-      "text": "Carried by a foe Troubadour"
+      "kind": "drop",
+      "text": "Dropped by a foe Troubadour, once it has used its Mend"
     },
     {
       "mapId": "fe8-ephraim-14",
-      "kind": "foe",
-      "text": "Carried by a foe Bishop"
-    },
-    {
-      "mapId": "fe8-ephraim-16",
-      "kind": "foe-later",
-      "text": "Carried by a foe Sage arriving mid-chapter"
+      "kind": "drop",
+      "text": "Dropped by a foe Bishop, once it has used its Shine"
     }
   ],
   "Talisman": [
@@ -3831,9 +10592,93 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "In a chest"
     },
     {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-14",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Grado Keep (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Battle Axe": [
@@ -3858,6 +10703,30 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the secret shop"
     },
     {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-eirika-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
@@ -3866,6 +10735,186 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Fiery Fang": [
@@ -4001,6 +11050,18 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the vendor"
     },
     {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (20%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (20%)",
+      "random": true
+    },
+    {
       "mapId": "fe8-5",
       "kind": "town-shop-later",
       "text": "Sold at the vendor in Serafew (world map)"
@@ -4043,9 +11104,219 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "In a chest"
     },
     {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-11",
       "kind": "drop-later",
       "text": "Dropped by a foe Deathgoyle arriving mid-chapter"
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Sharp Claw": [
@@ -4160,6 +11431,24 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the secret shop"
     },
     {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (40%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (20%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "kit-later",
+      "text": "Carried by Lyon, who joins after the story once the Lagdou Ruins' 10th floor is cleared three times",
+      "afterStory": true
+    },
+    {
       "mapId": "fe8-eirika-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
@@ -4207,6 +11496,288 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-20",
       "kind": "drop",
       "text": "Dropped by a foe Maelduin"
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "chest",
+      "text": "Sometimes in a chest (10%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Purge": [
@@ -4219,6 +11790,18 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-16",
       "kind": "drop-later",
       "text": "Dropped by a foe Sage arriving mid-chapter"
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (8%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "kit-later",
+      "text": "Carried by Riev, who joins after the story once 200 or more foes are defeated in one run of the Lagdou Ruins",
+      "afterStory": true
     },
     {
       "mapId": "fe8-ephraim-14",
@@ -4248,6 +11831,48 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Hidden in the area"
     },
     {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-eirika-15",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Jehanna Hall (world map), with a Member Card"
@@ -4256,6 +11881,24 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-15",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Jehanna Hall (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Zanbato": [
@@ -4268,28 +11911,252 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-13",
       "kind": "drop",
       "text": "Dropped by a foe Mercenary"
+    },
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "chest",
+      "text": "Sometimes in a chest (10%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Berserk": [
     {
       "mapId": "fe8-eirika-14",
-      "kind": "foe",
-      "text": "Carried by a foe Priest"
-    },
-    {
-      "mapId": "fe8-ephraim-14",
-      "kind": "foe",
-      "text": "Carried by a foe Druid"
+      "kind": "drop",
+      "text": "Dropped by a foe Priest, once it has used its Mend"
     },
     {
       "mapId": "fe8-ephraim-15",
-      "kind": "foe",
-      "text": "Carried by a foe Troubadour"
-    },
-    {
-      "mapId": "fe8-ephraim-16",
-      "kind": "foe",
-      "text": "Carried by a foe Priest"
+      "kind": "drop",
+      "text": "Dropped by a foe Troubadour, once it has used its Mend"
     }
   ],
   "Luna": [
@@ -4302,6 +12169,12 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-15",
       "kind": "drop",
       "text": "Dropped by a foe Shaman"
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (22%)",
+      "random": true
     },
     {
       "mapId": "fe8-eirika-11",
@@ -4366,6 +12239,72 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     },
     {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-14",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Grado Keep (world map), with a Member Card"
@@ -4389,6 +12328,204 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Rausten Court (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Member Card": [
@@ -4401,13 +12538,670 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-14",
       "kind": "kit-later",
       "text": "Carried by Rennac on joining"
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "chest",
+      "text": "Sometimes in a chest (10%)",
+      "random": true
     }
   ],
   "Wind Sword": [
     {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "kit-later",
+      "text": "Carried by Ismaire, who joins after the story once this floor is cleared",
+      "afterStory": true
+    }
+  ],
+  "Hammerne": [
+    {
       "mapId": "fe8-eirika-14",
-      "kind": "foe",
-      "text": "Carried by Carlyle, a foe"
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe8-ephraim-14",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "kit-later",
+      "text": "Carried by Lyon, who joins after the story once the Lagdou Ruins' 10th floor is cleared three times",
+      "afterStory": true
+    }
+  ],
+  "Dragonspear": [
+    {
+      "mapId": "fe8-eirika-14",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe8-ephraim-13",
+      "kind": "drop",
+      "text": "Dropped by a foe Cavalier"
+    },
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "chest",
+      "text": "Sometimes in a chest (10%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "chest",
+      "text": "Sometimes in a chest (30%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    }
+  ],
+  "Spear": [
+    {
+      "mapId": "fe8-eirika-14",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe8-eirika-20",
+      "kind": "drop",
+      "text": "Dropped by a foe Wight"
+    },
+    {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ephraim-14",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe8-ephraim-20",
+      "kind": "drop",
+      "text": "Dropped by a foe Wight"
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "kit-later",
+      "text": "Carried by Valter, who joins after the story once this floor is cleared",
+      "afterStory": true
+    },
+    {
+      "mapId": "fe8-eirika-19",
+      "kind": "town-shop-later",
+      "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-ephraim-19",
+      "kind": "town-shop-later",
+      "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Killer Bow": [
@@ -4427,6 +13221,12 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     },
     {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-14",
       "kind": "shop",
       "text": "Sold at the secret shop"
@@ -4440,6 +13240,120 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-17",
       "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (22%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "chest",
+      "text": "Sometimes in a chest (25%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     },
     {
       "mapId": "fe8-ephraim-14",
@@ -4475,13 +13389,211 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Rausten Court (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Audhulma": [
     {
       "mapId": "fe8-eirika-14",
       "kind": "event-later",
-      "text": "Given to Joshua at the end of the chapter"
+      "text": "Given to Joshua at the end of the chapter (to Eirika if Joshua isn't alive)"
     },
     {
       "mapId": "fe8-ephraim-15",
@@ -4493,7 +13605,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe8-eirika-14",
       "kind": "event-later",
-      "text": "Given to Joshua at the end of the chapter"
+      "text": "Given to Joshua at the end of the chapter (to Eirika if Joshua isn't alive)"
     },
     {
       "mapId": "fe8-ephraim-15",
@@ -4511,33 +13623,12 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-15",
       "kind": "drop",
       "text": "Dropped by Valter"
-    }
-  ],
-  "Spear": [
-    {
-      "mapId": "fe8-eirika-20",
-      "kind": "drop",
-      "text": "Dropped by a foe Wight"
     },
     {
-      "mapId": "fe8-ephraim-14",
-      "kind": "chest",
-      "text": "In a chest"
-    },
-    {
-      "mapId": "fe8-ephraim-20",
-      "kind": "drop",
-      "text": "Dropped by a foe Wight"
-    },
-    {
-      "mapId": "fe8-eirika-19",
-      "kind": "town-shop-later",
-      "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
-    },
-    {
-      "mapId": "fe8-ephraim-19",
-      "kind": "town-shop-later",
-      "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+      "mapId": "fe8-ruins-7",
+      "kind": "kit-later",
+      "text": "Carried by Valter, who joins after the story once this floor is cleared",
+      "afterStory": true
     }
   ],
   "Devil Axe": [
@@ -4550,6 +13641,210 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-15",
       "kind": "drop",
       "text": "Dropped by a foe Berserker"
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Eclipse": [
@@ -4562,6 +13857,12 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-15",
       "kind": "hidden",
       "text": "Hidden in the area"
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (8%)",
+      "random": true
     },
     {
       "mapId": "fe8-ephraim-14",
@@ -4579,6 +13880,12 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-15",
       "kind": "drop",
       "text": "Dropped by Caellach"
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "kit-later",
+      "text": "Carried by Caellach, who joins after the story once this floor is cleared",
+      "afterStory": true
     }
   ],
   "Tomahawk": [
@@ -4591,6 +13898,84 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-16",
       "kind": "chest",
       "text": "In a chest"
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "kit-later",
+      "text": "Carried by Caellach, who joins after the story once this floor is cleared",
+      "afterStory": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Silver Axe": [
@@ -4603,6 +13988,24 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-10",
       "kind": "kit-later",
       "text": "Carried by Duessel on joining"
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (25%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "kit-later",
+      "text": "Carried by Caellach, who joins after the story once this floor is cleared",
+      "afterStory": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "kit-later",
+      "text": "Carried by Fado, who joins after the story once this floor is cleared",
+      "afterStory": true
     },
     {
       "mapId": "fe8-eirika-19",
@@ -4618,13 +14021,289 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Dragon Axe": [
     {
       "mapId": "fe8-eirika-15",
-      "kind": "foe",
-      "text": "Carried by a foe Berserker"
+      "kind": "drop",
+      "text": "Dropped by a foe Berserker, once it has used its Hand Axe"
     },
     {
       "mapId": "fe8-ephraim-15",
-      "kind": "foe",
-      "text": "Carried by a foe Berserker"
+      "kind": "drop",
+      "text": "Dropped by a foe Berserker, once it has used its Hand Axe"
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "chest",
+      "text": "Sometimes in a chest (10%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "chest",
+      "text": "Sometimes in a chest (40%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Hammer": [
@@ -4632,6 +14311,72 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-14",
       "kind": "drop-later",
       "text": "Dropped by a foe Fighter arriving mid-chapter"
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     },
     {
       "mapId": "fe8-eirika-9",
@@ -4642,6 +14387,204 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-10",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Bethroen (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Nosferatu": [
@@ -4674,6 +14617,24 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-17",
       "kind": "shop",
       "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (25%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "chest",
+      "text": "Sometimes in a chest (28%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (25%)",
+      "random": true
     }
   ],
   "Master Seal": [
@@ -4681,6 +14642,12 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-eirika-15",
       "kind": "village",
       "text": "Given at a village"
+    },
+    {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
     },
     {
       "mapId": "fe8-eirika-final",
@@ -4694,8 +14661,122 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ephraim-final",
       "kind": "chest",
       "text": "In a chest"
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "kit-later",
+      "text": "Carried by Fado, who joins after the story once this floor is cleared",
+      "afterStory": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "kit-later",
+      "text": "Carried by Ismaire, who joins after the story once this floor is cleared",
+      "afterStory": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Metis's Tome": [
@@ -4744,6 +14825,246 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-15",
       "kind": "hidden",
       "text": "Hidden in the area"
+    },
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "chest",
+      "text": "Sometimes in a chest (10%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "chest",
+      "text": "Sometimes in a chest (30%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Swiftsole": [
@@ -4753,9 +15074,123 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Hidden in the area"
     },
     {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-15",
       "kind": "hidden",
       "text": "Hidden in the area"
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Silence": [
@@ -4768,6 +15203,18 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-15",
       "kind": "hidden",
       "text": "Hidden in the area"
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (20%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (20%)",
+      "random": true
     },
     {
       "mapId": "fe8-ephraim-14",
@@ -4821,6 +15268,18 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "chest",
       "text": "In a chest"
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (9%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "kit-later",
+      "text": "Carried by Selena, who joins after the story once the Tower of Valni's 8th floor is cleared three times",
+      "afterStory": true
     },
     {
       "mapId": "fe8-ephraim-14",
@@ -4898,6 +15357,66 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Hero"
     },
     {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (5%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-eirika-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
@@ -4906,6 +15425,24 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Fimbulvetr": [
@@ -4920,6 +15457,12 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Sage"
     },
     {
+      "mapId": "fe8-ruins-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (9%)",
+      "random": true
+    },
+    {
       "mapId": "fe8-eirika-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
@@ -4932,14 +15475,30 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Fenrir": [
     {
+      "mapId": "fe8-eirika-17",
+      "kind": "drop",
+      "text": "Dropped by Lyon, once it has used its Nosferatu"
+    },
+    {
       "mapId": "fe8-eirika-19",
       "kind": "chest",
       "text": "In a chest"
     },
     {
+      "mapId": "fe8-ephraim-17",
+      "kind": "drop",
+      "text": "Dropped by Lyon, once it has used its Nosferatu"
+    },
+    {
       "mapId": "fe8-ephraim-19",
       "kind": "chest",
       "text": "In a chest"
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (8%)",
+      "random": true
     },
     {
       "mapId": "fe8-eirika-15",
@@ -5177,6 +15736,18 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by Riev"
     },
     {
+      "mapId": "fe8-ruins-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (8%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "kit-later",
+      "text": "Carried by Riev, who joins after the story once 200 or more foes are defeated in one run of the Lagdou Ruins",
+      "afterStory": true
+    },
+    {
       "mapId": "fe8-eirika-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
@@ -5194,9 +15765,81 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe General"
     },
     {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-19",
       "kind": "drop",
       "text": "Dropped by a foe General"
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (5%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     },
     {
       "mapId": "fe8-eirika-15",
@@ -5207,6 +15850,60 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-15",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Jehanna Hall (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Brave Sword": [
@@ -5216,14 +15913,128 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Hero"
     },
     {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-19",
       "kind": "drop",
       "text": "Dropped by a foe Hero"
     },
     {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (5%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-14",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Grado Keep (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Brave Bow": [
@@ -5233,9 +16044,81 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Sniper"
     },
     {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-19",
       "kind": "drop",
       "text": "Dropped by a foe Sniper"
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (5%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     },
     {
       "mapId": "fe8-eirika-19",
@@ -5246,6 +16129,60 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the secret shop in Rausten Court (world map), with a Member Card"
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Runesword": [
@@ -5255,9 +16192,309 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "In a chest"
     },
     {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-19",
       "kind": "chest",
       "text": "In a chest"
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "kit-later",
+      "text": "Carried by Orson, who joins after the story once this floor is cleared",
+      "afterStory": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Fortify": [
@@ -5270,6 +16507,18 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "chest",
       "text": "In a chest"
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "chest",
+      "text": "Sometimes in a chest (20%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (20%)",
+      "random": true
     },
     {
       "mapId": "fe8-eirika-15",
@@ -5320,9 +16569,117 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Short Bow": [
     {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
       "mapId": "fe8-ephraim-12",
       "kind": "drop",
       "text": "Dropped by a foe Archer"
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     },
     {
       "mapId": "fe8-eirika-9",
@@ -5343,6 +16700,204 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the armory in Rausten Court (world map)"
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Crimson Eye": [
@@ -5416,14 +16971,10 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Naglfar": [
     {
-      "mapId": "fe8-eirika-final",
-      "kind": "foe",
-      "text": "Carried by Lyon, a foe"
-    },
-    {
-      "mapId": "fe8-ephraim-final",
-      "kind": "foe",
-      "text": "Carried by Lyon, a foe"
+      "mapId": "fe8-ruins-10",
+      "kind": "kit-later",
+      "text": "Carried by Lyon, who joins after the story once the Lagdou Ruins' 10th floor is cleared three times",
+      "afterStory": true
     }
   ],
   "Lethal Talon": [
@@ -5475,6 +17026,1262 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by a foe Gwyllgi"
     }
   ],
+  "50 Gold": [
+    {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    }
+  ],
+  "100 Gold": [
+    {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    }
+  ],
+  "150 Gold": [
+    {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    }
+  ],
+  "200 Gold": [
+    {
+      "mapId": "fe8-eirika-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ephraim-final",
+      "kind": "drop-later",
+      "text": "Potential drop from a random monster",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    }
+  ],
   "Demon Light": [
     {
       "mapId": "fe8-eirika-final-2",
@@ -5518,47 +18325,871 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by a foe Fleet"
     }
   ],
-  "Dragonspear": [
+  "1 Gold": [
     {
-      "mapId": "fe8-ephraim-13",
+      "mapId": "fe8-tower-1",
       "kind": "drop",
-      "text": "Dropped by a foe Cavalier"
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
-  "Hammerne": [
+  "5 Gold": [
     {
-      "mapId": "fe8-ephraim-14",
-      "kind": "chest",
-      "text": "In a chest"
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    }
+  ],
+  "10 Gold": [
+    {
+      "mapId": "fe8-tower-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-7",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaha-woods-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-adlas-plains-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-teraz-plateau-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-hamill-canyon-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-bethroen-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-zaalbul-marsh-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-narube-river-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Blue Gem": [
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (4%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
     {
       "mapId": "fe8-tower-8",
       "kind": "chest",
       "text": "In a chest"
     },
     {
+      "mapId": "fe8-ruins-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
       "mapId": "fe8-ruins-3",
       "kind": "drop",
       "text": "Dropped by a foe Wight"
-    }
-  ],
-  "Black Gem": [
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-3",
+      "kind": "chest",
+      "text": "Sometimes in a chest (5%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-4",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-6",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
     {
       "mapId": "fe8-ruins-7",
       "kind": "drop",
-      "text": "Dropped by a foe Gorgon"
-    }
-  ],
-  "Gold Gem": [
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "chest",
+      "text": "Sometimes in a chest (50%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-8",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-9",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
     {
       "mapId": "fe8-ruins-10",
       "kind": "drop",
-      "text": "Dropped by a foe Draco Zombie"
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-ruins-5",
+      "kind": "kit-later",
+      "text": "Carried by Glen, who joins after the story once this floor is cleared",
+      "afterStory": true
+    },
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "kit-later",
+      "text": "Carried by Riev, who joins after the story once 200 or more foes are defeated in one run of the Lagdou Ruins",
+      "afterStory": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-eirika-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-neleras-peak-ephraim-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-1",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-2",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
+    },
+    {
+      "mapId": "fe8-skirmish-melkaen-coast-3",
+      "kind": "drop",
+      "text": "Potential drop from a repeatable map",
+      "random": true
     }
   ],
   "Recover": [
+    {
+      "mapId": "fe8-tower-5",
+      "kind": "chest",
+      "text": "Sometimes in a chest (22%)",
+      "random": true
+    },
+    {
+      "mapId": "fe8-tower-8",
+      "kind": "kit-later",
+      "text": "Carried by Selena, who joins after the story once the Tower of Valni's 8th floor is cleared three times",
+      "afterStory": true
+    },
     {
       "mapId": "fe8-ephraim-14",
       "kind": "town-shop-later",
@@ -5593,6 +19224,20 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe8-ephraim-19",
       "kind": "town-shop-later",
       "text": "Sold at the vendor in Rausten Court (world map)"
+    }
+  ],
+  "Black Gem": [
+    {
+      "mapId": "fe8-ruins-7",
+      "kind": "drop",
+      "text": "Dropped by a foe Gorgon"
+    }
+  ],
+  "Gold Gem": [
+    {
+      "mapId": "fe8-ruins-10",
+      "kind": "drop",
+      "text": "Dropped by a foe Draco Zombie"
     }
   ]
 }

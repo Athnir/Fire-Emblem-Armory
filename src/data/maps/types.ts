@@ -311,6 +311,9 @@ export interface ChapterMap {
   challengeOf?: string
   /** A world-map skirmish (Awakening, The Sacred Stones): the chapter or paralogue whose location it's fought at. */
   skirmishOf?: string
+  /** A side map that opens once a story chapter is cleared, on every route (The Sacred Stones' Tower of Valni and Lagdou Ruins
+   * floors): that chapter's heading ('Ch.9'). */
+  opensAfter?: string
   /** A challenge battle's foe groups (Fates): the tiles each one's foes can stand on, outlined on the map. A battle has one
    * group, either one, or both in a dual-boss battle. */
   foeGroups?: { label: string; tiles: Tile[] }[]

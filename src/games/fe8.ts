@@ -34,7 +34,8 @@ const parts: GameParts = {
   supports: () => createElement(GbaSupports, { data: FE8_SUPPORTS }),
   triangle: {
     beats: FE8_TRIANGLE.beats,
-    outside: "Bows, staves, dragonstones and monsters' weapons are outside the triangle.",
+    outside:
+      "Bows, staves, dragonstones and monsters' claws, fangs and breath are outside the triangle; the Mogalls' eyes and the Gorgons' tomes are dark magic.",
     advantage: [{ hit: FE8_TRIANGLE.hit, mt: FE8_TRIANGLE.mt }],
     loser: 'mirror',
     mtLabel: 'Mt',
@@ -53,7 +54,11 @@ const parts: GameParts = {
     const at = index.get(mapId)
     return FE8_LISTED.filter((w) => {
       const sources = (FE8_ITEM_SOURCES[w.name] ?? []).filter((s) => onDifficulty(difficulty, s.difficulties))
-      const first = Math.min(Infinity, ...sources.map((s) => turnsUpAt(story, s.mapId, s.kind.endsWith('-later'))))
+      const sourceAt = (s: (typeof sources)[number]) => {
+        const own = turnsUpAt(story, s.mapId, s.kind.endsWith('-later'))
+        return s.afterStory ? Math.max(own, story.maps.length - 1) : own
+      }
+      const first = Math.min(Infinity, ...sources.map(sourceAt))
       return first === at
     }).length
   },

@@ -205,6 +205,10 @@ new game, so the same fixes don't have to be caught again. When the user settles
   is left out for now (the user's call: no file read so far gives it, `data-raw/fe13/README.md`); once it's found, it counts as one
   general line ("Dropped by skirmish foes"), never each drop table's or foe's own. Renown
   rewards and DLC sources sit behind their own switches on the weapon page, like Fates' visit and battle rewards.
+- **The Sacred Stones' random items are listed as such too** (the audit, 2026-12-05): what a random monster may drop (its class's
+  second items, read from the game's tables) is "Potential drop from a repeatable map" (the user's words) on each Tower of Valni or
+  Lagdou Ruins floor and skirmish it can stand on, and its random chests say their chance ("Sometimes in a chest (40%)"); the
+  postgame's recruits' gear counts from the story's last chapter under the block (`afterStory`).
 - **Echoes' items come from exploring, not shops** (the game has no gold): dungeon chests and glinting finds, the random pools of
   barrels, pots and boxes ("sometimes", with the chance), villagers' and the story's gifts, recruits' items, drops, and evolving at a
   blacksmith (a weapon, or a Rusted item: each copy becomes its own weapon), counted from when both the weapon and a blacksmith are
