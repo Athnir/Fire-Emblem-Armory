@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FE8_ITEM_SOURCES } from '../../data/fe8/fe8ItemSources'
+import { FE8_ITEMS } from '../../data/fe8/fe8Items'
 import { FE8_LISTED } from '../../data/fe8/fe8Listed'
 import { FE8_MAPS } from '../../data/fe8/fe8Maps'
 import { FE8_FORK, FE8_MAP_SET, FE8_STORY } from '../../data/fe8/fe8MapSet'
@@ -463,12 +464,30 @@ describe("The Sacred Stones' weapons, triangle and supports", () => {
     expect(src('Dragon Axe').some((s) => s.mapId.startsWith('fe8-skirmish-') && s.random)).toBe(true)
     expect(src('Spear').some((s) => s.mapId === 'fe8-eirika-final' && s.text === 'Potential drop from a random monster')).toBe(true)
     // The postgame's recruits, after the story.
-    expect(at('Wind Sword', 'fe8-tower-8', 'kit-later')[0]).toMatchObject({
+    expect(at('Wind Sword', 'fe8-tower-8', 'kit')[0]).toMatchObject({
       text: 'Carried by Ismaire, who joins after the story once this floor is cleared', afterStory: true,
     })
     expect(src('Naglfar').every((s) => s.afterStory)).toBe(true)
     expect(FE8_LISTED.find((x) => x.name === 'Wind Sword')!.foeOnly).toBeUndefined()
     expect(FE8_LISTED.find((x) => x.name === 'Naglfar')!.foeOnly).toBeUndefined()
+  })
+
+  it("lists the items that aren't weapons, each by what its code does (the Items tab, 2026-12-06)", () => {
+    const i = (name: string) => FE8_ITEMS.find((x) => x.name === name)!
+    expect(i('Angelic Robe').effect).toBe("Raises max HP by 7 for good, up to the class's cap.")
+    expect(i("Metis's Tome").effect).toMatch(/^Adds 5 to every growth rate/)
+    expect(i('Hero Crest').effect).toBe("Promotes a Mercenary, Myrmidon, Fighter or Journeyman (2) of Lv 10 or more, to one of its class's promotions.")
+    expect(i('Lunar Brace')).toMatchObject({ effect: 'Promotes Eirika (Lord to Great Lord) at any level.', worth: null })
+    expect(i('Solar Brace').rules).toContain("Can't be sold")
+    expect(i('Fili Shield').effect).toContain('Nidhogg and the Beacon Bow')
+    expect(i('Hoplon Guard').effect).toBe("While it's held, no critical hit lands on its holder.")
+    expect(i('Elixir').effect).toBe('Restores 80 HP (all HP to a unit of yours, whose HP stops at 60).')
+    expect(i('Chest Key (5 uses)').uses).toBe(5)
+    // Nothing gives the Juna Fruit, the gold items or the 60-use Vulneraries.
+    for (const n of ['Juna Fruit', 'Gold', '5,000 Gold', 'Dance']) expect(FE8_ITEMS.find((x) => x.name === n), n).toBeUndefined()
+    // Every item listed has a source; the Torch item apart from the staff.
+    expect(FE8_ITEM_SOURCES['Torch']?.length).toBeGreaterThan(0)
+    expect(FE8_ITEMS.find((x) => x.name === 'Torch (staff)')).toBeUndefined()
   })
 
   it("opens the Tower's floors as their end scripts allow, the Ruins after Chapter 19 (the user's note: the actual unlocks)", () => {

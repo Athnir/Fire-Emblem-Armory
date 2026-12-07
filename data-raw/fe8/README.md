@@ -51,6 +51,33 @@ Text at 0x15D48C, characters at 0x803D30, classes at 0x807110, items at 0x809B10
 - **Hit:** two numbers 0-99, each (16-bit random x 100) >> 16 (0x08000C64), averaged and rounded down, a hit when that's below the hit
   (0x08000CB8, the battle's roll at 0x0802A570): the true hit page's 2RN. Crit is one such number.
 
+## Items (the Items tab: `build-gba-items.py`'s `build_items_fe8` -> `src/data/fe8/fe8Items.ts`)
+
+Every item that isn't a weapon or a staff, by what its code does (the comment over `FE8_BOOSTERS` has each routine):
+- **Stat boosters** (use effects 0x10-0x18): the item's bonus list added, held at the class's caps (0x080181C8). **Metis's Tome** sets
+  the unit's state bit 0x2000 (0x0802F820): 5 more to every growth, HP to Lck, at each level-up after (0x0802BA8A); Chapter 15's
+  misc event gives it on both routes.
+- **Promotion items** (the use check 0x080291B0): a class in the item's list (the table at 0x0802921C, by item - 0x64) and Lv 10 or
+  more (0x080291F6): the Hero Crest Mercenaries, Myrmidons, Fighters and Journeymen (2); the Knight Crest Cavaliers, Knights and
+  Recruits (2); Orion's Bolt Archers; the Elysian Whip Pegasus Knights and Wyvern Riders; the Guiding Ring Priests, Clerics, Mages,
+  Monks, Shamans, Troubadours and Pupils (2); the Ocean Seal Brigands, Pirates and Thieves; the Master Seal every class with
+  promotions (0x0895DFA4) but the Lords' and the monsters'. The Lunar Brace promotes Eirika (character 1, her Lord, class 2) and the
+  Solar Brace Ephraim (0x0F, class 1) at any level. The trainees' classes go by stage, as the Roster names them.
+- **Healing**: the Vulnerary 10 HP, the Elixir 80 (the heal amount routine, 0x08016FB8); Pure Water the barrier to 7 (0x0802F468),
+  offered while it isn't 7 (0x080290A0); the Torch the light to 4 (0x0802F48C), offered only in fog and while it isn't 4 (0x080290B8);
+  the Antitoxin cures poison.
+- **No use**: the Fili Shield (the target's items' attributes, ORed: 0x4000 cancels the effectiveness of a weapon whose list is the
+  bows' 0x088ADF2A, the bows, ballistae, Wind Sword and Alacalibur, or Nidhogg's and the Beacon Bow's 0x088ADEF1: 0x08016C36); the
+  Hoplon Guard (0x8000: the crit routine sets an attacker's crit to 0 against a unit holding it, 0x0802AC90); the Member Card (the
+  secret shop checks for it, 0x08083A59); the Silver Card (the buy price routine halves for a unit holding item 0x73, 0x080B5220);
+  the gems.
+- **Left out**: Gold and the gold items, Dance, the unused 'Dummy' items, the three 60-use Vulneraries and the Juna Fruit, which
+  nothing gives.
+- **The Vulnerary** is listed at the shops that sell it and the visits that give it alone (the user's call, 2026-12-06). Past 10 lines
+  on the tab (each a row: all of one kind in one route one row; the world map's towns each their own): the Elixir (33), the
+  Antitoxin (18), the Hero Crest and the Chest Key (16), the Knight Crest and the Guiding Ring (14), Pure Water (13), the Vulnerary
+  (12, its towns' vendors), the Door Key (12), Orion's Bolt and the Elysian Whip (11), told to the user.
+
 ## Terrain
 
 - FE7's 65 terrain ids. Terrain 35 is a gate with 30 Avoid where terrain 11 has 20, so it has its own code, `bv` (FE7's two gates are

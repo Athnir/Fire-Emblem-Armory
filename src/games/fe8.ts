@@ -4,6 +4,7 @@ import type { ChapterWeaponsConfig } from '../components/ChapterWeapons'
 import { GbaSupports } from '../components/GbaSupports'
 import { MapViewer } from '../components/MapViewer'
 import { FE8_ITEM_SOURCES } from '../data/fe8/fe8ItemSources'
+import { FE8_ITEMS } from '../data/fe8/fe8Items'
 import { FE8_LISTED } from '../data/fe8/fe8Listed'
 import { FE8_FORK, FE8_MAP_SET, FE8_ROUTE_NAME, FE8_STORY } from '../data/fe8/fe8MapSet'
 import { FE8_SUPPORTS } from '../data/fe8/fe8Supports'
@@ -27,9 +28,22 @@ const WEAPONS: ChapterWeaponsConfig = {
   routeName: FE8_ROUTE_NAME,
 }
 
+/** The Items tab: every item that isn't a weapon or a staff, where something in the game gives it or a foe holds it (a thief can
+ * steal it). The Vulnerary is listed at the shops and visits alone (ChapterWeapons' `trimmed`: the user's call, 2026-12-06). */
+const ITEMS: ChapterWeaponsConfig = {
+  ...WEAPONS,
+  weapons: FE8_ITEMS.filter((w) => FE8_ITEM_SOURCES[w.name]?.length),
+  categories: ['Consumable', 'Stat booster', 'Promotion item', 'Key', 'Held item', 'Treasure'],
+  magic: new Set(),
+  effectiveMultiplier: undefined,
+  rankLabel: () => '',
+  itemsMode: true,
+}
+
 /** The Sacred Stones' screens and data: loaded on their own the first time the game is picked. */
 const parts: GameParts = {
   weapons: () => createElement(ChapterWeapons, { config: WEAPONS }),
+  items: () => createElement(ChapterWeapons, { config: ITEMS }),
   maps: () => createElement(MapViewer, { set: FE8_MAP_SET }),
   supports: () => createElement(GbaSupports, { data: FE8_SUPPORTS }),
   triangle: {

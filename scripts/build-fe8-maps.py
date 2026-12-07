@@ -1527,10 +1527,10 @@ def main():
         print(map_id, m['title'], f'{w}x{h}', len(m['units']), 'units', len(m.get('reinforcements', [])), 'groups')
 
     # The postgame's recruits, each with the gear its record gives (postgame_recruits): yours after the story, so a line counts from the
-    # story's last chapter at the earliest (`afterStory`).
+    # story's last chapter at the earliest (`afterStory`), not from the floor's next chapter.
     for map_id, c, items, when in postgame_recruits():
         for i in items:
-            entry_ = {'mapId': map_id, 'kind': 'kit-later', 'text': f'Carried by {NAMES[c]}, who joins after the story {when}',
+            entry_ = {'mapId': map_id, 'kind': 'kit', 'text': f'Carried by {NAMES[c]}, who joins after the story {when}',
                       'afterStory': True}
             lst = sources.setdefault(item_name(i), [])
             if entry_ not in lst:

@@ -1,9 +1,10 @@
 """
 Builds the weapon lists of The Blazing Blade and The Sacred Stones from each game's own item table (the user's (U) ROMs,
-scripts/gba_rom.py), and The Blazing Blade's other items (the Items tab; The Sacred Stones' come with its audit):
+scripts/gba_rom.py), and each game's other items (the Items tab):
   src/data/fe7/fe7Weapons.ts
   src/data/fe8/fe8Weapons.ts
   src/data/fe7/fe7Items.ts
+  src/data/fe8/fe8Items.ts
 Run:
     python scripts/build-gba-items.py
 
@@ -363,6 +364,133 @@ def build_items_fe7():
     return out
 
 
+# --- The Items tab (The Sacred Stones), by what the code does with each item (the audit, 2026-12-06) ---
+#   the stat boosters (use effects 0x10-0x18): the item's bonus list (+0xC) added, held at the class's caps (0x080181C8);
+#   the promotion items (the use check 0x080291B0): a class in the item's list and Lv 10 or more (0x080291F6; the lists through the
+#     table at 0x0802921C, by item - 0x64); the Lunar and Solar Braces for Eirika (character 1) and Ephraim (0x0F) at any level, their
+#     lists Eirika's Lord (2) and Ephraim's (1); each class becomes one of its promotions (0x0895DFA4: two a class);
+#   the Vulnerary 10 HP and the Elixir 80 (the heal amount routine, 0x08016FB8), Pure Water the barrier (+0x31's high nibble) to 7
+#     (0x0802F468), offered while it isn't 7 (0x080290A0); the Torch the light (+0x31's low nibble) to 4 (0x0802F48C), offered only in
+#     fog (the chapter state's +0xD) and while it isn't 4 (0x080290B8); the Antitoxin cures poison;
+#   Metis's Tome sets the unit's state bit 0x2000 (0x0802F820): 5 more to every growth, HP to Lck, at each level-up after (0x0802BA8A);
+#   no use: the Fili Shield (the target's items' attributes, ORed, 0x4000: no effectiveness from the bows' list, 0x088ADF2A, or
+#     Nidhogg's, 0x088ADEF1, 0x08016C36), the Hoplon Guard (0x8000: the crit routine sets an attacker's crit to 0 against a unit
+#     holding it, 0x0802AC90), the Member Card (the secret shop asks for it, 0x08083A59), the Silver Card (the buy price routine
+#     halves for a unit holding it, 0x080B5220) and the gems (their price alone).
+# Left out: Gold and the gold items, Dance, the unused 'Dummy' items, and the three 60-use Vulneraries and the Juna Fruit, which
+# nothing gives.
+FE8_BOOSTERS = range(0x5B, 0x64)
+FE8_PROMOTIONS = {0x64, 0x65, 0x66, 0x67, 0x68, 0x88, 0x97, 0x98, 0x99}
+FE8_PROMOTION_TABLE, FE8_BRANCHES = 0x0802921C, 0x0895DFA4
+FE8_BRACES = {0x98: ('Eirika', 2), 0x99: ('Ephraim', 1)}
+FE8_MASTER_SEAL = 0x88
+FE8_LEFT_OUT = {0x77, 0x9A, 0x9B, 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xB8, 0xB9, 0xA2, 0xA3, 0xA4, 0xA5, 0xB7}
+# The trainees' classes go by stage, as the Roster names them (each stage shares its name in the game).
+FE8_TRAINEES = {61: 'Journeyman', 62: 'Pupil', 71: 'Recruit', 126: 'Journeyman (2)', 127: 'Pupil (2)', 55: 'Recruit (2)',
+                56: 'Journeyman (3)', 57: 'Pupil (3)', 58: 'Recruit (3)'}
+FE8_ITEM_EFFECTS = {
+    0x69: ('Key', 'Opens a chest its user stands on.'),
+    0x6A: ('Key', 'Opens a door beside its user.'),
+    0x6B: ('Key', 'Opens a chest or a door; only a thief can use it.'),
+    0x6C: ('Consumable', 'Restores 10 HP.'),
+    0x6D: ('Consumable', 'Restores 80 HP (all HP to a unit of yours, whose HP stops at 60).'),
+    0x6E: ('Consumable', "Raises its user's Res by 7, 1 less each turn; not while it's already at 7."),
+    0x6F: ('Consumable', 'Cures poison.'),
+    0x70: ('Consumable', "In fog, lights the area round its user (a light of 4), dimmer each turn; not while it's already 4."),
+    0x72: ('Key', 'Lets the unit holding it buy at a secret shop.'),
+    0x73: ('Held item', 'Halves the prices at a shop for the unit holding it.'),
+    0x79: ('Key', 'Opens a chest its user stands on.'),
+    0x7C: ('Held item', "While it's held, no critical hit lands on its holder."),
+    0x89: ('Stat booster', 'Adds 5 to every growth rate of the unit that uses it, HP to Lck, for every level-up after.'),
+}
+FE8_FILI_SHIELD = 0x71
+FE8_BOW_LIST, FE8_NIDHOGG_LIST = 0x088ADF2A, 0x088ADEF1
+
+
+def fe8_class_name(cls, c):
+    return FE8_TRAINEES.get(c) or cls.get(c, '?').replace(' Kn.', ' Knight')
+
+
+def build_items_fe8():
+    r = rom('fe8')
+    names, cls = r.item_names_apart(), r.class_names()
+    R = r.R
+    out = []
+    for i in range(1, r.item_count()):
+        it = r.item(i)
+        name = names.get(i)
+        if not name or name == 'Dummy' or i in FE8_LEFT_OUT or it['attributes'] & 0x05 or it['type'] not in (0x9, 0xC):
+            continue
+        uses = it['uses']
+        if i in FE8_BOOSTERS:
+            o = r.off(it['stat_bonus'])
+            gains = [(k, v) for k, v in zip(STATS, R[o:o + len(STATS)]) if v]
+            category = 'Stat booster'
+            effect = ' and '.join(f'Raises {FE7_STATS[k]} by {v}' for k, v in gains) + " for good, up to the class's cap."
+        elif i in FE8_PROMOTIONS:
+            case = struct.unpack_from('<I', R, r.off(FE8_PROMOTION_TABLE) + 4 * (i - 0x64))[0]
+            # Each case is `ldr r4, [pc, #n]; b ...`: the literal is its class list.
+            ins = R[r.off(case)] | R[r.off(case) + 1] << 8
+            assert ins >> 11 == 0b01001, (hex(i), hex(ins))
+            classes = fe7_class_list(r, struct.unpack_from('<I', R, r.off(((case + 4) & ~3) + (ins & 0xFF) * 4))[0])
+            category = 'Promotion item'
+            if i in FE8_BRACES:
+                lord, c = FE8_BRACES[i]
+                assert classes == [c], (hex(i), classes)
+                effect = f"Promotes {lord} (Lord to Great Lord) at any level."
+            elif i == FE8_MASTER_SEAL:
+                # Every class with promotions (0x0895DFA4) but the Lords' and the monsters' (0x34, 0x52-0x66).
+                b = r.off(FE8_BRANCHES)
+                promotes = {c for c in range(1, r.class_count()) if R[b + 2 * c] or R[b + 2 * c + 1]}
+                assert set(classes) == promotes - {1, 2, 0x34} - set(range(0x52, 0x67)), sorted(classes)
+                effect = ("Promotes a unit of Lv 10 or more in any unpromoted class but a Lord's (the trainees' at each stage too), to one "
+                          "of its class's promotions.")
+            else:
+                who = list(dict.fromkeys(fe8_class_name(cls, c) for c in classes))
+                listed = f"{', '.join(who[:-1])} or {who[-1]}" if len(who) > 1 else who[0]
+                effect = f"Promotes {'an' if listed[0] in 'AEIOU' else 'a'} {listed} of Lv 10 or more, to one of its class's promotions."
+        elif i == FE8_FILI_SHIELD:
+            bows = [names[j] for j in range(1, r.item_count()) if r.item(j)['effective'] == FE8_BOW_LIST]
+            others = [names[j] for j in range(1, r.item_count()) if r.item(j)['effective'] == FE8_NIDHOGG_LIST]
+            assert [b for b in bows if 'bow' not in b.lower() and 'Ballista' not in b] == ['Wind Sword', 'Alacalibur'], bows
+            assert sorted(others) == ['Beacon Bow', 'Nidhogg'], others
+            category, uses = 'Held item', None
+            effect = ("While it's held, the bows, the ballistae, the Wind Sword and Alacalibur aren't effective against its holder, nor "
+                      'are Nidhogg and the Beacon Bow at all.')
+        elif i in FE8_ITEM_EFFECTS:
+            category, effect = FE8_ITEM_EFFECTS[i]
+            if category == 'Held item' or i == 0x72:
+                uses = None
+        elif not it['use_effect'] and it['cost']:
+            category, effect, uses = 'Treasure', 'Has no use but its price.', None
+        else:
+            raise AssertionError(f'item {i:#x} ({name}) has no use read')
+        item = {
+            'id': re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-'), 'name': name, 'romId': i, 'category': category, 'rank': '',
+            'range': '', 'uses': uses or None, 'worth': None if it['attributes'] & FE8_UNSELLABLE else (it['uses'] or 1) * it['cost'] or None,
+            'effect': effect, 'rules': ["Can't be sold"] if it['attributes'] & FE8_UNSELLABLE else [],
+        }
+        out.append(item)
+    return out
+
+
+def write_items(g, items):
+    lines = [
+        "import type { ChapterWeapon } from '../../components/ChapterWeapons'",
+        '',
+        '/*',
+        f" * GENERATED by scripts/build-gba-items.py from {GAME_NAME[g]}'s own item table and item code (the ROM). Do not edit by",
+        " * hand. The Items tab: every item that isn't a weapon or a staff.",
+        ' */',
+        f'export const {g.upper()}_ITEMS: ChapterWeapon[] = [',
+        *[f'  {json.dumps(w, ensure_ascii=False)},' for w in items],
+        ']',
+    ]
+    with open(os.path.join(ROOT, g, f'{g}Items.ts'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(lines) + '\n')
+    print(g, len(items), 'items')
+
+
 def main():
     for g in ('fe7', 'fe8'):
         weapons = build(g)
@@ -382,21 +510,8 @@ def main():
         with open(out, 'w', encoding='utf-8', newline='\n') as f:
             f.write('\n'.join(lines) + '\n')
         print(g, len(weapons), 'weapons')
-    items = build_items_fe7()
-    lines = [
-        "import type { ChapterWeapon } from '../../components/ChapterWeapons'",
-        '',
-        '/*',
-        " * GENERATED by scripts/build-gba-items.py from The Blazing Blade's own item table and item code (the ROM). Do not edit by",
-        " * hand. The Items tab: every item that isn't a weapon or a staff.",
-        ' */',
-        'export const FE7_ITEMS: ChapterWeapon[] = [',
-        *[f'  {json.dumps(w, ensure_ascii=False)},' for w in items],
-        ']',
-    ]
-    with open(os.path.join(ROOT, 'fe7', 'fe7Items.ts'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write('\n'.join(lines) + '\n')
-    print('fe7', len(items), 'items')
+    write_items('fe7', build_items_fe7())
+    write_items('fe8', build_items_fe8())
 
 
 if __name__ == '__main__':

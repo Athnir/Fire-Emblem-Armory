@@ -136,25 +136,25 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-ruins-5",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Glen, who joins after the story once this floor is cleared",
       "afterStory": true
     },
     {
       "mapId": "fe8-tower-6",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Orson, who joins after the story once this floor is cleared",
       "afterStory": true
     },
     {
       "mapId": "fe8-ruins-7",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Valter, who joins after the story once this floor is cleared",
       "afterStory": true
     },
     {
       "mapId": "fe8-ruins-10",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Fado, who joins after the story once this floor is cleared",
       "afterStory": true
     },
@@ -2020,7 +2020,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-tower-6",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Orson, who joins after the story once this floor is cleared",
       "afterStory": true
     },
@@ -5682,19 +5682,19 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-ruins-5",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Glen, who joins after the story once this floor is cleared",
       "afterStory": true
     },
     {
       "mapId": "fe8-tower-8",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Hayden, who joins after the story once 200 or more foes are defeated in one run of the Tower of Valni",
       "afterStory": true
     },
     {
       "mapId": "fe8-ruins-10",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Fado, who joins after the story once this floor is cleared",
       "afterStory": true
     },
@@ -8789,7 +8789,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-tower-8",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Selena, who joins after the story once the Tower of Valni's 8th floor is cleared three times",
       "afterStory": true
     },
@@ -9052,7 +9052,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-tower-8",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Hayden, who joins after the story once 200 or more foes are defeated in one run of the Tower of Valni",
       "afterStory": true
     },
@@ -9169,7 +9169,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-tower-8",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Hayden, who joins after the story once 200 or more foes are defeated in one run of the Tower of Valni",
       "afterStory": true
     },
@@ -10472,7 +10472,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-tower-8",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Ismaire, who joins after the story once this floor is cleared",
       "afterStory": true
     },
@@ -11444,7 +11444,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-ruins-10",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Lyon, who joins after the story once the Lagdou Ruins' 10th floor is cleared three times",
       "afterStory": true
     },
@@ -11799,7 +11799,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-ruins-10",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Riev, who joins after the story once 200 or more foes are defeated in one run of the Lagdou Ruins",
       "afterStory": true
     },
@@ -12555,7 +12555,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-tower-8",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Ismaire, who joins after the story once this floor is cleared",
       "afterStory": true
     }
@@ -12573,7 +12573,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-ruins-10",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Lyon, who joins after the story once the Lagdou Ruins' 10th floor is cleared three times",
       "afterStory": true
     }
@@ -12991,7 +12991,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-ruins-7",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Valter, who joins after the story once this floor is cleared",
       "afterStory": true
     },
@@ -13626,7 +13626,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-ruins-7",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Valter, who joins after the story once this floor is cleared",
       "afterStory": true
     }
@@ -13883,7 +13883,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-tower-3",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Caellach, who joins after the story once this floor is cleared",
       "afterStory": true
     }
@@ -13955,7 +13955,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-tower-3",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Caellach, who joins after the story once this floor is cleared",
       "afterStory": true
     },
@@ -13997,13 +13997,13 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-tower-3",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Caellach, who joins after the story once this floor is cleared",
       "afterStory": true
     },
     {
       "mapId": "fe8-ruins-10",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Fado, who joins after the story once this floor is cleared",
       "afterStory": true
     },
@@ -14714,13 +14714,13 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-ruins-10",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Fado, who joins after the story once this floor is cleared",
       "afterStory": true
     },
     {
       "mapId": "fe8-tower-8",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Ismaire, who joins after the story once this floor is cleared",
       "afterStory": true
     },
@@ -15277,7 +15277,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-tower-8",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Selena, who joins after the story once the Tower of Valni's 8th floor is cleared three times",
       "afterStory": true
     },
@@ -15743,7 +15743,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-ruins-10",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Riev, who joins after the story once 200 or more foes are defeated in one run of the Lagdou Ruins",
       "afterStory": true
     },
@@ -16294,7 +16294,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-tower-6",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Orson, who joins after the story once this floor is cleared",
       "afterStory": true
     },
@@ -16972,7 +16972,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Naglfar": [
     {
       "mapId": "fe8-ruins-10",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Lyon, who joins after the story once the Lagdou Ruins' 10th floor is cleared three times",
       "afterStory": true
     }
@@ -19112,13 +19112,13 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-ruins-5",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Glen, who joins after the story once this floor is cleared",
       "afterStory": true
     },
     {
       "mapId": "fe8-ruins-10",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Riev, who joins after the story once 200 or more foes are defeated in one run of the Lagdou Ruins",
       "afterStory": true
     },
@@ -19186,7 +19186,7 @@ export const FE8_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe8-tower-8",
-      "kind": "kit-later",
+      "kind": "kit",
       "text": "Carried by Selena, who joins after the story once the Tower of Valni's 8th floor is cleared three times",
       "afterStory": true
     },
