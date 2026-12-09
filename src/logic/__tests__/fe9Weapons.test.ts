@@ -68,6 +68,17 @@ describe("Path of Radiance weapons from the game's item table", () => {
     expect(w('Iron Sword').rules).not.toContain("Can't be sold")
   })
 
+  it("says who the equip check lets wield knives and light tomes, and leaves the trial maps out (the audit, 2026-12-05)", () => {
+    const w = (name: string) => FE9_WEAPONS.find((x) => x.name === name)!
+    // SID_EQUIPKNIFE and SID_EQUIPLIGHT (main.dol 0x800940b0), read from JobData and PersonData.
+    expect(w('Knife').rules).toContain('Thieves, Assassins, Bastian and Calill only; no weapon rank needed')
+    expect(w('Shine').rules).toContain('Bishops only, with the staff rank')
+    expect(FE9_WEAPONS.some((x) => x.rules.includes('Uses the staff rank'))).toBe(false)
+    // The trial maps keep nothing: no line comes from them.
+    for (const x of FE9_WEAPONS) for (const s of fe9ItemSources(x.name)) expect(s.mapId, x.name).not.toMatch(/^fe9-trial/)
+    expect(fe9ItemSources('Venin Edge').length).toBeGreaterThan(0)
+  })
+
   it('gives knives no rank rather than calling them personal weapons', () => {
     expect(w('Knife').rank).toBe('—')
   })

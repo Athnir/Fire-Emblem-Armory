@@ -15,6 +15,9 @@ const CONFIG: TelliusWeaponsConfig = {
   forge: (w) => <Fe9Forge weapon={w} />,
   // Only the transformed classes count as beasts, dragons or birds; an untransformed laguz is only a laguz.
   targetLabels: {
+    // The 'knight' attribute these weapons target is on the Sword, Lance, Axe and Bow Knights and the Paladin only: the Valkyrie
+    // (Mist) has only 'mage' (the class-attribute overlap, main.dol 0x80092dc4; the audit, 2026-12-05).
+    horseback: 'mounted knights and Paladins (not Valkyries)',
     beast: 'transformed beast laguz',
     dragon: 'transformed dragon laguz',
     flying: 'fliers (bird laguz only when transformed)',

@@ -57,7 +57,8 @@ class Script:
             name, code = struct.unpack_from('<2I', self.d, f)
             kind, argc, extra, index, flags = struct.unpack_from('<H2B2H', self.d, f + 12)
             args = struct.unpack_from(f'<{argc}H', self.d, f + 20) if argc and f + 20 + 2 * argc <= code else ()
-            end = self.offs[i + 1] if i + 1 < len(self.offs) else self.table
+            # The last handler's code comes after the handler table: it runs to the file's end (its last return).
+            end = self.offs[i + 1] if i + 1 < len(self.offs) else len(self.d)
             label = self.d[name:self.d.index(b'\0', name)].decode('shift_jis', 'replace') if name else ''
             out.append({'i': i, 'name': label, 'kind': kind, 'extra': extra, 'index': index, 'flags': flags, 'args': args,
                         'code': code, 'end': end})

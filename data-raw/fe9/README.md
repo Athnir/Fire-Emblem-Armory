@@ -43,6 +43,15 @@ game data wins.
   they overlap (0x80092dc4), the weapon's Mt is doubled (0x801a9084: `slwi 1`), forging included.
 - Selling (0x801941dc) pays half of price per use x uses left, rounded down; items with the `valuable`
   flag are refused.
+- **The audit's marks (2026-12-05).** Who may wield a knife or a light tome: before any rank, the equip check (0x800940b0, by
+  weapon type at 0x80094424) refuses a knife to anyone without SID_EQUIPKNIFE and a light tome to anyone without SID_EQUIPLIGHT
+  (`build-fe9-items.py`'s `equip_holders`, from JobData +0x18 and PersonData +0x1C): the knife's the Thief and Assassin classes, the
+  knife Sages' (Bastian's and Calill's class; the rest are foes') and Bastian and Calill themselves; light magic's the two Bishop
+  classes alone. The 'knight' attribute the horseback weapons target is on the Sword, Lance, Axe and Bow Knights and the Paladin
+  only, not the Valkyrie (Mist: only 'mage'). The trial maps give the weapon page no line (`fe9ItemSources` leaves them out).
+- **A script's last handler** (`fe9_cmb.py`): its code comes after the handler table, so it runs to the file's end (it was cut at
+  the table and never read: startup.cmb's TrialAddUnit, the chapters' tutorials and achievements, Ch.1's turn-1 Iron Swords for Ike
+  and the Endgame's ending scene; none changes what the Armory lists).
 
 ## The weapon triangle (`scripts/build-triangles.py` -> `src/data/fe9/fe9Triangle.ts`)
 

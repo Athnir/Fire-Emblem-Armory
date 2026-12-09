@@ -8,6 +8,7 @@ Run:  python scripts/build-fe9-items.py
 import json
 import os
 import re
+import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -64,6 +65,49 @@ RULES = {
     'absolutehit': 'Always hits',
     'valuable': "Can't be sold",
 }
+# Who can wield a knife or a light tome: before any rank, the equip check (main.dol 0x800940b0, by weapon type at 0x80094424)
+# refuses a knife to anyone without SID_EQUIPKNIFE and a light tome to anyone without SID_EQUIPLIGHT (the audit, 2026-12-05). The
+# skills' holders, read from JobData (+0x18) and PersonData (+0x1C) by equip_holders(): the knife's the Thief and Assassin classes and
+# the knife Sages' (Bastian's and Calill's class, and foes' alone: foe-only classes are left out of the wording), with Bastian and
+# Calill themselves; light magic's only the two Bishop classes, so no Priest, Cleric, Valkyrie or other Sage.
+EQUIP_HOLDERS = {
+    'SID_EQUIPKNIFE': ({'JID_THIEF', 'JID_ASSASSIN', 'JID_ASSASSIN/F', 'JID_SAGE_S', 'JID_SAGE_S/F', 'JID_SAGE_S_F', 'JID_SAGE_S_W',
+                        'JID_SAGE_S_T'}, {'PID_ULYSSES', 'PID_ULYSSES_EV', 'PID_CALILL'}),
+    'SID_EQUIPLIGHT': ({'JID_BISHOP', 'JID_BISHOP/F'}, set()),
+}
+CATEGORY_RULES = {
+    'Knife': 'Thieves, Assassins, Bastian and Calill only; no weapon rank needed',
+    'Light': 'Bishops only, with the staff rank',
+}
+
+
+def equip_holders():
+    """{SID: (JIDs, PIDs)} for the two equip skills, from FE8Data.bin's named tables (JobData's four skills at +0x18 of 100-byte
+    records, PersonData's three at +0x1C of 84-byte ones)."""
+    g = GameData()
+    _, size, n_ptrs, n_names = struct.unpack_from('>4I', g.d, 0)
+    names_at = 0x20 + size + n_ptrs * 4
+    strings_at = names_at + n_names * 8
+    named = {}
+    for k in range(n_names):
+        off, name = struct.unpack_from('>2I', g.d, names_at + k * 8)
+        named[g.d[strings_at + name:g.d.index(b'\0', strings_at + name)].decode('shift_jis')] = off
+
+    def ps(off):
+        v = g.u32(g.B + off)
+        return g.string(v) if v else None
+    out = {sid: (set(), set()) for sid in EQUIP_HOLDERS}
+    for table, size_, at, n, k_ in (('JobData', 100, 0x18, 4, 0), ('PersonData', 84, 0x1C, 3, 1)):
+        o = named[table]
+        for k in range(g.u32(g.B + o)):
+            p = o + 4 + k * size_
+            skills = {ps(p + at + 4 * i) for i in range(n)}
+            for sid in out:
+                if sid in skills:
+                    out[sid][k_].add(ps(p))
+    return out
+
+
 # Named in the game but only obtainable with cheat codes (Serenes Forest's FE9 weapon tables), so left out. Rexflame and the
 # Venin Lance are held only on a leftover test map (zmap/Map6) and Rexcalibur only by Soren's preset entries; no script gives them.
 CODES_ONLY = {'Devil Axe', 'Urvan', 'Bright Bow', 'Rexflame', 'Venin Lance', 'Rexcalibur'}
@@ -321,6 +365,7 @@ def kit():
 def main():
     g = GameData()
     text = read_text('common.m')
+    assert equip_holders() == EQUIP_HOLDERS, equip_holders()
     forge, forge_at = availability(text, [('FSHOP_ITEMS', 2)])
     shop, shop_at = availability(text, [('WSHOP_ITEMS', 1), ('ISHOP_ITEMS', 1)])
     # Only what you can get: not the maps' own ballistae, nor a boss's own weapon (Gurgurant).
@@ -383,7 +428,7 @@ def main():
             # A staff's rule is what it does, in the game's own words ("Restores some HP to an adjacent ally").
             'rules': list(dict.fromkeys([RULES[f] for f in flags if f in RULES]
                                         + ([TAKEN_AWAY[iid]] if iid in TAKEN_AWAY else [])
-                                        + (['Uses the staff rank'] if category == 'Light' else [])))
+                                        + ([CATEGORY_RULES[category]] if category in CATEGORY_RULES else [])))
             + ([' '.join(text.get(g.string(g.u32(o + 8)), '').split())] if category == 'Staff' else []),
             'flags': flags,
         })
