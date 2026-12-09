@@ -140,6 +140,23 @@ Wii files are big-endian, like the GameCube's.
   stolen. So the maps' ballistae and the Onager are left out, and Judge, Creiddylad and the bosses' Rewarp,
   Elsilence and Elsleep are foe-only.
 
+## Items (the Items tab: `build-fe10-items.py`'s `items` -> `src/data/fe10/fe10Items.ts`, `src/data/fe10/fe10ItemList.ts`)
+
+Every item that isn't a weapon (record +12 `item`), by its record and the code where it was traced, else its help text (marked so).
+The stat boosters' stat block (after the flags and targets: HP, Str, Mag, Skl, Spd, Lck, Def, Res, Mov, Con; +0x22 in the loaded
+item, 0x8010a958): HP to Res are added for good (0x801282f0) and held at the class's caps (0x80127dec), and a booster that would
+raise none of them can't be used (0x801c7110); Mov and Con go to the unit's own bonuses (+0x116 and +0x115: 0x80128374), Mov held
+at 20 in all (0x80123780, checked at 0x801c7404). What the consumables heal (0x801c8858): Herb 10, Vulnerary 20, Concoction 40,
+Elixir 120 (more than any unit's HP). The rest by their help text: the promotion items, keys, Olivi Grass, Pure Water, Antitoxin,
+Panacea, Torch, Shine Barrier, the laguz stones and Laguz Gem, the Arms Scroll and the Silver Card; the Rudol Gem's Def +10 by its
+stat block. Left out: the skill scrolls and the Satori Sign, which teaches the mastery skill (the Roster's skills), and the
+leftovers whose help text is the game's placeholder ("IF THIS APPEARS IT'S A BUG": the guards, the Knight Ward, the Troop Scroll,
+the Frey Bomb, `dummy`), which nothing gives (asserted). Sources: the base shops and bargains (one to buy, `limited`) by difficulty,
+base conversations' and the story's gifts and recruits' gear (generated: each recruit once, `KIT_WHO`), and the maps' chests,
+villages, dig spots, drops and what a thief can take (the gem badge), in the app, each row saying its part. Two gifts say more
+(`GIFT_TEXT`): Endgame (4)'s ending gives Sanaki the Rudol Gem only if she's alive (`UnitCheckLiveByPID`, `C0407d.cmb`), and Part 3
+Endgame's Opening2 gives Skrimir a Laguz Stone while his army isn't yours, so it's no line.
+
 ## The forge
 
 - `FSHOP_ITEMS_Cppnn` is a grid of `(weapon type, material, IID or 0)` triples (`MIK_SW`, `MDV_IRN`,

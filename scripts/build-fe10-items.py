@@ -21,6 +21,7 @@ import fe10_cmb  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'src', 'data', 'fe10', 'fe10Weapons.ts')
+ITEMS_OUT = os.path.join(ROOT, 'src', 'data', 'fe10', 'fe10Items.ts')
 
 CATEGORY = {'sword': 'Sword', 'lance': 'Lance', 'axe': 'Axe', 'bow': 'Bow', 'ballista': 'Crossbow', 'knife': 'Knife',
             'flame': 'Fire', 'thunder': 'Thunder', 'wind': 'Wind', 'light': 'Light', 'dark': 'Dark', 'rod': 'Staff',
@@ -321,6 +322,7 @@ def kit():
     Volke's talk in Part 4 Ch.5) or a team move at the end brings in (TEAM_..._ED: Fiona after Part 1 Ch.6) is yours from the
     next, the first base it's at, with what it carries in the chapter's battle (not a scene's cast). Later rosters only place a
     unit you already have, carrying what it carries. The endgame's five maps (bmap0407a-e) keep their letter."""
+    KIT_WHO.clear()  # kit() runs twice (obtainable() too): filled afresh each time
     maps, maps10 = script_reader(), maps_reader()
     codes = story_codes()
     strikes = class_strikes()
@@ -383,14 +385,16 @@ def kit():
         for pid, items in during:
             first.setdefault(pid, (codes[min(k + 1, len(codes) - 1)], own(pid, items)))
     out = {}
-    for code, items in first.values():
+    for pid, (code, items) in first.items():
         for item in items:
             iid = item.partition('/')[0]
             if code not in out.setdefault(iid, []):
                 out[iid].append(code)
+            KIT_WHO.setdefault(iid, []).append((code, pid))
     return out
 
 
+KIT_WHO = {}  # IID -> [(chapter code, PID)]: who brings it, filled by kit()
 _STRIKES = {}
 
 
@@ -405,6 +409,131 @@ def class_strikes():
 def kit_chapter(text, code):
     """'0305' -> 'fe10-3-4'; the endgame's '0407c' -> 'fe10-4-endgame-3'."""
     return f'fe10-4-endgame-{ord(code[4]) - 96}' if len(code) == 5 else chapter_id(text, code)
+
+
+# --- The Items tab (the user's calls, 2026-12-06; the audit reached Radiant Dawn 2026-12-09) ---
+# Every item that isn't a weapon (record +12 'item'), by its record and the code where it was traced; otherwise its help text says
+# what it does (marked so). Left out: the skill scrolls and the Satori Sign, which teaches the mastery skill (the Roster's skills), and
+# the leftovers whose help text is the game's own placeholder ("IF THIS APPEARS IT'S A BUG"), which nothing gives.
+ITEM_STATS = ['hp', 'str', 'mag', 'skl', 'spd', 'lck', 'def', 'res', 'mov', 'con']
+STAT_WORDS = {'hp': 'max HP', 'str': 'Str', 'mag': 'Mag', 'skl': 'Skl', 'spd': 'Spd', 'lck': 'Lck', 'def': 'Def', 'res': 'Res',
+              'mov': 'Mov', 'con': 'Con'}
+SKILL_ITEM = 'An item that allows you to acquire the skill'
+PLACEHOLDER = "IF THIS APPEARS IT'S A BUG"
+ITEMS_LEFT_OUT = {'IID_SATORISIGN'}
+# A script's gift that needs saying more of (the rule: who it goes to, and on what), by (IID, the chapter given() counts it from);
+# None where it isn't yours. Endgame (4)'s ending gives Sanaki the Rudol Gem after UnitCheckLiveByPID('PID_SANAKI') (C0407d.cmb);
+# Part 3 Endgame's Opening2 gives Skrimir a Laguz Stone while his army isn't yours (his group joins team 10), and he brings his
+# own when he joins in Part 4.
+GIFT_TEXT = {('IID_RUDOLGEM', '0407e'): 'Given to Sanaki by the story, if Sanaki is alive', ('IID_CHANGESTONE', '0315'): None}
+# What the consumables heal (main.dol 0x801c8858: Herb 10, Vulnerary 20, Concoction 40, Elixir 120, more than any unit's HP).
+HEALS = {'IID_HERB': 10, 'IID_VULNERARY': 20, 'IID_CONCOCTION': 40}
+# What the rest do, by IID: (category, effect). Where the code was traced, its address; else the help text's words.
+ITEM_EFFECTS = {
+    'IID_ELIXIR': ('Consumable', 'Restores all HP: 120, more than any unit has (0x801c8858).'),
+    'IID_OLIVI': ('Consumable', "Adds 15 to a laguz's transformation gauge (its help text)."),
+    'IID_HOLYWATER': ('Consumable', "Raises its user's Res for a while (its help text)."),
+    'IID_DETOXDRUG': ('Consumable', 'Cures poison (its help text).'),
+    'IID_PANAX': ('Consumable', "Cures all of its user's conditions (its help text)."),
+    'IID_JACKLIGHT': ('Consumable', 'Lights up an area of the fog for a while (its help text).'),
+    'IID_SHINEBARRIER': ('Consumable', 'Puts up a magic barrier on one tile, which no one can pass (its help text).'),
+    'IID_CHANGESTONE': ('Consumable', "Fills a laguz's transformation gauge, so it can transform; laguz only (its help text)."),
+    'IID_CHANGESTONE1': ('Consumable', "Fills a laguz's transformation gauge, so it can transform; laguz only (its help text)."),
+    'IID_HALFCHANGE': ('Consumable', "Fills a laguz's transformation gauge, so it can transform; laguz only (its help text)."),
+    'IID_CHANGEGEM': ('Consumable', 'Keeps a laguz transformed for the whole battle; laguz only (its help text).'),
+    'IID_MARTIALART': ('Stat booster', "Raises the rank of its user's equipped weapon by one grade; beorc only (its help text)."),
+    'IID_MASTERPROOF': ('Promotion item', 'Promotes a beorc unit of Lv 10 or more in an unpromoted class (its help text).'),
+    'IID_MASTERCROWN': ('Promotion item', 'Promotes a beorc unit of Lv 10 or more in a promoted class to its third tier (its help '
+                                          'text).'),
+    'IID_HOLYCROWN': ('Promotion item', 'Promotes Mist at Lv 10 or more in her promoted class; Mist only (its help text).'),
+    'IID_TREASUREKEY': ('Key', 'Opens a chest (its help text).'),
+    'IID_DOORKEY': ('Key', 'Opens a door (its help text).'),
+    'IID_SILVERCARD': ('Held item', 'Makes everything at the shops half price, but earns no training points (its help text).'),
+    'IID_COIN': ('Treasure', "Sold for its price, or spent at the base's forge, where each Coin draws a card that adds to the weapon "
+                             'being forged (the forge on Weapons & forging lists the cards).'),
+    'IID_RUDOLGEM': ('Held item', "While held, raises its holder's Def by 10 (its stat block)."),
+}
+
+
+def items(text, shop_at, bargain_at, base_at, gift_at):
+    """[ChapterWeapon], {name: [ItemSource]}: the Items tab's items, and their base shop and bargain lines (by difficulty), base
+    conversations' and scripts' gifts and recruits' gear."""
+    g = GameData()
+    people = {g.string(g.u32(o)): text.get(g.string(g.u32(o + 4))) for o in g.records('PID_', 'MPID_')}
+    out, lines = [], {}
+    diffs = {'normal': ['Easy', 'Normal'], 'hard': ['Hard']}
+    names = {}
+    for o in g.records('IID_', 'MIID_'):
+        iid = g.string(g.u32(o))
+        kind = g.string(g.u32(o + 12))
+        name = text.get(g.string(g.u32(o + 4)))
+        desc = ' '.join(text.get(g.string(g.u32(o + 8)) or '', '').split())
+        if kind != 'item' or not name or iid in ITEMS_LEFT_OUT or desc.startswith(SKILL_ITEM):
+            continue
+        given_ = any(iid in d for d in (shop_at, bargain_at, base_at, gift_at, KIT_WHO))
+        if desc.startswith(PLACEHOLDER) or name == 'dummy':
+            assert not given_, iid  # a leftover nothing gives
+            continue
+        n_attr, n_target, has_stats = g.d[o + 0x35], g.d[o + 0x36], g.d[o + 0x37]
+        flags = [g.string(g.u32(o + 0x38 + 4 * i)) for i in range(n_attr)]
+        p = o + 0x38 + 4 * n_attr + 4 * n_target
+        block = g.d[p:p + 10] if has_stats & 1 else bytes(10)
+        stats = {k: (block[i] - 256 if block[i] > 127 else block[i]) for i, k in enumerate(ITEM_STATS) if block[i]}
+        price, = struct.unpack_from('>H', g.d, o + 0x26)
+        uses = g.d[o + 0x2c]
+        if stats and iid not in ITEM_EFFECTS:
+            # A stat booster (the item's stat block, +0x22 in memory): HP to Res are added for good and held at the class's caps
+            # (0x801282f0, then 0x80127dec), and it can't be used when it would raise none of them (0x801c7110); Mov and Con go to
+            # the unit's own bonuses (+0x116, +0x115: 0x80128374), Mov held at 20 in all (0x80123780, 0x801c7404).
+            category = 'Stat booster'
+            (k, v), = stats.items()
+            cap = {'mov': ', up to 20 Mov in all', 'con': ''}.get(k, ", up to the class's cap")
+            effect = f'Raises {STAT_WORDS[k]} by {v} for good{cap} (0x801282f0, 0x80128374).'
+            stats = {}
+        elif iid in HEALS:
+            category, effect = 'Consumable', f'Restores {HEALS[iid]} HP (0x801c8858).'
+        elif iid in ITEM_EFFECTS:
+            category, effect = ITEM_EFFECTS[iid]
+            if iid != 'IID_RUDOLGEM':
+                stats = {}
+        elif 'gemstone' in desc:
+            category, effect = 'Treasure', 'Has no use but its price.'
+        else:
+            raise AssertionError(f'{iid} ({name}) has no effect read')
+        if name in names:
+            # Two items the game names alike (the Laguz Stone of 3 uses and of 1): the second says its uses.
+            name = f'{name} ({uses} use{"s" if uses != 1 else ""})'
+        names[name] = iid
+        rules = [RULES[f] for f in flags if f in ('valuable', 'sealsteal')]
+        out.append({
+            'id': iid[4:].lower(), 'name': name, 'category': category, 'rank': '', 'range': '',
+            'uses': None if 'infinity' in flags or category == 'Held item' else uses,
+            'worth': None if 'valuable' in flags else price * (uses or 1) or None, 'effect': effect,
+            'rules': rules, **({'stats': stats} if stats else {}),
+        })
+        own = lines.setdefault(name, [])
+        for at, kind_, text_, extra in ((shop_at, 'shop', "Sold at the base's shop", {}),
+                                        (bargain_at, 'shop', "A bargain at the base's shop (limited stock, one to buy)",
+                                         {'limited': 1})):
+            for key, codes in at.get(iid, {}).items():
+                for c in codes:
+                    other = [d for d in at[iid] if d != key and c in at[iid][d]]
+                    line = {'mapId': kit_chapter(text, c), 'kind': kind_, 'text': text_, **extra}
+                    if not other:
+                        line['difficulties'] = diffs[key]
+                    if line not in own and {**line, 'difficulties': diffs[key]} not in own:
+                        own.append(line)
+        for c in base_at.get(iid, []):
+            own.append({'mapId': kit_chapter(text, c), 'kind': 'gift', 'text': 'Given in a base conversation'})
+        for c in gift_at.get(iid, []):
+            words = GIFT_TEXT.get((iid, c), 'Given by the story')
+            if words:
+                own.append({'mapId': kit_chapter(text, c), 'kind': 'gift', 'text': words})
+        for c, pid in sorted(KIT_WHO.get(iid, [])):
+            own.append({'mapId': kit_chapter(text, c), 'kind': 'kit', 'text': f'Carried by {people.get(pid) or pid} on joining'})
+        if not own:
+            del lines[name]
+    return out, lines
 
 
 def main():
@@ -570,6 +699,26 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
     print('wrote', OUT, len(weapons), 'weapons')
+
+    item_list, item_lines = items(text, shop_at, bargain_at, base_at, gift_at)
+    item_file = [
+        "import type { ChapterWeapon, ItemSource } from '../../components/ChapterWeapons'",
+        '',
+        '/*',
+        " * GENERATED by scripts/build-fe10-items.py from Radiant Dawn's own item table, shops and scripts. Do not edit by hand.",
+        " * The Items tab: every item that isn't a weapon; its lines from the base shops and bargains, gifts and recruits' gear (the",
+        " * maps' chests, villages and drops are added from the map data: src/data/fe10/fe10ItemList.ts).",
+        ' */',
+        'export const FE10_ITEMS: ChapterWeapon[] = [',
+        *[f'  {json.dumps(w, ensure_ascii=False)},' for w in item_list],
+        ']',
+        '',
+        'export const FE10_ITEM_LINES: Record<string, ItemSource[]> = {',
+        *[f'  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)},' for k, v in item_lines.items()],
+        '}',
+    ]
+    open(ITEMS_OUT, 'w', encoding='utf-8', newline='\n').write('\n'.join(item_file) + '\n')
+    print('wrote', ITEMS_OUT, len(item_list), 'items')
 
 
 if __name__ == '__main__':

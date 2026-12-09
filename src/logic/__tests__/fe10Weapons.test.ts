@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { FE10_WEAPONS } from '../../data/fe10/fe10Weapons'
 import { fe10ItemSources } from '../../data/fe10/fe10ItemSources'
+import { FE10_ITEM_SOURCES } from '../../data/fe10/fe10ItemList'
+import { FE10_ITEMS } from '../../data/fe10/fe10Items'
 
 const w = (name: string) => FE10_WEAPONS.find((x) => x.name === name)!
 
@@ -182,5 +184,36 @@ describe("Radiant Dawn weapons from the game's item table", () => {
     expect(w('Judge').rules.slice(0, 3)).toEqual(['Ashera only', "Can't be sold", "Can't land critical hits"])
     expect(w('Judge').ofClass).toBeUndefined()
     expect(fe10ItemSources('Judge').map((s) => `${s.mapId}: ${s.how}`)).toEqual(['fe10-4-endgame-5: Carried by Ashera'])
+  })
+
+  it("lists the items that aren't weapons, with what the code does and where each turns up (the Items tab, 2026-12-09)", () => {
+    const i = (name: string) => FE10_ITEMS.find((x) => x.name === name)!
+    // The boosters' stat blocks, held at the class's caps (0x801282f0), Mov at 20 in all; the consumables' heals (0x801c8858).
+    expect(i('Seraph Robe').effect).toBe("Raises max HP by 7 for good, up to the class's cap (0x801282f0, 0x80128374).")
+    expect(i('Boots').effect).toMatch(/^Raises Mov by 2 for good, up to 20 Mov in all/)
+    expect(i('Statue Frag').effect).toMatch(/^Raises Con by 2 for good \(/)
+    expect(i('Herb').effect).toBe('Restores 10 HP (0x801c8858).')
+    expect(i('Vulnerary').effect).toBe('Restores 20 HP (0x801c8858).')
+    expect(i('Concoction').effect).toBe('Restores 40 HP (0x801c8858).')
+    expect(i('Master Seal').rules).toEqual(["Can't be sold"])
+    expect(i('Rudol Gem').stats).toEqual({ def: 10 })
+    // The skill scrolls and the Satori Sign are the Roster's skills; the placeholders nothing gives stay out.
+    for (const n of ['Paragon', 'Wildheart', 'Satori Sign', 'Full Guard', 'Knight Ward', 'Laguzguard', 'Frey Bomb', 'dummy']) {
+      expect(FE10_ITEMS.find((x) => x.name === n), n).toBeUndefined()
+    }
+    // Each recruit's gear once; who a script's gift goes to, and on what; Skrimir's stone isn't yours in Part 3's Endgame.
+    for (const [n, L] of Object.entries(FE10_ITEM_SOURCES)) {
+      const keys = L.filter((s) => s.kind === 'kit').map((s) => `${s.mapId} ${s.text}`)
+      expect(new Set(keys).size, n).toBe(keys.length)
+    }
+    expect(FE10_ITEM_SOURCES['Seraph Robe']).toContainEqual({ mapId: 'fe10-1-8', kind: 'kit', text: 'Carried by Rafiel on joining' })
+    expect(FE10_ITEM_SOURCES['Rudol Gem']).toEqual([
+      { mapId: 'fe10-4-endgame-5', kind: 'gift', text: 'Given to Sanaki by the story, if Sanaki is alive' },
+    ])
+    expect(FE10_ITEM_SOURCES['Laguz Stone'].some((s) => s.kind === 'gift' && s.mapId === 'fe10-3-endgame')).toBe(false)
+    // The shops' bargains are limited stock; the maps' dig spots and a thief's steals come from the map data.
+    expect(FE10_ITEM_SOURCES['Master Seal']).toContainEqual({ mapId: 'fe10-1-9', kind: 'shop', text: "A bargain at the base's shop (limited stock, one to buy)", limited: 1 })
+    expect(FE10_ITEM_SOURCES['Master Seal'].some((s) => s.kind === 'hidden')).toBe(true)
+    expect(FE10_ITEM_SOURCES['Coin'].some((s) => s.kind.startsWith('foe'))).toBe(true)
   })
 })

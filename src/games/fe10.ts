@@ -1,3 +1,4 @@
+import { Fe10Items } from '../components/Fe10Items'
 import { Fe10Maps } from '../components/Fe10Maps'
 import { Fe10Supports } from '../components/Fe10Supports'
 import { Fe10Weapons } from '../components/Fe10Weapons'
@@ -11,6 +12,7 @@ import { newWeaponsIn } from './newWeapons'
 /** Radiant Dawn's screens and data: loaded on their own the first time the game is picked. */
 const parts: GameParts = {
   weapons: Fe10Weapons,
+  items: Fe10Items,
   maps: Fe10Maps,
   supports: Fe10Supports,
   triangle: {
