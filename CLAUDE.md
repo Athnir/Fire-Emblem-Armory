@@ -281,9 +281,9 @@ new game, so the same fixes don't have to be caught again. When the user settles
   never from a random one (Fates' scout maps' shiny spots, random loot), which its datasheet still lists.
 - **The common items are listed only where they're sold or lie in a fixed place** (the user's rule, 2026-12-09, every game): the
   Vulnerary, Elixir, Concoction, Door Key, Chest Key (any number of uses), Torch (the item, never the staff), Antitoxin and Pure Water
-  name the chapters whose shops sell them (secret shops and world map towns included) and their chests, villages, houses and hidden
-  spots, never a drop, a foe's or a unit's items (starting gear included) or a chance (`src/logic/commonItems.ts`); the maps still
-  show every drop. What they do stays. Any other item whose "Where it turns up" passes 10 lines (each row one line: all of one kind in
+  name the chapters whose shops sell them (secret shops and world map towns included), their chests, villages, houses and hidden
+  spots, and the story's gifts (a scene's, a talk's, a reward's: the user, "gifts are good to keep"), never a drop, a foe's or a
+  unit's items (starting gear included) or a chance (`src/logic/commonItems.ts`); the maps still show every drop. What they do stays. Any other item whose "Where it turns up" passes 10 lines (each row one line: all of one kind in
   one story is one row) is told to the user, as it may get the same treatment.
 - **Rolled out game by game** (the user's call): the six games the audit had passed (FE1-FE6) first, each later game's items as the
   audit reaches it.

@@ -21,5 +21,10 @@ describe("the common items' rule (the user's, 2026-12-09)", () => {
     expect(kept(FE7_ITEM_SOURCES, 'Door key').some((s) => s.kind === 'shop')).toBe(true)
     expect(fixedPlace({ mapId: 'x', kind: 'chest', text: 'Sometimes in a chest (40%)', random: true })).toBe(false)
     expect(fixedPlace({ mapId: 'x', kind: 'town-shop-later', text: 'Sold at the vendor in Ide (world map)' })).toBe(true)
+    // Gifts stay (the user: "gifts are good to keep"); a random event tile doesn't.
+    for (const kind of ['gift', 'gift-later', 'event-later', 'talk-later', 'dlc-gift-later', 'renown', 'merchant-later'])
+      expect(fixedPlace({ mapId: 'x', kind, text: 'Given' }), kind).toBe(true)
+    for (const kind of ['drop', 'drop-later', 'kit', 'kit-later', 'foe', 'event-tile', 'random-drop'])
+      expect(fixedPlace({ mapId: 'x', kind, text: 'x' }), kind).toBe(false)
   })
 })

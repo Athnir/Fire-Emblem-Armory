@@ -74,7 +74,7 @@ Every item that isn't a weapon or a staff, by what its code does (the comment ov
 - **Left out**: Gold and the gold items, Dance, the unused 'Dummy' items, the three 60-use Vulneraries and the Juna Fruit, which
   nothing gives.
 - **The common items** (the Vulnerary, Elixir, Door Key, Chest Keys, Torch, Antitoxin, Pure Water) are listed only at their shops
-  (the world map towns' too) and fixed places, chests, villages and hidden spots (the user's rule, 2026-12-09:
+  (the world map towns' too), fixed places (chests, villages and hidden spots) and the story's gifts (the user's rule, 2026-12-09:
   `src/logic/commonItems.ts`); no drop, carrier, starting item or random chest. Past 10 lines on the tab otherwise (each a row: all of
   one kind in one route one row; the world map's towns each their own): the Hero Crest (16), the Knight Crest and the Guiding Ring
   (14), Orion's Bolt and the Elysian Whip (11), told to the user.

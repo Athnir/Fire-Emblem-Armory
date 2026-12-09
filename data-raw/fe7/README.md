@@ -82,7 +82,8 @@ Every item that isn't a weapon or a staff, by its use check (0x08026CF6: the ite
   words for Nils), but the chapter's opening lays map change 1 over that village (rough ground, terrain 37) without setting its flag,
   so whether it can still be visited is an in-game check (data-raw/final-pass.md); the tab doesn't list it until then.
 - **The common items** (the Vulnerary, Elixir, Door key, Chest keys, Torch, Antitoxin, Pure water) are listed only at their shops and
-  fixed places, chests and villages (the user's rule, 2026-12-09: `src/logic/commonItems.ts`); no drop, carrier or starting item.
+  fixed places, chests and villages, and the story's gifts (the user's rule, 2026-12-09: `src/logic/commonItems.ts`); no drop,
+  carrier or starting item.
 
 ## Terrain
 
