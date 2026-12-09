@@ -55,6 +55,7 @@ export function Fe10Supports() {
                     {FE10_PAIR_OFFSETS.map((o) => (
                       <td key={o} className={CELL}>
                         {x.points + o}
+                        {x.part4 !== undefined && <span className="text-neutral-400"> ({x.part4 + o} in Part 4)</span>}
                       </td>
                     ))}
                   </tr>

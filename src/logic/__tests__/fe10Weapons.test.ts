@@ -54,8 +54,26 @@ describe("Radiant Dawn weapons from the game's item table", () => {
     for (const name of ['Venin Edge', 'Venin Lance', 'Venin Axe', 'Venin Bow', 'Silence']) expect(FE10_WEAPONS.find((x) => x.name === name)?.foeOnly, name).toBeUndefined()
   })
 
-  it('names no strike plainly, and leaves out the spirits and placeholders', () => {
-    for (const name of ['Fang', 'Talon', 'Beak', 'Breath', 'Fire Tail', 'dummy']) expect(FE10_WEAPONS.some((x) => x.name === name), name).toBe(false)
+  it('names no strike plainly, and leaves out the placeholders', () => {
+    for (const name of ['Fang', 'Talon', 'Beak', 'Breath', 'dummy']) expect(FE10_WEAPONS.some((x) => x.name === name), name).toBe(false)
+  })
+
+  it("follows the code where the audit found the datasheets off (the user's marks, 2026-12-05)", () => {
+    // The spirits' Tails are in their slots: foe-only (the user's call).
+    for (const name of ['Fire Tail', 'Thunder Tail', 'Wind Tail']) expect(w(name).foeOnly, name).toBe(true)
+    expect(fe10ItemSources('Fire Tail').some((s) => s.how === 'Carried by Spirit')).toBe(true)
+    // Staves: their stats while equipped, the healing table and cures.
+    expect(w('Rescue').stats).toEqual({ spd: 5, def: 4 })
+    expect(w('Fortify').rules).toContain('While equipped, heals its holder 30 HP at the start of each turn')
+    expect(w('Restore').rules).toContain("While equipped, cures its holder's conditions at the start of each turn")
+    expect(w('Torch (staff)').rules).toContain("While equipped, adds 2 to its holder's vision")
+    // Siege tomes and mastery skills.
+    expect(w('Meteor').rules).toContain("Can't be countered, and can't counter")
+    expect(w('Meteor').rules.some((r) => r.startsWith("The wielder's mastery skills (Aether"))).toBe(true)
+    expect(w('Crossbow').rules.some((r) => r.startsWith("The wielder's mastery skills"))).toBe(true)
+    expect(w('Javelin').rules.some((r) => r.startsWith("At 2 range the wielder's mastery skills"))).toBe(true)
+    expect(w('Iron Bow').rules.some((r) => r.includes('mastery'))).toBe(false)
+    expect(w('Fire').rules.some((r) => r.includes('mastery'))).toBe(false)
   })
 
   it("counts each unit's gear once, where it first joins: never a roster's preset gear or a cutscene's cast", () => {
@@ -102,8 +120,8 @@ describe("Radiant Dawn weapons from the game's item table", () => {
     expect(steal('Venin Edge').map((s) => `${s.mapId}: ${s.how}`)).toContain('fe10-2-1: Steal from Myrmidon')
     // The Black Knight's Alondite is locked to him.
     expect(steal('Alondite')).toEqual([])
-    // Ike's Ragnell in Part 3 Ch.13 is locked on Easy only, as the files have it.
-    expect(steal('Ragnell').map((s) => s.difficulties)).toEqual([['Normal', 'Hard']])
+    // Ike's Ragnell is sealsteal: locked on every difficulty, as a /L slot is (main.dol 0x8004c0b0).
+    expect(steal('Ragnell')).toEqual([])
   })
 
   it("lists each laguz strike family once, by race and whether it's the royals' Great form, with its higher forms", () => {
@@ -160,7 +178,8 @@ describe("Radiant Dawn weapons from the game's item table", () => {
   it("lists Ashera's own Judge, a strike-type weapon in her slots in Endgame (5), as hers alone", () => {
     // Only a unit with SID_FINALBOSS (Ashera's) can use it; light magic in its damage and the triangle; never breaks, never sold.
     expect(w('Judge')).toMatchObject({ category: 'Strike', rank: 'SS', mt: 50, hit: 100, crit: 0, wt: 16, range: '1-2', uses: null, worth: 0 })
-    expect(w('Judge')).toMatchObject({ magic: 'light', foeOnly: true, rules: ['Ashera only', "Can't be sold", "Can't land critical hits"] })
+    expect(w('Judge')).toMatchObject({ magic: 'light', foeOnly: true })
+    expect(w('Judge').rules.slice(0, 3)).toEqual(['Ashera only', "Can't be sold", "Can't land critical hits"])
     expect(w('Judge').ofClass).toBeUndefined()
     expect(fe10ItemSources('Judge').map((s) => `${s.mapId}: ${s.how}`)).toEqual(['fe10-4-endgame-5: Carried by Ashera'])
   })

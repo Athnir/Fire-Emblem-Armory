@@ -170,7 +170,8 @@ new game, so the same fixes don't have to be caught again. When the user settles
     be stolen from ("Steal from Warrior"); common ones don't, so the list stays short.
   - RD: everything can be disarmed except `/L` slots, `sealsteal` items and Ashera's. A weapon no base sells, bargains or forges
     says which foes it can be taken from ("Steal from Myrmidon": the Venin weapons), never one locked to its unit (each map unit's
-    `locked`: the Black Knight's Alondite; Ike's Ragnell in Part 3 Ch.13 on Easy, the files leaving it unlocked on Normal/Hard).
+    `locked`: the Black Knight's Alondite; Ike's Ragnell in Part 3 Ch.13 on every difficulty, its `sealsteal` flag locking it as a
+    `/L` slot does though the files leave the slot unlocked on Normal and Hard: the audit, 2026-12-05).
   - A weapon only a cutscene's cast or a roster's template carries (Radiant Dawn's Slim Lance) is codes-only: left out.
   - Thracia 776: capturing a foe takes everything it holds, so what a foe one of your units can capture carries is a source
     ("capture to take it"). Not every foe can be captured (traced in the code: `data-raw/fe5/README.md`): its Con, its own plus its

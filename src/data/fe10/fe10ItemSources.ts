@@ -10,6 +10,7 @@ import { FE10_WEAPONS } from './fe10Weapons'
  */
 export const fe10ItemSources = itemSourcesFor(FE10_MAP_SET, new Set(FE10_WEAPONS.filter((w) => w.foeOnly).map((w) => w.name)), {
   categories: new Map(FE10_WEAPONS.filter((w) => w.category !== 'Strike').map((w) => [w.name, w.category])),
-  listed: new Set(FE10_WEAPONS.filter((w) => !w.shop && !w.bargain && !w.forge && !w.foeOnly).map((w) => w.name)),
+  // A sealsteal weapon is locked as a /L slot is (main.dol 0x8004c0b0 and on): never taken, on any difficulty (Ragnell).
+  listed: new Set(FE10_WEAPONS.filter((w) => !w.shop && !w.bargain && !w.forge && !w.foeOnly && !w.flags.includes('sealsteal')).map((w) => w.name)),
   any: true,
 })

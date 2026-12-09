@@ -4,8 +4,8 @@ English text (Mess/e_common.m): every weapon's rank, Mt, Hit, Crit, Wt, range, u
 stat bonuses, what it's effective against and its special rules, and which bases'
 shops sell it (regular stock, and one-off bargains). Listed: weapons you can get (sold, found, dropped,
 stolen or carried by someone who joins you), the cards (items that attack), each laguz class's own attack,
-and a foe's own weapon a unit the battle places carries (Ashera's Judge). Not the maps' fixed ballistae, the attacks the endgame bosses'
-AI makes on the spot, or the spirits' attacks.
+and a foe's own weapon a unit the battle places carries (Ashera's Judge; the spirits' Fire, Thunder and Wind Tails in the Endgame:
+the user's call, 2026-12-09, foe-only). Not the maps' fixed ballistae or the attacks the endgame bosses' AI makes on the spot.
 Run:  python scripts/build-fe10-items.py
 """
 import json
@@ -57,13 +57,31 @@ RULES = {
     'poison': 'Poisons on contact',
     'crit0': "Can't land critical hits",
     'resire': 'Restores HP equal to the damage dealt',
-    'longfar': 'Siege weapon: attacks from long range',
+    # The battle setup (main.dol 0x8002e910, the defender first) clears the defender's weapon when either side's is longfar: it can't
+    # be countered and can't counter, as in Path of Radiance (the audit, 2026-12-05).
+    'longfar': "Can't be countered, and can't counter",
     'absolutehit': 'Always hits',
     'sealsteal': "Can't be stolen",
     'valuable': "Can't be sold",
 }
-# Not weapons a unit carries: the spirits' attacks, and a placeholder.
-LEFT_OUT = re.compile(r'TAIL$|^IID_SPRT_')
+# Not a weapon anyone carries: a placeholder. (The spirits' Tails are in their slots, so they're listed foe-only.)
+LEFT_OUT = re.compile(r'^IID_SPRT_')
+# The wielder's 18 mastery skills are taken off before each battle (main.dol 0x8003065c) with a crossbow or a staff equipped
+# (0x800276d4, 0x80027740) or a siege tome (longfar: 0x80027984, 0x800279a4), always; and at 2 tiles or more with any weapon that's
+# neither a bow nor a tome (0x800279f8, 0x80027a40). The stormsw and magsw test (0x80027a74) adds nothing to the last.
+MASTERY = ('Aether, Astra, Impale, Colossus, Deadeye, Luna, Eclipse, Bane, Lethality, Flare, Corona, Sol, Stun, Roar, Rend, Savage, '
+           'Tear and Ire')
+TOMES = {'Fire', 'Thunder', 'Wind', 'Light', 'Dark'}
+# The staves' equipped effects (the audit, 2026-12-05): a staff can be the equipped item, so its stat block counts (the stat routines
+# take the equipped slot of type mask 0x11: 0x801243f4 and on). Its 'healing' flag heals the holder at the start of each turn
+# (0x800546dc) by a fixed amount per staff (the table at 0x801c875c); 'rest' cures all its conditions, 'curesilence' its silence,
+# 'curesleep' its sleep (0x80055590); the Torch staff adds 2 to its holder's vision (0x801243ac).
+STAFF_HEALS = {'IID_LIVE': 5, 'IID_RELIVE': 15, 'IID_RECOVER': 25, 'IID_REBLOW': 20, 'IID_RESERVE': 30, 'IID_REWARP': 20,
+               'IID_MATRONA': 20, 'IID_GODDESSROD': 30}
+STAFF_CURES = {'rest': "While equipped, cures its holder's conditions at the start of each turn",
+               'curesilence': "While equipped, cures its holder's silence at the start of each turn",
+               'curesleep': "While equipped, cures its holder's sleep at the start of each turn"}
+TORCH_STAFF = 'IID_TORCH'
 STATS = ['hp', 'str', 'mag', 'skl', 'spd', 'lck', 'def', 'res']
 RANK = {'*': 'SS', 'S': 'S', 'A': 'A', 'B': 'B', 'C': 'C', 'D': 'D', 'E': 'E'}
 DIFFICULTIES = {'normal': 'n', 'hard': 'h'}
@@ -413,12 +431,17 @@ def main():
         if m_ and g.string(g.u32(o + 12)) == 'blow':
             mt, hit, crit = g.d[o + 0x28], g.d[o + 0x29], g.d[o + 0x2a]
             forms.setdefault(m_.group(1), {})[int(m_.group(2))] = (RANK.get(g.string(g.u32(o + 20))), mt, hit, crit)
+    # Names the game gives a weapon and an item both ('Torch': the staff and the item that lights fog): the weapon's gets its kind
+    # added, as Path of Radiance's does, so the item's drops and buried spot can't land on the staff (the audit, 2026-12-05).
+    item_names = {text.get(g.string(g.u32(o + 4))) for o in g.records('IID_', 'MIID_') if g.string(g.u32(o + 12)) == 'item'}
     weapons = []
     for o in g.records('IID_', 'MIID_'):
         iid = g.string(g.u32(o))
         name = text.get(g.string(g.u32(o + 4)))
         kind = g.string(g.u32(o + 12))
         category = CATEGORY.get(kind)
+        if category and category != 'Strike' and name in item_names:
+            name = f'{name} ({category.lower()})'
         if not name or name == 'dummy' or not category or LEFT_OUT.search(iid):
             continue
         of_class = category == 'Strike' and iid in strike_names
@@ -443,8 +466,8 @@ def main():
         p += 4 * n_attr
         targets = [g.string(g.u32(p + 4 * i)) for i in range(n_target)]
         p += 4 * n_target
-        # Stat bonuses while equipped (on staves the block means something else).
-        block = g.d[p:p + 12] if has_stats and category != 'Staff' else bytes(12)
+        # Stat bonuses while equipped, a staff's too (the audit, 2026-12-05).
+        block = g.d[p:p + 12] if has_stats & 1 else bytes(12)
         owner = next((OWNERS[f] for f in flags if f in OWNERS), None)
         rules = ([f'{owner} only'] if owner else []) + [RULES[f] for f in flags if f in RULES]
         if 'expandrange' in flags:
@@ -462,6 +485,17 @@ def main():
             # A staff's rule is what it does, in the game's own words ("Restores HP to an adjacent ally").
             what = ' '.join(text.get(g.string(g.u32(o + 8)) or '', '').split())
             rules += [what] if what else []
+            if 'healing' in flags:
+                rules.append(f'While equipped, heals its holder {STAFF_HEALS[iid]} HP at the start of each turn')
+            rules += [STAFF_CURES[f] for f in flags if f in STAFF_CURES]
+            if iid == TORCH_STAFF:
+                rules.append("While equipped, adds 2 to its holder's vision")
+        # Mastery skills (MASTERY): never with a crossbow, a staff or a siege tome; at 2 range with any other weapon that reaches it
+        # and isn't a bow or a tome.
+        if category in ('Crossbow', 'Staff') or 'longfar' in flags:
+            rules.append(f"The wielder's mastery skills ({MASTERY}) never activate")
+        elif category not in TOMES and category not in ('Bow', 'Card') and rmax >= 2:
+            rules.append(f"At 2 range the wielder's mastery skills ({MASTERY}) can't activate")
         if of_class:
             # The class's own (JobData +0x1c), not an item in a unit's slots; its higher forms share its name.
             family, tier = re.fullmatch(r'(IID_\w+?)(\d)', iid).groups()

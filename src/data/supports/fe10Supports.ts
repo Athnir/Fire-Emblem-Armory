@@ -28,10 +28,11 @@ export function fe10SupportBonus(a: Affinity, b: Affinity, level: number) {
  */
 export const FE10_SUPPORT_TOTALS = [50, 100, 150] as const
 export const FE10_PAIR_OFFSETS = [2, 1, 0, -1, -2] as const
-export const FE10_SUPPORT_ACTIONS: { action: string; points: number }[] = [
+/** `part4`: what it's worth in a Part 4 chapter (RelianceParam byte 5 for the chapter's start: 0x8011996c, 0x800607e4). */
+export const FE10_SUPPORT_ACTIONS: { action: string; points: number; part4?: number }[] = [
   { action: "Shove or Smite the other unit", points: 1 },
   { action: "Start a turn next to the other unit", points: 3 },
   { action: "Use a staff or Sacrifice on the other unit", points: 4 },
   { action: "Start a turn carrying the other unit", points: 5 },
-  { action: "Both start the chapter on the map (once per chapter)", points: 15 },
+  { action: "Both start the chapter on the map (once per chapter)", points: 15, part4: 30 },
 ]

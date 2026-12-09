@@ -68,5 +68,7 @@ What the audit's findings couldn't settle from the files and code; each stays in
 | The Blazing Blade | Victory or Death (Eliwood 30, Hector 32), the village at (12, 21) | Whether it can still be visited for Set's Litany: the opening lays rubble over it (map change 1) but sets no flag (data-raw/fe7/README.md) |
 | The Blazing Blade | A dropping foe holding two usable items | Whether it drops the one before its last once it has used the last (the AI moves the item it uses to the first slot, 0x080352E2): if so, list both drops |
 | The Blazing Blade | Lyn's Chapter 7, its first turn | Nils's level: the opening loads him at Lv 3 (0x08CC69C0); the wikis say Lv 1 (the user: "lets check this") |
+| Radiant Dawn | A Smite between two partners | Whether Smite gives 2 support points and Shove 1: break at main.dol 0x8004725c and read r30+0xc (0x14 = Smite's 2); the app shows one row of 1 (the user: "we can check") |
+| Radiant Dawn (Roster) | Changes of army: Micaiah's group in Part 3 Ch.6 and Ch.13, the three Part 4 armies, Jill's and Zihark's talk-back chapters | Whether the Roster's 'In your army' lists match the game (the user: "we can check this") |
 
 The Navarre row above: the second audit read the swap in the code ($87:87F0, $87:881D), so the Roster now says 19/19.

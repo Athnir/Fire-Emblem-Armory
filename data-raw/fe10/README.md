@@ -13,9 +13,11 @@ Wii files are big-endian, like the GameCube's.
   `TerrainData`, `ChapterData`, `3SukumiData` (weapon triangle), `RelianceData` (who can support whom),
   `RelianceParam`, `KiznaData` (bonds), `BioData` and `DivineData`.
 - `RelianceParam` (16 bytes): `32 64 96 97` the support points each level needs in total (C 50, B 100,
-  A 150); `0f 1e 03 05 04 01 02` points per action for a middling pair (15 for being deployed together,
-  3 for starting a turn adjacent, 5 for carrying, 4 for a staff or Sacrifice, 1 for a shove; 30 and 2
-  not yet placed); `02 01 00 ff fe` how much more or less each of the five kinds of pair gets.
+  A 150); `0f 1e 03 05 04 01 02` points per action for a middling pair (15 for being deployed together, 30
+  in Part 4: the chapter's start, 0x8011996c, reads byte 5 when 0x800607e4 finds the chapter id starting 'C04';
+  3 for starting a turn adjacent, 5 for carrying, 4 for a staff or Sacrifice, 1 and 2 after a push: code 0x13
+  gives byte 9 and 0x14 byte 10, 0x80047278, which of Shove and Smite writes which not traced, an in-game check);
+  `02 01 00 ff fe` how much more or less each of the five kinds of pair gets.
 - `DivineData` holds the affinity bonuses in Path of Radiance's layout (9 rows of 12 bytes: a name pointer, then Atk, Def,
   Hit, Avoid, Crit and Crit avoid, stored doubled; read through main.dol 0x8010b250). `scripts/build-fe10-supports.py` writes
   `src/data/supports/fe10Supports.ts` from it and `RelianceParam`. In battle (0x800282a0 -> 0x8002fab0 -> 0x8002fc64) a unit
@@ -58,8 +60,18 @@ Wii files are big-endian, like the GameCube's.
   `light`, `dark`, `rod`, `blow` = laguz strike, `item`), 20 rank (`E`-`S`, `*` = SS, `N` = none needed),
   24-32 effect IDs; 0x24 u16 index, 0x26 u16 price per use, 0x28 Mt, Hit, Crit, Wt, uses, weapon EXP, range
   min, range max (255 = Mag/2); 0x35 the number of attribute strings, 0x36 the number of effectiveness
-  targets (`SFXC_`), 0x37 whether a 12-byte stat block follows (HP, Str, Mag, Skl, Spd, Lck, Def, Res, Mov,
-  ...; on staves it means something else). The lists start at 0x38.
+  targets (`SFXC_`), 0x37 a bit field: bit 0 a 10-byte stat block follows (HP, Str, Mag, Skl, Spd, Lck, Def, Res, Mov, Con), bit
+  1 an 8-byte growth block (no item has one). The lists start at 0x38.
+- **The audit's marks (2026-12-05)**: a staff's stat block counts while it's equipped (the stat routines take the equipped slot of
+  type mask 0x11: 0x801243f4 and on): Rescue Spd +5 Def +4, Hammerne Spd +1 Def +3, Unlock Spd +3 Def +1, Ward Spd +2 Def +2, Matrona
+  and the Ashera Staff Def +5; `healing` heals the holder each turn (0x800546dc) by the table at 0x801c875c (Heal 5, Mend 15, Recover
+  25, Physic 20, Fortify 30, Rewarp 20, Matrona 20, the Ashera Staff 30), `rest`, `curesilence` and `curesleep` cure (0x80055590),
+  the Torch staff adds 2 vision (0x801243ac). `longfar` can't be countered and can't counter (0x8002e910). The wielder's 18 mastery
+  skills are taken off before each battle (0x8003065c) with a crossbow, a staff or a siege tome, always, and at 2 tiles with any
+  weapon that isn't a bow or a tome (0x800276d4-0x80027a40). Effectiveness by class attributes (0x8012bf70): SFXC_DRAGON is on the
+  Dracoknight, Dragonmaster and Dragonlord too, SFXC_BEAST only on the transformed beasts, SFXC_FLY on no wyvern class. The Torch
+  staff is "Torch (staff)", apart from the item (IID_JACKLIGHT). The spirits' Fire, Thunder and Wind Tails, in their slots in
+  Endgame (4) and (5), are listed foe-only (the user's call).
 - Personal weapons are `eqA`-`eqI`; who wields each is whoever has the matching `SID_EQ_` skill in
   `PersonData` (A Ike, B Mist, C Elincia and Renning, D Micaiah, E Sanaki, F Sephiran/Lehran, G Edward,
   H Leonardo, I Nolan). `SID_EQBALLISTA` (Warrior, Reaver, Sniper, Marksman) is what lets a class use
@@ -453,7 +465,8 @@ conditions, mandatory units and items agree, except these, still to check in-gam
   casts, rosters or test maps carry is codes-only (the Slim Lance), and one no placement file holds at all is an attack the
   endgame bosses' AI makes on the spot (the Judges above).
 - Steal lines: any foe can be disarmed of a weapon except a `sealsteal` one, Ashera's, and one in a `/L` slot, which the maps
-  write as the unit's `locked` list (the Black Knight's Alondite; Ike's Ragnell in Part 3 Ch.13 is `/L` in `dispos_n` only).
+  write as the unit's `locked` list (the Black Knight's Alondite; Ike's Ragnell in Part 3 Ch.13 is `/L` in `dispos_n` only, but its
+  `sealsteal` flag locks it on every difficulty: `fe10ItemSources` lists no sealsteal weapon).
 - **The gem badge** (`steal_rules()` in `build-fe10-maps.py`): a foe holding something rare a thief can take, by the same rule, and
   that it doesn't drop gets the badge and a "Steal:" line. Rare: an item that lasts (a stat booster, a crown or seal, a skill
   scroll, a gem or Coin, the Laguz Gem) no shop keeps in stock (one a bargain offers once is still rare: Maraj's Secret Book), or a

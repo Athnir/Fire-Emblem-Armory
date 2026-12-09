@@ -13,6 +13,13 @@ const CONFIG: TelliusWeaponsConfig = {
   effectiveMultiplier: 3,
   mapSources: fe10ItemSources,
   forge: (w) => <Fe10Forge weapon={w} />,
+  // The targets by the classes' attributes (main.dol 0x8012bf70 against class +0xee; the audit, 2026-12-05): SFXC_DRAGON is on the
+  // Dracoknight, Dragonmaster and Dragonlord too, SFXC_BEAST only on the transformed beast classes, SFXC_FLY on no wyvern class.
+  targetLabels: {
+    dragon: 'wyvern riders and transformed dragon laguz',
+    beast: 'transformed beast laguz',
+    flying: 'pegasus riders, herons and bird laguz (not wyvern riders)',
+  },
 }
 
 /** Radiant Dawn's weapons, read from the game's own item table. */

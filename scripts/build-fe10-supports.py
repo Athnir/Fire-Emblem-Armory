@@ -23,7 +23,11 @@ OUT = os.path.join(HERE, '..', 'src', 'data', 'supports', 'fe10Supports.ts')
 _spec = importlib.util.spec_from_file_location('sup9', os.path.join(HERE, 'build-fe9-supports.py'))
 sup9 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(sup9)
-# What each action is worth, by its byte in RelianceParam (bytes 5 and 10 aren't shown: what reads them wasn't found).
+# What each action is worth, by its byte in RelianceParam. The chapter's start (action 0, main.dol 0x8011996c, from 0x8010e7bc)
+# reads byte 5 (30) in place of byte 4 (15) when 0x800607e4 finds the chapter's id starting 'C04': every Part 4 chapter, the
+# Endgame's five too (the audit, 2026-12-05). After a push (0x80047164) code 0x13 gives action 4 (byte 9, 1) and code 0x14 action
+# 5 (byte 10, 2); which of Shove and Smite writes which code isn't traced, so the row stays one (an in-game check: final-pass.md).
+PART4 = {4: 5}
 ACTIONS = [(9, 'Shove or Smite the other unit'), (6, 'Start a turn next to the other unit'),
            (8, 'Use a staff or Sacrifice on the other unit'), (7, 'Start a turn carrying the other unit'),
            (4, 'Both start the chapter on the map (once per chapter)')]
@@ -72,8 +76,9 @@ def main():
         ' */',
         f"export const FE10_SUPPORT_TOTALS = [{', '.join(map(str, totals))}] as const",
         f"export const FE10_PAIR_OFFSETS = [{', '.join(map(str, offsets))}] as const",
-        'export const FE10_SUPPORT_ACTIONS: { action: string; points: number }[] = [',
-        *[f'  {{ action: {json.dumps(label)}, points: {p[i]} }},' for i, label in ACTIONS],
+        "/** `part4`: what it's worth in a Part 4 chapter (RelianceParam byte 5 for the chapter's start: 0x8011996c, 0x800607e4). */",
+        'export const FE10_SUPPORT_ACTIONS: { action: string; points: number; part4?: number }[] = [',
+        *[f"  {{ action: {json.dumps(label)}, points: {p[i]}{f', part4: {p[PART4[i]]}' if i in PART4 else ''} }}," for i, label in ACTIONS],
         ']',
         '',
     ]
