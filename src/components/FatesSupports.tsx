@@ -52,7 +52,7 @@ export function FatesSupports() {
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      <section className="flex flex-col gap-3 rounded border border-neutral-800 p-4 text-sm text-neutral-300">
+      <section className="flex flex-col gap-3 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
         <h2 className="font-semibold text-neutral-100">How supports work</h2>
         <div>
           <p className="text-neutral-100">Attack Stance: fighting next to an ally</p>
@@ -82,9 +82,13 @@ export function FatesSupports() {
           Children give their parents' bonuses: their mother's at C and A, their father's at B and S (Tag Team), and the other way round
           for Pair Up stats.
         </p>
+        {/* The user, in the game (2026-12-09). */}
+        <p className="text-xs text-neutral-500">
+          A replica made by Replicate has none of the unit's support bonuses, only its class's pair-up bonuses.
+        </p>
       </section>
 
-      <section className="flex flex-col gap-3 rounded border border-neutral-800 p-4 text-sm text-neutral-300">
+      <section className="flex flex-col gap-3 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
         <h2 className="font-semibold text-neutral-100">What a partner gives you</h2>
         <div className="flex flex-wrap items-center gap-2">
           <select value={partner} onChange={(e) => setPartner(e.target.value)} className={select} aria-label="Support partner">

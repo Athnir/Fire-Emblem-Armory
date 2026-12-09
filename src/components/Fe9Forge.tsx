@@ -89,10 +89,10 @@ export function Fe9Forge({ weapon }: { weapon: Fe9Weapon }) {
           </span>
         </p>
         <div className="ml-auto flex gap-2">
-          <button className="rounded border border-neutral-700 px-2 py-1 text-neutral-300" onClick={() => setSteps(max)}>
+          <button className="rounded border border-neutral-700 bg-neutral-900 px-2 py-1 text-neutral-300" onClick={() => setSteps(max)}>
             Max all
           </button>
-          <button className="rounded border border-neutral-700 px-2 py-1 text-neutral-300" onClick={() => setSteps(NO_FORGE)}>
+          <button className="rounded border border-neutral-700 bg-neutral-900 px-2 py-1 text-neutral-300" onClick={() => setSteps(NO_FORGE)}>
             Reset
           </button>
         </div>

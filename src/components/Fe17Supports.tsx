@@ -8,7 +8,7 @@ export function Fe17Supports() {
   const cell = 'py-1 pr-4 text-right text-neutral-100'
   const sign = (n: number) => (n ? `+${n}` : '0')
   return (
-    <section className="flex max-w-3xl flex-col gap-4 rounded border border-neutral-800 p-4 text-sm text-neutral-300">
+    <section className="flex max-w-3xl flex-col gap-4 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
       <h2 className="font-semibold text-neutral-100">Support bonuses</h2>
       <p>
         Each ally standing on one of the four tiles beside a unit, with a support with it, adds the bonuses of the ally's own support type

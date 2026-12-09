@@ -237,12 +237,12 @@ export function FatesWeapons() {
       </div>
 
       <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="overflow-x-auto rounded border border-neutral-800">
+        <div className="overflow-x-auto rounded border border-neutral-800 bg-neutral-900">
           <WeaponList weapons={filtered} selectedId={selectedId} onSelect={selectWeapon} badges={open ? (w) => badgesFor(open.get(w.id)) : undefined} />
         </div>
         <div
           ref={detailRef}
-          className="scroll-mt-4 rounded border border-neutral-800 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto"
+          className="scroll-mt-4 rounded border border-neutral-800 bg-neutral-900 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto"
         >
           {selected ? (
             <WeaponDetailPanel key={selected.id} weapon={selected} block={block} rewards={showRewards} castle={castleLines(selected)} />

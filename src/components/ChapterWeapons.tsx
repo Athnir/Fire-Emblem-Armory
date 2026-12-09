@@ -8,6 +8,7 @@ import { ARMOR_HELM, AXE_ICON, BALLISTA, BRAVE, DRAGON_HEAD, GRIMA, HORSE_HEAD, 
 import { sourceRows } from '../logic/sourceRows'
 import type { Reach } from '../logic/spoiler'
 import { onStory, turnsUpAt } from '../logic/spoiler'
+import { fixedPlace, isCommonItem } from '../logic/commonItems'
 import { useReach } from './Reach'
 import { onDifficulty, useDifficulty } from './Difficulty'
 import { rangeText } from '../logic/rangeText'
@@ -115,10 +116,8 @@ export interface ChapterWeaponsConfig {
   /** The Items tab (the user's call, 2026-12-06): the same page for non-weapon items, with their uses and price in place of a weapon's
    * numbers, and what they give while held. */
   itemsMode?: true
-  /** On the Items tab, items whose sources are cut to the shops that sell them and the visits that give them (the user's call,
-   * 2026-12-06: the Vulnerary, so common its every drop and carrier made a massive list). The Vulnerary when unset. */
-  trimmed?: string[]
 }
+
 
 /** What a modifier adds to a weapon (Engage's engravings: Mt, Wt, Hit, Crit, Avoid, Dodge). */
 export interface WeaponModifier {
@@ -229,14 +228,14 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
   // The modifier picked on the datasheet (an engraving), kept while you look from weapon to weapon.
   const [modifierId, setModifierId] = useState('')
   // Only the difficulty picked in the bar: a weapon none of whose sources hold on it isn't listed, like one behind a switch.
-  const trimmed = new Set(config.itemsMode ? (config.trimmed ?? ['Vulnerary']) : [])
+  const common = (w: ChapterWeapon) => !!config.itemsMode && isCommonItem(w.name)
   const sourcesOf = (w: ChapterWeapon) =>
     (bySource[w.name] ?? []).filter(
       (s) =>
         !hidden(s) &&
         onDifficulty(difficulty, s.difficulties) &&
         (!reach.story || onStory(reach.story, s.via)) &&
-        (!trimmed.has(w.name) || s.kind === 'shop' || s.kind.startsWith('town-shop') || s.kind === 'village'),
+        (!common(w) || fixedPlace(s)),
     )
   /** The first chapter a weapon turns up in (its story index), or Infinity if no source has been read for it. On the Items tab a
    * random source (a chance) never counts as the first (the user's call, 2026-12-06); the weapon pages keep counting it (Gaiden's
@@ -381,7 +380,7 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
         </p>
       )}
       <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="overflow-x-auto rounded border border-neutral-800">
+        <div className="overflow-x-auto rounded border border-neutral-800 bg-neutral-900">
           <table className="w-full border-collapse text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-neutral-700 text-left text-neutral-400">
@@ -448,7 +447,7 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
         </div>
         <div
           ref={detailRef}
-          className="scroll-mt-4 rounded border border-neutral-800 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto"
+          className="scroll-mt-4 rounded border border-neutral-800 bg-neutral-900 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto"
         >
           {selected ? (
             <Detail

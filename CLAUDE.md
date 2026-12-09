@@ -279,10 +279,12 @@ new game, so the same fixes don't have to be caught again. When the user settles
   the bows' and Aircalibur's effectiveness against its holder; the bows say nothing of it.
 - **Under the spoiler block an item is listed from its first fixed source** (a shop, a chest, a village, a drop, a recruit's gear),
   never from a random one (Fates' scout maps' shiny spots, random loot), which its datasheet still lists.
-- **The Vulnerary is listed at the shops that sell it and the visits that give it alone** (the user's call, 2026-12-06: so common its
-  every drop and carrier made a massive list; ChapterWeapons' `trimmed`); what it does stays. An item whose "Where it turns up" passes
-  10 lines (each row one line: all of one kind in one story is one row) is told to the user, as it may get the same treatment (The
-  Blazing Blade's Door key, Elixir and Torch: the user's call, 2026-12-06).
+- **The common items are listed only where they're sold or lie in a fixed place** (the user's rule, 2026-12-09, every game): the
+  Vulnerary, Elixir, Concoction, Door Key, Chest Key (any number of uses), Torch (the item, never the staff), Antitoxin and Pure Water
+  name the chapters whose shops sell them (secret shops and world map towns included) and their chests, villages, houses and hidden
+  spots, never a drop, a foe's or a unit's items (starting gear included) or a chance (`src/logic/commonItems.ts`); the maps still
+  show every drop. What they do stays. Any other item whose "Where it turns up" passes 10 lines (each row one line: all of one kind in
+  one story is one row) is told to the user, as it may get the same treatment.
 - **Rolled out game by game** (the user's call): the six games the audit had passed (FE1-FE6) first, each later game's items as the
   audit reaches it.
 
@@ -1291,7 +1293,8 @@ new game, so the same fixes don't have to be caught again. When the user settles
   unit loses its rank bonus), the game's weapon rank bonuses, and leadership stars where the game has them (FE4, RD), with
   a calculator. Every number from the game's own files or code (`scripts/build-triangles.py`, FE4's
   `build-fe4-bonuses.py`); who has how many stars is unit data and isn't shown.
-- **Supports:** only what a support gives per level, and how it rounds and stacks. No pairings.
+- **Supports:** only what a support gives per level, and how it rounds and stacks. No pairings. Fates' says a Replicate replica has
+  none of the unit's support bonuses, only its class's pair-up bonuses (the user, in the game, 2026-12-09).
 
 ## Spoiler block
 
@@ -1451,6 +1454,8 @@ A global switch (header, any game) that lets someone play along without being to
   drawn in code (nothing from the games), `src/components/Backdrop.tsx` and `RouteBackground.tsx` word for word the same in the Roster
   and the Armory (a change to one goes to both). Fates' is its chapter splash colours and flowers by route; every other game has its
   slot, the plain page until its art is made. A game's route change fades in a second, and so does a change of game.
+- **Every box has an opaque background, as the Roster's cards do** (`bg-neutral-900`; the user's call, 2026-12-09): a panel with only a
+  border let the game's backdrop show through its text.
 - **Everything fits a phone screen.** Tapping a weapon scrolls to its datasheet. A select is never wider than the screen (the game
   picker's longest option made the whole page scroll sideways): `src/index.css`.
 - **Wording works for every game** ("Lord's start", not "Corrin's start").

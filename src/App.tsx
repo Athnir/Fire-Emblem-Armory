@@ -241,7 +241,7 @@ function App() {
 
       {/* key: switching games starts each tool fresh rather than carrying one game's filters into another. */}
       {game && !parts && (
-        <p className="rounded border border-neutral-800 p-4 text-neutral-400">
+        <p className="rounded border border-neutral-800 bg-neutral-900 p-4 text-neutral-400">
           {failed === game.id ? (
             <>
               {game.short} couldn't be loaded. Check the connection.{' '}
@@ -259,7 +259,7 @@ function App() {
         <DifficultyContext.Provider value={difficulty}>
           <ReachContext.Provider value={reach}>
             {held && (
-              <p className="rounded border border-neutral-800 p-4 text-neutral-400">
+              <p className="rounded border border-neutral-800 bg-neutral-900 p-4 text-neutral-400">
                 The spoiler block isn't set up for {game.short} yet, so its {tool === 'maps' ? 'maps' : tool === 'battalions' ? 'battalions' : tool === 'items' ? 'items' : 'weapons'} stay hidden. Turn the
                 block off to see them.
               </p>
@@ -283,7 +283,7 @@ function App() {
 
 function ComingSoon({ what, game }: { what: string; game: string }) {
   return (
-    <p className="rounded border border-neutral-800 p-4 text-neutral-400">
+    <p className="rounded border border-neutral-800 bg-neutral-900 p-4 text-neutral-400">
       {game}'s {what} are being built from the game's own files and aren't in yet.
     </p>
   )

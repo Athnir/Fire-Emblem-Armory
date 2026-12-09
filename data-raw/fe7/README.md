@@ -81,9 +81,8 @@ Every item that isn't a weapon or a staff, by its use check (0x08026CF6: the ite
 - **Set's Litany**: its one gift is Victory or Death's village at (11, 9) (its script, 0x08CBEC0C, gives it to any visitor, with other
   words for Nils), but the chapter's opening lays map change 1 over that village (rough ground, terrain 37) without setting its flag,
   so whether it can still be visited is an in-game check (data-raw/final-pass.md); the tab doesn't list it until then.
-- **The Vulnerary** is listed at the shops that sell it alone (the user's call, 2026-12-06: so common its every drop and carrier made
-  a massive list). Past 10 lines on the tab: the Door key (32), the Elixir (20) and the Torch (11), told to the user, who had all
-  three cut the same way (2026-12-06): the Door key to its shops and its village, the Elixir to its shops, the Torch to its villages.
+- **The common items** (the Vulnerary, Elixir, Door key, Chest keys, Torch, Antitoxin, Pure water) are listed only at their shops and
+  fixed places, chests and villages (the user's rule, 2026-12-09: `src/logic/commonItems.ts`); no drop, carrier or starting item.
 
 ## Terrain
 

@@ -29,7 +29,8 @@ const WEAPONS: ChapterWeaponsConfig = {
 }
 
 /** The Items tab: every item that isn't a weapon or a staff, where something in the game gives it or a foe holds it (a thief can
- * steal it). The Vulnerary is listed at the shops and visits alone (ChapterWeapons' `trimmed`: the user's call, 2026-12-06). */
+ * steal it). The common consumables and keys (the Vulnerary, Elixir, Door Key, Chest Key, Torch, Antitoxin, Pure Water) are listed
+ * only at their shops and fixed places (ChapterWeapons' COMMON_ITEM: the user's rule, 2026-12-09). */
 const ITEMS: ChapterWeaponsConfig = {
   ...WEAPONS,
   weapons: FE8_ITEMS.filter((w) => FE8_ITEM_SOURCES[w.name]?.length),

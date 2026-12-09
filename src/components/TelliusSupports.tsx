@@ -46,7 +46,7 @@ export function TelliusSupports({
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      <section className="flex flex-col gap-3 rounded border border-neutral-800 p-4 text-sm text-neutral-300">
+      <section className="flex flex-col gap-3 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
         <h2 className="font-semibold text-neutral-100">How supports work</h2>
         <ul className="list-disc space-y-1 pl-5">{rules}</ul>
         <table className="w-full border-collapse text-xs sm:text-sm">
@@ -66,7 +66,7 @@ export function TelliusSupports({
         <p className="text-xs text-neutral-500">Per support level, for each unit's own affinity.</p>
       </section>
 
-      <section className="flex flex-col gap-3 rounded border border-neutral-800 p-4 text-sm text-neutral-300">
+      <section className="flex flex-col gap-3 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
         <h2 className="font-semibold text-neutral-100">A pair's bonus</h2>
         <div className="flex flex-wrap items-center gap-2">
           <select value={a} onChange={(e) => setA(e.target.value)} className={select} aria-label="First unit's affinity">

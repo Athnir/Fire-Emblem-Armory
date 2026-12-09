@@ -49,7 +49,7 @@ export function TrueHitCalculator({ system, gameName, note }: { system: HitSyste
 
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      <section className="flex flex-col gap-4 rounded border border-neutral-800 p-4">
+      <section className="flex flex-col gap-4 rounded border border-neutral-800 bg-neutral-900 p-4">
         <label className="flex flex-col gap-1 text-sm text-neutral-400">
           Displayed hit
           <input
@@ -83,7 +83,7 @@ export function TrueHitCalculator({ system, gameName, note }: { system: HitSyste
         </div>
       </section>
 
-      <section className="rounded border border-neutral-800 p-4">
+      <section className="rounded border border-neutral-800 bg-neutral-900 p-4">
         <p className="mb-2 text-sm text-neutral-400">Displayed vs. true hit</p>
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-md" role="img" aria-label={`Chart of displayed hit against true hit in ${gameName}`}>
           {[0, 25, 50, 75, 100].map((t) => (

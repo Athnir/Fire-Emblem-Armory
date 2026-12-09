@@ -31,7 +31,7 @@ export function Fe10Supports() {
       }
       extra={
         <>
-          <section className="flex flex-col gap-3 rounded border border-neutral-800 p-4 text-sm text-neutral-300">
+          <section className="flex flex-col gap-3 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
             <h2 className="font-semibold text-neutral-100">Support points</h2>
             <p>
               A pair earns points for these. Some pairs build up faster than others: the game sorts every pair into one of
@@ -67,7 +67,7 @@ export function Fe10Supports() {
             </p>
           </section>
 
-          <section className="flex flex-col gap-3 rounded border border-neutral-800 p-4 text-sm text-neutral-300">
+          <section className="flex flex-col gap-3 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
             <h2 className="font-semibold text-neutral-100">Bonds and map affinity</h2>
             <ul className="list-disc space-y-1 pl-5">
               <li>

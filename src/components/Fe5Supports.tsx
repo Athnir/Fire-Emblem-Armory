@@ -4,7 +4,7 @@ import { FE5_SUPPORTS } from '../data/fe5/fe5Supports'
 export function Fe5Supports() {
   const s = FE5_SUPPORTS
   return (
-    <section className="flex max-w-2xl flex-col gap-3 rounded border border-neutral-800 p-4 text-sm text-neutral-300">
+    <section className="flex max-w-2xl flex-col gap-3 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
       <h2 className="font-semibold text-neutral-100">How supports work</h2>
       <ul className="list-disc space-y-1 pl-5">
         <li>There are no support levels or conversations: a support is there from the start.</li>

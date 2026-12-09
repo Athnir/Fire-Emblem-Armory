@@ -11,7 +11,7 @@ export function Fe16Supports() {
     .map(([rank, level]) => `${rank} as ${level}`)
   const cell = 'py-1 pr-4 text-right text-neutral-100'
   return (
-    <section className="flex max-w-3xl flex-col gap-4 rounded border border-neutral-800 p-4 text-sm text-neutral-300">
+    <section className="flex max-w-3xl flex-col gap-4 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
       <h2 className="font-semibold text-neutral-100">Linked Attacks</h2>
       <p>Each ally that joins an attack adds, by its support level with the attacker:</p>
       <table className="border-collapse text-xs sm:text-sm">

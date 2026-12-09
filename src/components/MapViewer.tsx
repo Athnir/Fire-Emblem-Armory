@@ -4351,7 +4351,7 @@ function TileInfo({
   const reach = useReach()
   if (!tile) {
     return (
-      <section className="rounded border border-neutral-800 p-4 text-sm text-neutral-500">
+      <section className="rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-500">
         Tap a tile to see what's on it.{map.objects.some((o) => o.type === 'pot') && ' Tapping a pot shades every tile its effect reaches.'}
       </section>
     )
@@ -4359,7 +4359,7 @@ function TileInfo({
 
   if (unseen?.has(tileKey(tile))) {
     return (
-      <section className="flex flex-col gap-3 rounded border border-neutral-800 p-4 text-sm">
+      <section className="flex flex-col gap-3 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm">
         <h3 className="font-semibold text-neutral-100">
           Tile ({tile[0]}, {tile[1]})
         </h3>
@@ -4397,7 +4397,7 @@ function TileInfo({
   const here = arrivals.filter((a) => (a.kind === 'reinforcement' ? covers(a.unit, tile) : sameTile(arrivalTile(a), tile)))
 
   return (
-    <section className="flex flex-col gap-3 rounded border border-neutral-800 p-4 text-sm">
+    <section className="flex flex-col gap-3 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm">
       <h3 className="font-semibold text-neutral-100">
         Tile ({tile[0]}, {tile[1]})
       </h3>
@@ -4867,7 +4867,7 @@ function ArrivalsPanel({
   const chip = (on: boolean) =>
     `rounded border px-2 py-0.5 text-xs ${on ? 'border-orange-500 bg-orange-950/60 text-orange-200' : 'border-neutral-700 text-neutral-300 hover:bg-neutral-800'}`
   return (
-    <section className="flex flex-col gap-2 rounded border border-neutral-800 p-4 text-sm">
+    <section className="flex flex-col gap-2 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm">
       <h3 className="font-semibold text-neutral-100">Reinforcements & joiners</h3>
       {list.length > 0 && (
         <>
@@ -4929,7 +4929,7 @@ function ChapterInfo({ map, label, difficulty }: { map: ChapterMap; label: strin
   // Under the spoiler block a note that holds from a later map (an encounter from a later act) waits for it.
   const reach = useReach()
   return (
-    <section className="flex flex-col gap-2 rounded border border-neutral-800 p-4 text-sm text-neutral-300">
+    <section className="flex flex-col gap-2 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
       <h3 className="font-semibold text-neutral-100">
         {label}
       </h3>
@@ -4986,7 +4986,7 @@ function PotList({ map, selected, broken, onSelect }: { map: ChapterMap; selecte
   // Top of the map first, like reading the grid.
   const sorted = [...pots].sort((a, b) => b.tile[1] - a.tile[1] || a.tile[0] - b.tile[0])
   return (
-    <section className="grid grid-cols-1 gap-4 rounded border border-neutral-800 p-4 text-sm md:grid-cols-2">
+    <section className="grid grid-cols-1 gap-4 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm md:grid-cols-2">
       {(['medicine', 'poison'] as const).map((kind) => {
         const list = sorted.filter((p) => p.pot === kind)
         return (

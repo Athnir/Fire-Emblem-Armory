@@ -171,7 +171,7 @@ export function TelliusWeapons({ config }: { config: TelliusWeaponsConfig }) {
       </div>
 
       <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="overflow-x-auto rounded border border-neutral-800">
+        <div className="overflow-x-auto rounded border border-neutral-800 bg-neutral-900">
           <table className="w-full border-collapse text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-neutral-700 text-left text-neutral-400">
@@ -211,7 +211,7 @@ export function TelliusWeapons({ config }: { config: TelliusWeaponsConfig }) {
         </div>
         <div
           ref={detailRef}
-          className="scroll-mt-4 rounded border border-neutral-800 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto"
+          className="scroll-mt-4 rounded border border-neutral-800 bg-neutral-900 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto"
         >
           {selected ? <Detail key={selected.id} weapon={selected} config={config} /> : <p className="p-4 text-neutral-500">Select a weapon to see its details.</p>}
         </div>

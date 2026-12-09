@@ -124,7 +124,7 @@ export function Fe16Battalions({ routeName }: { routeName: (m: ChapterMap) => st
         </p>
       )}
       <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="overflow-x-auto rounded border border-neutral-800">
+        <div className="overflow-x-auto rounded border border-neutral-800 bg-neutral-900">
           <table className="w-full border-collapse text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-neutral-700 text-left text-neutral-400">
@@ -167,7 +167,7 @@ export function Fe16Battalions({ routeName }: { routeName: (m: ChapterMap) => st
         </div>
         <div
           ref={detailRef}
-          className="scroll-mt-4 rounded border border-neutral-800 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto"
+          className="scroll-mt-4 rounded border border-neutral-800 bg-neutral-900 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto"
         >
           {selected ? (
             <Detail
@@ -277,7 +277,7 @@ function Detail({
           </table>
         </div>
       )}
-      <div className="flex flex-col gap-2 rounded border border-neutral-800 p-3">
+      <div className="flex flex-col gap-2 rounded border border-neutral-800 bg-neutral-900 p-3">
         <div>
           <h3 className="font-semibold text-neutral-100">
             {g.kind === 'magic' && <PixelIcon sprite={MAGIC} size={14} />} Gambit: {g.name}

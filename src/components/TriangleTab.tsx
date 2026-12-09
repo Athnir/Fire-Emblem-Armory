@@ -28,7 +28,7 @@ export function TriangleTab({ rules }: { rules: TriangleRules }) {
     // With no calculator (Engage), one column of a readable width rather than half the page.
     <div className={rules.calculator === false ? 'grid max-w-3xl grid-cols-1 gap-4' : 'grid grid-cols-1 gap-4 lg:grid-cols-2'}>
       <div className="flex flex-col gap-4">
-        <section className="flex flex-col gap-3 rounded border border-neutral-800 p-4 text-sm text-neutral-300">
+        <section className="flex flex-col gap-3 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
           <h2 className="font-semibold text-neutral-100">Who beats whom</h2>
           <table className="w-full border-collapse text-xs sm:text-sm">
             <thead>
@@ -49,7 +49,7 @@ export function TriangleTab({ rules }: { rules: TriangleRules }) {
           <p className="text-neutral-400">{rules.outside}</p>
         </section>
 
-        <section className="flex flex-col gap-3 rounded border border-neutral-800 p-4 text-sm text-neutral-300">
+        <section className="flex flex-col gap-3 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
           <h2 className="font-semibold text-neutral-100">{numbers ? "What it's worth" : 'What it does'}</h2>
           {!numbers ? null : byRank ? (
             <table className="w-full border-collapse text-xs sm:text-sm">
@@ -100,7 +100,7 @@ export function TriangleTab({ rules }: { rules: TriangleRules }) {
         </section>
 
         {rules.rankBonus && (
-          <section className="flex flex-col gap-3 rounded border border-neutral-800 p-4 text-sm text-neutral-300">
+          <section className="flex flex-col gap-3 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
             <h2 className="font-semibold text-neutral-100">Weapon rank bonuses</h2>
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-xs sm:text-sm">
@@ -144,7 +144,7 @@ export function TriangleTab({ rules }: { rules: TriangleRules }) {
         )}
 
         {rules.leadership && (
-          <section className="flex flex-col gap-3 rounded border border-neutral-800 p-4 text-sm text-neutral-300">
+          <section className="flex flex-col gap-3 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
             <h2 className="font-semibold text-neutral-100">Leadership stars</h2>
             <table className="w-full border-collapse text-xs sm:text-sm">
               <thead>
@@ -197,7 +197,7 @@ function Calculator({ rules }: { rules: TriangleRules }) {
   const standing = out.level > 0 ? 'advantage' : out.level < 0 ? 'disadvantage' : 'neither side has the advantage'
 
   return (
-    <section className="flex h-fit flex-col gap-3 rounded border border-neutral-800 p-4 text-sm text-neutral-300">
+    <section className="flex h-fit flex-col gap-3 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
       <h2 className="font-semibold text-neutral-100">Calculator</h2>
       <label className="flex flex-wrap items-center gap-2">
         Your weapon
@@ -248,12 +248,12 @@ function Calculator({ rules }: { rules: TriangleRules }) {
         {out.level === 0 ? (off ? 'The triangle is off.' : 'Neither side has the advantage.') : `You have the ${standing}${Math.abs(out.level) > 1 ? ', doubled' : ''}.`}
       </p>
       <div className="grid grid-cols-2 gap-2">
-        <div className="rounded border border-neutral-800 p-2">
+        <div className="rounded border border-neutral-800 bg-neutral-900 p-2">
           <p className="text-xs text-neutral-500">You</p>
           <p className={out.level > 0 ? 'text-emerald-300' : out.level < 0 ? 'text-amber-300' : ''}>{describe(out.you, rules.mtLabel)}</p>
           {out.youLoseRankBonus && <p className="text-xs text-amber-300">No weapon rank bonus.</p>}
         </div>
-        <div className="rounded border border-neutral-800 p-2">
+        <div className="rounded border border-neutral-800 bg-neutral-900 p-2">
           <p className="text-xs text-neutral-500">Foe</p>
           <p className={out.level < 0 ? 'text-emerald-300' : out.level > 0 ? 'text-amber-300' : ''}>{describe(out.foe, rules.mtLabel)}</p>
           {out.foeLoseRankBonus && <p className="text-xs text-amber-300">No weapon rank bonus.</p>}

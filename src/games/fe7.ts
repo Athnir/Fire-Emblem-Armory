@@ -28,8 +28,8 @@ const WEAPONS: ChapterWeaponsConfig = {
 }
 
 /** The Items tab: every item that isn't a weapon or a staff, where something in the game gives it or a foe holds it (a thief can
- * steal it). The Vulnerary, Door key, Elixir and Torch are listed at the shops and visits alone (ChapterWeapons' `trimmed`: the
- * user's calls, 2026-12-06, the last three past 10 lines each with their drops and carriers). */
+ * steal it). The common consumables and keys (the Vulnerary, Elixir, Door key, Chest key, Torch, Antitoxin, Pure water) are listed
+ * only at their shops and fixed places (ChapterWeapons' COMMON_ITEM: the user's rule, 2026-12-09). */
 const ITEMS: ChapterWeaponsConfig = {
   ...WEAPONS,
   weapons: FE7_ITEMS.filter((w) => FE7_ITEM_SOURCES[w.name]?.length),
@@ -38,7 +38,6 @@ const ITEMS: ChapterWeaponsConfig = {
   effectiveMultiplier: undefined,
   rankLabel: () => '',
   itemsMode: true,
-  trimmed: ['Vulnerary', 'Door key', 'Elixir', 'Torch'],
 }
 
 /** The Blazing Blade's screens and data: loaded on their own the first time the game is picked. */

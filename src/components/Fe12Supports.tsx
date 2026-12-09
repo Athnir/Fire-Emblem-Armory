@@ -8,7 +8,7 @@ const CELL = 'py-1 pr-3'
 export function Fe12Supports() {
   const s = FE12_SUPPORTS
   return (
-    <section className="flex max-w-2xl flex-col gap-3 rounded border border-neutral-800 p-4 text-sm text-neutral-300">
+    <section className="flex max-w-2xl flex-col gap-3 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
       <h2 className="font-semibold text-neutral-100">How supports work</h2>
       <table className="w-fit text-left">
         <thead className="text-xs text-neutral-500">

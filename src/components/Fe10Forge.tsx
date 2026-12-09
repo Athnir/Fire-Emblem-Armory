@@ -76,7 +76,7 @@ export function Fe10Forge({ weapon }: { weapon: TelliusWeapon }) {
             ({weapon.worth.toLocaleString()}G for the weapon + {(cost - weapon.worth).toLocaleString()}G forging)
           </span>
         </p>
-        <button className="ml-auto rounded border border-neutral-700 px-2 py-1 text-neutral-300" onClick={() => setChange(NO_CHANGE)}>
+        <button className="ml-auto rounded border border-neutral-700 bg-neutral-900 px-2 py-1 text-neutral-300" onClick={() => setChange(NO_CHANGE)}>
           Reset
         </button>
       </div>

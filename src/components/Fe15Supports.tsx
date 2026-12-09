@@ -10,7 +10,7 @@ const NUMBER_WORDS: Record<number, string> = { 2: 'two', 3: 'three', 4: 'four', 
 export function Fe15Supports() {
   const p = FE15_SUPPORT_POINTS
   return (
-    <section className="flex max-w-3xl flex-col gap-4 rounded border border-neutral-800 p-4 text-sm text-neutral-300">
+    <section className="flex max-w-3xl flex-col gap-4 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
       <h2 className="font-semibold text-neutral-100">Support points</h2>
       <p>A pair earns points towards its next support conversation in battle:</p>
       <table className="border-collapse text-xs sm:text-sm">

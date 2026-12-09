@@ -21,7 +21,7 @@ export function Fe13Supports() {
   const total = Math.min(s.max, sum + (skill && sum > 0 ? s.skill : 0))
   const [hit, avoid, crit, critAvoid] = s.rows[total]
   return (
-    <section className="flex max-w-3xl flex-col gap-4 rounded border border-neutral-800 p-4 text-sm text-neutral-300">
+    <section className="flex max-w-3xl flex-col gap-4 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
       <h2 className="font-semibold text-neutral-100">Dual support</h2>
       <ul className="list-disc space-y-1 pl-5">
         <li>
