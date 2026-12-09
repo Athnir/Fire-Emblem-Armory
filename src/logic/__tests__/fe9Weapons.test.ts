@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { FE9_WEAPONS } from '../../data/fe9/fe9Weapons'
 import { fe9ItemSources } from '../../data/fe9/fe9ItemSources'
+import { FE9_ITEM_SOURCES } from '../../data/fe9/fe9ItemList'
+import { FE9_ITEMS } from '../../data/fe9/fe9Items'
 
 const w = (name: string) => FE9_WEAPONS.find((x) => x.name === name)!
 
@@ -77,6 +79,23 @@ describe("Path of Radiance weapons from the game's item table", () => {
     // The trial maps keep nothing: no line comes from them.
     for (const x of FE9_WEAPONS) for (const s of fe9ItemSources(x.name)) expect(s.mapId, x.name).not.toMatch(/^fe9-trial/)
     expect(fe9ItemSources('Venin Edge').length).toBeGreaterThan(0)
+  })
+
+  it("lists the items that aren't weapons, with the record's numbers and where each turns up (the Items tab, 2026-12-09)", () => {
+    const i = (name: string) => FE9_ITEMS.find((x) => x.name === name)!
+    expect(i('Seraph Robe').effect).toBe("Raises max HP by 7 for good, up to the class's cap.")
+    expect(i('Mage Band').effect).toMatch(/^While equipped, adds Mag \+10 to its holder's growth rates/)
+    expect(i('Knight Ward').effect).toContain('Spd +30')
+    expect(i('Master Seal').effect).toContain('0x8003d538')
+    expect(i('Knight Ring')).toMatchObject({ worth: null, rules: ["Can't be sold"] })
+    // Not the skill scrolls (the Roster's), nor the one-use Laguz Stone no one holds.
+    for (const n of ['Vantage', 'Occult', 'Renewal']) expect(FE9_ITEMS.find((x) => x.name === n), n).toBeUndefined()
+    expect(FE9_ITEMS.filter((x) => x.name === 'Laguz Stone')).toHaveLength(1)
+    // The base shops, gifts and recruits' gear, with the maps' chests, villages and drops; never the trial maps.
+    expect(FE9_ITEM_SOURCES['Vulnerary'].some((s) => s.kind === 'shop')).toBe(true)
+    expect(FE9_ITEM_SOURCES['Knight Ward']).toContainEqual({ mapId: 'fe9-14', kind: 'kit', text: 'Carried by Astrid on joining' })
+    expect(FE9_ITEM_SOURCES['Master Seal'].some((s) => s.kind === 'chest')).toBe(true)
+    for (const [n, L] of Object.entries(FE9_ITEM_SOURCES)) for (const s of L) expect(s.mapId, n).not.toMatch(/^fe9-trial/)
   })
 
   it('gives knives no rank rather than calling them personal weapons', () => {

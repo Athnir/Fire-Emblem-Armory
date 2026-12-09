@@ -53,6 +53,21 @@ game data wins.
   the table and never read: startup.cmb's TrialAddUnit, the chapters' tutorials and achievements, Ch.1's turn-1 Iron Swords for Ike
   and the Endgame's ending scene; none changes what the Armory lists).
 
+## Items (the Items tab: `build-fe9-items.py`'s `items` -> `src/data/fe9/fe9Items.ts`, `src/data/fe9/fe9ItemList.ts`)
+
+Every item that isn't a weapon (record +12 `item` or `acc`), by its record and the code where it was traced, else its help text
+(marked so): the stat boosters' bonus lists (+75: HP, Str, Mag, Skl, Spd, Lck, Def, Res, Mov, Con); the bands' and the Knight Ward's
+growths (+85), which join the holder's at each level-up, only the first equipped accessory's counting (0x80037c20); the Knight
+Ward's Def and Res +2 and its wearers (flag `eqD`: SID_EQ_D's classes), the Laguz Band's (`eqC`: Caineghis, Tibarn and Naesala);
+the Master Seal (0x8003d538: Lv 10, never a promoted class, a laguz's or the story's Ranger and Thief); the healing items, keys,
+guards, Laguz Stone, Arms Scroll and Silver Card by their help text. Left out: the skill scrolls and the Occult scroll (the Roster's
+skills), the unnamed items and the one-use Laguz Stone, which nothing holds. The item flags' bits (0x8001de1c): `movtw` 0x38 & 4,
+`beastsamul` 1, `JH` 2; `lycsfxseal` 0x3c & 0x10000, `lycdamhalf` 0x20000, `sfxseal` 0x40000, `humanonly` 0x400000, `beastonly`
+0x800000, `eqC` 0x10000000, `eqD` 0x20000000, `eqrevA` 0x40000000 (what reads them not traced). Sources: the base item shops by
+difficulty, base conversations' and the story's gifts and recruits' gear (generated), and the story maps' chests, villages, buried
+items, drops and what a thief can take (the gem badge), in the app; the keys only foes drop, so the common items' rule leaves them a
+line saying so.
+
 ## The weapon triangle (`scripts/build-triangles.py` -> `src/data/fe9/fe9Triangle.ts`)
 
 Not in the data files: `main.dol` 0x801a601c walks 4-byte rows at 0x80297240 (attacking type, defending type, Hit, Mt; a negative

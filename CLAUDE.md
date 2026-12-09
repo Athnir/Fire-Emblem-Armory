@@ -283,7 +283,8 @@ new game, so the same fixes don't have to be caught again. When the user settles
   Vulnerary, Elixir, Concoction, Door Key, Chest Key (any number of uses), Torch (the item, never the staff), Antitoxin and Pure Water
   name the chapters whose shops sell them (secret shops and world map towns included), their chests, villages, houses and hidden
   spots, and the story's gifts (a scene's, a talk's, a reward's: the user, "gifts are good to keep"), never a drop, a foe's or a
-  unit's items (starting gear included) or a chance (`src/logic/commonItems.ts`); the maps still show every drop. What they do stays. Any other item whose "Where it turns up" passes 10 lines (each row one line: all of one kind in
+  unit's items (starting gear included) or a chance (`src/logic/commonItems.ts`); the maps still show every drop. One that only
+  drops and units' items give in a game (Path of Radiance's keys) stays listed, from its first such source, saying so. What they do stays. Any other item whose "Where it turns up" passes 10 lines (each row one line: all of one kind in
   one story is one row) is told to the user, as it may get the same treatment.
 - **Rolled out game by game** (the user's call): the six games the audit had passed (FE1-FE6) first, each later game's items as the
   audit reaches it.

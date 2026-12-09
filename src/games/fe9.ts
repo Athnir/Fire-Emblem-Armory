@@ -1,3 +1,4 @@
+import { Fe9Items } from '../components/Fe9Items'
 import { Fe9Maps } from '../components/Fe9Maps'
 import { Fe9Supports } from '../components/Fe9Supports'
 import { Fe9Weapons } from '../components/Fe9Weapons'
@@ -15,6 +16,7 @@ const MAGIC_WEAPONS = "A weapon that deals magic damage takes its magic's place 
 /** Path of Radiance's screens and data: loaded on their own the first time the game is picked. */
 const parts: GameParts = {
   weapons: Fe9Weapons,
+  items: Fe9Items,
   maps: Fe9Maps,
   supports: Fe9Supports,
   triangle: {

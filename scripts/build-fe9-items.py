@@ -3,6 +3,8 @@ Builds src/data/fe9/fe9Weapons.ts from Path of Radiance's own item table (FE8Dat
 (Mess/common.m): every weapon's rank, Mt, Hit, Crit, Wt, range, uses, worth, weapon EXP, stat bonuses,
 what it's effective against and its special rules. Weapons the game never names (cut content) are
 left out. The forge's base weapons, and the chapters they're offered in, come from shop/shopitem_*.bin.
+Also src/data/fe9/fe9Items.ts, the Items tab: every item that isn't a weapon, with its base shops, gifts and recruits' gear (the
+maps' chests, villages and drops are added in the app, from the map data).
 Run:  python scripts/build-fe9-items.py
 """
 import json
@@ -16,6 +18,7 @@ from fe9_files import GameData, read_shop, read_text  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'src', 'data', 'fe9', 'fe9Weapons.ts')
+ITEMS_OUT = os.path.join(ROOT, 'src', 'data', 'fe9', 'fe9Items.ts')
 RECORD = 96
 
 CATEGORY = {'sword': 'Sword', 'lance': 'Lance', 'axe': 'Axe', 'bow': 'Bow', 'knife': 'Knife',
@@ -276,6 +279,9 @@ def debug_group(name):
     return bool(re.search(r'_mikata_[nhm]$', name)) or name.startswith('always_dbg')
 
 
+KIT_WHO = {}  # IID -> [(chapter file number, PID)]: who brings it, filled by kit()
+
+
 def kit():
     """{IID: [chapter file numbers]}: the gear each of your units brings, counted once, in the chapter it first joins: a group a
     script places on your side (Ranulf's bmap24_m01_c in Ch.23's opening), the first chapters' rosters, which their openings set
@@ -359,7 +365,127 @@ def kit():
         for iid in items:
             if n not in out.setdefault(iid, []):
                 out[iid].append(n)
+            if (n, pid) not in KIT_WHO.setdefault(iid, []):
+                KIT_WHO[iid].append((n, pid))
     return out
+
+
+# --- The Items tab (the user's calls, 2026-12-06; the audit reached Path of Radiance 2026-12-09) ---
+# Every item that isn't a weapon (record +12 'item' or 'acc'), by its record and the code where it was traced; otherwise its help
+# text says what it does (marked so, as The Blazing Blade's dance rings are). Left out: the skill scrolls and the Occult scroll (the
+# Roster's skills), the unnamed ones, and the one-use Laguz Stone (IID_CHANGESTONE1), which no script, chest or unit holds.
+ITEM_STATS = ['hp', 'str', 'mag', 'skl', 'spd', 'lck', 'def', 'res', 'mov', 'con']
+STAT_WORDS = {'hp': 'max HP', 'str': 'Str', 'mag': 'Mag', 'skl': 'Skl', 'spd': 'Spd', 'lck': 'Lck', 'def': 'Def', 'res': 'Res',
+              'mov': 'Mov', 'con': 'Con'}
+SKILL_SCROLLS = {'IID_ELITE', 'IID_SWIFT', 'IID_ESOTERIC', 'IID_BLAVE', 'IID_IMPREGNABLE', 'IID_TEMPER', 'IID_CALM', 'IID_RESCUEP',
+                 'IID_AMBUSH', 'IID_GRASP', 'IID_ANGER', 'IID_WEAPONDESTROY', 'IID_PRAY', 'IID_COUNTER', 'IID_HORROR', 'IID_PROVOKE',
+                 'IID_SHADE', 'IID_GAMBLE', 'IID_FAIRNESS', 'IID_TACKLE2', 'IID_CHANT', 'IID_DEFENCE', 'IID_CONTINUATION',
+                 'IID_FRAC90', 'IID_REINFORCEMENTS', 'IID_TELEGNOSIS', 'IID_BIGEAR', 'IID_TURNREGENE'}
+ITEMS_LEFT_OUT = SKILL_SCROLLS | {'IID_CHANGESTONE1'}
+# The equip skills' holders (JobData +0x18, PersonData +0x1C), checked by equip_holders(): the Knight Ward's eqD and the Laguz Band's
+# eqC, as the weapons' eqA and eqB.
+ACC_HOLDERS = {
+    'SID_EQ_D': 'Soldiers, Halberdiers, Knights, Generals, the Sword, Lance, Axe and Bow Knights and Paladins',
+    'SID_EQ_C': 'Caineghis, Tibarn and Naesala',
+}
+# What the rest do, by IID: (category, effect). Where the code was traced, its address; else the help text's words.
+ITEM_EFFECTS = {
+    'IID_VULNERARY': ('Consumable', 'Restores 10 HP (its help text).'),
+    'IID_ELIXIR': ('Consumable', 'Restores all HP (its help text).'),
+    'IID_HOLYWATER': ('Consumable', 'Reduces the damage of magic attacks for a while (its help text).'),
+    'IID_DETOXDRUG': ('Consumable', 'Cures poison (its help text).'),
+    'IID_JACKLIGHT': ('Consumable', 'Lights up an area for a while (its help text).'),
+    'IID_CHANGESTONE': ('Consumable', 'Lets a laguz stay in animal form (its help text).'),
+    'IID_WEAPONDROP': ('Stat booster', "Raises the weapon rank of its user's equipped weapon (its help text)."),
+    'IID_TREASUREKEY': ('Key', 'Opens a chest (its help text).'),
+    'IID_DOORKEY': ('Key', 'Opens a door (its help text).'),
+    'IID_SILVERCARD': ('Held item', 'Brings bargains at shops to the unit holding it (its help text).'),
+    'IID_KNIGHTRING': ('Held item', 'While equipped, lets its holder move again after acting, as mounted units do (its help text).'),
+    'IID_VSBEAST': ('Held item', 'While equipped, halves the damage laguz attacks deal its holder; beorc only (its help text).'),
+    'IID_VSHUMAN': ('Held item', 'While equipped, halves the damage beorc attacks deal its holder; laguz only (its help text).'),
+    'IID_DELPHISHIELD': ('Held item', 'While equipped, negates the bonus damage a weapon effective against its holder would deal (its help '
+                                      'text).'),
+    'IID_CHANGERING': ('Held item', 'While equipped, keeps a laguz in animal form at all times, its abilities a little lower (its help '
+                                    'text).'),
+    'IID_CHANGERING2': ('Held item', f"While equipped, keeps a laguz in animal form at all times, its abilities unchanged; "
+                                     f"{ACC_HOLDERS['SID_EQ_C']} only (its help text; SID_EQ_C's holders)."),
+    'IID_COIN': ('Treasure', 'Has no use but its price: exchanged for 1 gold.'),
+}
+MASTER_SEAL = 'IID_MASTERPROOF'
+
+
+def items(text, shop_at, base_at, gift_at, kit_at):
+    """[ChapterWeapon], {name: [ItemSource]}: the Items tab's items, and their base shop lines (by difficulty), base conversations'
+    and scripts' gifts and recruits' gear."""
+    g = GameData()
+    out, lines = [], {}
+    diffs = {'normal': ['Easy', 'Normal'], 'hard': ['Hard']}
+    for o in g.records('IID_', 'MIID_'):
+        r = g.d[o:o + RECORD]
+        iid = g.string(g.u32(o))
+        kind = g.string(g.u32(o + 12))
+        name = text.get(g.string(g.u32(o + 4)))
+        if kind not in ('item', 'acc') or not name or iid in ITEMS_LEFT_OUT:
+            continue
+        flags = [g.string(g.u32(o + 4 * i)) for i in range(6, 12) if g.u32(o + 4 * i)]
+        stats = {k: (r[75 + i] - 256 if r[75 + i] > 127 else r[75 + i]) for i, k in enumerate(ITEM_STATS) if r[75 + i]}
+        growths = {k: (r[85 + i] - 256 if r[85 + i] > 127 else r[85 + i]) for i, k in enumerate(STATS) if r[85 + i]}
+        uses = None if 'infinity' in flags or kind == 'acc' else r[66]
+        if kind == 'item' and stats and not growths:
+            # A stat booster: its bonus list added for good, held at the class's caps (the Roster's planner rule).
+            category = 'Stat booster'
+            effect = ' and '.join(f'Raises {STAT_WORDS[k]} by {v}' for k, v in stats.items()) + " for good, up to the class's cap."
+            stats = {}
+        elif iid == MASTER_SEAL:
+            # The Master Seal (0x8003d538): Lv 10 or more, refused to a promoted class (SID_HIGHER), a laguz's (SID_ANIMALIZE) and
+            # the two the story promotes (SID_EVENTCC: the Ranger, Ike's, and the Thief, Sothe's).
+            category = 'Promotion item'
+            effect = ("Promotes a unit of Lv 10 or more in an unpromoted class; not a laguz, nor Ike's Ranger or Sothe's Thief, which "
+                      'the story promotes (0x8003d538).')
+        elif growths:
+            # A band (or the Knight Ward): while equipped, its growths join its holder's at each level-up, only the first equipped
+            # accessory's counting (0x80037c20, from the level-up at 0x800341a0).
+            category = 'Held item'
+            parts = ', '.join(f'{STAT_WORDS[k]} +{v}' for k, v in growths.items())
+            effect = f"While equipped, adds {parts} to its holder's growth rates at each level-up (only the first accessory equipped counts)."
+            if 'eqD' in flags:
+                assert stats == {'def': 2, 'res': 2}, stats
+                effect += f" Its Def and Res also rise by 2 while it's equipped. {ACC_HOLDERS['SID_EQ_D']} only (SID_EQ_D)."
+            stats = {}
+        elif iid in ITEM_EFFECTS:
+            category, effect = ITEM_EFFECTS[iid]
+            if category == 'Held item':
+                uses = None
+        elif not r[66] or 'infinity' in flags:
+            category, effect, uses = 'Treasure', 'Has no use but its price.', None
+        else:
+            raise AssertionError(f'{iid} ({name}) has no effect read')
+        price = (r[64] << 8) | r[65]
+        out.append({
+            'id': iid[4:].lower(), 'name': name, 'category': category, 'rank': '', 'range': '', 'uses': uses,
+            'worth': None if 'valuable' in flags else price * (r[66] or 1) or None, 'effect': effect,
+            'rules': ["Can't be sold"] if 'valuable' in flags else [], **({'stats': stats} if stats else {}),
+        })
+        own = lines.setdefault(name, [])
+        for key, chapters in shop_at.get(iid, {}).items():
+            for n in chapters:
+                cid = chapter_id(text, n)
+                other = [d for d in shop_at[iid] if d != key and n in shop_at[iid][d]]
+                line = {'mapId': cid, 'kind': 'shop', 'text': "Sold at the base's item shop"}
+                if not other:
+                    line['difficulties'] = diffs[key]
+                if line not in own and {**line, 'difficulties': diffs[key]} not in own:
+                    own.append(line)
+        for n in base_at.get(iid, []):
+            own.append({'mapId': chapter_id(text, n), 'kind': 'gift', 'text': 'Given in a base conversation'})
+        for n in gift_at.get(iid, []):
+            own.append({'mapId': chapter_id(text, n), 'kind': 'gift', 'text': 'Given by the story'})
+        for n, pid in KIT_WHO.get(iid, []):
+            who = text.get('M' + pid) or pid
+            own.append({'mapId': chapter_id(text, n), 'kind': 'kit', 'text': f'Carried by {who} on joining'})
+        if not own:
+            del lines[name]
+    return out, lines
 
 
 def main():
@@ -460,6 +586,25 @@ def main():
         if iid in kit_at:
             weapons[-1]['kitAt'] = [chapter_id(text, n) for n in sorted(kit_at[iid])]
 
+    item_list, item_lines = items(text, shop_at, base_at, gift_at, kit_at)
+    item_file = [
+        "import type { ChapterWeapon, ItemSource } from '../../components/ChapterWeapons'",
+        '',
+        '/*',
+        " * GENERATED by scripts/build-fe9-items.py from Path of Radiance's own item table, shops and scripts. Do not edit by hand.",
+        " * The Items tab: every item that isn't a weapon; its lines from the base shops, gifts and recruits' gear (the maps' chests,",
+        ' * villages and drops are added from the map data: src/data/fe9/fe9ItemList.ts).',
+        ' */',
+        'export const FE9_ITEMS: ChapterWeapon[] = [',
+        *[f'  {json.dumps(w, ensure_ascii=False)},' for w in item_list],
+        ']',
+        '',
+        'export const FE9_ITEM_LINES: Record<string, ItemSource[]> = {',
+        *[f'  {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=False)},' for k, v in item_lines.items()],
+        '}',
+    ]
+    open(ITEMS_OUT, 'w', encoding='utf-8', newline='\n').write('\n'.join(item_file) + '\n')
+    print('wrote', ITEMS_OUT, len(item_list), 'items')
     # Grouped by category (in the game's own order within each), so a bow never sits among the swords.
     order = ['Sword', 'Lance', 'Axe', 'Bow', 'Knife', 'Fire', 'Thunder', 'Wind', 'Light', 'Staff', 'Strike']
     weapons.sort(key=lambda w: order.index(w['category']))

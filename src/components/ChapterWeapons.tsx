@@ -229,19 +229,20 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
   const [modifierId, setModifierId] = useState('')
   // Only the difficulty picked in the bar: a weapon none of whose sources hold on it isn't listed, like one behind a switch.
   const common = (w: ChapterWeapon) => !!config.itemsMode && isCommonItem(w.name)
-  const sourcesOf = (w: ChapterWeapon) =>
+  /** Every source that holds here, a common item's drops and carriers included. */
+  const heldOf = (w: ChapterWeapon) =>
     (bySource[w.name] ?? []).filter(
-      (s) =>
-        !hidden(s) &&
-        onDifficulty(difficulty, s.difficulties) &&
-        (!reach.story || onStory(reach.story, s.via)) &&
-        (!common(w) || fixedPlace(s)),
+      (s) => !hidden(s) && onDifficulty(difficulty, s.difficulties) && (!reach.story || onStory(reach.story, s.via)),
     )
+  const sourcesOf = (w: ChapterWeapon) => heldOf(w).filter((s) => !common(w) || fixedPlace(s))
+  /** A common item no shop, fixed place or gift gives (Path of Radiance's keys, which only foes drop): still listed, from its first
+   * other source, its datasheet saying so. */
+  const onlyFoes = (w: ChapterWeapon) => common(w) && !sourcesOf(w).length && heldOf(w).length > 0
   /** The first chapter a weapon turns up in (its story index), or Infinity if no source has been read for it. On the Items tab a
    * random source (a chance) never counts as the first (the user's call, 2026-12-06); the weapon pages keep counting it (Gaiden's
    * Astra, Sol and Luna come only so). */
   const firstAt = (w: ChapterWeapon) =>
-    Math.min(Infinity, ...sourcesOf(w).filter((s) => !(s.random && config.itemsMode)).map(sourceAt))
+    Math.min(Infinity, ...(onlyFoes(w) ? heldOf(w) : sourcesOf(w)).filter((s) => !(s.random && config.itemsMode)).map(sourceAt))
   /** The sources the datasheet shows: under the spoiler block, this chapter's shop lines and what's been reached by now. */
   const shownSources = (w: ChapterWeapon) =>
     sourcesOf(w)
@@ -264,7 +265,7 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
   const { weapons, fresh } = useMemo(() => {
     // A weapon whose only sources are behind a switch that's off, or on other difficulties, isn't listed; nor is one a switch that's
     // off hides outright.
-    const listed = all.filter((w) => !hiddenWeapon(w) && (!(bySource[w.name] ?? []).length || sourcesOf(w).length))
+    const listed = all.filter((w) => !hiddenWeapon(w) && (!(bySource[w.name] ?? []).length || sourcesOf(w).length || onlyFoes(w)))
     if (!reach.on) return { weapons: listed, fresh: new Set<string>() }
     const shown = listed.filter((w) => firstAt(w) <= reach.at)
     return { weapons: shown, fresh: new Set(shown.filter((w) => reach.at > 0 && firstAt(w) === reach.at).map((w) => w.id)) }
@@ -455,6 +456,7 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
               weapon={selected}
               config={config}
               sources={shownSources(selected)}
+              onlyFoes={onlyFoes(selected)}
               modifierId={modifierId}
               onModifier={setModifierId}
             />
@@ -479,12 +481,15 @@ function Detail({
   weapon: base,
   config,
   sources,
+  onlyFoes,
   modifierId,
   onModifier,
 }: {
   weapon: ChapterWeapon
   config: ChapterWeaponsConfig
   sources: ItemSource[]
+  /** A common item only foes' drops and units' items give: its sources aren't listed (`fixedPlace`), and it says so. */
+  onlyFoes?: boolean
   modifierId: string
   onModifier: (id: string) => void
 }) {
@@ -596,6 +601,12 @@ function Detail({
         <p className="text-neutral-300">
           <span className="text-neutral-500">{config.itemsMode ? 'While held: ' : 'While equipped: '}</span>
           {bonuses.map(([k, v]) => `${config.statNames[k] ?? k} ${signed(v ?? 0)}`).join(', ')}
+        </p>
+      )}
+      {onlyFoes && (
+        <p className="text-neutral-300">
+          <span className="text-neutral-500">Where it turns up: </span>
+          only foes' drops and units' items give it in this game, which aren't listed for the common items.
         </p>
       )}
       {rows.length > 0 && (
