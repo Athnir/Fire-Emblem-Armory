@@ -541,6 +541,9 @@ export interface ChapterMap {
   /** Notes that hold on some difficulties only, shown on those (The Binding Blade's Hard: foes gain levels' worth of growth their
    * shown level doesn't count); one with `from` holds only once that story map is reached (Echoes' encounters from a later act). */
   notesOn?: { note: string; difficulties: Difficulty[]; from?: string }[]
+  /** What opens an optional map (a gaiden or x chapter, a paralogue, a side map), where its notes don't say it in an "Opens ..."
+   * sentence: shown at the top of its page with those (the user's call, 2026-12-05). */
+  opens?: string
   /** Facts still to be confirmed in-game, shown in the UI rather than presented as certain. */
   unconfirmed?: string[]
   /** This map's exceptions to the game-wide terrain table (e.g. Chapter 1's 50% healing tile). */

@@ -6,7 +6,15 @@ import { FE17_OPENS } from './fe17Opens'
 import { FE17_MOVE_CLASSES, FE17_MOVE_CLASS_EXAMPLES } from './fe17Terrain'
 
 const STORY_MAPS = FE17_MAPS.filter((m) => m.route === 'Story')
-const PARALOGUES = FE17_MAPS.filter((m) => m.route === 'Paralogue')
+/** A paralogue says what opens it, at the top of its page (the user's call, 2026-12-05): the chapter before the one FE17_OPENS names. */
+function withOpens(m: ChapterMap): ChapterMap {
+  const at = m.route === 'Paralogue' ? STORY_MAPS.findIndex((s) => s.id === FE17_OPENS[m.id]) : -1
+  if (at < 1) return m
+  const before = STORY_MAPS[at - 1]
+  return { ...m, opens: `Opens on the world map once ${before.chapter === 0 ? 'the Prologue' : `Chapter ${before.chapter}`} is cleared.` }
+}
+const MAPS = FE17_MAPS.map(withOpens)
+const PARALOGUES = MAPS.filter((m) => m.route === 'Paralogue')
 const XENOLOGUE = FE17_MAPS.filter((m) => m.route === 'Fell Xenologue')
 /** The Tempest Trials' maps, a map per line-up (a dropdown of their own: the user's call; the Relay Trials are left out). */
 const TRIALS = FE17_MAPS.filter((m) => m.route === 'Challenge')
@@ -39,7 +47,7 @@ const label = (m: ChapterMap) => (m.route === 'Story' && m.chapter === 0 ? `Prol
 /** Engage on the map page: the main story's chapters and its paralogues (the Divine Paralogues with them), or Fell Xenologue's, on its
  * three difficulties. */
 export const FE17_MAP_SET: MapSet = {
-  maps: FE17_MAPS,
+  maps: MAPS,
   routes: {
     list: STORIES,
     maps: (r) => (r === 'Fell Xenologue' ? XENOLOGUE : STORY_MAPS),

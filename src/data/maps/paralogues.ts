@@ -1,5 +1,6 @@
 import type { ChapterMap } from './types'
 import { gameMap } from './fromGame'
+import { paralogueOpensText } from './paralogueOpens'
 
 /*
  * The 22 paralogues, built wholly from the game's own files (see fromGame.ts). Each one's `availableIn`
@@ -16,4 +17,7 @@ const EXTRA: Record<number, Partial<ChapterMap>> = {
   },
 }
 
-export const PARALOGUE_MAPS: ChapterMap[] = Array.from({ length: 22 }, (_, i) => gameMap(`fe14-x${i + 1}`, EXTRA[i + 1]))
+export const PARALOGUE_MAPS: ChapterMap[] = Array.from({ length: 22 }, (_, i) => {
+  const m = gameMap(`fe14-x${i + 1}`, EXTRA[i + 1])
+  return { ...m, opens: paralogueOpensText(i + 1, m.availableIn ?? []) }
+})

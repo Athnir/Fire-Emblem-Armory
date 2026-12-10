@@ -150,6 +150,14 @@ export function notesOn(map: ChapterMap, difficulty: Difficulty, has: (mapId: st
   ]
 }
 
+/** The notes that say what opens an optional map ("Opens if ...", Three Houses' "Can be fought in the months of ..." and "Needs ...",
+ * an auxiliary battle's "Offered on ..."), with its `opens`: shown at the top of its page, apart from its other notes (the user's
+ * call, 2026-12-05: for every game's paralogues and x chapters). */
+const OPENS_NOTE = /^(Opens|Can be fought in|Needs|Offered on)\b/
+export function opensNotes(map: ChapterMap, difficulty: Difficulty, has: (mapId: string) => boolean = () => true): string[] {
+  return [...(map.opens ? [map.opens] : []), ...notesOn(map, difficulty, has).filter((n) => OPENS_NOTE.test(n))]
+}
+
 export function resolveTile(tile: DifficultyTile, difficulty: Difficulty): Tile {
   return tile[difficulty] ?? tile.default
 }

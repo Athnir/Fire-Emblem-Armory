@@ -1387,7 +1387,11 @@ A global switch (header, any game) that lets someone play along without being to
   asked when it's reached ("Proceed to Chapter 10A"), the bar keeps one route select per split passed, and changing an earlier
   choice drops the later ones. Without the block, the map page lists every route's chapters in turn.
 - **Chapters the game opens only on conditions** (the gaiden chapters, a route's chapters) say when in the map's notes, read
-  from the end scripts' checks ("Opens if Chapter 12 is cleared within 20 turns with Elffin alive").
+  from the end scripts' checks ("Opens if Chapter 12 is cleared within 20 turns with Elffin alive"). An optional map's unlock
+  condition (every game's gaiden and x chapters, paralogues and side maps) stands at the top of its info, apart from its other notes
+  (the user's call, 2026-12-05; `opensNotes`: its "Opens ..." note, the picked difficulty's too, Three Houses' "Can be fought in the
+  months of ..." and "Needs ...", or its `opens` where the notes don't say it: Fates' paralogues from their chapter records, Engage's
+  from their world map spots).
 - **Fates' buildings open by chapter, not by one flat list.** A level opens once its chapter is *completed*, so on the next
   chapter: the Armouries and the Rod / Staff Stores at Chapters 6, 13 and 20; the Smithy at 8, 14 and 20 (the game's own
   `castle_building.bin`). Until the Smithy is up the weapon page says nothing about forging; level 1 forges to +2, level 2 to

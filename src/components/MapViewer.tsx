@@ -23,7 +23,7 @@ import {
   roundYurtPiece, zenGardenPiece, bigTreePiece, OBSTACLE, WARP_SIGIL, WARP_PAD, FLAME_WALL, FLAME_VENT, cratePiece, boulderPiece, slabPiece, bonePiece, vaseTablePiece, RUBBLE_VARIANTS, HOUSE_DOOR, SHOP_ROOF, SHOP_SIGN, SHOP_SIGN_CLEAR, ARENA_PIECES, SMALL_SHOP, SMALL_SHOP_SIGN, EAVES, DEPOT_FRONT, layered, recoloured,
   STONE_PILE, CORAL, SUPPLY_CACHE, bigPillarPiece, SUPPLY_CRATES, supplyMarked, PALISADE, COFFIN, STATUE_SMALL, TORCH_UNLIT, COLOUR_BLIND,
 } from '../icons/sprites'
-import { applyChanges, arrivalTurn, beforeBuilding, doorMat, sceneryHouse, visitable, atStart, closedRooms, covers, describePotEffect, digAt, inTheFog, mapSteps, noteOn, notesOn, objectsAt, resolveTile, rowCodes, sameTile, terrainAt, terrainInfo, terrainName, tileKey, tilesInRadius, WATER_CODES, wholeBridgeBoxes, wideBridgeSpans, withStandIns, withSwitchWalls } from '../logic/maps'
+import { applyChanges, arrivalTurn, beforeBuilding, doorMat, sceneryHouse, visitable, atStart, closedRooms, covers, describePotEffect, digAt, inTheFog, mapSteps, noteOn, notesOn, objectsAt, opensNotes, resolveTile, rowCodes, sameTile, terrainAt, terrainInfo, terrainName, tileKey, tilesInRadius, WATER_CODES, wholeBridgeBoxes, wideBridgeSpans, withStandIns, withSwitchWalls } from '../logic/maps'
 import { VOID_COLOUR, visibleFills } from '../logic/mapFills'
 import { paintedPlace } from '../logic/paintedHouses'
 import { setSideStoryShown, useSideStories } from '../logic/sideStories'
@@ -4928,12 +4928,19 @@ function ArrivalsPanel({
 function ChapterInfo({ map, label, difficulty }: { map: ChapterMap; label: string; difficulty: Difficulty }) {
   // Under the spoiler block a note that holds from a later map (an encounter from a later act) waits for it.
   const reach = useReach()
+  // An optional map's unlock condition, at the top (the user's call, 2026-12-05), and not again among the notes.
+  const opens = opensNotes(map, difficulty, reach.has)
   return (
     <section className="flex flex-col gap-2 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm text-neutral-300">
       <h3 className="font-semibold text-neutral-100">
         {label}
       </h3>
       {map.location && <p className="text-neutral-500">{map.location}</p>}
+      {opens.map((n) => (
+        <p key={n} className="rounded border border-sky-900 bg-sky-950/40 px-2 py-1 text-sky-200">
+          {n}
+        </p>
+      ))}
       {map.victory && (
         <p>
           <span className="text-emerald-400">Win:</span> {map.victory}
@@ -4960,9 +4967,11 @@ function ChapterInfo({ map, label, difficulty }: { map: ChapterMap; label: strin
         </p>
       )}
       <ul className="list-disc space-y-1 pl-5 text-neutral-400">
-        {notesOn(map, difficulty, reach.has).map((n) => (
-          <li key={n}>{n}</li>
-        ))}
+        {notesOn(map, difficulty, reach.has)
+          .filter((n) => !opens.includes(n))
+          .map((n) => (
+            <li key={n}>{n}</li>
+          ))}
       </ul>
       {map.unconfirmed && map.unconfirmed.length > 0 && (
         <div className="rounded border border-amber-900 bg-amber-950/30 p-2">

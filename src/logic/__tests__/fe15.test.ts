@@ -521,7 +521,7 @@ describe("Echoes' wording", () => {
   })
 
   it('says the ordeals are amiibo dungeons, and which amiibo is still to confirm', () => {
-    expect(map('fe15-x-1').notes[0]).toBe("An amiibo dungeon, on Alm's side of the world map from Act 3: it opens once an amiibo is scanned.")
+    expect(map('fe15-x-1').notes[0]).toBe("Opens once an amiibo is scanned, from Act 3: an amiibo dungeon on Alm's side of the world map.")
     expect(map('fe15-x-2').unconfirmed![0]).toMatch(/^Which amiibo opens it \(Celica's/)
   })
 })

@@ -901,8 +901,8 @@ def dungeon_maps(base, n, act, route, key, facts_of):
                 # An amiibo dungeon: its world map record (Data/Chapter.bin, フラグ 0x80) puts it on one army's side in Act 3.
                 army = {1: 'Alm', 2: 'Celica'}.get(D.chapters().by_id.get('CID_' + key, {}).get('ルート'))
                 if army:
-                    notes.insert(0, f"An amiibo dungeon, on {army}'s side of the world map from Act 3: it opens once an amiibo is "
-                                    'scanned.')
+                    notes.insert(0, f"Opens once an amiibo is scanned, from Act 3: an amiibo dungeon on {army}'s side of the world "
+                                    'map.')
                     m['unconfirmed'] = [f"Which amiibo opens it ({army}'s, as its side suggests): the program's amiibo check isn't "
                                         'traced.']
         else:
