@@ -349,8 +349,9 @@ class Chapter:
         self.groups = dispos(key)
         b = D.db()
         rec = next(o for _, o in D.table('MapTbl', 32, 'arena01') if b.str(o) == key)
-        # MapTbl +0x1c: the levels of growth each mode adds to foes; +0x1d: the Hard modes' weapon tier.
-        self.levels, self.tier = b.u8(rec + 0x1c), b.u8(rec + 0x1d)
+        # MapTbl +0x1c: the levels of growth each mode adds to foes; +0x1d: the Hard modes' weapon tier; +0xa: how many units the
+        # preparations deploy, 0 where the chapter has none (overlay 05 0x2205374 runs them only where it isn't).
+        self.levels, self.tier, self.deploy = b.u8(rec + 0x1c), b.u8(rec + 0x1d), b.u8(rec + 0xa)
         self.s = script(key)
         self.ter = script(key + '_ter')
         self.rooms = rooms_of(key)
@@ -371,6 +372,28 @@ def unit_name(u):
 def person_name(pid):
     p = next((p for p in D.persons() if p['pid'] == pid), None)
     return (p['name'] if p else None) or pid
+
+
+def prep_armory():
+    """The IIDs the battle preparations' armory sells (overlay 05 0x2204f3c: each loaded from the literal pool, looked up and added with
+    no limit), as New Mystery's (overlay 10 0x22304f0)."""
+    import capstone
+    ov = open(os.path.join(D.ROM, 'overlay', '05_02204c20.bin'), 'rb').read()
+    at = 0x02204c20
+    md = capstone.Cs(capstone.CS_ARCH_ARM, capstone.CS_MODE_ARM)
+    out = []
+    for a in range(0x2204f3c, 0x2204fb8, 4):
+        i = next(md.disasm(ov[a - at:a - at + 4], a))
+        if i.mnemonic == 'ldr' and i.op_str.startswith('r0, [pc, #'):
+            lit = struct.unpack_from('<I', ov, a + 8 + int(i.op_str.split('#')[1].rstrip(']'), 16) - at)[0]
+            o = lit - at
+            if 0 <= o < len(ov) and ov[o:o + 4] == b'IID_':
+                out.append(ov[o:ov.index(bytes(1), o)].decode('ascii'))
+    assert out == ['IID_IRONSWORD', 'IID_IRONLANCE', 'IID_IRONAXE', 'IID_IRONBOW', 'IID_FIRE', 'IID_LIVE'], out
+    return out
+
+
+PREP_ARMORY = prep_armory()
 
 
 def item_name(iid):
@@ -1100,23 +1123,30 @@ def main():
         m['changes'] = map_changes
         m['notes'] += change_notes
 
-        def recruit(u, ents):
-            """A unit a talk recruits, or that joins later, says so; its items are yours from the next chapter, not a foe's."""
+        def recruit(u, ents, later=False):
+            """A unit a talk recruits, or that joins later, says so; its items are yours from the next chapter, not a foe's. One a talk
+            recruits can be defeated instead, and then drops what its record marks to drop: that copy is listed both ways, each row
+            saying which (the ruleset, 2026-11-26; the audit, 2026-12-05: Minerva's Hauteclere, Est's Mercurius, Astram's Wyrmslayer,
+            Wendell's Barrier), and its drop badge stays (the user's call, 2026-12-05)."""
             pid = u['person']['pid']
             if pid not in recruits and pid not in join_later and pid not in end_joins:
                 return False
-            for e in ents:
+            for e, _, _ in ents:
                 if pid in recruits:
                     e['type'] = 'named'
                     e['talk'] = 'Recruit: talk with ' + ' or '.join(
                         dict.fromkeys(w + (f', {c}' if c else '') for w, c in recruits[pid]))
-                    e.pop('drops', None)
                 elif pid in join_later:
                     e['talk'] = f'Talk with {join_later[pid]}: leaves the map, and joins your army after the battle'
-                    e.pop('drops', None)
                 if pid in end_joins and pid not in join_later:
                     e['note'] += '. ' + end_joins[pid]
                     e['note'] = e['note'].replace('..', '.')
+            if pid in recruits or pid in join_later:
+                for e, items, ms in ents:
+                    for iid, drop in items:
+                        if drop:
+                            source(iid, mid, 'drop-later' if later else 'drop',
+                                   f'Dropped by {e["name"]}, if defeated instead of recruited', ms)
             ds = join(pid, key)
             for iid, _ in u['items'] if ds else []:
                 if iid not in talk_takes.get(pid, ()):
@@ -1300,7 +1330,7 @@ def main():
                         e['from'] = ch.app(u['from']) if ch.inside(u['from']) else e['tile']
                         with_ai(ch, e, u)
                         units.append(e)
-                    if recruit(u, [e for e, _, _ in ents]):
+                    if recruit(u, ents, later=True):
                         continue
                     for e, items, ms in ents:
                         for iid, drop in items:
@@ -1359,8 +1389,13 @@ def main():
         # Talks that recruit (talks_of), and units the chapter's end hands over (ending_of): their gear is yours from the next chapter.
         recruited = set()
         for u, ents in starting_foes:
-            if recruit(u, [e for e, _, _ in ents]):
+            if recruit(u, ents):
                 recruited.add(id(u))
+        # The battle preparations' armory (overlay 05 0x2204f3c), wherever the chapter has preparations (MapTbl +0xa): Chapter 4 on,
+        # the gaiden chapters and the Endgame (the audit, 2026-12-05).
+        if ch.deploy:
+            for iid in PREP_ARMORY:
+                source(iid, mid, 'shop', "Sold at the preparations' armory")
         # What a talk or the chapter's end gives: from the next chapter (talk-later, event-later).
         for iid, who, pid in talk_gifts:
             source(iid, mid, 'talk-later', f'Given to {who} when {pid} joins')

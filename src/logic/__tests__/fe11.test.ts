@@ -5,9 +5,11 @@ import { MapGrid } from '../../components/MapViewer'
 import { FE1_MAPS } from '../../data/fe1/fe1Maps'
 import { FE1_MAP_SET } from '../../data/fe1/fe1MapSet'
 import { FE11_ITEM_SOURCES } from '../../data/fe11/fe11ItemSources'
+import { FE11_ITEMS } from '../../data/fe11/fe11Items'
 import { FE11_LISTED } from '../../data/fe11/fe11Listed'
 import { FE11_MAPS } from '../../data/fe11/fe11Maps'
 import { FE11_MAP_SET, FE11_STORY } from '../../data/fe11/fe11MapSet'
+import { FE11_SUPPORTS } from '../../data/fe11/fe11Supports'
 import { FE11_MOVE_CLASSES, FE11_TERRAIN } from '../../data/fe11/fe11Terrain'
 import { FE11_WEAPONS } from '../../data/fe11/fe11Weapons'
 import { GAMES } from '../../games'
@@ -304,8 +306,21 @@ describe("Shadow Dragon's weapons", () => {
     expect(weapon('Falchion').rules).toContain('Marth only')
     expect(weapon('Aum').rules).toEqual(['Caeda, Maria, Minerva and Elice only'])
     expect(weapon('Hammerne').rules).toEqual(['Lena only'])
-    expect(weapon('Divinestone').rules).toEqual(['Tiki and Nagi only'])
-    expect(weapon('Longbow').rules).toEqual(['Archers and Snipers only'])
+    expect(weapon('Divinestone').rules).toEqual(['Tiki and Nagi only', "Its user fights as the D. Dragon class, which takes the Manakete's place in the battle"])
+    // A dragonstone needs the manakete kind, a ballista the ballistician kind (the check's first test, before the lock bits).
+    expect(weapon('Firestone').rules?.[0]).toBe('Manaketes only')
+    expect(weapon('Thunderbolt').rules?.[0]).toBe('Ballisticians only')
+    // Imhullu's shield and the Magestone's guard are the battle weapon's flags: only while equipped (overlay 00 0x21c7ab0, 0x21c7b14).
+    expect(weapon('Imhullu').rules).toContain('While it is equipped, no attack hurts its wielder unless it is made with Starlight')
+    expect(weapon('Magestone').rules).toContain('While it is equipped, no magic weapon hurts its wielder')
+    // Hammerne's target check (arm9 0x2038f94); Barrier's and Parthia's Res bonus falls by 1 each turn (overlay 00 0x21a88bc).
+    expect(weapon('Hammerne').effect).toMatch(/weapon, tome, staff, dragonstone or ballista \(not another Hammerne\)/)
+    expect(weapon('Barrier').effect).toBe("Raises an adjacent ally's Resistance by 7, 1 less each turn.")
+    expect(weapon('Parthia').rules).toContain("Can be used to raise its user's Res by 7, 1 less each turn")
+    // The online shop took Nintendo Wi-Fi Connection: said, never a source (the user's call, 2026-12-05).
+    expect(FE11_LISTED.find((w) => w.name === 'Brv. Sword')).toMatchObject({ foeOnly: true })
+    expect(weapon('Brv. Sword').rules).toContain('Also sold at the online shop, over Nintendo Wi-Fi Connection (closed): not counted here')
+    expect(weapon('Longbow').rules?.[0]).toBe('Archers and Snipers only')
     expect(weapon('Aura').rules).toEqual(['Women only', 'Linde can use it from rank E'])
     expect(weapon('Excalibur').rules).toEqual(['Men only', 'Merric can use it from rank E'])
     // Magic weapons outside the tomes are fought against Resistance; the ballistae are a Ballistician's, Thunderbolt effective
@@ -315,15 +330,28 @@ describe("Shadow Dragon's weapons", () => {
     // Never wears out (+0x27 0x08), any distance (a max range of 255), the devil weapons' backfire, what a healing staff heals.
     for (const name of ['Falchion', 'Falchion (24x)', 'Imhullu', 'Earthstone']) expect(weapon(name).uses, name).toBeNull()
     expect(weapon('Physic').range).toBe('Any')
-    expect(weapon('Devil Axe').rules).toEqual([expect.stringMatching(/under 21 minus half the wielder's Luck \(rounded down\)$/)])
-    expect(weapon('Mend').rules).toEqual(["Heals 15 HP plus half the user's Magic (rounded down)"])
+    expect(weapon('Devil Axe').rules).toContainEqual(expect.stringMatching(/under 21 minus half the wielder's Luck \(rounded down\)$/))
+    expect(weapon('Mend').rules).toContain("Heals 15 HP plus half the user's Magic (rounded down)")
   })
 
   it("counts gifts and recruits' gear from the next chapter, and the 24x Falchion is its own", () => {
     // Gifts: the chapter's end (event-later), a talk (talk-later). Parthia has no other source.
     expect(FE11_ITEM_SOURCES['Parthia']).toEqual([{ mapId: 'fe11-12', kind: 'event-later', text: 'Given at the end of the chapter to Marth' }])
     expect(FE11_ITEM_SOURCES['Silv. Sword']).toContainEqual({ mapId: 'fe11-4', kind: 'event-later', text: 'Given at the end of the chapter to Marth' })
-    expect(FE11_ITEM_SOURCES['Mercurius']).toEqual([{ mapId: 'fe11-18', kind: 'talk-later', text: 'Given to Marth when Est joins' }])
+    expect(FE11_ITEM_SOURCES['Mercurius']).toHaveLength(2)
+    expect(FE11_ITEM_SOURCES['Mercurius']).toContainEqual({ mapId: 'fe11-18', kind: 'talk-later', text: 'Given to Marth when Est joins' })
+    expect(FE11_ITEM_SOURCES['Mercurius']).toContainEqual({ mapId: 'fe11-18', kind: 'drop-later', text: 'Dropped by Est, if defeated instead of recruited' })
+    // A recruit defeated instead drops what its record marks: both ways listed (the audit, 2026-12-05).
+    expect(FE11_ITEM_SOURCES['Hauteclere']).toContainEqual({ mapId: 'fe11-10', kind: 'drop', text: 'Dropped by Minerva, if defeated instead of recruited' })
+    expect(FE11_ITEM_SOURCES['Hauteclere']).toContainEqual({ mapId: 'fe11-10', kind: 'kit-later', text: 'Carried by Minerva on joining' })
+    // The preparations' armory (overlay 05 0x2204f3c), wherever the chapter has preparations: Chapter 4 on, the gaiden chapters, the
+    // Endgame (MapTbl +0xa).
+    const prep = (n: string) => FE11_ITEM_SOURCES[n].filter((s) => s.text === "Sold at the preparations' armory").map((s) => s.mapId)
+    expect(prep('Heal')).toContain('fe11-4')
+    expect(prep('Heal')).toContain('fe11-6x')
+    expect(prep('Heal')).toContain('fe11-final')
+    expect(prep('Heal')).not.toContain('fe11-3')
+    for (const n of ['Iron Sword', 'Iron Lance', 'Iron Axe', 'Iron Bow', 'Fire', 'Heal']) expect(prep(n), n).toHaveLength(27)
     // Recruits who join mid-battle (a talk, a village): from the next chapter.
     expect(FE11_ITEM_SOURCES['Killing Edge']).toContainEqual({ mapId: 'fe11-3', kind: 'kit-later', text: 'Carried by Navarre on joining' })
     expect(FE11_ITEM_SOURCES['Excalibur']).toContainEqual({ mapId: 'fe11-4', kind: 'kit-later', text: 'Carried by Merric on joining' })
@@ -452,5 +480,31 @@ describe("Shadow Dragon's maps, the user's notes (2026-11-24)", () => {
       expect(tile(m, x, y), `${x},${y}`).not.toContain('height="2.6" rx="0.8"')
       expect(tile(m, x, y), `${x},${y}`).toContain('l-0.3 -1')
     }
+  })
+})
+
+describe("Shadow Dragon's items and supports (the audit, 2026-12-05)", () => {
+  const item = (name: string) => FE11_ITEMS.find((x) => x.name === name)!
+  it("says what each item does, from the use routine (arm9 0x2038708) and the code that reads it", () => {
+    expect(item('Vulnerary').effect).toBe("Restores 10 HP, up to its user's max HP.")
+    expect(item('Energy Drop').effect).toBe("Raises Str by 2 for good, up to the class's cap.")
+    expect(item('Seraph Robe').effect).toBe("Raises max HP by 7 for good, up to the class's cap.")
+    expect(item('Pure Water').effect).toMatch(/^Raises its user's Res by 7, 1 less each turn/)
+    expect(item('Elysian Whip').effect).toBe('Promotes a Pegasus Knight of Lv 10 or more to Falcoknight.')
+    expect(item('Master Key').effect).toBe('Opens a door, a chest or a drawbridge.')
+    expect(item('Fire Emblem')).toMatchObject({ category: 'Key', uses: null, effect: 'Opens a chest, and never wears out.' })
+    expect(item('Geosphere').effect).toMatch(/^Every unit of your army and the enemy's, its user too, loses 13 HP/)
+    expect(item("Iote's Shield").effect).toBe("While held, weapons effective against fliers aren't effective against its holder.")
+    expect(item('Bullion (S)')).toMatchObject({ category: 'Treasure', worth: 20000 })
+    expect(FE11_ITEMS.filter((x) => x.name === 'Door Key')).toHaveLength(1)
+    // Only the online shop sells the Elysian Whip, and nothing gives a Torch: the tab leaves both out.
+    expect(FE11_ITEMS.filter((x) => !FE11_ITEM_SOURCES[x.name]?.length).map((x) => x.name)).toEqual(['Elysian Whip', 'Torch'])
+  })
+
+  it('reads the hidden supports in the battle code (overlay 00 0x21c72c4)', () => {
+    expect(FE11_SUPPORTS).toMatchObject({ reach: 3, slots: 5 })
+    expect(FE11_SUPPORTS.levels.A).toEqual({ hit: 10, avoid: 10, crit: 5, critAvoid: 5 })
+    expect(FE11_SUPPORTS.levels.C).toEqual({ hit: 5, avoid: 5, crit: 0, critAvoid: 0 })
+    expect('geosphere' in FE11_SUPPORTS).toBe(false)
   })
 })

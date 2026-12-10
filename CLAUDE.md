@@ -126,7 +126,9 @@ new game, so the same fixes don't have to be caught again. When the user settles
   carried by a recruit, or stealable. A one-map scenario with a cast of its own that hands nothing back to the story gives the weapon
   page nothing (its units' gear, chests, villages and drops alike), as Path of Radiance's trial maps keep nothing (New Mystery's
   Archanean Chronicles and DLC chapters: the user's call, 2026-11-26); a side story of several chapters whose finish pays into the
-  main game (Fell Xenologue, Cindered Shadows) is listed behind its switch instead.
+  main game (Fell Xenologue, Cindered Shadows) is listed behind its switch instead. A shop that needed an online service, now closed
+  (Shadow Dragon's online shop over Nintendo Wi-Fi Connection), is never a source: what it sold says so on its datasheet (the user's
+  call, 2026-12-05).
 - **Your units' gear counts once, from the chapter each unit first joins** (`kitAt` on a weapon in Path of Radiance and Radiant
   Dawn, `kit` in Fates): the weapon page says nothing about it, the weapon simply turns up in the list at the right chapter. In Path
   of Radiance (`build-fe9-items.py`'s `kit()`) a group a script places on your side (Ranulf's in Ch.23's opening), the first
@@ -1294,7 +1296,9 @@ new game, so the same fixes don't have to be caught again. When the user settles
   scales it (Fates), its special effects (RD turns it off on Hard; Fates' reavers flip and double it; a disadvantaged Fates
   unit loses its rank bonus), the game's weapon rank bonuses, and leadership stars where the game has them (FE4, RD), with
   a calculator. Every number from the game's own files or code (`scripts/build-triangles.py`, FE4's
-  `build-fe4-bonuses.py`); who has how many stars is unit data and isn't shown.
+  `build-fe4-bonuses.py`); who has how many stars is unit data and isn't shown. What a difficulty does to foes' ranks isn't said where the numbers stay within
+  what any unit can have (Shadow Dragon's Hard modes raising foes' ranks to C, B or A): only something no unit of yours could get, as
+  Awakening's forged weapons on its higher difficulties (the user's call, 2026-12-05).
 - **Supports:** only what a support gives per level, and how it rounds and stacks. No pairings. Fates' says a Replicate replica has
   none of the unit's support bonuses, only its class's pair-up bonuses (the user, in the game, 2026-12-09).
 

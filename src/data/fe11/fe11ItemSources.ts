@@ -182,6 +182,11 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe11-4",
       "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-4",
+      "kind": "shop",
       "text": "Sold at the armory"
     },
     {
@@ -197,6 +202,11 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe11-5",
       "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-5",
+      "kind": "shop",
       "text": "Sold at the armory"
     },
     {
@@ -207,12 +217,27 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe11-6",
       "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-6",
+      "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe11-6x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
     },
     {
       "mapId": "fe11-6x",
       "kind": "kit-later",
       "text": "Carried by Athena on joining"
+    },
+    {
+      "mapId": "fe11-7",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
     },
     {
       "mapId": "fe11-7",
@@ -227,7 +252,32 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe11-8",
       "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-8",
+      "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe11-9",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-10",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-11",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-12",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
     },
     {
       "mapId": "fe11-12",
@@ -235,14 +285,99 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     },
     {
+      "mapId": "fe11-12x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-13",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-14",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-15",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
       "mapId": "fe11-16",
       "kind": "kit-later",
       "text": "Carried by Xane on joining"
     },
     {
+      "mapId": "fe11-16",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-17",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-17x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-18",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-19",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-20",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-20x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-21",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-22",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-23",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-24",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
       "mapId": "fe11-24",
       "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe11-24x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-final",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
     }
   ],
   "Iron Lance": [
@@ -292,6 +427,11 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe11-4",
       "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-4",
+      "kind": "shop",
       "text": "Sold at the armory"
     },
     {
@@ -302,12 +442,32 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe11-5",
       "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-5",
+      "kind": "shop",
       "text": "Sold at the armory"
     },
     {
       "mapId": "fe11-6",
       "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-6",
+      "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe11-6x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-7",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
     },
     {
       "mapId": "fe11-7",
@@ -322,12 +482,122 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe11-8",
       "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-8",
+      "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe11-9",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-10",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-11",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-12",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-12x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-13",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-14",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-15",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-16",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-17",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-17x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-18",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-19",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-20",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-20x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-21",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-22",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
     },
     {
       "mapId": "fe11-22",
       "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe11-23",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-24",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-24x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-final",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
     }
   ],
   "Iron Axe": [
@@ -357,14 +627,149 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     },
     {
+      "mapId": "fe11-4",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-5",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-6",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-6x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-7",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-8",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
       "mapId": "fe11-8",
       "kind": "shop",
       "text": "Sold at the armory"
     },
     {
+      "mapId": "fe11-9",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-10",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-11",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-12",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-12x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-13",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-14",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-15",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-16",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-17",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-17x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-18",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-19",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-20",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-20x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-21",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
       "mapId": "fe11-21",
       "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe11-22",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-23",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-24",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-24x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-final",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
     }
   ],
   "Javelin": [
@@ -604,6 +1009,11 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe11-4",
       "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-4",
+      "kind": "shop",
       "text": "Sold at the armory"
     },
     {
@@ -614,12 +1024,32 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe11-5",
       "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-5",
+      "kind": "shop",
       "text": "Sold at the armory"
     },
     {
       "mapId": "fe11-6",
       "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-6",
+      "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe11-6x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-7",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
     },
     {
       "mapId": "fe11-7",
@@ -629,12 +1059,122 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe11-8",
       "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-8",
+      "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe11-9",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-10",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-11",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-12",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-12x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-13",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-14",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-15",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-16",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-17",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-17x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-18",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-19",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-20",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-20x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-21",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-22",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
     },
     {
       "mapId": "fe11-22",
       "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe11-23",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-24",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-24x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-final",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
     }
   ],
   "Silv. Lance": [
@@ -768,14 +1308,84 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Fire": [
     {
+      "mapId": "fe11-4",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-5",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-6",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-6x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-7",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-8",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
       "mapId": "fe11-8",
       "kind": "shop",
       "text": "Sold at the vendor"
     },
     {
+      "mapId": "fe11-9",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-10",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-11",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
       "mapId": "fe11-11",
       "kind": "shop",
       "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe11-12",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-12x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-13",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-14",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-15",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
     },
     {
       "mapId": "fe11-15",
@@ -785,7 +1395,27 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe11-16",
       "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-16",
+      "kind": "shop",
       "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe11-17",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-17x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-18",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
     },
     {
       "mapId": "fe11-18",
@@ -793,14 +1423,59 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the vendor"
     },
     {
+      "mapId": "fe11-19",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-20",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
       "mapId": "fe11-20",
       "kind": "shop",
       "text": "Sold at the vendor"
     },
     {
+      "mapId": "fe11-20x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-21",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-22",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
       "mapId": "fe11-22",
       "kind": "shop",
       "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe11-23",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-24",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-24x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-final",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
     }
   ],
   "Steel Bow": [
@@ -1011,14 +1686,59 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Wrys on joining"
     },
     {
+      "mapId": "fe11-4",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-5",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-6",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-6x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-7",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-8",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
       "mapId": "fe11-8",
       "kind": "shop",
       "text": "Sold at the vendor"
     },
     {
+      "mapId": "fe11-9",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
       "mapId": "fe11-10",
       "kind": "kit-later",
       "text": "Carried by Maria on joining"
+    },
+    {
+      "mapId": "fe11-10",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-11",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
     },
     {
       "mapId": "fe11-11",
@@ -1027,8 +1747,28 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe11-12",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-12",
       "kind": "drop",
       "text": "Dropped by a foe Curate"
+    },
+    {
+      "mapId": "fe11-12x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-13",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-14",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
     },
     {
       "mapId": "fe11-14",
@@ -1038,7 +1778,17 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe11-15",
       "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-15",
+      "kind": "shop",
       "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe11-16",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
     },
     {
       "mapId": "fe11-16",
@@ -1046,9 +1796,69 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the vendor"
     },
     {
+      "mapId": "fe11-17",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-17x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-18",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-19",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-20",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-20x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-21",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-22",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
       "mapId": "fe11-22",
       "kind": "shop",
       "text": "Sold at the vendor"
+    },
+    {
+      "mapId": "fe11-23",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-24",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-24x",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
+    },
+    {
+      "mapId": "fe11-final",
+      "kind": "shop",
+      "text": "Sold at the preparations' armory"
     }
   ],
   "Steel Sword": [
@@ -1534,6 +2344,23 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     }
   ],
+  "Barrier": [
+    {
+      "mapId": "fe11-5",
+      "kind": "drop",
+      "text": "Dropped by Wendell, if defeated instead of recruited"
+    },
+    {
+      "mapId": "fe11-5",
+      "kind": "kit-later",
+      "text": "Carried by Wendell on joining"
+    },
+    {
+      "mapId": "fe11-23",
+      "kind": "drop",
+      "text": "Dropped by a foe Curate"
+    }
+  ],
   "Thunder": [
     {
       "mapId": "fe11-5",
@@ -1589,18 +2416,6 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe11-22",
       "kind": "shop",
       "text": "Sold at the vendor"
-    }
-  ],
-  "Barrier": [
-    {
-      "mapId": "fe11-5",
-      "kind": "kit-later",
-      "text": "Carried by Wendell on joining"
-    },
-    {
-      "mapId": "fe11-23",
-      "kind": "drop",
-      "text": "Dropped by a foe Curate"
     }
   ],
   "Door Key": [
@@ -1835,6 +2650,11 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Hauteclere": [
     {
       "mapId": "fe11-10",
+      "kind": "drop",
+      "text": "Dropped by Minerva, if defeated instead of recruited"
+    },
+    {
+      "mapId": "fe11-10",
       "kind": "kit-later",
       "text": "Carried by Minerva on joining"
     }
@@ -1989,6 +2809,11 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe11-9",
       "kind": "chest",
       "text": "In a chest"
+    },
+    {
+      "mapId": "fe11-13",
+      "kind": "drop",
+      "text": "Dropped by Astram, if defeated instead of recruited"
     },
     {
       "mapId": "fe11-13",
@@ -2647,6 +3472,11 @@ export const FE11_ITEM_SOURCES: Record<string, ItemSource[]> = {
     }
   ],
   "Mercurius": [
+    {
+      "mapId": "fe11-18",
+      "kind": "drop-later",
+      "text": "Dropped by Est, if defeated instead of recruited"
+    },
     {
       "mapId": "fe11-18",
       "kind": "talk-later",

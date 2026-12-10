@@ -190,14 +190,52 @@ loaded at 0x02000000) and its overlays (`overlay/<id>_<load address>.bin`). Only
   weapons' types adds its (hit, attack) pair by the advantaged side's rank; the advantaged side also gets its own rank bonus, the
   disadvantaged side loses as much and gets none.
 
+## Settled by the second audit (2026-12-05)
+
+- The Magestone's +0x25 0x10 (+0x24 0x1000): as a battle is set up (overlay 00 0x21c7b14-0x21c7b50), a side whose battle weapon has it
+  takes no damage from a magic weapon (arm9 0x2038348: a tome, a staff, or +0x24 0x04). Imhullu's 0x400 is the battle weapon's too
+  (0x21c7ab0, copied at 0x21c83f0): only while equipped.
+- Barrier, Parthia and Pure Water (subtype 3) set the temporary Res bonus (unit +0x91: arm9 0x2038dd0 for the staff, 0x20388cc for the
+  items), which overlay 00 0x21a88bc lowers by 1 each turn (the Torch's +0x92 too). The siege weapons' flag (+0x24 0x08): as a battle is
+  set up (0x21c8488-0x21c84cc) an attack with one can't be countered and never strikes twice, and a defender holding one doesn't counter.
+- Hammerne's target (arm9 0x2038f94): any item with uses, not at full uses, but a plain item (kind 8) or another Hammerne.
+- The dragonstones: the equip check lets only a class of the manakete kind (+0x36 0x40) use one, a ballista only the ballistician kind
+  (0x08); as a battle is set up (overlay 00 0x21c82dc) arm9 0x2038fe4 gives the stone's user the class its subtype names (11-14: the
+  JIDs at 0x20d4914, F., E., M. and D. Dragon) for the battle.
+- **Supports** (`scripts/build-fe11-supports.py` -> `src/data/fe11/fe11Supports.ts`, the Supports tab): hidden, one way. Person +0x28
+  holds five 8-byte slots (the partner, +4 the starting points, +5 / +6 / +7 the points C, B and A need); in battle (overlay 00
+  0x21c72c4, from 0x21c84f8) each partner of the unit's army within 3 steps adds C Hit and Avoid +5, B +10 / +10, A +10 / +10 and Crit
+  and Crit avoid +5, several adding up; not in the arena, and the foe's army only with the global flag 0x20. Points rise by 1 for each
+  partner on the map at each new turn (overlay 00 0x21a93d0, arm9 0x203d874), up to A's. New Mystery's routine (0x21f2e0c) is the same
+  but for its Geosphere's crit.
+- **The preparations' armory** (overlay 05 0x2204f3c) sells the Iron Sword, Iron Lance, Iron Axe, Iron Bow, Fire and Heal, with no
+  limit, wherever a chapter has preparations (MapTbl +0xa, the deployment count, isn't 0: overlay 05 0x2205374 runs them only then):
+  Chapter 4 on, the gaiden chapters and the Endgame.
+- **The online shop** (overlay 03's onlineshop::OnlineShop and GoodsDownload, its stock by the server's date) took Nintendo Wi-Fi
+  Connection, now closed: never a source (the user's call, 2026-12-05); each item it could sell (every IID overlay 03 names) says so.
+  The four Brave weapons stay foe-only.
+- **A recruit defeated instead** drops what its record marks to drop (Minerva's Hauteclere, Est's Mercurius, Astram's Wyrmslayer,
+  Wendell's Barrier): listed both ways, each row saying which, and the drop badge kept.
+- **Items** (the Items tab, `build-fe11-items.py`'s `item`): the use routine (arm9 0x2038708) by subtype: 0 heals the item's HP byte,
+  held at max HP; 1 adds its stat block for good, HP to Res held at the class's caps, Mov to the unit's own bonus (+0x6d); 2 the Arms
+  Scroll, the equipped weapon type's experience up to the next rank's (0x2038860); 3 Pure Water's Res bonus; 4 the Torch's light
+  (twice its HP byte, 10 turns). Promotion (0x2038650): Lv 10, a class with a promotion (+0x40); +0x28 0x04 (the Elysian Whip) only a
+  female Pegasus Knight, to the class's other promotion (+0x3c). The Geosphere (overlay 00 0x21ce79c): every unit of armies 0 and 1, its
+  user too, loses the orb's Mt (13), its HP brought to 0 if it has that or less; not Medeus (attribute 0x10) nor a unit with Imhullu
+  equipped. The Starsphere (+0x24 0x10000000): no item of its holder's loses a use (arm9 0x203e09c). The Lightsphere (0x10000): no terrain
+  bonus for its holder's foe. The Iote's Shield: what its +0x2c covers is taken off weapons against its holder (overlay 00 0x21c79d4),
+  said on the shield, not on the bows (the ruleset). The keys by their +0x26 bits (0x08 chests, 0x10 doors, 0x20 drawbridges: the Fire
+  Emblem opens chests and never wears out); the cards by their help text. Nothing gives a Torch, and only the online shop the Elysian
+  Whip, so the tab leaves them out.
+
 ## Not confirmed
 
-- Forging: that it opens in Chapter 4 at the battle preparations' armory, one weapon per chapter, and what can be forged (weapons with a
-  price) are Serenes Forest's.
+- Forging: that it opens in Chapter 4 (what sets its global flag 0x40 isn't traced). The forge menu (shop::HowRefine, arm9 0x205bd40)
+  checks that flag, the forged-weapon limit (0x204151c) and once per chapter (0x1000), and not, as New Mystery's does (0x2071090), that
+  the shop is the preparations' armory: whether the armories on the maps forge too is set aside for the user's look in the game
+  (data-raw/final-pass.md). What can be forged is the code's (arm9 0x2058d3c: no item, kind 8, or staff, 5, nor +0x2b 0x40 / 0x80).
 - A reinforcement's conditions are read from its handler's branches (`guarded_calls`); a check outside those idioms (flags,
   ValueGet counters, ボス死亡) isn't said.
 - Who can open a door or a chest without a key (the thieves, in the earlier games) isn't traced in the code: the doors say only what
   the keys' help texts give.
-- The Magestone's +0x25 0x10, or whether Barrier's Resistance fades each turn as Pure Water's help text says of its own (the two share
-  subtype 3). (The siege weapons' flag, +0x24 0x08, is settled: as a battle is set up, overlay 00 0x21c8488-0x21c84cc, an attack with
-  one can't be countered and never strikes twice, and a defender holding one doesn't counter; New Mystery's code is the same.)
+

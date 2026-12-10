@@ -1,9 +1,11 @@
 import { createElement } from 'react'
 import { ChapterWeapons } from '../components/ChapterWeapons'
 import { Fe11Forge } from '../components/Fe11Forge'
+import { Fe11Supports } from '../components/Fe11Supports'
 import type { ChapterWeaponsConfig } from '../components/ChapterWeapons'
 import { MapViewer } from '../components/MapViewer'
 import { FE11_ITEM_SOURCES } from '../data/fe11/fe11ItemSources'
+import { FE11_ITEMS } from '../data/fe11/fe11Items'
 import { FE11_LISTED } from '../data/fe11/fe11Listed'
 import { FE11_MAP_SET, FE11_STORY } from '../data/fe11/fe11MapSet'
 import { FE11_TRIANGLE } from '../data/fe11/fe11Triangle'
@@ -26,12 +28,26 @@ const WEAPONS: ChapterWeaponsConfig = {
   extra: (w) => createElement(Fe11Forge, { weapon: w, opensAt: 'fe11-4' }),
 }
 
-/** Shadow Dragon's screens and data: loaded on their own the first time the game is picked. It has no supports. Its weapon triangle
- * and rank bonuses are read in overlay 00 at 0x21c6ef0 (scripts/build-triangles.py). */
+/** The Items tab: every item that isn't a weapon, a staff, a dragonstone or a ballista, where something in the game gives it. */
+const ITEMS: ChapterWeaponsConfig = {
+  ...WEAPONS,
+  weapons: FE11_ITEMS.filter((w) => FE11_ITEM_SOURCES[w.name]?.length),
+  categories: ['Consumable', 'Stat booster', 'Promotion item', 'Key', 'Held item', 'Treasure'],
+  magic: new Set(),
+  effectiveMultiplier: undefined,
+  rankLabel: () => '',
+  extra: undefined,
+  itemsMode: true,
+}
+
+/** Shadow Dragon's screens and data: loaded on their own the first time the game is picked. Its supports are hidden ones, as New
+ * Mystery's (scripts/build-fe11-supports.py); its weapon triangle and rank bonuses are read in overlay 00 at 0x21c6ef0
+ * (scripts/build-triangles.py). */
 const parts: GameParts = {
   weapons: () => createElement(ChapterWeapons, { config: WEAPONS }),
+  items: () => createElement(ChapterWeapons, { config: ITEMS }),
   maps: () => createElement(MapViewer, { set: FE11_MAP_SET }),
-  supports: null,
+  supports: () => createElement(Fe11Supports),
   triangle: {
     beats: FE11_TRIANGLE.beats,
     outside: 'Bows, tomes, staves and dragonstones are outside the triangle.',
@@ -42,7 +58,6 @@ const parts: GameParts = {
       "What it's worth depends on the rank the advantaged unit has in its weapon's type; the other side loses the same amount.",
       'The side at a disadvantage also loses its weapon rank bonus (below).',
       "The attack part isn't tripled by effectiveness: only the weapon's own Mt is.",
-      "On the Hard modes, the foes the game levels have their weapon ranks raised to at least C (Hard, Brutal), B (Savage, Fiendish) or A (Merciless), and get these numbers by those ranks.",
     ],
     rankBonus: {
       rows: Object.entries(FE11_TRIANGLE.rankBonus).map(([types, byRank]) => ({ types, byRank, first: 'Atk' })),
