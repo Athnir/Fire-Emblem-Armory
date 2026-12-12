@@ -5,6 +5,7 @@ import { Fe13Forge } from '../components/Fe13Forge'
 import { Fe13Supports } from '../components/Fe13Supports'
 import { MapViewer } from '../components/MapViewer'
 import { FE13_ITEM_SOURCES } from '../data/fe13/fe13ItemSources'
+import { FE13_ITEMS } from '../data/fe13/fe13Items'
 import { FE13_LISTED } from '../data/fe13/fe13Listed'
 import { FE13_BLOCK, FE13_MAP_SET, FE13_STORY } from '../data/fe13/fe13MapSet'
 import { FE13_TRIANGLE } from '../data/fe13/fe13Triangle'
@@ -38,9 +39,23 @@ const WEAPONS: ChapterWeaponsConfig = {
   extra: (w) => createElement(Fe13Forge, { weapon: w }),
 }
 
+/** The Items tab: every item that isn't a weapon, a staff or a stone, where something in the game gives it (the gold foes drop, turned
+ * into gold at once, isn't an item; the DLC's skill scrolls and class seals are the Roster's). */
+const ITEMS: ChapterWeaponsConfig = {
+  ...WEAPONS,
+  weapons: FE13_ITEMS.filter((w) => FE13_ITEM_SOURCES[w.name]?.length),
+  categories: ['Consumable', 'Stat booster', 'Promotion item', 'Key', 'Treasure'],
+  magic: new Set(),
+  effectiveMultiplier: undefined,
+  rankLabel: () => '',
+  extra: undefined,
+  itemsMode: true,
+}
+
 /** Fire Emblem Awakening's screens and data: loaded on their own the first time the game is picked. */
 const parts: GameParts = {
   weapons: () => createElement(ChapterWeapons, { config: WEAPONS }),
+  items: () => createElement(ChapterWeapons, { config: ITEMS }),
   maps: () => createElement(MapViewer, { set: FE13_MAP_SET }),
   supports: Fe13Supports,
   triangle: {
@@ -53,7 +68,6 @@ const parts: GameParts = {
       "What it's worth depends on the rank the advantaged unit has in its weapon's type; the other side loses the same amount.",
       'The side at a disadvantage also loses its weapon rank bonus (below).',
       "The attack part isn't tripled by effectiveness: only the weapon's own Mt is.",
-      "On Hard, every unit outside your army has at least a C rank in each weapon type its class uses, and on Lunatic at least an A, so a foe with the advantage gets at least that rank's bonus.",
     ],
     rankBonus: {
       rows: Object.entries(FE13_TRIANGLE.rankBonus).map(([types, byRank]) => ({

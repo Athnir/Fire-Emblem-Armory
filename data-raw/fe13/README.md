@@ -46,13 +46,17 @@ Tables by label, each with a `...Num` count:
     most 5 steps a stat and 8 in all, the forged Mt at most 30, Hit 200 and Crit 50, and nothing ISID_錬成不可. The cost is the worth
     (price per use × uses; the price, for one that never breaks) times each stat's n(n+1)/2, added up and halved, the fraction dropped.
   - The battle code reads them as the bin lays them out: Mt at +0x20 and Hit at +0x21 (`0x2c4df8`, `0x2d3d60`).
-- **JobData**, 128 bytes: +8 JID, +16 name, +24 base stats, +48 maximums, +56 pair-up bonuses (the pair-up code reads +0x38), +80 movement type (a TerrainCostData row),
+- **JobData**, 128 bytes: +8 JID, +16 name, +24 base stats, +48 maximums, +56 pair-up bonuses (the first Mov, which the Mov routine
+  `0x2cd408` adds to the lead unit's, with no step by support level; then Str to Res, which the pair-up code `0x2b2c8c` reads), +80 movement type (a TerrainCostData row),
   +81 Mov, +84..+89 the weapon types it uses, +90 / +91 its categories (the JCID_ list's bits: +90 flying, dragon, beast, monster,
   armour, boss, manakete, taguel; +91 lord, myrmidon, archer, dark mage, dancer).
 - **ChapterData**, 68 bytes: +0 CID (`CID_001`: the files' key is after `CID_`), +8 / +12 name labels (`MCID_x`, `MCID_x_T` heading,
   `MCID_T_x` location), +16 a child paralogue's parent (whoever must be married), +20 the chapter whose clearing opens it, +32 the
   location's shop (five item indexes), +42 a travelling merchant's ten (0x7FFF: one of the rare items, the program's list at 0x4d6468),
-  +64 1 a paralogue, 2 a SpotPass paralogue, 3 the Outrealm Gate.
+  +64 1 a paralogue, 2 a SpotPass paralogue, 3 the Outrealm Gate, +66 what the world map allows while it's the game's current chapter
+  (0x04: its random spawns, Risen and traveling merchants; `0x27dd70` refuses every spawn without it, a Reeking Box's and a Rift Door's
+  too: Chapter 4's record is the first with it, so nothing comes before Chapter 3 is cleared), +22 the spawn stage the current chapter
+  sets (0-3) and +24 four (Risen %, merchant %) pairs by stage, each location's chance on each roll (`0x3ffdc0`).
 - **TerrainData**, 28 bytes: TID, name, a pointer into TerrainCategoryData (4 bytes: Def, Avoid, healing %, -), +12 what it becomes
   (a village once visited, a chest once opened), +16 flags (0x20 damages: Hazard, Lava). **TerrainCostData**: 14 rows (movement types)
   of 18 costs, one per terrain category (255: can't enter). Flag 0x20's damage is `map::ProcTerrainDamage` (`0x39789c`), a step of
@@ -221,7 +225,7 @@ Mechanics checked in the program (`scripts/fe13_code.py` finds a class's virtual
 ## Sources of items
 
 Shops (a location's shop opens once its chapter is won and stays open), travelling merchants (three of a location's extras at random,
-one copy each, plus the rare items), chests, villages, drops, what foes carry, what a recruit joins with (the first time each joins),
+one copy each, plus the rare items; from Chapter 4, when the world map's spawns start, ChapterData +66 above), chests, villages, drops, what foes carry, what a recruit joins with (the first time each joins),
 the story's gifts (ItemGain in a chapter's script), event tiles (a random item from the event-tile pool: items with +4's 0x02, which
 match the Fire Emblem Wiki's list), renown rewards (OtherData's 名声アイテム: the item's Japanese name and the renown it needs), and
 the DLC maps' foes and rewards, the random ones with each item's chance ("Sometimes in a chest (3.2%)"). The weapon page hides DLC
@@ -231,6 +235,49 @@ Left out: SpotPass and StreetPass teams and what they carry or sell, and SpotPas
 its teams: the user's call, only what the game gives in play or through its DLC), the barracks and Outrealm villages (random, and not
 in these files), and Double Duel.
 
+## Settled by the second audit (2026-12-05)
+
+- **Mire**, the only item with ISID_遠距離 (+0 0x08): the battle setup turns it into the side's long-range bit (`0x3ef8f4`). The attack
+  count (`0x3eec58`-`0x3eecac`) gives its wielder one attack and the side it's used against none, and a defender holding it none; the
+  dual strike routine clears the lead's chance (`0x3ef1a8`), and the skill activation skips Lethality, Aether, Astra, Sol, Luna, Ignis,
+  Vengeance and Luna+ (`0x3f03d4`).
+- **Healing staves** (`0x2b3510`): the staff's Mt byte, plus half the healer's Mag (rounded down) with ISID_効果＋魔力／２ (+0 0x10),
+  plus the staff row of WeaponBonusData (C +1, B +2, A +3), plus 5 with Healtouch; 99 restores all HP, and IAID_全体回復 (+27 2) heals
+  every ally in range. The Balmwood Staff used from the item menu heals its wielder 20 (+27 1, +40 20).
+- **Who may use**: a unit with Shadowgift (RSID_暗闇の加護) may use dark tomes whatever its class (`0x2e7860`); claws (type 8) go to the
+  monster category, Revenants and Entombed (`0x2e78a0`), and breath (type 9) to the boss category, Grima's class alone (`0x2e78bc`).
+- **Dual strikes**: after the chance is held at 0-100, it is set to 0 when the supporting unit has no weapon equipped (`0x2f226c`) or the
+  lead's side is long-range (`0x3ef1ac`: Mire). **Pair-up's Mov**: the partner class's +56 (+1 for the Great Knight, Bow Knight, Thief,
+  Trickster, Griffon Rider, Dark Knight and Conqueror), and 2 more with Deliverer (RSID_運び手), `0x2cd408`.
+- **Morgan's gear** (Paralogue 12's records carry none): the unit setup (`0x2dd940`) runs `0x3a44d0` for a unit with a fixed parent
+  (person +0x84); for a child of the avatar (SID_プレイヤー) it puts it in its class (`0x27c150`) and gives each of the Steel Sword,
+  Lance, Axe and Bow, Elfire, Mend, Dragonstone and Beaststone the class can use (the equip check `0x2e6cc8`; the list at `0x45f25c`),
+  then a Concoction.
+- **Paralogue 13's villages**: the turn-1 offer you take closes two of them before you can act (X013.cmb's TrickSet under each offer),
+  so each village's line says which offer closes it; Paralogue 14's hidden Goddess Staff says the village it waits on.
+
+## The Items tab (`scripts/build-fe13-items.py`'s `write_items`, `src/data/fe13/fe13Items.ts`)
+
+Every item of type 10 the item menu uses or a shop takes, its effect read from the use routine (`0x2ec198`, by IAID: GameData's IAID_
+labels name +27) and the use check (`0x2d4d3c`):
+
+- IAID_回復 (1): +40 HP up to max HP (`0x2f3ac0`), 99 all of it. IAID_一時強化 (6): the Res bonus (unit +0x10) set to +0x2f, 1 less
+  each turn. IAID_章強化 (8): a bit per stat in unit +0x1d (`0x2ec6b4`), which each stat's getter reads as +2 (max HP +5, `0x2f3bac`);
+  a bit already set adds nothing, the use check refuses an item whose bits are all set (`0x2d5338`), and the unit's reset (`0x2cfd14`)
+  clears them after the battle.
+- IAID_強化 (3): Mov from +0x25 (unit +0xfc, at most 2), then each of the eight stats from +0x28 (HP first) up to the user's maximum
+  (`0x2c48f8`). IAID_武器レベル強化 (4): each weapon type the class uses that isn't at A goes to the next rank's weapon experience
+  (`0x2ec5b0`, `0x2d0b84`). IAID_支援強化 (5): a support point for the pair paired up (`0x27bb64`), where `0x27dba8` allows one.
+- IAID_上級クラスチェンジ (9) and IAID_二次クラスチェンジ (10): the seals (the use check's level and promotion tests).
+- IAID_禁じられた箱 (13) and IAID_時空の扉 (14): a world map spawn at the location the army stands on (`0x3ff640`: 1 Risen, 3 a
+  merchant), under `0x27dd70`'s gate. ISID_難易度価格 (the Reeking Box) costs 48 / 5 times as much to buy on Hard and Lunatic
+  (`0x26b2f4`).
+- Keys by ISID_扉鍵 and ISID_宝箱鍵; the Bullion sell for half their +22; the Supreme Emblem (ISID_究極の紋章) for 99,999 (`0x26aeec`).
+
+Left out: the gold foes drop (ISID_即換金, turned into gold at once, and ISID_敵専用), the DLC's skill scrolls and class seals (IID_予約,
+the Roster's), and the empty slot. The event tiles', the DLC's random villages' and chests' and its random foes' lines are marked
+random, so the Items tab never lists an item from them under the spoiler block.
+
 ## Not confirmed
 
 - Paralogue 16's moving walls: the every-turn handler seems to leave open only the wall on a row whose four columns hold the most of
@@ -238,7 +285,7 @@ in these files), and Double Duel.
 - Where The Golden Gaffe's and EXPonential Growth's foes escape: their AI (`AI_MI_Escape`) names no exit; the Fire Emblem Wiki says
   they make for the south.
 - Skirmishes: how many Risen fill a group and how strong they are (the world map's encounter decides), who stands on the merchant's
-  tiles, whether the chapter's villages and chests work there, and from which chapter the world map starts sending them.
+  tiles, and whether the chapter's villages and chests work there.
 
 ## Map art (`scripts/fe13_art.py`, `scripts/fe13_cgfx.py`, `scripts/fe13_ground.py`)
 

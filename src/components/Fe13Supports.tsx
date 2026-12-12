@@ -91,7 +91,8 @@ export function Fe13Supports() {
       <ul className="list-disc space-y-1 pl-5">
         <li>
           Dual strike chance: the two units' Skill added and divided by 4, plus {steps(s.dualStrike.perLevel)}; plus{' '}
-          {s.dualStrike.skill} if either has Dual Strike+. It stays between 0 and 100.
+          {s.dualStrike.skill} if either has Dual Strike+. It stays between 0 and 100. There's no dual strike if the supporting unit has no
+          weapon equipped, or if the lead unit attacks with Mire.
         </li>
         <li>
           Dual guard chance: the two units' Def (or Res, against magic) added and divided by 4, plus {steps(s.dualGuard.perLevel)}; plus{' '}
@@ -101,6 +102,10 @@ export function Fe13Supports() {
           Paired up, the lead unit gets in each stat from Strength to Resistance: the partner's own stat divided by {s.pairUp.statStep},{' '}
           {s.pairUp.statCap} at most; where the partner's class gives that stat a pair-up bonus, the bonus and{' '}
           {steps(s.pairUp.perLevel)}; and {s.pairUp.defender} more if the lead unit has Defender. Fractions are dropped.
+        </li>
+        <li>
+          Paired up, the lead unit also gets +1 Mov where the partner's class gives it ({s.pairUp.movClasses.join(', ')}), not raised by
+          support level, and {s.pairUp.deliverer} more if the lead unit has Deliverer.
         </li>
       </ul>
       <p className="text-xs text-neutral-500">Who supports whom belongs to the unit, so it's in the Roster's Supports tab.</p>

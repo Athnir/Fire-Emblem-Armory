@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FE13_ITEM_SOURCES } from '../../data/fe13/fe13ItemSources'
+import { FE13_ITEMS } from '../../data/fe13/fe13Items'
 import { FE13_LISTED } from '../../data/fe13/fe13Listed'
 import { FE13_MAPS } from '../../data/fe13/fe13Maps'
 import { FE13_BLOCK, FE13_MAP_SET, FE13_STORY } from '../../data/fe13/fe13MapSet'
@@ -516,6 +517,15 @@ describe("Awakening's weapons", () => {
     expect(weapon('Physic').range).toBe('1-Mag/2')
     expect(weapon('Dragonstone').stats).toEqual({ str: 8, mag: 5, skl: 3, spd: 2, def: 10, res: 7 })
     expect(weapon('Ragnell (enemy)').rules).toContain('Never breaks')
+    // Mire's ISID_遠距離: no follow-up (0x3eec58), no counter either way, no dual strike and no attack skills (0x3f03d4).
+    expect(weapon('Mire').rules).toContain("Neither its wielder nor the foe it's used against can counterattack")
+    // Shadowgift lets anyone use dark tomes (0x2e7860); claws are the monsters' and breath Grima's (0x2e78a0, 0x2e78bc).
+    expect(weapon('Flux').rules).toContain('Dark Mages and Sorcerers only, or a unit with Shadowgift')
+    expect(weapon('Blighted Claws').rules).toContain('Revenants and Entombed only')
+    // The heal routine (0x2b3510): the staff's Mt, half the Mag with ISID_効果＋魔力／２, and the staff rank bonus.
+    expect(weapon('Mend').rules).toContain("Heals 15 HP plus half the user's Mag (rounded down), plus the user's staff rank bonus (C +1, B +2, A +3)")
+    expect(weapon('Goddess Staff').rules).toContain('Restores all HP to every ally in range')
+    expect(weapon('Balmwood Staff').rules).toContain('Can be used to restore 20 HP to its wielder')
     // Forging: anything but a staff that isn't ISID_錬成不可 (the forge check, 0x263cbc): not Mire, the stones or the legendary weapons.
     expect(weapon('Iron Sword').forge).toBe(true)
     for (const name of ['Mire', 'Dragonstone', 'Beaststone+', 'Falchion']) expect(weapon(name).forge, name).toBeUndefined()
@@ -565,8 +575,50 @@ describe("Awakening's weapons", () => {
       type: 'hidden', tile: [9, 18], area: [9, 18, 9, 18], contents: 'Goddess Staff',
       note: 'One of your units that enters this tile gets it, once the village at (16, 5) is visited.',
     })
-    expect(FE13_ITEM_SOURCES['Goddess Staff']).toContainEqual({ mapId: 'fe13-par14', kind: 'hidden', text: 'Hidden on the map' })
+    expect(FE13_ITEM_SOURCES['Goddess Staff']).toContainEqual({
+      mapId: 'fe13-par14', kind: 'hidden', text: 'Hidden on the map, found once the village at (16, 5) is visited',
+    })
     expect(FE13_ITEM_SOURCES['Goddess Staff'].filter((s) => s.mapId === 'fe13-par14')).toHaveLength(1)
+    // Paralogue 13's villages: the turn-1 offer you take closes two of them before you can act (X013.cmb's TrickSet under each).
+    const par13 = (name: string) => FE13_ITEM_SOURCES[name].filter((s) => s.mapId === 'fe13-par13').map((s) => s.text)
+    expect(par13('Beast Killer')).toContain("Given at a village, unless you accept Dalen's offer")
+    expect(par13('Hammer')).toContain("Given at a village, unless you accept Gyral's offer")
+    // Morgan's join (0x3a44d0's branch for a child of the avatar): each of the list at 0x45f25c the class can use, then a Concoction.
+    const morgan = (name: string) => FE13_ITEM_SOURCES[name].filter((s) => s.text.startsWith('Carried by Morgan')).map((s) => [s.mapId, s.kind, s.text])
+    expect(morgan('Steel Sword')).toEqual([['fe13-par12', 'kit-later', "Carried by Morgan when they join, if Morgan's class uses swords"]])
+    expect(morgan('Beaststone')).toEqual([['fe13-par12', 'kit-later', "Carried by Morgan when they join, if Morgan's class is a Taguel"]])
+    expect(morgan('Concoction')).toEqual([['fe13-par12', 'kit-later', 'Carried by Morgan when they join']])
+  })
+
+  it('sends traveling merchants only once Chapter 3 is cleared', () => {
+    // 0x27dd70 refuses every world map spawn until the current chapter's record has +66 0x04: Chapter 4's is the first, so the earlier
+    // locations' merchants and the rare items count from Chapter 4.
+    const merchants = Object.values(FE13_ITEM_SOURCES).flat().filter((s) => s.kind === 'merchant-later')
+    const story = FE13_BLOCK.maps.map((m) => m.id)
+    expect(Math.min(...merchants.map((s) => turnsUpAt(FE13_BLOCK, s.mapId, true)))).toBe(story.indexOf('fe13-4'))
+    expect(FE13_ITEM_SOURCES['Master Seal']).toContainEqual({
+      mapId: 'fe13-3', kind: 'merchant-later', text: 'Sometimes sold by a traveling merchant in Southtown',
+    })
+    expect(FE13_ITEM_SOURCES['Energy Drop']).toContainEqual({
+      mapId: 'fe13-3', kind: 'merchant-later', text: 'Sometimes sold by a traveling merchant anywhere (a rare item)',
+    })
+  })
+
+  it("says what each item does, from the use routine", () => {
+    const item = (name: string) => FE13_ITEMS.find((w) => w.name === name)!
+    // 0x2ec198: a heal up to max HP, the permanent boosts up to the user's maximum, the tonics' bits (+2, max HP +5) that don't stack.
+    expect(item('Vulnerary').effect).toBe("Restores 10 HP, up to its user's max HP.")
+    expect(item("Naga's Tear").effect).toBe('Raises max HP by 5 and every other stat by 2 for good, each up to its maximum.')
+    expect(item('Boots').effect).toBe('Raises Mov by 2 for good, at most +2 in all.')
+    expect(item("Kris's Confect").effect).toBe("Raises its user's max HP by 5, Def by 2 and Res by 2 until the end of the battle.")
+    expect(item('Strength Tonic').rules![0]).toContain("Doesn't stack")
+    // 0x26b2f4: a Reeking Box costs 48 / 5 times as much on Hard and Lunatic; 0x26aeec: the Supreme Emblem sells for 99,999.
+    expect(item('Reeking Box').rules).toContain('Costs 4,800 gold to buy on Hard and Lunatic')
+    expect(item('Supreme Emblem').effect).toContain('99,999')
+    // An event-tile item sells for a quarter of its worth.
+    expect(item("Gaius's Confect").sell).toBe(500)
+    // Foes' gold (ISID_即換金) isn't an item.
+    expect(FE13_ITEMS.some((w) => w.name.endsWith('Gold'))).toBe(false)
   })
 
   it('prices and limits the forge as the program does', () => {
@@ -708,7 +760,11 @@ describe("Awakening's battle numbers", () => {
     expect(FE13_SUPPORTS.dualStrike).toEqual({ perLevel: { none: 20, C: 30, B: 40, A: 50, S: 60 }, skill: 10 })
     expect(FE13_SUPPORTS.dualGuard).toEqual({ perLevel: { none: 0, C: 2, B: 5, A: 7, S: 10 }, skill: 10 })
     // 0x2b2c8c: the partner's stat / 10 (3 at most), the class's bonus and (support level + 1) / 2 where it gives one, Defender's 1.
-    expect(FE13_SUPPORTS.pairUp).toEqual({ statStep: 10, statCap: 3, perLevel: { none: 0, C: 1, B: 1, A: 2, S: 2 }, defender: 1 })
+    // 0x2cd408: the partner class's first pair-up byte is Mov (+1 for these classes), Deliverer 2 more.
+    expect(FE13_SUPPORTS.pairUp).toEqual({
+      statStep: 10, statCap: 3, perLevel: { none: 0, C: 1, B: 1, A: 2, S: 2 }, defender: 1,
+      movClasses: ['Great Knight', 'Bow Knight', 'Thief', 'Trickster', 'Griffon Rider', 'Dark Knight', 'Conqueror'], deliverer: 2,
+    })
   })
 })
 

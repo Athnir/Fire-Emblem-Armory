@@ -69,6 +69,17 @@ SERIES = C.series_table()
 FORGED = re.compile(r' \(forged: [^)]*\)$')
 MAIN = D.persons('static')
 CHAPTERS = {c['key']: c for c in D.chapters()}
+# The world map sends Risen and traveling merchants (at random, or by a Reeking Box or a Rift Door) only while the game's current chapter's
+# record has +66 0x04 (0x27dd70): Chapter 4's is the first, so they come once Chapter 3 is cleared. A merchant's lines and the rare
+# items count from then: from the chapter before it, as '-later' lines.
+SPAWNS_FROM = next(k for k in STORY if CHAPTERS[k]['flags'] & 0x04)
+MERCHANTS_AFTER = STORY[STORY.index(SPAWNS_FROM) - 1]
+# Morgan's join (the unit setup 0x2dd940 runs 0x3a44d0 for a unit with a fixed parent; for a child of the avatar, SID_プレイヤー, it puts
+# the unit in its class (0x27c150) and gives each of these it can use (the equip check 0x2e6cc8), then a Concoction: the list at 0x45f25c.
+MORGAN_GEAR = [('IID_鋼の剣', "if Morgan's class uses swords"), ('IID_鋼の槍', "if Morgan's class uses lances"),
+               ('IID_鋼の斧', "if Morgan's class uses axes"), ('IID_鋼の弓', "if Morgan's class uses bows"),
+               ('IID_エルファイアー', "if Morgan's class uses tomes"), ('IID_リライブ', "if Morgan's class uses staves"),
+               ('IID_竜石', "if Morgan's class is a Manakete"), ('IID_獣石', "if Morgan's class is a Taguel"), ('IID_調合薬', None)]
 GENERIC_LABELS = set()  # labels several of a chapter's characters share, a role's or an army's: a plain marker (generic_labels)
 ARMY_LABELS = set()  # those of them that are an army's name: the unit goes by its class
 FACELESS = set()  # every label a character without a portrait carries, anywhere on the cartridge
@@ -1280,7 +1291,7 @@ def build_map(key, facts=None):
         tile = to_app(*hd['args'][:2], h)
         m['objects'].append({'type': 'hidden', 'tile': tile, 'area': [*tile, *tile], 'contents': ', '.join(gains),
                              'note': 'One of your units that enters this tile gets it' + (f', once {cause}.' if cause else '.')})
-        facts['hidden'].extend(gains)
+        facts['hidden'].extend((g, cause) for g in gains)
     # A choice of offers (Paralogue 13's turn 1, asked again until one is taken): what taking each does to the armies, on the map and
     # on each unit it turns; a green unit an offer turns against you then drops what it carries to drop.
     for hd in ch.of_kind(E.TURN, E.TURN2):
@@ -1339,6 +1350,7 @@ def build_map(key, facts=None):
         m['unconfirmed'] = ["How the moving walls are picked: the every-turn handler seems to leave open only the wall on a row whose "
                             "four columns hold the most of your units less foes, a count the turn shifts by 0 to 3; this isn't traced "
                             'line by line.']
+    closers = {v: unit_name(src, asker) for asker, vs in choice_villages(ch, src).items() for v in vs}
     for hd in ch.ths:
         if hd['k'] != E.TILE:
             continue
@@ -1370,7 +1382,10 @@ def build_map(key, facts=None):
                 notes.append('It turns to desert once visited.')
             if notes:
                 m['objects'][-1]['note'] = ' '.join(notes)
-            facts['villages'].extend(gains)
+            if (x, y) in closers:
+                facts['villages_if'].extend((g, f"Given at a village, unless you accept {closers[(x, y)]}'s offer") for g in gains)
+            else:
+                facts['villages'].extend(gains)
             facts['random_villages'].extend(randoms)
         elif what == 'chest':
             m['objects'].append({'type': 'chest', 'tile': tile, 'contents': ', '.join(gains + [p[0].upper() + p[1:] for p in picks])})
@@ -1527,25 +1542,11 @@ def scripted_changes(ch, g, original, w, h, mid, models, load_state, src):
                             'effect': f'At the start of {when_text(hd)} {where([t for t, _ in new], h)} become impassable to every unit.'
                                       if all(letter == '#' for _, letter in new) else f'Changes at the start of {when_text(hd)}.',
                             'patch': [{'tile': to_app(*t, h), 'becomes': letter} for t, letter in new]})
-    # A village a turn-1 choice closes: each ev::TrickSet under the offer of the boss whose PID the handler names last before it.
+    # A village a turn-1 choice closes (choice_villages).
     for hd in ch.of_kind(E.TURN):
         if hd['args'][:3] != (1, 1, 0) or not ch.calls(hd, 'ev::DialogYesNo'):
             continue
-        asker, by = None, defaultdict(list)
-        ins = hd['ins']
-        local = {}
-        for k, (_, n, a) in enumerate(ins):
-            if n == 'str' and a.strip("'").startswith('PID_'):
-                p = person(src, a.strip("'"))
-                if p and p['raw'][0x46] == 2:
-                    asker = a.strip("'")
-            if n == 'assign' and k >= 2 and ins[k - 2][1] == 'load' and ins[k - 1][1] == 'int':
-                local[int(ins[k - 2][2], 16)] = ins[k - 1][2]
-            if n == 'call' and a.startswith('ev::TrickSet') and k >= 4 and ins[k - 2][2] == 8 and ins[k - 1][2] == 2:
-                xy = [local.get(int(ins[j][2], 16)) if ins[j][1] == 'var' else ins[j][2] if ins[j][1] == 'int' else None for j in (k - 4, k - 3)]
-                if asker and None not in xy and tuple(xy) not in by[asker]:
-                    by[asker].append(tuple(xy))
-        for asker, villages in by.items():
+        for asker, villages in choice_villages(ch, src, hd).items():
             name = unit_name(src, asker)
             out.append({'id': f'{mid}-choice-{name.lower()}', 'trigger': 'event', 'tile': {'default': to_app(*villages[0], h)}, 'usableBy': '',
                         'effect': f"The villages at {where(villages, h)} close on turn 1 if you accept {name}'s offer.",
@@ -1564,6 +1565,31 @@ def scripted_changes(ch, g, original, w, h, mid, models, load_state, src):
                                           (f'; visiting it gives {article(gives[0])}' if gives else '') + ', and it turns to desert once visited.',
                                 'patch': [{'tile': to_app(x, y, h), 'becomes': LETTER[original[y][x]]}]})
     return out
+
+
+def choice_villages(ch, src, only=None):
+    """{asker PID: [village tiles, as stored]}: the villages a turn-1 choice closes (Paralogue 13's), each ev::TrickSet(x, y, 8, 2) under
+    the offer of the boss whose PID the handler names last before it. The choice comes before you can act, so a village it closes
+    can't be visited first."""
+    by = defaultdict(list)
+    for hd in ch.of_kind(E.TURN) if only is None else [only]:
+        if hd['args'][:3] != (1, 1, 0) or not ch.calls(hd, 'ev::DialogYesNo'):
+            continue
+        asker = None
+        ins = hd['ins']
+        local = {}
+        for k, (_, n, a) in enumerate(ins):
+            if n == 'str' and a.strip("'").startswith('PID_'):
+                p = person(src, a.strip("'"))
+                if p and p['raw'][0x46] == 2:
+                    asker = a.strip("'")
+            if n == 'assign' and k >= 2 and ins[k - 2][1] == 'load' and ins[k - 1][1] == 'int':
+                local[int(ins[k - 2][2], 16)] = ins[k - 1][2]
+            if n == 'call' and a.startswith('ev::TrickSet') and k >= 4 and ins[k - 2][2] == 8 and ins[k - 1][2] == 2:
+                xy = [local.get(int(ins[j][2], 16)) if ins[j][1] == 'var' else ins[j][2] if ins[j][1] == 'int' else None for j in (k - 4, k - 3)]
+                if asker and None not in xy and tuple(xy) not in by[asker]:
+                    by[asker].append(tuple(xy))
+    return by
 
 
 def door_extras(ch, h, models):
@@ -1812,12 +1838,15 @@ def main():
     sources = defaultdict(list)
     held = defaultdict(set)  # (item, map id, kind, text) -> the difficulties the line holds on
 
-    def add(name, mid, kind, text, ds=None):
-        """`ds`: the difficulties of the placed unit the line comes from (None: all three, as for anything else)."""
+    def add(name, mid, kind, text, ds=None, random=False):
+        """`ds`: the difficulties of the placed unit the line comes from (None: all three, as for anything else). `random`: a chance
+        (an event tile's, a random village's or chest's pool, a foe the game picks), which the Items tab never lists an item from under
+        the spoiler block."""
         if not name:
             return
-        if {'mapId': mid, 'kind': kind, 'text': text} not in sources[name]:
-            sources[name].append({'mapId': mid, 'kind': kind, 'text': text})
+        line = {'mapId': mid, 'kind': kind, 'text': text, **({'random': True} if random else {})}
+        if line not in sources[name]:
+            sources[name].append(line)
         held[(name, mid, kind, text)] |= set(E.DIFFS if ds is None else ds)
 
     maps, joined, skirmishes = [], set(), []
@@ -1833,27 +1862,32 @@ def main():
             # The location's shop opens once its battle is won and stays open (any time you're on the world map).
             for idx in c['shop']:
                 add(D.item_name(by_index[idx]), mid, 'town-shop-later', f"Sold at the shop in {c['location']}")
+            # A location's merchant comes once the world map sends them (SPAWNS_FROM), and to a location once its battle is won.
+            at = map_id(MERCHANTS_AFTER) if key in STORY and STORY.index(key) < STORY.index(MERCHANTS_AFTER) else mid
+            assert key in STORY or c['after'] not in STORY or STORY.index(c['after']) >= STORY.index(MERCHANTS_AFTER), key
             for idx in c['merchant']:
                 if idx == D.RARE:
                     continue
-                add(D.item_name(by_index[idx]), mid, 'merchant-later',
+                add(D.item_name(by_index[idx]), at, 'merchant-later',
                     f"Sometimes sold by a traveling merchant in {c['location']}")
             if D.RARE in c['merchant'] and key == 'P002':
                 for iid in D.rare_items():
-                    add(item_name(iid), mid, 'merchant-later', 'Sometimes sold by a traveling merchant anywhere (a rare item)')
+                    add(item_name(iid), at, 'merchant-later', 'Sometimes sold by a traveling merchant anywhere (a rare item)')
         for name in facts['chests']:
             add(name, mid, pre + 'chest', 'In a chest')
-        for name in facts['hidden']:
-            add(name, mid, pre + 'hidden', 'Hidden on the map')
+        for name, cause in facts['hidden']:
+            add(name, mid, pre + 'hidden', 'Hidden on the map' + (f', found once {cause}' if cause else ''))
         for name in facts['villages']:
             add(name, mid, pre + 'village', 'Given at a village')
+        for name, text in facts['villages_if']:
+            add(name, mid, pre + 'village', text)
         # A random village or chest gives each item of its pool with its chance.
         for kind, where, what in (('village', 'random_villages', 'Sometimes given at a village'), ('chest', 'random_chests', 'Sometimes in a chest')):
             for r in dict.fromkeys(facts[where]):
                 pool = D.random_pool(r == 'limit')
                 total = sum(w for _, w in pool)
                 for it, w in pool:
-                    add(D.item_name(it), mid, pre + kind, f'{what} ({percent(100 * w / total)})')
+                    add(D.item_name(it), mid, pre + kind, f'{what} ({percent(100 * w / total)})', random=True)
         for who, carries, drops, later, generic, ds in facts['carries']:
             whom = f'a foe {who}' if generic else who
             for name in drops:
@@ -1863,7 +1897,7 @@ def main():
                     add(name, mid, pre + ('foe-later' if later else 'foe'), f'Carried by {whom}', ds)
         for carries, drops, ds in facts['random']:
             for name in drops:
-                add(name, mid, 'dlc-drop', 'Dropped by one of the foes the game picks at random', ds)
+                add(name, mid, 'dlc-drop', 'Dropped by one of the foes the game picks at random', ds, random=True)
             for name in carries:
                 if name not in drops:
                     add(name, mid, 'dlc-foe', 'Carried by one of the foes the game picks at random', ds)
@@ -1878,6 +1912,9 @@ def main():
             who = unit_name(Source(key), pid)
             for iid in iids:
                 add(item_name(iid), mid, 'kit-later' if later else 'kit', f'Carried by {who} when they join', ds)
+            if (MAIN.get(pid) or {}).get('parent') in AVATAR:
+                for iid, cond in MORGAN_GEAR:
+                    add(item_name(iid), mid, 'kit-later' if later else 'kit', f'Carried by {who} when they join' + (f', {cond}' if cond else ''), ds)
         joined |= set(here)
         if facts['event_tiles'] and first_tiles is None and not dlc:
             first_tiles = mid
@@ -1889,7 +1926,7 @@ def main():
     # Event tiles give a random item from the ones the game marks as such (item +4's 0x02: sold for a quarter of their worth).
     for it in D.items():
         if it['flags'][4] & 0x02:
-            add(D.item_name(it), first_tiles, 'event-tile', 'A random find on an event tile')
+            add(D.item_name(it), first_tiles, 'event-tile', 'A random find on an event tile', random=True)
     for jp, renown in renown_rewards():
         add(item_name('IID_' + jp), map_id('P002'), 'renown', f'Renown reward ({renown:,} renown)')
     gm.write_maps(GAME, TITLE, SCRIPT, [encode_grid(m) for m in maps + skirmishes])

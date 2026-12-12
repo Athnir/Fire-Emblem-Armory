@@ -125,8 +125,10 @@ def classes():
         d = b.d[0x20 + r:0x20 + r + CLASS_SIZE]
         out.append({
             'jid': b.str(r + 8), 'name': name_of(b.str(r + 16)), 'female': bool(d[0] & 1), 'promoted': bool(d[0] & 8),
-            # +48 the class's maximums, +56 its pair-up bonuses (the pair-up code, 0x2b2c8c, reads the partner's class +0x38).
-            'move_type': d[80], 'mov': d[81], 'max': dict(zip(STATS, d[48:56])), 'pairup': dict(zip(STATS, d[56:64])), 'cat': d[90],
+            # +48 the class's maximums, +56 its pair-up bonuses: the first Mov (0x2cd408 adds the partner class's +0x38 to a paired
+            # unit's Mov), the rest Str to Res (the pair-up code, 0x2b2c8c, reads the partner's class +0x39 on).
+            'move_type': d[80], 'mov': d[81], 'max': dict(zip(STATS, d[48:56])), 'pairup': dict(zip(['mov'] + STATS[1:], d[56:64])),
+            'cat': d[90],
             'cat2': d[91], 'weapons': d[84:90], 'raw': d,
         })
     return out
@@ -156,6 +158,9 @@ def chapters():
             'parent': b.str(r + 16), 'shop': [x for x in shop if x], 'merchant': [x for x in merchant if x],
             # +64: 1 a paralogue, 2 a SpotPass paralogue, 3 the Outrealm Gate (DLC).
             'type': b.u16(r + 64),
+            # +66: what the world map allows while this is the game's current chapter; 0x04 its random spawns, the Risen and the
+            # traveling merchants (0x27dd70 refuses every spawn, a Reeking Box's and a Rift Door's too, without it: first on Chapter 4).
+            'flags': b.u16(r + 66),
         })
     return out
 
@@ -207,7 +212,9 @@ def persons(key, base=ROMFS):
         # 0x08 promoted, 0x10 a leader, 0x20 a defeat condition (the chapter is lost if they fall)... +12 the portrait (FID_), which
         # generic soldiers don't have.
         out[name] = {'jid': b.str(o + 16), 'name_label': b.str(o + 20), 'level': b.u8(o + 69), 'flags': b.u32(o),
-                     'fid': b.str(o + 12) if (o + 12) in b.ptrs else None, 'raw': b.d[0x20 + o:0x20 + o + PERSON_SIZE]}
+                     'fid': b.str(o + 12) if (o + 12) in b.ptrs else None, 'raw': b.d[0x20 + o:0x20 + o + PERSON_SIZE],
+                     # +0x84 a child's fixed parent (static.bin: Lucina's Chrom, Morgan's Robin).
+                     'parent': b.str(o + 0x84) if (o + 0x84) in b.ptrs else None}
     return out
 
 

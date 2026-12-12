@@ -43,42 +43,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Bronze Lance": [
@@ -100,42 +108,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Bronze Axe": [
@@ -147,42 +163,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Bronze Bow": [
@@ -194,42 +218,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Fire": [
@@ -266,57 +298,65 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Iron Sword": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in Southtown"
     },
     {
-      "mapId": "fe13-1",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in West of Ylisstol"
     },
     {
-      "mapId": "fe13-2",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in The Northroad"
     },
@@ -373,57 +413,65 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Iron Lance": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in Southtown"
     },
     {
-      "mapId": "fe13-1",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in West of Ylisstol"
     },
     {
-      "mapId": "fe13-2",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in The Northroad"
     },
@@ -475,57 +523,65 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Iron Axe": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in Southtown"
     },
     {
-      "mapId": "fe13-1",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in West of Ylisstol"
     },
     {
-      "mapId": "fe13-2",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in The Northroad"
     },
@@ -562,52 +618,60 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Iron Bow": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in Southtown"
     },
     {
-      "mapId": "fe13-1",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in West of Ylisstol"
     },
@@ -617,7 +681,7 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Virion when they join"
     },
     {
-      "mapId": "fe13-2",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in The Northroad"
     },
@@ -654,47 +718,55 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Wyrmslayer": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in Southtown"
     },
@@ -761,47 +833,55 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Hammer": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in Southtown"
     },
@@ -883,7 +963,7 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-par13",
       "kind": "village",
-      "text": "Given at a village"
+      "text": "Given at a village, unless you accept Gyral's offer"
     },
     {
       "mapId": "fe13-par14",
@@ -903,57 +983,65 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Concoction": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in Southtown"
     },
     {
-      "mapId": "fe13-1",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in West of Ylisstol"
     },
     {
-      "mapId": "fe13-2",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in The Northroad"
     },
@@ -1063,6 +1151,11 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the shop in The Ruins of Time"
     },
     {
+      "mapId": "fe13-par12",
+      "kind": "kit-later",
+      "text": "Carried by Morgan when they join"
+    },
+    {
       "mapId": "fe13-par13",
       "kind": "town-shop-later",
       "text": "Sold at the shop in Law's End"
@@ -1075,57 +1168,65 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Master Seal": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in Southtown"
     },
     {
-      "mapId": "fe13-1",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in West of Ylisstol"
     },
     {
-      "mapId": "fe13-2",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in The Northroad"
     },
@@ -1272,37 +1373,44 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc24",
@@ -1312,22 +1420,23 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Second Seal": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in Southtown"
     },
     {
-      "mapId": "fe13-1",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in West of Ylisstol"
     },
     {
-      "mapId": "fe13-2",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in The Northroad"
     },
@@ -1459,42 +1568,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -1504,7 +1621,7 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Hammerne": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant anywhere (a rare item)"
     },
@@ -1561,47 +1678,55 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     }
   ],
   "Seraph Robe": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant anywhere (a rare item)"
     },
@@ -1678,42 +1803,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -1723,7 +1856,7 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Energy Drop": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant anywhere (a rare item)"
     },
@@ -1750,7 +1883,7 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-par13",
       "kind": "village",
-      "text": "Given at a village"
+      "text": "Given at a village, unless you accept Gyral's offer"
     },
     {
       "mapId": "fe13-par15",
@@ -1795,42 +1928,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -1840,7 +1981,7 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Spirit Dust": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant anywhere (a rare item)"
     },
@@ -1912,42 +2053,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -1957,7 +2106,7 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Secret Book": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant anywhere (a rare item)"
     },
@@ -2024,42 +2173,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -2069,7 +2226,7 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Speedwing": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant anywhere (a rare item)"
     },
@@ -2136,42 +2293,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -2181,7 +2346,7 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Goddess Icon": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant anywhere (a rare item)"
     },
@@ -2253,42 +2418,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -2298,7 +2471,7 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Dracoshield": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant anywhere (a rare item)"
     },
@@ -2330,7 +2503,7 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-par13",
       "kind": "village",
-      "text": "Given at a village"
+      "text": "Given at a village, unless you accept Dalen's offer"
     },
     {
       "mapId": "fe13-par18",
@@ -2370,42 +2543,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -2415,7 +2596,7 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Talisman": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant anywhere (a rare item)"
     },
@@ -2487,42 +2668,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -2532,7 +2721,7 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Arms Scroll": [
     {
-      "mapId": "fe13-prologue",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant anywhere (a rare item)"
     },
@@ -2599,42 +2788,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     }
   ],
   "Hand Axe": [
@@ -2681,42 +2878,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Short Axe": [
@@ -2758,42 +2963,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Thunder": [
@@ -2830,42 +3043,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Elthunder": [
@@ -2907,42 +3128,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Wind": [
@@ -2974,42 +3203,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Elwind": [
@@ -3051,42 +3288,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Falchion": [
@@ -3125,42 +3370,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Vulnerary": [
@@ -3232,42 +3485,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Heal": [
@@ -3337,42 +3598,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Silver Lance": [
@@ -3474,47 +3743,55 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Rescue": [
     {
-      "mapId": "fe13-1",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in West of Ylisstol"
     },
@@ -3586,47 +3863,55 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Physic": [
     {
-      "mapId": "fe13-1",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in West of Ylisstol"
     },
@@ -3688,42 +3973,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Elixir": [
@@ -3840,42 +4133,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Flux": [
@@ -3897,47 +4198,55 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Beast Killer": [
     {
-      "mapId": "fe13-2",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in The Northroad"
     },
@@ -3999,7 +4308,7 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-par13",
       "kind": "village",
-      "text": "Given at a village"
+      "text": "Given at a village, unless you accept Dalen's offer"
     },
     {
       "mapId": "fe13-par14",
@@ -4019,42 +4328,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -4064,7 +4381,7 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Blessed Bow": [
     {
-      "mapId": "fe13-2",
+      "mapId": "fe13-3",
       "kind": "merchant-later",
       "text": "Sometimes sold by a traveling merchant in The Northroad"
     },
@@ -4136,42 +4453,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Steel Axe": [
@@ -4251,44 +4576,57 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Gerome when they join"
     },
     {
+      "mapId": "fe13-par12",
+      "kind": "kit-later",
+      "text": "Carried by Morgan when they join, if Morgan's class uses axes"
+    },
+    {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Steel Sword": [
@@ -4388,44 +4726,57 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Severa when they join"
     },
     {
+      "mapId": "fe13-par12",
+      "kind": "kit-later",
+      "text": "Carried by Morgan when they join, if Morgan's class uses swords"
+    },
+    {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Steel Lance": [
@@ -4515,44 +4866,57 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Cynthia when they join"
     },
     {
+      "mapId": "fe13-par12",
+      "kind": "kit-later",
+      "text": "Carried by Morgan when they join, if Morgan's class uses lances"
+    },
+    {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Strength Tonic": [
@@ -4574,42 +4938,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Defense Tonic": [
@@ -4626,42 +4998,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Reeking Box": [
@@ -4683,47 +5063,56 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "HP Tonic": [
@@ -4745,42 +5134,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Javelin": [
@@ -4832,42 +5229,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Short Spear": [
@@ -4914,42 +5319,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Door Key": [
@@ -5056,6 +5469,11 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the shop in The Twins' Hideout"
     },
     {
+      "mapId": "fe13-par12",
+      "kind": "kit-later",
+      "text": "Carried by Morgan when they join, if Morgan's class uses bows"
+    },
+    {
       "mapId": "fe13-par15",
       "kind": "town-shop-later",
       "text": "Sold at the shop in Kidnapper's Keep"
@@ -5068,42 +5486,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Elfire": [
@@ -5128,6 +5554,11 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Henry when they join"
     },
     {
+      "mapId": "fe13-par12",
+      "kind": "kit-later",
+      "text": "Carried by Morgan when they join, if Morgan's class uses tomes"
+    },
+    {
       "mapId": "fe13-par14",
       "kind": "town-shop-later",
       "text": "Sold at the shop in Desert Oasis"
@@ -5135,42 +5566,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Blessed Lance": [
@@ -5242,42 +5681,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Parallel Falchion": [
@@ -5401,42 +5848,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Bullion (M)": [
@@ -5565,42 +6020,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Nosferatu": [
@@ -5642,42 +6105,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Mend": [
@@ -5752,44 +6223,57 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the shop in The Ruins of Time"
     },
     {
+      "mapId": "fe13-par12",
+      "kind": "kit-later",
+      "text": "Carried by Morgan when they join, if Morgan's class uses staves"
+    },
+    {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Magic Tonic": [
@@ -5806,42 +6290,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Resistance Tonic": [
@@ -5858,42 +6350,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Arcfire": [
@@ -5935,42 +6435,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Silver Axe": [
@@ -6072,42 +6580,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Beaststone": [
@@ -6132,6 +6648,11 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the shop in The Demon's Ingle"
     },
     {
+      "mapId": "fe13-par12",
+      "kind": "kit-later",
+      "text": "Carried by Morgan when they join, if Morgan's class is a Taguel"
+    },
+    {
       "mapId": "fe13-par13",
       "kind": "town-shop-later",
       "text": "Sold at the shop in Law's End"
@@ -6144,42 +6665,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Armorslayer": [
@@ -6231,42 +6760,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Silver Sword": [
@@ -6368,42 +6905,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Silver Bow": [
@@ -6500,42 +7045,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Skill Tonic": [
@@ -6552,42 +7105,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Speed Tonic": [
@@ -6609,42 +7170,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Luck Tonic": [
@@ -6661,42 +7230,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Ward": [
@@ -6743,42 +7320,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Arcwind": [
@@ -6815,42 +7400,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Arcthunder": [
@@ -6892,42 +7485,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Dragonstone": [
@@ -6952,6 +7553,11 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the shop in The Demon's Ingle"
     },
     {
+      "mapId": "fe13-par12",
+      "kind": "kit-later",
+      "text": "Carried by Morgan when they join, if Morgan's class is a Manakete"
+    },
+    {
       "mapId": "fe13-par16",
       "kind": "town-shop-later",
       "text": "Sold at the shop in Manor of Lost Souls"
@@ -6964,42 +7570,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Spear": [
@@ -7021,42 +7635,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Killer Bow": [
@@ -7163,42 +7785,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Killer Axe": [
@@ -7300,42 +7930,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Levin Sword": [
@@ -7412,42 +8050,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -7611,42 +8257,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Longbow": [
@@ -7678,42 +8332,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -7760,42 +8422,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Recover": [
@@ -7842,42 +8512,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Chest Key": [
@@ -7956,42 +8634,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Thoron": [
@@ -8033,42 +8719,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Rexcalibur": [
@@ -8105,42 +8799,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Pure Water": [
@@ -8152,42 +8854,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Dragonstone+": [
@@ -8219,42 +8929,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Boots": [
@@ -8313,42 +9031,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     }
   ],
   "Brave Sword": [
@@ -8420,42 +9146,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Brave Lance": [
@@ -8527,42 +9261,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Brave Axe": [
@@ -8634,42 +9376,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Brave Bow": [
@@ -8741,42 +9491,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Noble Rapier": [
@@ -8808,42 +9566,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -8875,42 +9641,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Amatsu": [
@@ -8922,7 +9696,8 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Sol": [
@@ -8934,7 +9709,8 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Waste": [
@@ -8961,42 +9737,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     }
   ],
   "Wolf Berg": [
@@ -9008,7 +9792,8 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Mire": [
@@ -9025,42 +9810,50 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.4%)"
+      "text": "Sometimes given at a village (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.4%)"
+      "text": "Sometimes in a chest (0.4%)",
+      "random": true
     }
   ],
   "Bolt Axe": [
@@ -9072,47 +9865,56 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -9146,7 +9948,8 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Helswath": [
@@ -9158,7 +9961,8 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Yewfelle": [
@@ -9170,7 +9974,8 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Gungnir": [
@@ -9182,7 +9987,8 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Balmung": [
@@ -9194,7 +10000,8 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Valflame": [
@@ -9206,7 +10013,8 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Exalted Falchion": [
@@ -9237,47 +10045,56 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Ladle": [
@@ -9289,47 +10106,56 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Missiletainn": [
@@ -9341,7 +10167,8 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Naga's Tear": [
@@ -9360,12 +10187,13 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-par14",
       "kind": "hidden",
-      "text": "Hidden on the map"
+      "text": "Hidden on the map, found once the village at (16, 5) is visited"
     },
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Blighted Claws": [
@@ -9451,7 +10279,8 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Ragnell (enemy)": [
@@ -9470,148 +10299,176 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Tree Branch": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Soothing Sword": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Glass Sword": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -9623,188 +10480,224 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Eliwood's Blade": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Roy's Blade": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Alm's Blade": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -9816,47 +10709,56 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -9868,329 +10770,392 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Seliph's Blade": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Miniature Lance": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Shockstick": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Glass Lance": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Superior Lance": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Sigurd's Lance": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -10202,47 +11167,56 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -10254,329 +11228,392 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Imposing Axe": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Volant Axe": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Glass Axe": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Superior Axe": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Titania's Axe": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Orsin's Hatchet": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -10588,47 +11625,56 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -10640,329 +11686,392 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Towering Bow": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Underdog Bow": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Glass Bow": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Superior Bow": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Wolt's Bow": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Innes' Bow": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -10974,94 +12083,112 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Micaiah's Pyre": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -11073,188 +12200,224 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Katarina's Bolt": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Wilderwind": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Celica's Gale": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -11266,376 +12429,448 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Kneader": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Balmwood Staff": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Catharsis": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Sweet Tincture": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Gaius's Confect": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Kris's Confect": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Tiki's Tear": [
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -11647,37 +12882,44 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc22",
@@ -11707,12 +12949,14 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -11724,89 +12968,104 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc1",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc2",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc3",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc7",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc8",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc9",
       "kind": "dlc-village",
-      "text": "Sometimes given at a village (0.7%)"
+      "text": "Sometimes given at a village (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc16",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-dlc25",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (0.7%)"
+      "text": "Sometimes in a chest (0.7%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
       "kind": "event-tile",
-      "text": "A random find on an event tile"
+      "text": "A random find on an event tile",
+      "random": true
     }
   ],
   "Book of Naga": [
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "1,000 Gold": [
     {
       "mapId": "fe13-dlc4",
       "kind": "dlc-drop",
-      "text": "Dropped by one of the foes the game picks at random"
+      "text": "Dropped by one of the foes the game picks at random",
+      "random": true
     }
   ],
   "3,000 Gold": [
     {
       "mapId": "fe13-dlc4",
       "kind": "dlc-drop",
-      "text": "Dropped by one of the foes the game picks at random"
+      "text": "Dropped by one of the foes the game picks at random",
+      "random": true
     }
   ],
   "5,000 Gold": [
     {
       "mapId": "fe13-dlc4",
       "kind": "dlc-drop",
-      "text": "Dropped by one of the foes the game picks at random"
+      "text": "Dropped by one of the foes the game picks at random",
+      "random": true
     }
   ],
   "7,000 Gold": [
     {
       "mapId": "fe13-dlc4",
       "kind": "dlc-drop",
-      "text": "Dropped by one of the foes the game picks at random"
+      "text": "Dropped by one of the foes the game picks at random",
+      "random": true
     }
   ],
   "Mercurius": [
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -11818,28 +13077,32 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Mystletainn": [
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Luna": [
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Gradivus": [
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -11851,42 +13114,48 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Vengeance": [
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Hauteclere": [
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Armads": [
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Astra": [
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Parthia": [
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     },
     {
       "mapId": "fe13-prologue",
@@ -11898,35 +13167,40 @@ export const FE13_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Double Bow": [
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Mjölnir": [
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Forseti": [
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Excalibur": [
     {
       "mapId": "fe13-dlc6",
       "kind": "dlc-chest",
-      "text": "Sometimes in a chest (3.2%)"
+      "text": "Sometimes in a chest (3.2%)",
+      "random": true
     }
   ],
   "Bullion (S)": [

@@ -7,7 +7,7 @@
  * with the lead unit; what the Dual Support+ skill adds; the highest total the table goes to; how many units can count (the four
  * beside the unit and its pair-up partner). Dual strikes and guards: the step each support level adds to the chance, and the
  * skill's. Pair-up: the partner's stat per point given (and the most), what each support level adds to a stat the partner's
- * class raises, and Defender's point. */
+ * class raises, and Defender's point; the classes whose pair-up bonus gives the lead +1 Mov, and Deliverer's. */
 export const FE13_SUPPORTS = {
   "rows": [
     [
@@ -129,6 +129,16 @@ export const FE13_SUPPORTS = {
       "A": 2,
       "S": 2
     },
-    "defender": 1
+    "defender": 1,
+    "movClasses": [
+      "Great Knight",
+      "Bow Knight",
+      "Thief",
+      "Trickster",
+      "Griffon Rider",
+      "Dark Knight",
+      "Conqueror"
+    ],
+    "deliverer": 2
   }
 } as const
