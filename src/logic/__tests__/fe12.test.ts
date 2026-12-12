@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FE12_ITEM_SOURCES } from '../../data/fe12/fe12ItemSources'
+import { FE12_ITEMS } from '../../data/fe12/fe12Items'
 import { FE12_LISTED } from '../../data/fe12/fe12Listed'
 import { FE12_MAPS } from '../../data/fe12/fe12Maps'
 import { FE12_FORK, FE12_MAP_SET, FE12_STORY } from '../../data/fe12/fe12MapSet'
@@ -324,13 +325,14 @@ describe("New Mystery of the Emblem's joins, as the placements make them", () =>
   })
 
   it('says each recruiting talk on the starting foes, a stand-in or not', () => {
-    // Jeorge, Astram, Sedgar and Wolf stand on tiles a generic takes once they're killed: their entries carry the talk, and no drop.
+    // Jeorge, Astram, Sedgar and Wolf stand on tiles a generic takes once they're killed: their entries carry the talk, and their drop
+    // badge stays, as defeating one instead drops it (the user's call, 2026-12-05).
     const talk = (id: string, name: string) => [...new Set(anyone(id, name).map((u) => u.talk))]
     expect(talk('fe12-8', 'Jeorge')).toEqual(['Recruit: talk with Gordin or Marth'])
     expect(talk('fe12-16', 'Astram')).toEqual(['Recruit: talk with Jeorge'])
     expect(talk('fe12-19', 'Sedgar')).toEqual(['Recruit: talk with Vyland'])
     expect(talk('fe12-19', 'Wolf')).toEqual(['Recruit: talk with Sedgar'])
-    expect(anyone('fe12-19', 'Wolf').every((u) => !u.drops && u.standIn?.drops)).toBe(true)
+    expect(anyone('fe12-19', 'Wolf').every((u) => u.drops && u.standIn?.drops)).toBe(true)
   })
 })
 
@@ -419,5 +421,39 @@ describe("New Mystery's maps, the user's notes (2026-11-24)", () => {
     expect(map('fe12-17').fills?.we).toBe(map('fe12-17').fills?.tg)
     expect(map('fe12-20x').fills?.t1).not.toBe('#444444')
     expect(map('fe12-p5').standOn?.['11,3']).toBe('ga')
+  })
+})
+
+describe("New Mystery of the Emblem's audit fixes (2026-12-05)", () => {
+  const item = (name: string) => FE12_ITEMS.find((x) => x.name === name)!
+  const lines = (name: string) => FE12_ITEM_SOURCES[name] ?? []
+  it("says what the weapons do: Nosferatu's drain, the stones' classes and users, Parthia's fading Res, the unsellable finds", () => {
+    expect(weapon('Nosferatu').rules).toContain('Heals its wielder by the damage each strike deals, up to max HP')
+    expect(weapon('Divinestone').effective).toEqual(['fe12-manakete'])
+    expect(weapon('Icestone').rules?.[0]).toBe('Manaketes and dragons only')
+    expect(weapon('Icestone').rules).toContain("Its user fights as the I. Dragon class, which takes the Manakete's place in the battle")
+    expect(weapon('Stonehoist').rules?.[0]).toBe('Ballisticians only')
+    expect(weapon('Parthia').rules).toContain("Can be used to raise its user's Res by 7, 1 less each turn")
+    expect(weapon('Blunt Sword')).toMatchObject({ worth: null })
+    expect(weapon('Blunt Sword').rules).toContain("Can't be sold")
+    expect(weapon('Polish').rules).toContain("Heals 10 HP plus the user's staff rank bonus (C +1, B +2, A +3), no Magic added")
+    expect(weapon('Brave Sword').rules).toContain('Also sold at the online shop, over Nintendo Wi-Fi Connection (closed): not counted here')
+  })
+  it("lists How's Everyone?'s finds, Cecille's added gear, recruits' drops both ways and the Lunatic breaths apart", () => {
+    expect(lines('Blunt Sword')).toEqual([
+      { mapId: 'fe12-2', kind: 'find', text: "Found at random in How's Everyone?, from Chapter 2 on (3.48% of its finds)", random: true },
+    ])
+    expect(lines('Steel Bow')).toContainEqual({ mapId: 'fe12-p6', kind: 'kit', text: 'Carried by Cecille on joining' })
+    expect(lines('Elfire')).toContainEqual({ mapId: 'fe12-p6', kind: 'kit', text: "Carried by Cecille on joining, if Kris's class uses tomes" })
+    expect(lines('Mercurius')).toContainEqual({ mapId: 'fe12-16', kind: 'drop', text: 'Dropped by Astram, if defeated instead of recruited' })
+    expect(lines('Fire Breath (1–2)').every((s) => s.difficulties?.join() === 'Lunatic,Reverse Lunatic')).toBe(true)
+  })
+  it('says what each item does, from the use routine (arm9 0x2049f60) and the flags', () => {
+    expect(item('Vulnerary').effect).toBe("Restores 10 HP, up to its user's max HP.")
+    expect(item('Boots').effect).toBe('Raises Mov by 2 for good, at most +2 in all.')
+    expect(item('Str Potion').effect).toBe('Raises Str by 2 for the rest of the chapter.')
+    expect(item('Darksphere').effect).toMatch(/unless the foe holds the Lightsphere/)
+    expect(item('Aquarius').stats).toEqual({ mag: 1, res: 1 })
+    expect(item("Iote's Shield").effect).toBe("While held, weapons effective against fliers aren't effective against its holder.")
   })
 })

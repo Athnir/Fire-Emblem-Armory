@@ -71,6 +71,7 @@ What the audit's findings couldn't settle from the files and code; each stays in
 | Radiant Dawn | A Smite between two partners | Whether Smite gives 2 support points and Shove 1: break at main.dol 0x8004725c and read r30+0xc (0x14 = Smite's 2); the app shows one row of 1 (the user: "we can check") |
 | Shadow Dragon | An armory on a map from Chapter 4 on (Chapter 5's, say) | Whether it offers Forge as the preparations' armory does: the forge menu (arm9 0x205bd40) doesn't check the shop, as New Mystery's does (the user: "we can check it") |
 | Shadow Dragon | The forge | That Hit moves by up to 50 and Crit by up to 30, as the code's limits say (shop::RefineHit, RefineCritical): Serenes Forest says ±10 (the user: "lets check the forging in game, that seems a bit too far off to be a mistake") |
+| New Mystery of the Emblem | A unit holding the Geosphere with no ally near | Whether its own crit rises by 10 in the forecast, attacking and when attacked: the support routine scans distance 0 too (overlay 00 0x21f2e0c; the user: "We can check this") |
 | Radiant Dawn (Roster) | Changes of army: Micaiah's group in Part 3 Ch.6 and Ch.13, the three Part 4 armies, Jill's and Zihark's talk-back chapters | Whether the Roster's 'In your army' lists match the game (the user: "we can check this") |
 
 The Navarre row above: the second audit read the swap in the code ($87:87F0, $87:881D), so the Roster now says 19/19.

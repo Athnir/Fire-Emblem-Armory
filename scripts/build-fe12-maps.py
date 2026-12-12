@@ -486,11 +486,82 @@ def person_name(pid):
     return (p['name'] if p else None) or pid
 
 
+def _second_names():
+    """{IID: name} for the items the game gives a name another item already has (the dragons' breaths: each at 1 range and, as
+    ..._2, at 1-2): the second takes its range, as build-fe12-items.py names it, so a Lunatic dragon's 1-2 breath (arm9 0x204cb24) is
+    its own line (the audit, 2026-12-05)."""
+    seen, out = set(), {}
+    for it in D.items():
+        if D.KINDS.get(it['kind']) not in ('Sword', 'Lance', 'Axe', 'Bow', 'Tome', 'Staff', 'Stone', 'Ballista') or not it['name']:
+            continue
+        if it['name'] in seen:
+            lo, hi = it['min'], it['max']
+            out[it['iid']] = f"{it['name']} ({str(lo) if lo == hi else f'{lo}–{hi}'})"
+        seen.add(it['name'])
+    return out
+
+
+SECOND_NAMES = _second_names()
+
+
 def item_name(iid):
     """An item's name; a false copy (IID_MAFU_FALSE, IID_FALCHION_FALSE: what Chapter 23's doubles of Gharnef carry) says so, and
     the weaker Falchion Chapter 24x's end gives (IID_FALCHION_TINY: Mt 7, Hit 90, Wt 9) is an item of its own, "Falchion (24x)"."""
+    if iid in SECOND_NAMES:
+        return SECOND_NAMES[iid]
     it = next(i for i in D.items() if i['iid'] == iid)
     return it['name'] + (' (false)' if iid.endswith('_FALSE') else ' (24x)' if iid.endswith('_TINY') else '')
+
+
+def hows_everyone():
+    """[(IID, weight, total)]: How's Everyone?'s finds (the preparations' RealClock menu: overlay 14's ProcRealClockEvent, its item case
+    at 0x2247794, totals the weights of the table at 0x2248614, 50 pairs of weight and IID, and rolls below the total)."""
+    ov = open(os.path.join(ROM, 'overlay', '14_022463a0.bin'), 'rb').read()
+    at = 0x022463a0
+    pairs = [struct.unpack_from('<II', ov, 0x2248614 - at + 8 * k) for k in range(50)]
+    out = []
+    for w, p in pairs:
+        o = p - at
+        assert 0 <= o < len(ov), hex(p)
+        out.append((ov[o:ov.index(bytes(1), o)].decode('ascii'), w))
+    total = sum(w for _, w in out)
+    assert total == 115, total
+    return [(iid, w, total) for iid, w in out]
+
+
+def kris_steel():
+    """[(IID, weapon type)]: PCGetSteelIID's table (arm9 0x205afb4, the table at 0x21000bc): the Steel weapon of Kris's weapon type."""
+    arm9 = open(os.path.join(ROM, 'arm9.bin'), 'rb').read()
+    base = 0x02004000
+    out = []
+    for k, words in enumerate(('swords', 'lances', 'axes', 'bows', 'tomes')):
+        p = struct.unpack_from('<I', arm9, 0x21000bc - base + 4 * k)[0]
+        out.append((arm9[p - base:arm9.index(bytes(1), p - base)].decode('ascii'), words))
+    assert [i for i, _ in out] == ['IID_STEELSWORD', 'IID_STEELLANCE', 'IID_STEELAXE', 'IID_STEELBOW', 'IID_ELFIRE'], out
+    return out
+
+
+KRIS_STEEL = kris_steel()
+
+
+def added_items(ch):
+    """{PID: [IID, or None for PCGetSteelIID's]}: what a chapter's handlers add to a unit UnitGetByPID looked up (UnitSetItemAdd on it):
+    Prologue VI's Cecille gets Kris's type's Steel weapon and a Steel Sword, Lance and Bow as she joins (the audit, 2026-12-05)."""
+    out = {}
+    for h in ch.s.handlers():
+        pid, steel = None, False
+        for fn, a in ch.s.calls(h):
+            if fn == 'UnitGetByPID' and a and isinstance(a[0], str):
+                pid = a[0]
+            elif fn == 'PCGetSteelIID':
+                steel = True
+            elif fn == 'UnitSetItemAdd' and pid and a and a[0] is None and len(a) > 1:
+                if isinstance(a[1], str):
+                    out.setdefault(pid, []).append(a[1])
+                elif steel:
+                    out.setdefault(pid, []).append(None)
+                    steel = False
+    return out
 
 
 MODES = ['Normal', 'Hard', 'Maniac', 'Lunatic', 'Reverse Lunatic']
@@ -1675,7 +1746,9 @@ def main():
 
     held = {}  # (item, map id, kind, text) -> the modes the line holds on
 
-    def source(iid, mid, kind, text, ds=None, limited=None):
+    hows_done = []  # How's Everyone?'s lines, given once, at the first chapter that offers it
+
+    def source(iid, mid, kind, text, ds=None, limited=None, random=False):
         if iid.endswith('_FALSE'):
             return  # a double's false copy is never yours
         if mid.startswith(('fe12-ac', 'fe12-dl')):
@@ -1685,7 +1758,7 @@ def main():
             # maps is, so they give the weapon page nothing (the user's call, 2026-11-26).
             return
         name = item_name(iid)
-        e = {'mapId': mid, 'kind': kind, 'text': text, **({'limited': limited} if limited else {})}
+        e = {'mapId': mid, 'kind': kind, 'text': text, **({'limited': limited} if limited else {}), **({'random': True} if random else {})}
         if e not in sources[name]:
             sources[name].append(e)
         held.setdefault((name, mid, kind, text), set()).update(ds or MODES)
@@ -1781,23 +1854,30 @@ def main():
         m['changes'] = map_changes
         m['notes'] += change_notes
 
-        def recruit(u, ents):
-            """A unit a talk recruits, or that joins later, says so; its items are yours from the next chapter, not a foe's."""
+        def recruit(u, ents, later=False):
+            """A unit a talk recruits, or that joins later, says so; its items are yours from the next chapter, not a foe's. One a talk
+            recruits can be defeated instead, and then drops what its record marks to drop: that copy is listed both ways, each row
+            saying which, and its drop badge stays (the audit, 2026-12-05: Astram's Mercurius, Jeorge's Parthia, Abel's Ridersbane,
+            Darros's Silver Axe, Barst's Steel Axe, Elrean's Thoron)."""
             pid = u['person']['pid']
             if pid not in recruits and pid not in join_later and pid not in end_joins:
                 return False
-            for e in ents:
+            for e, _, _ in ents:
                 if pid in recruits:
                     e['type'] = 'named'
                     e['talk'] = 'Recruit: talk with ' + ' or '.join(
                         dict.fromkeys(w + (f', {c}' if c else '') for w, c in recruits[pid]))
-                    e.pop('drops', None)
                 elif pid in join_later:
                     e['talk'] = f'Talk with {join_later[pid]}: leaves the map, and joins your army after the battle'
-                    e.pop('drops', None)
                 if pid in end_joins and pid not in join_later:
                     e['note'] += '. ' + end_joins[pid]
                     e['note'] = e['note'].replace('..', '.')
+            if pid in recruits or pid in join_later:
+                for e, items, ms in ents:
+                    for iid, drop in items:
+                        if drop:
+                            source(iid, mid, 'drop-later' if later else 'drop',
+                                   f'Dropped by {e["name"]}, if defeated instead of recruited', ms)
             ds, cond = join(pid, key)
             for iid, *_ in u['items'] if ds else []:
                 if iid not in talk_takes.get(pid, ()):
@@ -1914,7 +1994,7 @@ def main():
         # once they're killed); their gear is yours from the next chapter.
         recruited = set()
         for u, ents in starting_foes:
-            if recruit(u, [e for e, _, _ in ents]):
+            if recruit(u, ents):
                 recruited.add(id(u))
         # Stand-ins (the MapBegin's `if (!FlagGet(gf_<person>殺害)) Dispos(person) else Dispos(generic)`: Astram, Jeorge, Sedgar,
         # Wolf), said when they stand in (the chapters whose death handlers set the flag). The person's entries on that tile are split
@@ -2252,7 +2332,7 @@ def main():
                         e['from'] = ch.app(u['from']) if ch.inside(u['from']) else e['tile']
                         with_ai(ch, e, u)
                         units.append(e)
-                    if recruit(u, [e for e, _, _ in ents]):
+                    if recruit(u, ents, later=True):
                         continue
                     for e, items, ms2 in ents:
                         for iid, drop in items:
@@ -2372,6 +2452,17 @@ def main():
                 ds = [x for x in ds if x in ms]
                 for iid, *_ in u['items'] if ds else []:
                     source(iid, mid, kind_, f"Carried by {unit_name(u)} on joining{jcond}", ds)
+                # What the handler adds to the unit as it joins (UnitSetItemAdd: Prologue VI's Cecille), Kris's type's Steel weapon
+                # (PCGetSteelIID) said by type where nothing else gives that one.
+                added = added_items(ch).get(u['person']['pid'], []) if ds else []
+                given_ids = {i for i in added if i} | {i for i, *_ in u['items']}
+                for iid in added:
+                    if iid:
+                        source(iid, mid, kind_, f"Carried by {unit_name(u)} on joining{jcond}", ds)
+                        continue
+                    for steel, words in KRIS_STEEL:
+                        source(steel, mid, kind_, f"Carried by {unit_name(u)} on joining{jcond}"
+                               + ('' if steel in given_ids else f", if Kris's class uses {words}"), ds)
             if not units:
                 continue
             r = {'id': f"{mid}-{'-'.join(gs)}", 'label': gs, 'units': units,
@@ -2650,6 +2741,14 @@ def main():
         if ch.prep & 0x04:
             for iid in PREP_ARMORY:
                 source(iid, mid, 'shop', "Sold at the preparations' armory")
+        # How's Everyone? (the preparations' RealClock menu, enabled by MapTableData +0x18 bit 0x10, overlay 10 0x2231ea8: every story
+        # chapter from Chapter 2 on): its finds, at random, from the first chapter that offers it (the audit, 2026-12-05).
+        if ch.prep & 0x10 and not hows_done:
+            hows_done.append(mid)
+            assert key == 'bmap002', key
+            for iid, w, total in hows_everyone():
+                source(iid, mid, 'find', f"Found at random in How's Everyone?, from Chapter 2 on ({100 * w / total:.2f}% of its finds)",
+                       random=True)
 
         # A gaiden chapter: what opens it, from the end of the chapter before: its turn limit on each difficulty, or another way.
         if key in GAIDEN:

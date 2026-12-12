@@ -5,6 +5,7 @@ import { Fe12Forge } from '../components/Fe12Forge'
 import { Fe12Supports } from '../components/Fe12Supports'
 import { MapViewer } from '../components/MapViewer'
 import { FE12_ITEM_SOURCES } from '../data/fe12/fe12ItemSources'
+import { FE12_ITEMS } from '../data/fe12/fe12Items'
 import { FE12_LISTED } from '../data/fe12/fe12Listed'
 import { FE12_FORK, FE12_MAP_SET, FE12_STORY } from '../data/fe12/fe12MapSet'
 import { FE12_TRIANGLE } from '../data/fe12/fe12Triangle'
@@ -28,11 +29,25 @@ const WEAPONS: ChapterWeaponsConfig = {
   extra: (w) => createElement(Fe12Forge, { weapon: w, opensAt: 'fe12-1' }),
 }
 
+/** The Items tab: every item that isn't a weapon, a staff, a dragonstone or a ballista, where something in the game gives it. */
+const ITEMS: ChapterWeaponsConfig = {
+  ...WEAPONS,
+  weapons: FE12_ITEMS.filter((w) => FE12_ITEM_SOURCES[w.name]?.length),
+  categories: ['Consumable', 'Stat booster', 'Promotion item', 'Key', 'Held item', 'Treasure'],
+  magic: new Set(),
+  statNames: { str: 'Str', mag: 'Mag', skl: 'Skl', spd: 'Spd', lck: 'Lck', def: 'Def', res: 'Res' },
+  effectiveMultiplier: undefined,
+  rankLabel: () => '',
+  extra: undefined,
+  itemsMode: true,
+}
+
 /** New Mystery of the Emblem's screens and data: loaded on their own the first time the game is picked. Its weapon triangle and rank
  * bonuses are read in overlay 00 at 0x21f2a74 (scripts/build-triangles.py), its supports in the same overlay
  * (scripts/build-fe12-supports.py). */
 const parts: GameParts = {
   weapons: () => createElement(ChapterWeapons, { config: WEAPONS }),
+  items: () => createElement(ChapterWeapons, { config: ITEMS }),
   maps: () => createElement(MapViewer, { set: FE12_MAP_SET }),
   supports: () => createElement(Fe12Supports),
   triangle: {

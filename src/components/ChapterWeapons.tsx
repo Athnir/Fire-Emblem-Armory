@@ -187,6 +187,8 @@ const TARGET: Record<string, { sprite: Sprite; label: string }> = {
   'fe11-ballistician': { sprite: BALLISTA, label: 'Ballisticians' },
   // New Mystery of the Emblem's: Medeus is the Shadow Dragon there, and its Swordslayer reads a bit of its own.
   'fe12-dragons': { sprite: DRAGON_HEAD, label: 'dragons and wyverns (not Medeus, the Shadow Dragon)' },
+  // New Mystery's 0x40 (the Divinestone's): every manakete and dragon class but Medeus's Shadow Dragon (kinds 0x0002 alone).
+  'fe12-manakete': { sprite: DRAGON_HEAD, label: 'Manaketes and dragons, in or out of dragon form (not Medeus, the Shadow Dragon)' },
   'fe12-dragons-all': { sprite: DRAGON_HEAD, label: 'every dragon and wyvern, Medeus included' },
   'fe12-swordfighter': { sprite: SWORD_ICON, label: 'Mercenaries, Heroes, Myrmidons and Swordmasters' },
   // Shadow Dragon and the Blade of Light's lists name classes too: the Earthstone (Medeus's) makes the one dragon class, the other stones
@@ -606,7 +608,7 @@ function Detail({
       {onlyFoes && (
         <p className="text-neutral-300">
           <span className="text-neutral-500">Where it turns up: </span>
-          only foes' drops and units' items give it in this game, which aren't listed for the common items.
+          only foes' drops, units' items or chances give it in this game, which aren't listed for the common items.
         </p>
       )}
       {rows.length > 0 && (

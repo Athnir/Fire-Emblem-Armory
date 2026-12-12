@@ -36,8 +36,8 @@ forge slots). Shadow Dragon's layouts where the tables match (`data-raw/fe11/REA
   turn (the Lifesphere), 0x100 drains, 0x400 the Geosphere, 0x800 ignores Def and Res (Glower), 0x1000 sells for 0, and from 0x10000 the
   equip check's lock bits (below); +0x2b 0x20 barred from a wireless team, 0x40 never forged, 0x80 a forged copy; +0x2c (u16) what it's
   effective against; +0x3a the modes' tier (0-3 Iron to Brave, 0x7c the 1-range breaths, 0x7d and 0x7e special weapons, 0x7f none).
-  The forge's 50 records (ItemRefineData, IID_REFINE1-50) follow the item table. The online shop's items (134-173: the Blunt Sword,
-  Ember...) are in the table; what the shop sold came from Nintendo's server (+0x29 0x20).
+  The forge's 50 records (ItemRefineData, IID_REFINE1-50) follow the item table. Items 134-173 (the Blunt Sword, Ember...) and the ten
+  potions are How's Everyone?'s finds (below), not the online shop's.
 - **PersonData** (92 bytes): +0 PID, +4 face, +8 a generic's army name, +0x14 growths, +0x1c a person's growths for the modes, +0x2c
   attributes (0x01 a woman, 0x02 and 0x04 Marth, 0x08 the princesses, 0x20 Caeda, 0x40 Malicia and Lena, 0x80 Merric, 0x100 Linde,
   0x200 Tiki and Nagi, 0x4000 the Avatar), +0x30 five support slots.
@@ -191,5 +191,37 @@ forge slots). Shadow Dragon's layouts where the tables match (`data-raw/fe11/REA
 - That a forge greys out for the rest of the chapter (one weapon per chapter): where the flag it sets is cleared isn't traced.
 - Hidden treasure (handler type 0x18): read as found by the unit in its area (MindGetUnit, ItemGet); what about the unit's move sets it
   off isn't traced.
-- Nosferatu's drain: its +0x28 0x100 (its help text says it drains) isn't read anywhere the battle code was traced, so the weapon page doesn't say it. The Darksphere's and Lightsphere's effects beyond what's listed are their help texts'.
-- The online shop's stock (downloaded) isn't on the cartridge: its items aren't sources yet.
+- The Darksphere's and Lightsphere's effects beyond what's listed are their help texts'.
+- Whether the Geosphere's +10 crit counts for its own holder: the support routine (overlay 00 0x21f2e0c) scans distance 0 too, so a
+  defender holding it should count itself; an attacker depends on the unit grid. Set aside for the user's look in the game.
+- The base conversations' items (the Bonds, an A support's reward): which preparations menu entry opens the conversations (MapTableData
+  +0x18) isn't traced, so the Bonds aren't sources yet.
+
+## Settled by the second audit (2026-12-05)
+
+- **Nosferatu** drains: overlay 00 0x21f37a0 turns the battle weapon's +0x28 0x100 into battle flag 0x400; after each strike that lands,
+  0x21f53c0-0x21f5414 adds the damage to the attacker's HP, held at its max HP.
+- **The dragonstones**: arm9 0x204b208 gives the stone's user, for the battle (overlay 00 0x21f4034, put back at 0x21f42d4), the class its
+  subtype names (17-22: the JIDs at 0x20ff59c on, F., E., M., D. and I. Dragon, Wyvern); the equip check's first test lets only the
+  manakete and dragon classes (kind 0x42) use a stone or breath, the ballistician kind a ballista. The Divinestone's 0x40 is on every
+  manakete and dragon class but Medeus's Shadow Dragon (kinds 0x0002), so its own label (`fe12-manakete`).
+- **Subtype 4** (Pure Water, Barrier, Parthia, the Pure Sword): the temporary Res bonus (unit +0x81, arm9 0x204a1b4), 1 less each turn
+  (overlay 00 0x21d26ec).
+- **How's Everyone?** (the preparations' RealClock menu, MapTableData +0x18 0x10: every story chapter from Chapter 2): overlay 14's
+  ProcRealClockEvent (item case 0x2247794) rolls below the weights' total (115) over the table at 0x2248614, 50 pairs of weight and IID:
+  the Blunt Sword, Laundry Pole, Frying Pan, Toy Bow, Ember and the ten potions 4, the named weapons 1, the rest 2. A line each, random,
+  from Chapter 2. They sell for nothing (+0x28 0x1000, arm9 0x2068184): "Can't be sold". Healer, Glass and Polish lack +0x24 0x20: they
+  heal their HP plus the staff rank bonus, no Magic (arm9 0x204b004).
+- **Cecille** (Prologue VI and VI-B, handler 2): UnitSetItemAdd on her four times as she joins: Kris's type's Steel weapon
+  (PCGetSteelIID, arm9 0x205afb4, the table at 0x21000bc: Steel Sword, Lance, Axe, Bow, Elfire), then a Steel Sword, Lance and Bow;
+  `added_items` counts them as her gear, the Steel Axe and Elfire saying which class of Kris's.
+- **The Lunatic breaths**: the foe builder swaps a levelled foe's 1-range breath for its 1-2 one on Lunatic and Reverse Lunatic (arm9
+  0x204cb24-0x204cb38); `item_name` names the second as the items' generator does ("Fire Breath (1–2)"), so each is its own line.
+- **A recruit defeated instead** drops what its record marks: listed both ways, the drop badge kept.
+- **The online shop** (overlay 08's onlineshop::OnlineShop and GoodsDownload, its table at 0x221eb70-0x221ecf8) took Nintendo Wi-Fi
+  Connection, now closed: never a source (the user's call, as Shadow Dragon's); each item it could sell says so.
+- **Items** (the Items tab, `build-fe12-items.py`'s `item`): the use routine by subtype (arm9 0x2049f60 on): 1 heals the HP byte, held at
+  max HP; 2 adds the stat block for good, HP to Res held at the class's caps, Mov to the unit's own bonus held at +2 in all (0x204a080);
+  3 the Arms Scroll (0x204a148); 4 the Res bonus; 23 a +2 for the rest of the chapter (a bit in unit +0x8e: the potions and the bonds);
+  subtype 0 does nothing there (the Growth Drop, Bond Drop and Rainbow Potion by their help text, none of them given in the game read so
+  far). The held items by their flags above.

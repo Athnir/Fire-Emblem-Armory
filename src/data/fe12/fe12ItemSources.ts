@@ -1210,6 +1210,11 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe12-3",
+      "kind": "drop",
+      "text": "Dropped by Matthis, if defeated instead of recruited"
+    },
+    {
+      "mapId": "fe12-3",
       "kind": "kit-later",
       "text": "Carried by Matthis on joining"
     },
@@ -1279,8 +1284,18 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe12-8",
+      "kind": "drop",
+      "text": "Dropped by Roger, if defeated instead of recruited"
+    },
+    {
+      "mapId": "fe12-8",
       "kind": "kit-later",
       "text": "Carried by Roger on joining"
+    },
+    {
+      "mapId": "fe12-9",
+      "kind": "drop",
+      "text": "Dropped by Etzel, if defeated instead of recruited"
     },
     {
       "mapId": "fe12-9",
@@ -1481,6 +1496,16 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Steel Bow": [
     {
+      "mapId": "fe12-p6",
+      "kind": "kit",
+      "text": "Carried by Cecille on joining"
+    },
+    {
+      "mapId": "fe12-p6b",
+      "kind": "kit",
+      "text": "Carried by Cecille on joining"
+    },
+    {
       "mapId": "fe12-1",
       "kind": "kit",
       "text": "Carried by Gordin on joining (if the answer at the end of Prologue III was Yes)"
@@ -1660,6 +1685,16 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Steel Axe": [
     {
+      "mapId": "fe12-p6",
+      "kind": "kit",
+      "text": "Carried by Cecille on joining, if Kris's class uses axes"
+    },
+    {
+      "mapId": "fe12-p6b",
+      "kind": "kit",
+      "text": "Carried by Cecille on joining, if Kris's class uses axes"
+    },
+    {
       "mapId": "fe12-2",
       "kind": "drop",
       "text": "Dropped by Rumel"
@@ -1668,6 +1703,11 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe12-3",
       "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe12-5",
+      "kind": "drop",
+      "text": "Dropped by Barst, if defeated instead of recruited"
     },
     {
       "mapId": "fe12-5",
@@ -1721,6 +1761,16 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
     }
   ],
   "Steel Lance": [
+    {
+      "mapId": "fe12-p6",
+      "kind": "kit",
+      "text": "Carried by Cecille on joining"
+    },
+    {
+      "mapId": "fe12-p6b",
+      "kind": "kit",
+      "text": "Carried by Cecille on joining"
+    },
     {
       "mapId": "fe12-p6b",
       "kind": "kit-later",
@@ -2061,37 +2111,17 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold at the armory"
     }
   ],
-  "Rapier": [
-    {
-      "mapId": "fe12-p8",
-      "kind": "kit",
-      "text": "Carried by Marth on joining"
-    },
-    {
-      "mapId": "fe12-11",
-      "kind": "shop",
-      "text": "Sold at the secret shop, with a VIP Card (1 in stock)",
-      "limited": 1
-    },
-    {
-      "mapId": "fe12-15",
-      "kind": "drop",
-      "text": "Dropped by a foe Thief"
-    },
-    {
-      "mapId": "fe12-15",
-      "kind": "shop",
-      "text": "Sold at the armory (1 in stock)",
-      "limited": 1
-    },
-    {
-      "mapId": "fe12-19",
-      "kind": "shop",
-      "text": "Sold at the armory (1 in stock)",
-      "limited": 1
-    }
-  ],
   "Elfire": [
+    {
+      "mapId": "fe12-p6",
+      "kind": "kit",
+      "text": "Carried by Cecille on joining, if Kris's class uses tomes"
+    },
+    {
+      "mapId": "fe12-p6b",
+      "kind": "kit",
+      "text": "Carried by Cecille on joining, if Kris's class uses tomes"
+    },
     {
       "mapId": "fe12-6",
       "kind": "drop",
@@ -2139,8 +2169,43 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe12-final",
+      "kind": "drop",
+      "text": "Dropped by Lena, if defeated instead of recruited"
+    },
+    {
+      "mapId": "fe12-final",
       "kind": "kit-later",
       "text": "Carried by Lena on joining"
+    }
+  ],
+  "Rapier": [
+    {
+      "mapId": "fe12-p8",
+      "kind": "kit",
+      "text": "Carried by Marth on joining"
+    },
+    {
+      "mapId": "fe12-11",
+      "kind": "shop",
+      "text": "Sold at the secret shop, with a VIP Card (1 in stock)",
+      "limited": 1
+    },
+    {
+      "mapId": "fe12-15",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe12-15",
+      "kind": "shop",
+      "text": "Sold at the armory (1 in stock)",
+      "limited": 1
+    },
+    {
+      "mapId": "fe12-19",
+      "kind": "shop",
+      "text": "Sold at the armory (1 in stock)",
+      "limited": 1
     }
   ],
   "Silver Axe": [
@@ -2148,6 +2213,11 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe12-9",
       "kind": "shop",
       "text": "Sold at the armory"
+    },
+    {
+      "mapId": "fe12-12",
+      "kind": "drop",
+      "text": "Dropped by Darros, if defeated instead of recruited"
     },
     {
       "mapId": "fe12-12",
@@ -2332,6 +2402,11 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe12-19",
+      "kind": "drop-later",
+      "text": "Dropped by Vyland, if defeated instead of recruited"
+    },
+    {
+      "mapId": "fe12-19",
       "kind": "kit-later",
       "text": "Carried by Vyland on joining"
     },
@@ -2448,6 +2523,11 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe12-17",
       "kind": "kit-later",
       "text": "Carried by Tomas on joining"
+    },
+    {
+      "mapId": "fe12-19",
+      "kind": "drop",
+      "text": "Dropped by Sedgar, if defeated instead of recruited"
     },
     {
       "mapId": "fe12-19",
@@ -2585,6 +2665,406 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe12-11",
       "kind": "hidden",
       "text": "Hidden on the map"
+    }
+  ],
+  "Blunt Sword": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (3.48% of its finds)",
+      "random": true
+    }
+  ],
+  "Bamboo Sword": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Glass Sword": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Pure Sword": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Quick Sword": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Luke's Sword": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (0.87% of its finds)",
+      "random": true
+    }
+  ],
+  "Cecille's Sword": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (0.87% of its finds)",
+      "random": true
+    }
+  ],
+  "Ogma's Blade": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (0.87% of its finds)",
+      "random": true
+    }
+  ],
+  "Laundry Pole": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (3.48% of its finds)",
+      "random": true
+    }
+  ],
+  "Flycatcher": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Glass Lance": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Quick Lance": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Rody's Lance": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (0.87% of its finds)",
+      "random": true
+    }
+  ],
+  "Draug's Lance": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (0.87% of its finds)",
+      "random": true
+    }
+  ],
+  "Camus's Pike": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (0.87% of its finds)",
+      "random": true
+    }
+  ],
+  "Frying Pan": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (3.48% of its finds)",
+      "random": true
+    }
+  ],
+  "Immortal Axe": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Hit Axe": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Glass Axe": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Quick Axe": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Bordcord Axe": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (0.87% of its finds)",
+      "random": true
+    }
+  ],
+  "Barst's Axe": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (0.87% of its finds)",
+      "random": true
+    }
+  ],
+  "Roro's Axe": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (0.87% of its finds)",
+      "random": true
+    }
+  ],
+  "Toy Bow": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (3.48% of its finds)",
+      "random": true
+    }
+  ],
+  "Cleave Bow": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Glass Bow": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Quick Bow": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Gordin's Bow": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (0.87% of its finds)",
+      "random": true
+    }
+  ],
+  "Ryan's Bow": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (0.87% of its finds)",
+      "random": true
+    }
+  ],
+  "Kleine's Bow": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (0.87% of its finds)",
+      "random": true
+    }
+  ],
+  "Ember": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (3.48% of its finds)",
+      "random": true
+    }
+  ],
+  "Sleet": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Razor": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (0.87% of its finds)",
+      "random": true
+    }
+  ],
+  "Hellfire": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (0.87% of its finds)",
+      "random": true
+    }
+  ],
+  "Healer": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Glass": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Might": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Speed": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Defence": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (1.74% of its finds)",
+      "random": true
+    }
+  ],
+  "Polish": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (0.87% of its finds)",
+      "random": true
+    }
+  ],
+  "Used Potion": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (3.48% of its finds)",
+      "random": true
+    }
+  ],
+  "Energy Drink": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (3.48% of its finds)",
+      "random": true
+    }
+  ],
+  "Elixir": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (3.48% of its finds)",
+      "random": true
+    }
+  ],
+  "Str Potion": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (3.48% of its finds)",
+      "random": true
+    }
+  ],
+  "Mag Potion": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (3.48% of its finds)",
+      "random": true
+    }
+  ],
+  "Skill Potion": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (3.48% of its finds)",
+      "random": true
+    }
+  ],
+  "Spd Potion": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (3.48% of its finds)",
+      "random": true
+    }
+  ],
+  "Luck Potion": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (3.48% of its finds)",
+      "random": true
+    }
+  ],
+  "Def Potion": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (3.48% of its finds)",
+      "random": true
+    }
+  ],
+  "Res Potion": [
+    {
+      "mapId": "fe12-2",
+      "kind": "find",
+      "text": "Found at random in How's Everyone?, from Chapter 2 on (3.48% of its finds)",
+      "random": true
     }
   ],
   "Taurus": [
@@ -2873,8 +3353,18 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "VIP Card": [
     {
       "mapId": "fe12-5",
+      "kind": "drop",
+      "text": "Dropped by Rickard, if defeated instead of recruited"
+    },
+    {
+      "mapId": "fe12-5",
       "kind": "kit-later",
       "text": "Carried by Rickard on joining"
+    },
+    {
+      "mapId": "fe12-6",
+      "kind": "drop",
+      "text": "Dropped by Rickard, if defeated instead of recruited"
     }
   ],
   "Gemini": [
@@ -2889,6 +3379,11 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe12-5",
       "kind": "drop",
       "text": "Dropped by Jeorge"
+    },
+    {
+      "mapId": "fe12-8",
+      "kind": "drop",
+      "text": "Dropped by Jeorge, if defeated instead of recruited"
     },
     {
       "mapId": "fe12-8",
@@ -3005,6 +3500,11 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe12-final",
+      "kind": "drop",
+      "text": "Dropped by Maria, if defeated instead of recruited"
+    },
+    {
+      "mapId": "fe12-final",
       "kind": "kit-later",
       "text": "Carried by Maria on joining"
     },
@@ -3088,6 +3588,18 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "In a chest"
     }
   ],
+  "Aquarius": [
+    {
+      "mapId": "fe12-6",
+      "kind": "drop",
+      "text": "Dropped by Samto, if defeated instead of recruited"
+    },
+    {
+      "mapId": "fe12-6",
+      "kind": "kit-later",
+      "text": "Carried by Samto on joining"
+    }
+  ],
   "Killing Edge": [
     {
       "mapId": "fe12-6",
@@ -3128,13 +3640,6 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe12-21",
       "kind": "shop",
       "text": "Sold at the armory"
-    }
-  ],
-  "Aquarius": [
-    {
-      "mapId": "fe12-6",
-      "kind": "kit-later",
-      "text": "Carried by Samto on joining"
     }
   ],
   "Killer Lance": [
@@ -3256,6 +3761,11 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Thoron": [
     {
       "mapId": "fe12-10",
+      "kind": "drop",
+      "text": "Dropped by Elrean, if defeated instead of recruited"
+    },
+    {
+      "mapId": "fe12-10",
       "kind": "kit-later",
       "text": "Carried by Elrean on joining"
     },
@@ -3263,6 +3773,11 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe12-19",
       "kind": "event-later",
       "text": "Given at the end of the chapter to Marth"
+    },
+    {
+      "mapId": "fe12-final",
+      "kind": "drop",
+      "text": "Dropped by Nyna, if defeated instead of recruited"
     },
     {
       "mapId": "fe12-final",
@@ -3304,6 +3819,11 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe12-14",
       "kind": "drop",
       "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe12-15",
+      "kind": "drop",
+      "text": "Dropped by Abel, if defeated instead of recruited"
     },
     {
       "mapId": "fe12-15",
@@ -3388,32 +3908,62 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe12-7",
       "kind": "foe-later",
-      "text": "Carried by a foe F. Dragon"
+      "text": "Carried by a foe F. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-11",
       "kind": "foe",
-      "text": "Carried by a foe Wyvern"
+      "text": "Carried by a foe Wyvern",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-12",
       "kind": "foe-later",
-      "text": "Carried by a foe F. Dragon"
+      "text": "Carried by a foe F. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-12",
       "kind": "foe-later",
-      "text": "Carried by a foe Wyvern"
+      "text": "Carried by a foe Wyvern",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-12",
       "kind": "foe",
-      "text": "Carried by a foe F. Dragon"
+      "text": "Carried by a foe F. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-12",
       "kind": "foe",
-      "text": "Carried by a foe Wyvern"
+      "text": "Carried by a foe Wyvern",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-13",
@@ -3421,65 +3971,118 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by a foe Wyvern",
       "difficulties": [
         "Hard",
-        "Maniac",
-        "Lunatic",
-        "Reverse Lunatic"
+        "Maniac"
       ]
     },
     {
       "mapId": "fe12-13",
       "kind": "foe",
-      "text": "Carried by a foe Wyvern"
+      "text": "Carried by a foe Wyvern",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-21",
       "kind": "foe-later",
-      "text": "Carried by a foe Wyvern"
+      "text": "Carried by a foe Wyvern",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-21",
       "kind": "foe",
-      "text": "Carried by a foe Wyvern"
+      "text": "Carried by a foe Wyvern",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-22",
       "kind": "foe-later",
-      "text": "Carried by a foe F. Dragon"
+      "text": "Carried by a foe F. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-22",
       "kind": "foe",
-      "text": "Carried by a foe F. Dragon"
+      "text": "Carried by a foe F. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-23",
       "kind": "foe-later",
-      "text": "Carried by a foe F. Dragon"
+      "text": "Carried by a foe F. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-23",
       "kind": "foe",
-      "text": "Carried by a foe F. Dragon"
+      "text": "Carried by a foe F. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-final",
       "kind": "foe-later",
-      "text": "Carried by a foe F. Dragon"
+      "text": "Carried by a foe F. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-final",
       "kind": "foe-later",
-      "text": "Carried by a foe Wyvern"
+      "text": "Carried by a foe Wyvern",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-final",
       "kind": "foe",
-      "text": "Carried by a foe F. Dragon"
+      "text": "Carried by a foe F. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-final",
       "kind": "foe",
-      "text": "Carried by a foe Wyvern"
+      "text": "Carried by a foe Wyvern",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     }
   ],
   "Firestone": [
@@ -3498,6 +4101,170 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "kind": "shop",
       "text": "Sold at the secret shop, with a VIP Card (1 in stock)",
       "limited": 1
+    }
+  ],
+  "Fire Breath (1–2)": [
+    {
+      "mapId": "fe12-7",
+      "kind": "foe-later",
+      "text": "Carried by a foe F. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-11",
+      "kind": "foe",
+      "text": "Carried by a foe Wyvern",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-12",
+      "kind": "foe-later",
+      "text": "Carried by a foe F. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-12",
+      "kind": "foe-later",
+      "text": "Carried by a foe Wyvern",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-12",
+      "kind": "foe",
+      "text": "Carried by a foe F. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-12",
+      "kind": "foe",
+      "text": "Carried by a foe Wyvern",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-13",
+      "kind": "foe-later",
+      "text": "Carried by a foe Wyvern",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-13",
+      "kind": "foe",
+      "text": "Carried by a foe Wyvern",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-21",
+      "kind": "foe-later",
+      "text": "Carried by a foe Wyvern",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-21",
+      "kind": "foe",
+      "text": "Carried by a foe Wyvern",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-22",
+      "kind": "foe-later",
+      "text": "Carried by a foe F. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-22",
+      "kind": "foe",
+      "text": "Carried by a foe F. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-23",
+      "kind": "foe-later",
+      "text": "Carried by a foe F. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-23",
+      "kind": "foe",
+      "text": "Carried by a foe F. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-final",
+      "kind": "foe-later",
+      "text": "Carried by a foe F. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-final",
+      "kind": "foe-later",
+      "text": "Carried by a foe Wyvern",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-final",
+      "kind": "foe",
+      "text": "Carried by a foe F. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-final",
+      "kind": "foe",
+      "text": "Carried by a foe Wyvern",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
     }
   ],
   "Wo Dao": [
@@ -3555,11 +4322,21 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe12-16",
+      "kind": "drop",
+      "text": "Dropped by Astram, if defeated instead of recruited"
+    },
+    {
+      "mapId": "fe12-16",
       "kind": "kit-later",
       "text": "Carried by Astram on joining"
     }
   ],
   "Sagittarius": [
+    {
+      "mapId": "fe12-8",
+      "kind": "drop",
+      "text": "Dropped by Jeorge, if defeated instead of recruited"
+    },
     {
       "mapId": "fe12-8",
       "kind": "kit-later",
@@ -3719,6 +4496,11 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
     }
   ],
   "Aries": [
+    {
+      "mapId": "fe12-10",
+      "kind": "drop",
+      "text": "Dropped by Elrean, if defeated instead of recruited"
+    },
     {
       "mapId": "fe12-10",
       "kind": "kit-later",
@@ -3951,6 +4733,11 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe12-17",
+      "kind": "drop",
+      "text": "Dropped by Sheema, if defeated instead of recruited"
+    },
+    {
+      "mapId": "fe12-17",
       "kind": "kit-later",
       "text": "Carried by Sheema on joining"
     },
@@ -3971,6 +4758,11 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe12-15",
       "kind": "village",
       "text": "Given at a village"
+    },
+    {
+      "mapId": "fe12-19",
+      "kind": "drop",
+      "text": "Dropped by Wolf, if defeated instead of recruited"
     },
     {
       "mapId": "fe12-19",
@@ -4023,32 +4815,118 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe12-13",
       "kind": "foe-later",
-      "text": "Carried by a foe I. Dragon"
+      "text": "Carried by a foe I. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-13",
       "kind": "foe",
-      "text": "Carried by a foe I. Dragon"
+      "text": "Carried by a foe I. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-14",
       "kind": "foe-later",
-      "text": "Carried by a foe I. Dragon"
+      "text": "Carried by a foe I. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-14",
       "kind": "foe",
-      "text": "Carried by a foe I. Dragon"
+      "text": "Carried by a foe I. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-final",
       "kind": "foe-later",
-      "text": "Carried by a foe I. Dragon"
+      "text": "Carried by a foe I. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-final",
       "kind": "foe",
-      "text": "Carried by a foe I. Dragon"
+      "text": "Carried by a foe I. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
+    }
+  ],
+  "Ice Breath (1–2)": [
+    {
+      "mapId": "fe12-13",
+      "kind": "foe-later",
+      "text": "Carried by a foe I. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-13",
+      "kind": "foe",
+      "text": "Carried by a foe I. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-14",
+      "kind": "foe-later",
+      "text": "Carried by a foe I. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-14",
+      "kind": "foe",
+      "text": "Carried by a foe I. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-final",
+      "kind": "foe-later",
+      "text": "Carried by a foe I. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-final",
+      "kind": "foe",
+      "text": "Carried by a foe I. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
     }
   ],
   "Pachyderm": [
@@ -4123,6 +5001,11 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe12-final",
       "kind": "kit-later",
       "text": "Carried by Nyna on joining"
+    },
+    {
+      "mapId": "fe12-final",
+      "kind": "drop",
+      "text": "Dropped by Elice, if defeated instead of recruited"
     },
     {
       "mapId": "fe12-final",
@@ -4449,32 +5332,118 @@ export const FE12_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe12-22",
       "kind": "foe-later",
-      "text": "Carried by a foe M. Dragon"
+      "text": "Carried by a foe M. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-22",
       "kind": "foe",
-      "text": "Carried by a foe M. Dragon"
+      "text": "Carried by a foe M. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-23",
       "kind": "foe-later",
-      "text": "Carried by a foe M. Dragon"
+      "text": "Carried by a foe M. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-23",
       "kind": "foe",
-      "text": "Carried by a foe M. Dragon"
+      "text": "Carried by a foe M. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-final",
       "kind": "foe-later",
-      "text": "Carried by a foe M. Dragon"
+      "text": "Carried by a foe M. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
     },
     {
       "mapId": "fe12-final",
       "kind": "foe",
-      "text": "Carried by a foe M. Dragon"
+      "text": "Carried by a foe M. Dragon",
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Maniac"
+      ]
+    }
+  ],
+  "Mage Breath (1–2)": [
+    {
+      "mapId": "fe12-22",
+      "kind": "foe-later",
+      "text": "Carried by a foe M. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-22",
+      "kind": "foe",
+      "text": "Carried by a foe M. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-23",
+      "kind": "foe-later",
+      "text": "Carried by a foe M. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-23",
+      "kind": "foe",
+      "text": "Carried by a foe M. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-final",
+      "kind": "foe-later",
+      "text": "Carried by a foe M. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
+    },
+    {
+      "mapId": "fe12-final",
+      "kind": "foe",
+      "text": "Carried by a foe M. Dragon",
+      "difficulties": [
+        "Lunatic",
+        "Reverse Lunatic"
+      ]
     }
   ],
   "Imhullu": [
