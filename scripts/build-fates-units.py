@@ -227,6 +227,8 @@ def item_text(iid, text):
 # Anankos's two breaths share the name "Dragon Breath"; the short-range one (Mt 30, range 1-3) gets a suffix, as Ganglari's
 # reward does (see build-fates-items.py).
 SUFFIX = {'IID_透魔竜のブレス１': ' (1-3)',
+          # Conquest 27's map-wide Entrap (Hit 200, range 1-255, the Shrine Maidens' on Hard and Lunatic), apart from the one sold.
+          'IID_ドロー（B027）': ' (Conquest 27)',
           # The Heirs of Fate copies are the royals' weapons stat for stat, but this 'Skadi' has the Fujin Yumi's stats (Mt 14, range
           # 2), not Skadi's: kept apart so it isn't taken for the real one.
           'IID_E040_スカディ': ' (Heirs of Fate)'}
@@ -847,12 +849,13 @@ ROUTE_PREFIX = {'Birthright': 'fe14b', 'Conquest': 'fe14c', 'Revelation': 'fe14r
 
 
 def first_kits(result):
-    """What your units hold that counts as yours from a chapter: Corrin's gear in every chapter (the Yato's forms), what a
-    recruit brings in the chapter they join (a Support group's unit, a green unit the script hands over, a foe a talk recruits),
-    and a unit's gear where it first turns up in a Player group on the route without having joined before (the prologue's
-    line-ups; Kaden in Birthright 12). The Player groups after that list each unit with preset gear (Azura with a Bronze Lance in
-    Birthright 6, Benny with a Blessed Lance in Conquest 21, Hinata in Birthright 26) that the game only hands to a unit it has to
-    make, never to one already in your army, so those don't count."""
+    """What your units hold that counts as yours from a chapter: what a recruit brings in the chapter they join (a Support group's
+    unit, a green unit the script hands over, a foe a talk recruits), and a unit's gear where it first turns up in a Player group on
+    the route without having joined before (the prologue's line-ups; Kaden in Birthright 12). The Player groups after that list each
+    unit with preset gear (Azura with a Bronze Lance in Birthright 6, Benny with a Blessed Lance in Conquest 21, Hinata in Birthright
+    26) that the game only hands to a unit it has to make, never to one already in your army, so those don't count: Corrin's too
+    (Revelation 6's opening even takes away the Ganglari its presets list, ev::UnitItemDisposalFor006). What the scripts hand Corrin
+    (Chapter 2's Ganglari, Chapter 5's Yato and Dragonstone, the Yato's forms) is read from them (build-fates-chapters.py's gifts)."""
     keep = set()
     for route, prefix in ROUTE_PREFIX.items():
         ids = [f'fe14-{n}' for n in range(1, 6)] + [f'{prefix}-{n}' for n in range(6, 28)] + [f'{prefix}-endgame']
@@ -862,7 +865,7 @@ def first_kits(result):
                 continue
             for k in result[map_id]['kit']:
                 who = k['name']
-                if who == 'Corrin' or who not in joined:
+                if who not in joined:
                     keep.add((map_id, who))
                 joined.add(who)
             joined |= {k['name'] for k in result[map_id]['recruits']}

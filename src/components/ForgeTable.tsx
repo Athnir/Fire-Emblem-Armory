@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { copiesRequiredFromScratch, cumulativeForgeBonus, mineralsRequiredFromScratch } from '../logic/forge'
+import { copiesRequiredFromScratch, cumulativeForgeBonus, forgesOnCritTable, mineralsRequiredFromScratch } from '../logic/forge'
 import type { Weapon } from '../data/types'
 import { FORGE_MINERALS } from '../data/types'
 
@@ -12,8 +12,8 @@ export function ForgeTable({ weapon, highlightRank, maxRank = 7 }: { weapon: Wea
   if (!weapon.forgeable) {
     return (
       <p className="text-sm text-neutral-500">
-        Not forgeable — the Smithy excludes non-standard weapons (dragonstones, etc.) and any weapon
-        you can only ever hold one copy of.
+        Not forgeable: the Smithy won't take non-standard weapons (dragonstones and the like), and forging needs a second copy,
+        which the game never gives of a weapon it hands over only once.
       </p>
     )
   }
@@ -50,7 +50,7 @@ export function ForgeTable({ weapon, highlightRank, maxRank = 7 }: { weapon: Wea
         </thead>
         <tbody>
           {ranks.map((rank) => {
-            const bonus = cumulativeForgeBonus(weapon.canCrit, rank)
+            const bonus = cumulativeForgeBonus(forgesOnCritTable(weapon), rank)
             return (
               <tr
                 key={rank}
@@ -62,13 +62,18 @@ export function ForgeTable({ weapon, highlightRank, maxRank = 7 }: { weapon: Wea
                 <td className={CELL}>{weapon.stats.crit + bonus.crit}</td>
                 <td className={`${CELL} text-neutral-400`}>{rank === 0 ? '—' : copiesRequiredFromScratch(rank)}</td>
                 <td className={`${CELL} text-neutral-400`}>
-                  {rank === 0 ? '—' : mineralsRequiredFromScratch(weapon.canCrit, rank, proficientSmith)}
+                  {rank === 0 ? '—' : mineralsRequiredFromScratch(forgesOnCritTable(weapon), rank, proficientSmith)}
                 </td>
               </tr>
             )
           })}
         </tbody>
       </table>
+      {!weapon.canCrit && forgesOnCritTable(weapon) && (
+        <p className="mt-2 text-xs text-neutral-500">
+          It forges on the table of weapons that can crit, so its Crit rises as shown, but it still can't land critical hits.
+        </p>
+      )}
     </div>
   )
 }

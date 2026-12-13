@@ -1416,12 +1416,14 @@ A global switch (header, any game) that lets someone play along without being to
   "Show DLC items" (DLC weapons and what only the DLC maps carry), and, as ever, foe-only ones ("Hide foe-only" is a hide
   switch). The new-weapon count in the bar counts only what the list shows by default.
 - **Your own units' starting gear is yours from the chapter they appear in** (Fates): Chapter 1's Bronze Sword, Gunter's lance and
-  Felicia's / Jakob's dagger and Heal from Chapter 2, Corrin's Yato from the chapter the placement files give it (6 on
-  Birthright and Conquest, 13 on Revelation). It comes from each chapter's Player groups where a unit first turns up, and from
+  Felicia's / Jakob's dagger and Heal from Chapter 2. It comes from each chapter's Player groups where a unit first turns up, and from
   what a recruit brings in the chapter they join (a Support group, a green unit handed over, a foe a talk recruits: Keaton's
   Beastrune in Conquest 14). Later Player groups list units with preset gear the game never hands over (Azura's Bronze Lance in
-  Birthright 6, Benny's Blessed Lance in Conquest 21): that doesn't count (`kit` on the map). A recruit with nothing in their slots
-  still joins (Kagero at the end of Revelation 11), so a later Player group's preset isn't theirs either.
+  Birthright 6, Benny's Blessed Lance in Conquest 21): that doesn't count (`kit` on the map), Corrin's included (the second audit,
+  2026-12-13). A recruit with nothing in their slots still joins (Kagero at the end of Revelation 11), so a later Player group's
+  preset isn't theirs either. What the scripts hand over is read from them (`gifts`, the handler's kind saying when): Chapter 2's
+  Ganglari in its opening, Chapter 5's Yato and Dragonstone at its end (so the Yato is Corrin's from Chapter 6 on every route,
+  Revelation too), the Yato's forms, the paralogues' and DLC maps' rewards with what they wait on.
 - **No filler lines for "not available":** where a shop doesn't stock something, the page says nothing at all, so a blank can't
   hint at what comes later.
 - **Allies' gifts open by their gate:** the item table puts each gift (the joke, Raider and named weapons, the Harp Yumi,

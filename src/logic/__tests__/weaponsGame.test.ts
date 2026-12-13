@@ -33,9 +33,9 @@ describe("weapons match the game's own item data", () => {
       const own = fx.replaceAll("enemy's follow-up attack speed", '')
       if (g.followUpSpd) expect(own, 'own follow-up speed').toContain(`follow-up attack speed ${signed(g.followUpSpd)}`)
       if (g.guardSpd) expect(fx, "foe's follow-up speed").toContain(`enemy's follow-up attack speed ${signed(-g.guardSpd)}`)
-      // The game's flag bars crits and offensive skills together. The Bronze Axe's record lacks it, but in the game it
-      // can't crit either, as its description says (checked in the game).
-      if (!staff && w.name !== 'Bronze Axe') expect(!w.canCrit, "can't crit or trigger skills").toBe(g.noCritOrSkills)
+      // The game's flag (ISID_必殺奥義禁止) bars crits and offensive skills together; no follow-up (ISID_追撃禁止) is said.
+      if (!staff) expect(!w.canCrit, "can't crit or trigger skills").toBe(g.noCritOrSkills)
+      if (g.noFollowUp) expect(w.canFollowUp === false || /cannot make follow-up/i.test(w.effects), 'no follow-up').toBe(true)
     })
   }
 })
@@ -51,7 +51,8 @@ describe('weapon texts', () => {
   const STAT: Record<string, string> = { Strength: 'str', Magic: 'mag', Skill: 'skl', Speed: 'spd', Luck: 'lck', Defense: 'def', Resistance: 'res' }
   it("give each on-hit debuff the stats and amounts the game's item record has", () => {
     const debuffing = ALL_WEAPONS.filter((w) => w.effects.includes('On-hit debuff:'))
-    expect(debuffing.length).toBe(34)
+    // The daggers and shuriken, and the foes' Saws (worked as theirs are: 0x528ec4).
+    expect(debuffing.length).toBe(36)
     for (const w of debuffing) {
       const said: Record<string, number> = {}
       for (const part of w.effects.split('On-hit debuff:')[1].split('.')[0].split(',')) {

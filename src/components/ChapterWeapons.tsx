@@ -526,7 +526,9 @@ function Detail({
   const staff = w.category === 'Staff' || !!config.itemsMode
   const sells = w.sell ?? Math.floor((w.worth ?? 0) / 2)
   const price =
-    !w.worth || (config.selling === false && !inShop)
+    !w.worth && w.sell && config.selling !== false
+      ? stat('Sells for', w.sell.toLocaleString())
+      : !w.worth || (config.selling === false && !inShop)
       ? stat('Price', '—')
       : soldNow
         ? stat('Price', w.worth.toLocaleString())

@@ -1,3 +1,6 @@
+import { createElement } from 'react'
+import { ChapterWeapons } from '../components/ChapterWeapons'
+import type { ChapterWeaponsConfig } from '../components/ChapterWeapons'
 import { FatesMaps } from '../components/FatesMaps'
 import { FatesSupports } from '../components/FatesSupports'
 import { FatesWeapons } from '../components/FatesWeapons'
@@ -5,12 +8,35 @@ import { FATES_FORK } from '../data/maps/fatesStory'
 import { FATES_TRIANGLE } from '../data/weapons/fatesTriangle'
 import { ALL_WEAPONS } from '../data/weapons'
 import { firstChapter, hiddenByDefault, offDifficulty } from '../logic/fatesWeapons'
+import { FATES_ITEMS } from '../data/weapons/fatesItems'
+import { FATES_ALL_STORY, FATES_ITEM_SOURCES, fatesRouteName } from '../logic/fatesItems'
 import { DIFFICULTIES } from '../data/maps/types'
 import type { GameParts } from '.'
+
+/** The Items tab: every item that isn't a weapon, from the item table (its use kinds read in the program's effect routine), where a
+ * shop level stocks it on each route, My Castle's allies and Lottery Shop give it (chances), a rank reward does, and the maps hold
+ * it. The common consumables and keys are listed only at their shops, fixed places and gifts (the user's rule, 2026-12-09). */
+const ITEMS: ChapterWeaponsConfig = {
+  weapons: FATES_ITEMS.filter((w) => FATES_ITEM_SOURCES[w.name]?.length),
+  sources: FATES_ITEM_SOURCES,
+  story: FATES_ALL_STORY,
+  categories: ['Consumable', 'Stat booster', 'Promotion item', 'Key', 'Held item', 'Treasure'],
+  magic: new Set(),
+  statNames: { hp: 'HP', str: 'Str', mag: 'Mag', skl: 'Skl', spd: 'Spd', lck: 'Lck', def: 'Def', res: 'Res' },
+  rankLabel: () => '',
+  shopName: "My Castle's shops",
+  routeName: fatesRouteName,
+  optional: [
+    { label: 'Show visit & battle rewards', covers: (s) => s.kind === 'reward' },
+    { label: 'Show DLC items', covers: (s) => s.kind.startsWith('dlc-') },
+  ],
+  itemsMode: true,
+}
 
 /** Fates' screens and data: loaded on their own the first time the game is picked. */
 const parts: GameParts = {
   weapons: FatesWeapons,
+  items: () => createElement(ChapterWeapons, { config: ITEMS }),
   maps: FatesMaps,
   supports: FatesSupports,
   triangle: {

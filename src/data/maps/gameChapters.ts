@@ -24,6 +24,11 @@ export interface GameChapter {
     | { type: 'chest'; tile: Tile; contents: string }
     | { type: 'village'; tile: Tile; reward: string; note?: string }
   )[]
+  /** What the chapter's script hands over outside its chests and villages (a closing scene's reward, a talk's gift, the Yato's
+   * forms), in words; `later` when it comes during the battle or at its end, so it's yours from the next chapter. */
+  gifts: { item: string; how: string; later: boolean }[]
+  /** What a chest holding 'A random prize' can give: its script's prize tables (Museum Melee's). */
+  prizes?: string[]
   /** The game's own description of the chapter's Dragon Veins. */
   veinEffect?: string
   /** The same on Normal (Phoenix / Casual), where it differs. */
@@ -44,6 +49,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Reveal a healing area on the ground.",
   },
   'fe14-2': {
@@ -57,6 +63,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [{ item: "Ganglari", how: "Given in the chapter's opening", later: false }],
     veinEffect: "Clear debris to reveal healing areas.",
   },
   'fe14-3': {
@@ -70,6 +77,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: { seize: [[17, 5]] },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Create a bridge from fallen stones.",
   },
   'fe14-4': {
@@ -84,6 +92,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objects: [
       { type: 'village', tile: [17, 4], reward: "Goddess Icon" },
     ],
+    gifts: [{ item: "Concoction", how: "Given when Corrin talks to Hinoka", later: true }],
     veinEffect: "Melt the mountain of snow with flames.",
   },
   'fe14-5': {
@@ -97,6 +106,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [{ item: "Draconic Rage", how: "Given in the chapter's opening", later: false }, { item: "Yato", how: "Given at the end of the chapter", later: true }, { item: "Dragonstone", how: "Given at the end of the chapter", later: true }],
   },
   'fe14b-6': {
     code: 'A006',
@@ -109,6 +119,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Use fire to dry up the river.",
   },
   'fe14b-7': {
@@ -124,6 +135,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [11, 9], contents: "Armorslayer" },
       { type: 'chest', tile: [22, 10], contents: "Seraph Robe" },
     ],
+    gifts: [],
     veinEffect: "Reveal a healing area on the ground.",
   },
   'fe14b-8': {
@@ -137,6 +149,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Turn desert spaces into plains.",
   },
   'fe14b-9': {
@@ -152,6 +165,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [4, 23], contents: "Speedwing" },
       { type: 'chest', tile: [22, 23], contents: "5,000 Gold" },
     ],
+    gifts: [],
     veinEffect: "Use the holy tree to heal all allies.",
   },
   'fe14b-10': {
@@ -166,6 +180,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objects: [
       { type: 'chest', tile: [22, 12], contents: "Rescue" },
     ],
+    gifts: [],
     veinEffect: "Trigger traps to hurt all units each turn.",
   },
   'fe14b-11': {
@@ -179,6 +194,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Create a storm that slows fliers within.",
   },
   'fe14b-12': {
@@ -193,6 +209,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objects: [
       { type: 'chest', tile: [15, 6], contents: "Dracoshield" },
     ],
+    gifts: [],
     veinEffect: "Freeze the water to make it passable.",
   },
   'fe14b-13': {
@@ -212,6 +229,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'village', tile: [16, 7], reward: "Steel Yumi" },
       { type: 'village', tile: [18, 2], reward: "Wane Festal" },
     ],
+    gifts: [],
     veinEffect: "Call lightning to drop units in area to 1 HP.",
   },
   'fe14b-14': {
@@ -225,6 +243,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Trigger a landslide to damage all enemies.",
   },
   'fe14b-15': {
@@ -238,6 +257,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Call rains to drop enemy stats (temp.).",
   },
   'fe14b-16': {
@@ -255,6 +275,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [15, 3], contents: "Arms Scroll" },
       { type: 'chest', tile: [19, 3], contents: "10,000 Gold" },
     ],
+    gifts: [],
   },
   'fe14b-17': {
     code: 'A017',
@@ -272,6 +293,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'village', tile: [22, 3], reward: "", note: "Visiting it brings enemy reinforcements." },
       { type: 'village', tile: [13, 15], reward: "10,000 Gold" },
     ],
+    gifts: [],
     veinEffect: "Freeze the lake and make it passable.",
   },
   'fe14b-18': {
@@ -285,6 +307,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Create marsh that hurts non-Nohrians.",
   },
   'fe14b-19': {
@@ -300,6 +323,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [2, 22], contents: "Hexing Rod" },
       { type: 'chest', tile: [28, 21], contents: "Wane Festal" },
     ],
+    gifts: [{ item: "Noble Yato", how: "Corrin's Yato becomes it at the end of the chapter", later: true }],
   },
   'fe14b-20': {
     code: 'A020',
@@ -315,6 +339,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [25, 4], contents: "Boots" },
       { type: 'chest', tile: [21, 3], contents: "Spy's Shuriken" },
     ],
+    gifts: [],
     veinEffect: "Neutralize acid-bog spaces.",
   },
   'fe14b-21': {
@@ -328,6 +353,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Open a path OR flood area with lava.",
   },
   'fe14b-22': {
@@ -341,6 +367,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Restore HP to all units in range.",
   },
   'fe14b-23': {
@@ -354,6 +381,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Throw a fireball that hurts all enemies.",
   },
   'fe14b-24': {
@@ -367,6 +395,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Create a storm that slows fliers within.",
   },
   'fe14b-25': {
@@ -384,6 +413,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [21, 24], contents: "Boots" },
       { type: 'chest', tile: [22, 24], contents: "Waterwheel" },
     ],
+    gifts: [],
     veinEffect: "Call corrosive winds to destroy foes' gear.",
   },
   'fe14b-26': {
@@ -397,6 +427,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
   },
   'fe14b-27': {
     code: 'A027',
@@ -409,6 +440,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [{ item: "Blazing Yato", how: "Corrin's Yato becomes it in the chapter's opening", later: false }],
   },
   'fe14b-endgame': {
     code: 'A028',
@@ -421,6 +453,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Blight area to feed Garon HP each turn.",
   },
   'fe14c-6': {
@@ -434,6 +467,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Dry up the river with a burst of flame.",
   },
   'fe14c-7': {
@@ -447,6 +481,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
   },
   'fe14c-8': {
     code: 'B008',
@@ -464,6 +499,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'village', tile: [21, 11], reward: "" },
       { type: 'village', tile: [22, 3], reward: "" },
     ],
+    gifts: [],
     veinEffect: "Melt the ice to make a lake for 1 turn.",
   },
   'fe14c-9': {
@@ -479,6 +515,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [23, 12], contents: "Rescue" },
       { type: 'chest', tile: [29, 8], contents: "Brass Naginata" },
     ],
+    gifts: [],
     veinEffect: "Call acid rain to drop all units' HP to 1.",
   },
   'fe14c-10': {
@@ -496,6 +533,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'village', tile: [8, 13], reward: "Dual Club" },
       { type: 'village', tile: [21, 13], reward: "Dracoshield" },
     ],
+    gifts: [],
     veinEffect: "Lower water to make the sea passable.",
   },
   'fe14c-11': {
@@ -511,6 +549,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [2, 22], contents: "Spirit Dust" },
       { type: 'chest', tile: [28, 21], contents: "Enfeeble" },
     ],
+    gifts: [],
   },
   'fe14c-12': {
     code: 'B012',
@@ -525,6 +564,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [5, 24], contents: "Armorslayer" },
       { type: 'chest', tile: [15, 24], contents: "5,000 Gold" },
     ],
+    gifts: [],
     veinEffect: "Call an earthquake to break all the pots.",
   },
   'fe14c-13': {
@@ -544,6 +584,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'village', tile: [16, 7], reward: "Master Seal" },
       { type: 'village', tile: [18, 2], reward: "Blessed Lance" },
     ],
+    gifts: [],
   },
   'fe14c-14': {
     code: 'B014',
@@ -558,6 +599,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [16, 20], contents: "Seraph Robe" },
       { type: 'chest', tile: [20, 9], contents: "10,000 Gold" },
     ],
+    gifts: [{ item: "Grim Yato", how: "Corrin's Yato becomes it at the end of the chapter", later: true }],
   },
   'fe14c-15': {
     code: 'B015',
@@ -570,6 +612,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: { escape: [[30, 26], [30, 25], [30, 24], [30, 20], [30, 19], [30, 18], [30, 17]] },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Split each allied unit into two bodies.",
   },
   'fe14c-16': {
@@ -583,6 +626,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [{ item: "Boots", how: "Given at the end of the chapter, if you choose to kill Shura", later: true }],
   },
   'fe14c-17': {
     code: 'B017',
@@ -597,6 +641,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [7, 21], contents: "5,000 Gold" },
       { type: 'chest', tile: [24, 2], contents: "Master Seal" },
     ],
+    gifts: [{ item: "Speedwing", how: "Given at the end of the chapter, if Saizo survives", later: true }],
     veinEffect: "Block or open certain paths in the cavern.",
   },
   'fe14c-18': {
@@ -612,6 +657,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [4, 23], contents: "Master Seal" },
       { type: 'chest', tile: [22, 23], contents: "Energy Drop" },
     ],
+    gifts: [],
   },
   'fe14c-19': {
     code: 'B019',
@@ -624,6 +670,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
   },
   'fe14c-20': {
     code: 'B020',
@@ -639,6 +686,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [25, 20], contents: "Dragonstone+" },
       { type: 'chest', tile: [1, 27], contents: "10,000 Gold" },
     ],
+    gifts: [],
     veinEffect: "Call wind that moves all units (once/turn).",
     veinEffectNormal: "Call wind that moves enemies (once/turn).",
   },
@@ -653,6 +701,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: { escape: [[5, 30], [6, 30], [7, 30], [8, 30], [9, 30], [10, 30], [11, 30], [12, 30], [13, 30], [14, 30], [15, 30], [16, 30], [17, 30]] },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Freeze all enemies in place for one turn.",
   },
   'fe14c-22': {
@@ -666,6 +715,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: { seize: [[13, 20]] },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Flatten a levee. But if Sakura uses it...",
     veinEffectNormal: "Flatten a levee.",
   },
@@ -682,6 +732,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [24, 21], contents: "10,000 Gold" },
       { type: 'chest', tile: [25, 21], contents: "Boots" },
     ],
+    gifts: [],
   },
   'fe14c-24': {
     code: 'B024',
@@ -694,6 +745,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: { seize: [[12, 30]] },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Slows fliers, speeds others. But Hinoka...",
   },
   'fe14c-25': {
@@ -709,6 +761,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [20, 25], contents: "10,000 Gold" },
       { type: 'chest', tile: [6, 14], contents: "Silence" },
     ],
+    gifts: [],
     veinEffect: "Turn healing tiles to Avo.-penalty tiles.",
   },
   'fe14c-26': {
@@ -727,6 +780,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [1, 16], contents: "Spy's Shuriken or Spy's Yumi" },
       { type: 'chest', tile: [26, 16], contents: "Venge Naginata" },
     ],
+    gifts: [],
   },
   'fe14c-27': {
     code: 'B027',
@@ -739,6 +793,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [{ item: "Shadow Yato", how: "Corrin's Yato becomes it in the chapter's opening", later: false }],
   },
   'fe14c-endgame': {
     code: 'B028',
@@ -751,6 +806,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Create barriers to blunt Takumi's attack.",
   },
   'fe14r-6': {
@@ -764,6 +820,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Use fire to dry up the river.",
   },
   'fe14r-7': {
@@ -783,6 +840,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [2, 8], contents: "Mend" },
       { type: 'chest', tile: [2, 1], contents: "Rescue" },
     ],
+    gifts: [],
   },
   'fe14r-8': {
     code: 'C008',
@@ -797,6 +855,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [11, 9], contents: "Killer Lance" },
       { type: 'chest', tile: [22, 10], contents: "Wyrmslayer" },
     ],
+    gifts: [],
     veinEffect: "Reveal a healing area on the ground.",
   },
   'fe14r-9': {
@@ -813,6 +872,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [25, 20], contents: "Physic" },
       { type: 'chest', tile: [1, 27], contents: "10,000 Gold" },
     ],
+    gifts: [],
     veinEffect: "Call wind that moves all units (once/turn).",
     veinEffectNormal: "Call wind that moves enemies (once/turn).",
   },
@@ -827,6 +887,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: { seize: [[1, 18]] },
     objects: [
     ],
+    gifts: [],
   },
   'fe14r-11': {
     code: 'C011',
@@ -840,6 +901,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objects: [
       { type: 'chest', tile: [22, 12], contents: "Master Seal" },
     ],
+    gifts: [],
     veinEffect: "Clear spikes in this area and disarm trap.",
   },
   'fe14r-12': {
@@ -853,6 +915,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Call floating blocks of ice to form a path.",
   },
   'fe14r-13': {
@@ -866,6 +929,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Lower the tide to make river passable.",
   },
   'fe14r-14': {
@@ -883,6 +947,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'village', tile: [2, 21], reward: "Physic" },
       { type: 'village', tile: [15, 21], reward: "Wane Festal" },
     ],
+    gifts: [],
     veinEffect: "Lower the tide to make river passable.",
   },
   'fe14r-15': {
@@ -898,6 +963,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [2, 22], contents: "Spear" },
       { type: 'chest', tile: [28, 21], contents: "Spirit Katana" },
     ],
+    gifts: [{ item: "Alpha Yato", how: "Corrin's Yato becomes it at the end of the chapter", later: true }],
   },
   'fe14r-16': {
     code: 'C016',
@@ -910,6 +976,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Make flames erupt or die down.",
   },
   'fe14r-17': {
@@ -923,6 +990,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: { seize: [[8, 1]] },
     objects: [
     ],
+    gifts: [],
   },
   'fe14r-18': {
     code: 'C018',
@@ -935,6 +1003,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Damage the statue to reveal a central sigil.",
   },
   'fe14r-19': {
@@ -948,6 +1017,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: { escape: [[30, 26], [30, 25], [30, 24], [30, 20], [30, 19], [30, 18], [30, 17]] },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Split each allied unit into two bodies.",
   },
   'fe14r-20': {
@@ -965,6 +1035,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [1, 19], contents: "Master Seal" },
       { type: 'chest', tile: [1, 4], contents: "Waterwheel" },
     ],
+    gifts: [],
     veinEffect: "Relocate bridge and all units on it.",
   },
   'fe14r-21': {
@@ -983,6 +1054,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [26, 2], contents: "Master Seal" },
       { type: 'chest', tile: [2, 3], contents: "Aurgelmir" },
     ],
+    gifts: [],
     veinEffect: "Swap the red and blue areas.",
   },
   'fe14r-22': {
@@ -1000,6 +1072,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [15, 9], contents: "Recover" },
       { type: 'chest', tile: [20, 15], contents: "Excalibur" },
     ],
+    gifts: [],
     veinEffect: "Burn the thick wood to make it passable.",
   },
   'fe14r-23': {
@@ -1016,6 +1089,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [1, 14], contents: "Ragnarok" },
       { type: 'chest', tile: [1, 1], contents: "Chakram" },
     ],
+    gifts: [],
   },
   'fe14r-24': {
     code: 'C024',
@@ -1032,6 +1106,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [23, 19], contents: "Lightning" },
       { type: 'chest', tile: [11, 16], contents: "Enfeeble" },
     ],
+    gifts: [{ item: "Boots", how: "Given at the end of the chapter, if the enemy never discovers your army", later: true }, { item: "Master Seal", how: "Given at the end of the chapter, if the enemy never discovers your army", later: true }],
   },
   'fe14r-25': {
     code: 'C025',
@@ -1044,6 +1119,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Release one of the locks on the path.",
   },
   'fe14r-26': {
@@ -1067,6 +1143,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [7, 21], contents: "Calamity Gate" },
       { type: 'chest', tile: [19, 21], contents: "Crescent Bow" },
     ],
+    gifts: [],
     veinEffect: "Freeze water to stop reinforcements.",
   },
   'fe14r-27': {
@@ -1080,6 +1157,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [{ item: "Omega Yato", how: "Corrin's Yato becomes it in the chapter's opening", later: false }],
     veinEffect: "Remove the water to reveal a healing area.",
   },
   'fe14r-endgame': {
@@ -1093,6 +1171,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
   },
   'fe14-x1': {
     code: 'X001',
@@ -1106,6 +1185,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
   },
   'fe14-x2': {
     code: 'X002',
@@ -1119,6 +1199,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Fill up or dry out the moat.",
   },
   'fe14-x3': {
@@ -1133,6 +1214,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
   },
   'fe14-x4': {
     code: 'X004',
@@ -1146,6 +1228,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [{ item: "Friendship Seal", how: "Given at the end of the chapter, if no more than one green unit is defeated", later: true }, { item: "Talisman", how: "Given at the end of the chapter, if no more than three green units are defeated", later: true }],
   },
   'fe14-x5': {
     code: 'X005',
@@ -1159,6 +1242,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [{ item: "Partner Seal", how: "Given at the end of the chapter, if no more than one villager is defeated", later: true }, { item: "Energy Drop", how: "Given at the end of the chapter, if no more than three villagers are defeated", later: true }],
   },
   'fe14-x6': {
     code: 'X006',
@@ -1172,6 +1256,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Burn the thick wood to make it passable.",
   },
   'fe14-x7': {
@@ -1186,6 +1271,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Turn desert spaces into plains.",
   },
   'fe14-x8': {
@@ -1200,6 +1286,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
   },
   'fe14-x9': {
     code: 'X009',
@@ -1213,6 +1300,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Destroy a section of the wall.",
   },
   'fe14-x10': {
@@ -1227,6 +1315,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
   },
   'fe14-x11': {
     code: 'X011',
@@ -1240,6 +1329,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
   },
   'fe14-x12': {
     code: 'X012',
@@ -1254,6 +1344,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objects: [
       { type: 'village', tile: [10, 16], reward: "", note: "Visiting it brings enemy reinforcements." },
     ],
+    gifts: [],
     veinEffect: "Freeze the water and make it passable.",
   },
   'fe14-x13': {
@@ -1268,6 +1359,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
   },
   'fe14-x14': {
     code: 'X014',
@@ -1281,6 +1373,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Neutralize acid-bog spaces.",
   },
   'fe14-x15': {
@@ -1295,6 +1388,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Burn wood, dry water, stop reinforcements.",
   },
   'fe14-x16': {
@@ -1310,6 +1404,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objects: [
       { type: 'chest', tile: [17, 6], contents: "5,000 Gold" },
     ],
+    gifts: [],
   },
   'fe14-x17': {
     code: 'X017',
@@ -1323,6 +1418,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: { defend: [[18, 12]] },
     objects: [
     ],
+    gifts: [],
   },
   'fe14-x18': {
     code: 'X018',
@@ -1336,6 +1432,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Silence all units for 1 turn (no magic).",
     veinEffectNormal: "Silence enemies for 1 turn (no magic).",
   },
@@ -1351,6 +1448,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Intimidate area foes, forcing them to flee.",
   },
   'fe14-x20': {
@@ -1369,6 +1467,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'village', tile: [17, 5], reward: "Lightning" },
       { type: 'village', tile: [5, 8], reward: "Horse Spirit" },
     ],
+    gifts: [{ item: "Missiletainn", how: "Given to Ophelia at the end of the chapter (or to the convoy, if she isn't alive)", later: true }],
   },
   'fe14-x21': {
     code: 'X021',
@@ -1382,6 +1481,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [{ item: "Dracoshield", how: "Given at the end of the chapter, if 4 or more green units survive", later: true }, { item: "Physic", how: "Given at the end of the chapter, if 3 or more green units survive", later: true }, { item: "Friendship Seal", how: "Given at the end of the chapter, if 2 or more green units survive", later: true }, { item: "Mend", how: "Given at the end of the chapter, if exactly one green unit survives", later: true }, { item: "Vulnerary", how: "Given at the end of the chapter, if no green unit survives", later: true }],
   },
   'fe14-x22': {
     code: 'X022',
@@ -1399,6 +1499,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [27, 24], contents: "Partner Seal" },
       { type: 'chest', tile: [17, 4], contents: "3,000 Gold" },
     ],
+    gifts: [],
   },
   'fe14-dlc-40': {
     code: 'E000',
@@ -1411,6 +1512,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [{ item: "Exalt's Brand", how: "Given at the end of the chapter, the first time it is won with no green unit defeated", later: true }, { item: "Hero's Brand", how: "Given at the end of the chapter, the first time it is won with no green unit defeated", later: true }, { item: "Pebble", how: "Given at the end of the chapter", later: true }],
   },
   'fe14-dlc-67': {
     code: 'E000',
@@ -1424,6 +1526,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
   },
   'fe14-dlc-68': {
     code: 'E000',
@@ -1437,6 +1540,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     veinEffect: "Lower foe stats by 8. Gradual recovery.",
   },
   'fe14-dlc-6a': {
@@ -1451,6 +1555,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
   },
   'fe14-dlc-6b': {
     code: 'E000',
@@ -1463,12 +1568,14 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     rule: "Defeat the boss or let her escape",
     objectives: {  },
     objects: [
-      { type: 'chest', tile: [22, 27], contents: "Nothing" },
-      { type: 'chest', tile: [23, 11], contents: "Nothing" },
-      { type: 'chest', tile: [1, 15], contents: "Nothing" },
-      { type: 'chest', tile: [2, 10], contents: "Nothing" },
-      { type: 'chest', tile: [15, 2], contents: "Nothing" },
+      { type: 'chest', tile: [22, 27], contents: "A random prize" },
+      { type: 'chest', tile: [23, 11], contents: "A random prize" },
+      { type: 'chest', tile: [1, 15], contents: "A random prize" },
+      { type: 'chest', tile: [2, 10], contents: "A random prize" },
+      { type: 'chest', tile: [15, 2], contents: "A random prize" },
     ],
+    gifts: [],
+    prizes: ["Iron Sword", "Steel Sword", "Iron Katana", "Steel Katana", "Iron Lance", "Steel Lance", "Iron Naginata", "Steel Naginata", "Iron Axe", "Steel Axe", "Iron Club", "Steel Club", "Iron Dagger", "Steel Dagger", "Iron Shuriken", "Steel Shuriken", "Iron Bow", "Steel Bow", "Iron Yumi", "Steel Yumi", "Thunder", "Fimbulvetr", "Ox Spirit", "Tiger Spirit", "Mend", "Sun Festal", "Daikon Radish", "Parasol", "Raider Katana", "Sunrise Katana", "Takumi's Shinai", "Hana's Katana", "Hinata's Katana", "Bottle", "Umbrella", "Nohrian Blade", "Leo's Iceblade", "Selena's Blade", "Laslow's Blade", "Broom", "Stick", "Hexlock Spear", "Xander's Lance", "Effie's Lance", "Peri's Lance", "Bamboo Pole", "Pine Branch", "Raider Naginata", "Bold Naginata", "Hinoka's Spear", "Subaki's Pike", "Oboro's Spear", "Frying Pan", "Bone Axe", "Raider Axe", "Berserker's Axe", "Camilla's Axe", "Arthur's Axe", "Beruka's Axe", "Carp Streamer", "Hoe", "Adamant Club", "Rinkah's Club", "Ryoma's Club", "Fuga's Club", "Quill Pen", "Stale Bread", "Raider Knife", "Votive Candle", "Sacrificial Knife", "Felicia's Plate", "Jakob's Tray", "Chopstick", "Hair Pin", "Caltrop", "Kaze's Needle", "Saizo's Star", "Kagero's Dart", "Rubber Bow", "Violin Bow", "Cupid Bow", "Hunter's Bow", "Anna's Bow", "Niles's Bow", "Bamboo Yumi", "Harp Yumi", "Raider Yumi", "Spellbane Yumi", "Sidelong Yumi", "Mikoto's Yumi", "Setsuna's Yumi", "Ember", "Disrobing Gale", "Speed Thunder", "Moonlight", "Iago's Tome", "Odin's Grimoire", "Paper", "Malevolent Text", "Monkey Spirit", "Bird Spirit", "Ink Painting", "Izana's Scroll", "Candy Cane", "Mushroom Staff", "Bouquet Staff", "Elise's Staff", "Lilith's Staff", "Lantern", "Dumpling Rod", "Bamboo Branch", "Sakura's Rod", "Purification Rod", "Azura's Salve", "Gunter's Potion", "Asugi's Confect", "Rainbow Tonic", "Seed of Trust", "Allegro Harp", "Shell Horn", "Silver Sword", "Killing Edge", "Silver Katana", "Dual Katana", "Practice Katana", "Spirit Katana", "Silver Lance", "Killer Lance", "Blessed Lance", "Silver Naginata", "Dual Naginata", "Guard Naginata", "Silver Axe", "Killer Axe", "Silver Club", "Battering Club", "Dual Club", "Great Club", "Silver Dagger", "Fruit Knife", "Kris Knife", "Silver Shuriken", "Dual Shuriken", "Barb Shuriken", "Silver Bow", "Mini Bow", "Killer Bow", "Blessed Bow", "Silver Yumi", "Dual Yumi", "Illusory Yumi", "Surefire Yumi", "Ragnarok", "Lightning", "Mjölnir", "Nosferatu", "Rabbit Spirit", "Calamity Gate", "Horse Spirit", "Sheep Spirit", "Recover", "Freeze", "Enfeeble", "Moon Festal", "Silence", "Hexing Rod", "Master Seal", "Heart Seal", "Partner Seal", "Friendship Seal", "Brave Sword", "Brave Lance", "Brave Axe", "Venge Naginata", "Venge Club", "Soldier's Knife", "Crescent Bow", "Spy's Yumi", "Spy's Shuriken", "Venge Katana", "Ginnungagap", "Dragon Spirit", "Snake Spirit", "Armorslayer", "Wyrmslayer", "Levin Sword", "Kodachi", "Wakizashi", "Axe Splitter", "Javelin", "Spear", "Beast Killer", "Swordcatcher", "Bolt Naginata", "Hand Axe", "Tomahawk", "Hammer", "Bolt Axe", "Throwing Club", "Pike-Ruin Club", "Hunter's Knife", "Sting Shuriken", "Flame Shuriken", "Shining Bow", "Physic", "Wane Festal", "Entrap", "Rescue", "Eternal Seal", "Great Festal", "Fortify", "Seraph Robe", "Energy Drop", "Spirit Dust", "Secret Book", "Speedwing", "Goddess Icon", "Dracoshield", "Talisman"],
   },
   'fe14-dlc-6d': {
     code: 'E000',
@@ -1482,6 +1589,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [{ item: "Energy Drop", how: "Given at the end of the chapter, the first time Ryoma's team is beaten", later: true }, { item: "Dread Scroll", how: "Given at the end of the chapter, each time a Hoshidan team (Ryoma's, Hinoka's, Takumi's or Sakura's) is beaten", later: true }, { item: "Speedwing", how: "Given at the end of the chapter, the first time Hinoka's team is beaten", later: true }, { item: "Secret Book", how: "Given at the end of the chapter, the first time Takumi's team is beaten", later: true }, { item: "Seraph Robe", how: "Given at the end of the chapter, the first time Sakura's team is beaten", later: true }, { item: "Dracoshield", how: "Given at the end of the chapter, the first time Xander's team is beaten", later: true }, { item: "Ebon Wing", how: "Given at the end of the chapter, each time a Nohrian team (Xander's, Camilla's, Leo's or Elise's) is beaten", later: true }, { item: "Talisman", how: "Given at the end of the chapter, the first time Camilla's team is beaten", later: true }, { item: "Spirit Dust", how: "Given at the end of the chapter, the first time Leo's team is beaten", later: true }, { item: "Goddess Icon", how: "Given at the end of the chapter, the first time Elise's team is beaten", later: true }],
     veinEffect: "Duplicates all allies. Halt foes for 1 turn.",
   },
   'fe14-dlc-6f': {
@@ -1495,6 +1603,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [{ item: "Umbrella", how: "Given when Inigo talks to Severa", later: true }, { item: "Fell Brand", how: "Given at the end of the chapter", later: true }],
   },
   'fe14-dlc-70': {
     code: 'E000',
@@ -1507,6 +1616,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: { escape: [[30, 18], [30, 17], [30, 16]] },
     objects: [
     ],
+    gifts: [{ item: "First Blood", how: "Given at the end of the chapter", later: true }],
     veinEffect: "Restores the island and grants power.",
   },
   'fe14-dlc-72': {
@@ -1520,6 +1630,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: { defend: [[10, 21]] },
     objects: [
     ],
+    gifts: [{ item: "Vanguard Brand", how: "Given at the end of the chapter", later: true }],
   },
   'fe14-dlc-74': {
     code: 'E000',
@@ -1532,6 +1643,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [{ item: "Arms Scroll", how: "Carried by Anna when she joins", later: true }],
   },
   'fe14-dlc-76': {
     code: 'E000',
@@ -1543,8 +1655,9 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     rule: "Seize",
     objectives: { seize: [[4, 12]] },
     objects: [
-      { type: 'village', tile: [20, 15], reward: "" },
+      { type: 'village', tile: [20, 15], reward: "A random item from My Castle's ally gifts" },
     ],
+    gifts: [{ item: "Sighting Lens", how: "Given at the end of the chapter", later: true }],
   },
   'fe14-dlc-79': {
     code: 'E000',
@@ -1557,6 +1670,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: { seize: [[19, 25]] },
     objects: [
     ],
+    gifts: [{ item: "Witch's Mark", how: "Given at the end of the chapter", later: true }],
   },
   'fe14-dlc-7f': {
     code: 'E000',
@@ -1569,6 +1683,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [{ item: "Skilltaker", how: "Given at the end of the chapter", later: true }, { item: "Lucktaker", how: "Given at the end of the chapter", later: true }],
   },
   'fe14-dlc-86': {
     code: 'E000',
@@ -1583,6 +1698,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [20, 25], contents: "Rescue" },
       { type: 'chest', tile: [6, 14], contents: "Rescue" },
     ],
+    gifts: [{ item: "Magictaker", how: "Given at the end of the chapter", later: true }],
   },
   'fe14-dlc-88': {
     code: 'E000',
@@ -1595,6 +1711,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [{ item: "Strengthtaker", how: "Given at the end of the chapter", later: true }],
   },
   'fe14-dlc-8a': {
     code: 'E000',
@@ -1609,6 +1726,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
       { type: 'chest', tile: [24, 21], contents: "Dual Katana" },
       { type: 'chest', tile: [25, 21], contents: "Levin Sword" },
     ],
+    gifts: [{ item: "Defensetaker", how: "Given at the end of the chapter", later: true }],
   },
   'fe14-dlc-8c': {
     code: 'E000',
@@ -1621,6 +1739,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [{ item: "Speedtaker", how: "Given at the end of the chapter", later: true }, { item: "Resistancetaker", how: "Given at the end of the chapter", later: true }],
     veinEffect: "Opens the path to Anankos",
   },
   'fe14-dlc-8e': {
@@ -1634,6 +1753,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [{ item: "Point Blank", how: "Given at the end of the chapter", later: true }],
     veinEffect: "Grants power to the Kanas and Shigure.",
   },
   'fe14-hero1': {
@@ -1647,6 +1767,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     amiibo: { hero: "Marth", talk: 3 },
   },
   'fe14-hero2': {
@@ -1660,6 +1781,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     amiibo: { hero: "Ike", talk: 3 },
   },
   'fe14-hero3': {
@@ -1673,6 +1795,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     amiibo: { hero: "Lucina", talk: 3 },
   },
   'fe14-hero4': {
@@ -1686,6 +1809,7 @@ export const GAME_CHAPTERS: Record<string, GameChapter> = {
     objectives: {  },
     objects: [
     ],
+    gifts: [],
     amiibo: { hero: "Robin", talk: 3 },
   },
 }

@@ -189,7 +189,7 @@ export const KATANAS: Weapon[] = [
     stats: { mt: 18, hit: 95, crit: 0, avoid: 20, dodge: 0, range: '1' },
     effects: "After combat, if the user attacked, their Strength is halved until they next attack",
     canCrit: true,
-    forgeable: true,
+    forgeable: false,
     availability: {
       routes: ['Birthright', 'Revelation'],
       source: '',

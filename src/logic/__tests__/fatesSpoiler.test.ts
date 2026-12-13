@@ -5,7 +5,7 @@ import { FATES_FORK } from '../../data/maps/fatesStory'
 import { ALL_WEAPONS } from '../../data/weapons'
 import { FATES_PROGRESS, LOTTERY_CHAPTERS } from '../../data/weapons/fatesCastle'
 import { FATES_BUILDING_CHAPTERS, FATES_SHOPS } from '../../data/weapons/fatesShops'
-import { buildingLevel, castleLines, firstChapter, giftAfter, giftFrom, hiddenByDefault, isCastleItem, isDlcItem, isRewardItem, lotteryLevels, maxForge, smithyLevel, stockedNow, whereLines } from '../fatesWeapons'
+import { buildingLevel, castleLines, firstChapter, giftAfter, hiddenByDefault, isCastleItem, isDlcItem, isRewardItem, lotteryLevels, maxForge, smithyLevel, stockedNow, whereLines } from '../fatesWeapons'
 import type { FatesChapter } from '../fatesWeapons'
 import type { Difficulty } from '../../data/maps/types'
 import { reachOf } from '../spoiler'
@@ -177,8 +177,8 @@ describe('the weapon list under the block', () => {
     expect(kit('fe14r-13').some((k) => k.name === 'Kagero')).toBe(false)
   })
 
-  it("gives Corrin's Yato only from the chapter the game puts it in his hands", () => {
-    for (const [route, chapter] of [['Birthright', 6], ['Conquest', 6], ['Revelation', 13]] as const) {
+  it("gives Corrin's Yato from Chapter 6 on every route: Chapter 5's closing scene hands it over (A005 handler 24)", () => {
+    for (const [route, chapter] of [['Birthright', 6], ['Conquest', 6], ['Revelation', 6]] as const) {
       expect(listed(route, chapter - 1).has('Yato'), `${route} before ${chapter}`).toBe(false)
       expect(listed(route, chapter).has('Yato'), `${route} from ${chapter}`).toBe(true)
     }
@@ -230,7 +230,7 @@ describe('the weapon list under the block', () => {
     expect(lotteryLevels(weapon('Venge Katana'), 'Revelation')).toEqual([{ lottery: 'Dawn', levels: [3] }])
   })
 
-  it("keeps Yato's true forms for the chapters that give them, each on its own route", () => {
+  it("keeps Yato's true forms for the chapters whose scripts give them, each on its own route", () => {
     const forms: [string, Route, number][] = [
       ['Noble Yato', 'Birthright', 20],
       ['Blazing Yato', 'Birthright', 27],
@@ -242,7 +242,7 @@ describe('the weapon list under the block', () => {
     for (const [name, route, chapter] of forms) {
       expect(listed(route, chapter - 1).has(name), `${name} before`).toBe(false)
       expect(listed(route, chapter).has(name), `${name} from ${chapter}`).toBe(true)
-      expect(giftFrom(weapon(name), route)).toBe(chapter)
+      expect(weapon(name).mapSources?.some((s) => s.how.startsWith("Corrin's Yato becomes it")), name).toBe(true)
     }
     expect(listed('Conquest', 27).has('Blazing Yato')).toBe(false)
     expect(listed('Birthright', 27).has('Grim Yato')).toBe(false)
@@ -271,7 +271,7 @@ describe("weapons only foes carry", () => {
   const foeOnly = ALL_WEAPONS.filter((w) => w.foeOnly)
 
   it("lists the item table's weapons that no list of the player's has, none of them sold, forged or gifted", () => {
-    expect(foeOnly).toHaveLength(35)
+    expect(foeOnly).toHaveLength(36)
     // Lilith's weapons and the dragon-form attack aren't a foe's.
     expect(ALL_WEAPONS.some((w) => ['Draconic Rage', 'Astral Breath', 'Astral Blessing'].includes(w.name))).toBe(false)
     expect(foeOnly.map((w) => w.name)).toEqual(expect.arrayContaining(['Steel Kukri', 'Silver Javelin', 'Bölverk', 'Skadi', 'Dark Breath', 'Dragon Breath', 'Dragon Breath (1-3)', 'Rock', 'Big Saw']))
@@ -279,7 +279,7 @@ describe("weapons only foes carry", () => {
       expect(w.purchase, w.name).toBeUndefined()
       expect(w.forgeable, w.name).toBe(false)
       expect(FATES_SHOPS[w.name], w.name).toBeUndefined()
-      expect(isCastleItem(w) || giftFrom(w, 'Revelation') !== undefined, w.name).toBe(false)
+      expect(isCastleItem(w) || !!w.mapSources?.some((s) => s.how.startsWith('Given')), w.name).toBe(false)
     }
   })
 

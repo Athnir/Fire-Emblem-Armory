@@ -17,10 +17,9 @@ import type { Weapon } from '../types'
  *
  * Pursuer (S-rank) is a Chapter 24/25 chest/boss-drop item, same theme as Hagakure Blade/Waterwheel/
  * Aurgelmir, not shop or My Castle. Fujin Yumi is Takumi's personal legendary weapon (one of the
- * five weapons forged by the Rainbow Sage, alongside Yato/Raijinto/Siegfried/Brynhildr) — its
- * "(Chapter 0)"-labeled Bronze form is actually not related to a main-game Chapter 0: per its own
- * wiki page, that weaker form belongs to the amiibo-based "Heirs of Fate" side story, wielded by
- * Takumi's son Kiragi there, not part of the normal three-route model this app otherwise tracks.
+ * five weapons forged by the Rainbow Sage, alongside Yato/Raijinto/Siegfried/Brynhildr). Its bronze form
+ * (IID_風神弓（青銅）, Takumi only) is held only by the allied Takumi of the opening prologue (Dispos/A000): no one in
+ * your army ever has it, so it's left out (the user's call on the second audit, 2026-12-13: "We can leave it out").
  */
 export const YUMI: Weapon[] = [
   {
@@ -154,7 +153,7 @@ export const YUMI: Weapon[] = [
     stats: { mt: 22, hit: 80, crit: 10, avoid: -10, dodge: 0, range: '2' },
     effects: "Follow-up attack speed +5, enemy's follow-up attack speed +5",
     canCrit: true,
-    forgeable: true,
+    forgeable: false,
     effectiveness: { vs: 'Flying units', multiplier: 3 },
     availability: {
       routes: ['Birthright', 'Revelation'],
@@ -177,26 +176,6 @@ export const YUMI: Weapon[] = [
     effectiveness: { vs: 'Flying units', multiplier: 3 },
     availability: { routes: ['Birthright', 'Revelation'], source: "Takumi's personal weapon" },
     iconId: 'fujin-yumi',
-  },
-  {
-    id: 'fujin-yumi-bronze',
-    name: 'Fujin Yumi (Bronze form)',
-    category: 'Yumi',
-    faction: 'Hoshido',
-    rank: 'E',
-    stats: { mt: 7, hit: 80, crit: 0, avoid: 0, dodge: 10, range: '2' },
-    effects: "Kiragi only; wielder's terrain costs are reduced to 1 while in possession (even unequipped); cannot land critical hits or trigger offensive skills",
-    canCrit: false,
-    forgeable: false,
-    isPersonal: true,
-    isDlc: true,
-    personalTo: 'Kiragi',
-    effectiveness: { vs: 'Flying units', multiplier: 3 },
-    availability: {
-      routes: [],
-      source: 'Wielded by Kiragi in the "Heirs of Fate" DLC',
-    },
-    iconId: 'fujin-yumi-bronze',
   },
   {
     id: 'bamboo-yumi',

@@ -40,6 +40,13 @@ const CRIT_STEPS: ForgeStep[] = [
   { rank: 7, smithyLevel: 3, mtGain: 1, hitGain: 5, critGain: 5, mineralsPerCombine: 7 },
 ]
 
+/**
+ * Whether a weapon forges on the crit weapons' table: the item record's forge class (+0x40, read by the Smithy's Mt, Hit and Crit
+ * getters 0x53b4cc, 0x53b2bc and 0x53ad80), 0 for that table. It follows the no-crit flag for every weapon but the Bronze Axe, which
+ * has no crits and still forges on the crit table (the second audit, 2026-12-13).
+ */
+export const forgesOnCritTable = (w: { canCrit: boolean; game?: { forgeClass: number } }) => (w.game ? w.game.forgeClass === 0 : w.canCrit)
+
 export function forgeSteps(canCrit: boolean): ForgeStep[] {
   return canCrit ? CRIT_STEPS : NON_CRIT_STEPS
 }

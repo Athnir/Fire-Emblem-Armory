@@ -171,7 +171,7 @@ export const AXES: Weapon[] = [
     stats: { mt: 22, hit: 75, crit: 15, avoid: 0, dodge: 0, range: '1' },
     effects: 'After combat, if the user attacked, their Strength is halved until they next attack',
     canCrit: true,
-    forgeable: true,
+    forgeable: false,
     availability: {
       routes: ['Conquest', 'Revelation'],
       source: '',

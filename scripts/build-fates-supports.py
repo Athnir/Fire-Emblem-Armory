@@ -4,14 +4,25 @@ Builds src/data/supports/fatesSupports.ts: what each Fates character gives the u
 - Tag Team (fighting next to them): Hit / Avoid / Crit / Dodge per support level.
 - Pair Up (paired with them): stats per support level, plus their class's pair-up stats.
 
-These tables aren't in the game files we have, so they come from Serenes Forest's support bonus and
-pair-up pages. Run:  python scripts/build-fates-supports.py
+Read from GameData.bin (the second audit, 2026-12-13, found them there): a person record (0x98 bytes from its PID pointer) points to
+its Tag Team table at +0x14 (5 levels, No support to S, of Hit, Crit, Avoid and Dodge) and its Pair Up table at +0x18 (5 levels of
+HP to Res, the No-support level empty); a class record's +0x34 holds its pair-up stats (Mov, then Str to Res). The 47 adults with
+tables of their own are the people whose Tag Team table isn't the default one every child, the Avatar's chapter records and the
+bosses share (PID_無し's: Hit +10 at No support only). The Avatar's 56 boon and bane tables aren't stored: the program builds them
+(not traced), so those alone still come from Serenes Forest's support bonus and pair-up pages (needs a network connection). Run:
+    python scripts/build-fates-supports.py
 """
 import html
 import json
 import os
 import re
+import struct
+import sys
 import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fates_lz import decompress  # noqa: E402
+from fates_maps import RAW, text_for  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'src', 'data', 'supports', 'fatesSupports.ts')
@@ -59,22 +70,81 @@ def names_in(cell):
     return [n.strip() for n in re.split(r',|\n', cell) if n.strip()]
 
 
+# The classes a partner can be in, as the game names them (the Supports tab's class picker): the classes of the player's units and
+# the DLC's, those two genders share under two names joined ('Monk, Shrine Maiden'), their pair-up stats checked equal.
+CLASS_NAMES = [
+    'Hoshido Noble', 'Samurai', 'Swordmaster', 'Master of Arms', 'Oni Savage', 'Oni Chieftain', 'Blacksmith', 'Spear Fighter',
+    'Spear Master', 'Basara', 'Diviner', 'Onmyoji', 'Monk, Shrine Maiden', 'Great Master', 'Priestess', 'Sky Knight',
+    'Falcon Knight', 'Kinshi Knight', 'Archer', 'Sniper', 'Ninja', 'Master Ninja', 'Mechanist', 'Apothecary', 'Merchant', 'Kitsune',
+    'Nine-Tails', 'Songstress', 'Villager', 'Nohr Prince(ss)', 'Nohr Noble', 'Cavalier', 'Paladin', 'Great Knight', 'Knight',
+    'General', 'Fighter', 'Berserker', 'Mercenary', 'Hero', 'Bow Knight', 'Outlaw', 'Adventurer', 'Wyvern Rider', 'Wyvern Lord',
+    'Malig Knight', 'Dark Mage', 'Sorcerer', 'Dark Knight', 'Troubadour', 'Strategist', 'Maid, Butler', 'Wolfskin', 'Wolfssegner',
+    'Dread Fighter', 'Dark Falcon', 'Ballistician', 'Witch', 'Lodestar', 'Vanguard', 'Great Lord', 'Grandmaster',
+]
+# 'Nohr Prince(ss)': the game's two names for the one class.
+CLASS_ALIASES = {'Nohr Prince(ss)': ['Nohr Prince', 'Nohr Princess']}
+B = 0x20  # GameData.bin's pointers count from its header's end
+PERSON = 0x98
+STAT_ORDER = ['hp', 'str', 'mag', 'skl', 'spd', 'lck', 'def', 'res']
+
+
+def _s(d, ptr):
+    if not 0 < ptr < len(d) - B:
+        return ''
+    try:
+        return d[B + ptr:d.find(b'\0', B + ptr)].decode('shift_jis')
+    except UnicodeDecodeError:
+        return ''
+
+
+def game_tables():
+    """From GameData.bin: ({name: Tag Team levels}, {name: Pair Up levels C-S}, {class: pair-up stats})."""
+    text = text_for()
+    jobs = sorted(os.path.join(dp, f) for dp, _, fs in os.walk(os.path.join(RAW, 'dlc')) for f in fs
+                  if os.path.basename(dp) == 'Job' and f.endswith('.bin.lz'))
+    d = decompress(open(os.path.join(RAW, 'GameData.bin.lz'), 'rb').read())
+    u32 = lambda o: struct.unpack_from('<I', d, o)[0]  # noqa: E731
+    sg = lambda b: b - 256 if b > 127 else b  # noqa: E731
+    o = next(o for o in range(B, len(d) - 4, 4) if _s(d, u32(o)).startswith('PID_'))
+    people = []
+    while _s(d, u32(o)).startswith('PID_'):
+        people.append(o)
+        o += PERSON
+    default = next(u32(o + 0x14) for o in people if _s(d, u32(o)) == 'PID_無し')
+    tag, pair = {}, {}
+    for o in people:
+        pid = _s(d, u32(o))
+        # A person's own record (not a chapter's copy, a prisoner's, a castle bond unit's or the Avatar's) with a table of its own.
+        if re.match(r'PID_([A-Z]\d{3}_|捕獲|絆|プレイヤー)', pid) or u32(o + 0x14) == default:
+            continue
+        name = text[_s(d, u32(o + 0x0c))]
+        tt, pt = B + u32(o + 0x14), B + u32(o + 0x18)
+        tag[name] = [{k: sg(d[tt + 4 * lv + i]) for i, k in enumerate(['hit', 'crit', 'avoid', 'dodge']) if d[tt + 4 * lv + i]}
+                     for lv in range(5)]
+        pair[name] = [{k: sg(d[pt + 8 * lv + i]) for i, k in enumerate(STAT_ORDER) if d[pt + 8 * lv + i]} for lv in range(1, 5)]
+        assert not any(d[pt:pt + 8]), (name, 'pair up at No support')
+    # Classes: a JID record with its name (MJID) 8 bytes on, its pair-up stats at +0x34; the DLC's classes in their packs' Job files.
+    by_name = {}
+    for dd in [d] + [decompress(open(p, 'rb').read()) for p in jobs]:
+        for o in range(B, len(dd) - 0x40, 4):
+            jid = _s(dd, struct.unpack_from('<I', dd, o)[0])
+            mjid = _s(dd, struct.unpack_from('<I', dd, o + 8)[0]) if jid.startswith('JID_') else ''
+            if mjid.startswith('MJID_') and mjid in text:
+                stats = {k: sg(b) for k, b in zip(['mov'] + STAT_ORDER[1:], dd[o + 0x34:o + 0x3c]) if b}
+                by_name.setdefault(text[mjid], []).append(stats)
+    classes = {}
+    for c in CLASS_NAMES:
+        found = [x for n in CLASS_ALIASES.get(c, c.split(', ')) for x in by_name.get(n, [])]
+        assert found and all(x == found[0] for x in found), (c, found)
+        classes[c] = found[0]
+    return tag, pair, classes
+
+
 def main():
-    tag, tag_avatar = {}, {}
-    for p in TAG_PAGES:
+    tag, pair, classes = game_tables()
+    tag_avatar = {}
+    for p in TAG_PAGES[:1]:
         ts = tables(fetch(p + '/supports/support-bonus'))
-        for t in ts:
-            head = t[0][0]
-            if head == 'Boon':
-                continue
-            for row in t[1:]:
-                if row[0] == 'Any':
-                    continue  # children: their parents' bonuses (noted in the app)
-                levels = [bonus(c, COMBAT) for c in row[1:6]]
-                for n in names_in(row[0]):
-                    if n in tag and tag[n] != levels:
-                        raise SystemExit(f'Tag Team bonuses for {n} differ between pages')
-                    tag[n] = levels
         if p == 'hoshidan-characters':
             boon_tables = [t for t in ts if t[0][0] == 'Boon']
             for gi, t in enumerate(boon_tables):
@@ -83,41 +153,17 @@ def main():
                     for bane in TAG_BANE_GROUPS[gi]:
                         for boon in TAG_BOON_GROUPS[gj]:
                             tag_avatar.setdefault(boon, {})[bane] = [bonus(c, COMBAT) for c in row[1:6]]
-    pair, pair_avatar = {}, {}
-    for p in PAIR_PAGES:
+    pair_avatar = {}
+    for p in PAIR_PAGES[:1]:
         ts = tables(fetch(p + '/pair-up-stats'))
         for t in ts:
             if t[0][0] == 'Boon':
-                if p != 'hoshidan-characters':
-                    continue
                 dash = next(r[0] for r in t[1:] if r[1] in ('–', '-'))
                 bane = BANES[BOONS.index(dash.split()[0])]
                 for row in t[1:]:
                     if row[1] in ('–', '-'):
                         continue
                     pair_avatar.setdefault(row[0].split()[0], {})[bane] = [bonus(c, STATS) for c in row[1:5]]
-                continue
-            for row in t[1:]:
-                if row[0] == 'Any':
-                    continue
-                pair[row[0]] = [bonus(c, STATS) for c in row[1:5]]
-    classes = {}
-    for p in CLASS_PAGES:
-        page = fetch(p + '/pair-up-stats')
-        for m in re.finditer(r'<table.*?</table>', page, re.S):
-            # Each table follows its group's heading; the 'NPC/Enemy' group's classes can't be a partner's class.
-            heading = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', page[max(0, m.start() - 300):m.start()]))).strip()
-            if heading.endswith('NPC/Enemy'):
-                continue
-            t = tables(m.group(0))
-            if not t or t[0][0][:2] != ['Name', 'Str']:
-                continue
-            t = t[0]
-            cols = [STATS[c] for c in t[0][1:]]
-            for row in t[1:]:
-                if row[0] == 'Name':
-                    continue  # the header repeated partway down a table
-                classes[row[0]] = {k: int(v) for k, v in zip(cols, row[1:]) if v.strip().lstrip('+').isdigit() and int(v)}
 
     def ts_obj(d):
         return '{ ' + ', '.join(f'{k}: {v}' for k, v in d.items()) + ' }' if d else '{}'
@@ -126,8 +172,8 @@ def main():
         "import type { CombatBonus, StatBonus } from './types'",
         '',
         '/*',
-        " * GENERATED by scripts/build-fates-supports.py from Serenes Forest's Fates support bonus and pair-up",
-        " * pages (these tables aren't in the game files we have). Do not edit by hand.",
+        " * GENERATED by scripts/build-fates-supports.py from GameData.bin's person and class records (the Avatar's boon and bane",
+        " * tables from Serenes Forest's support bonus and pair-up pages: the program builds them). Do not edit by hand.",
         ' *',
         ' * Each level lists only what that level adds; the totals are cumulative (S = No + C + B + A + S).',
         ' */',

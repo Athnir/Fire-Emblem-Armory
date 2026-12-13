@@ -171,7 +171,7 @@ export const STAVES: Weapon[] = [
     faction: 'Nohr',
     rank: 'E',
     stats: { mt: 0, hit: 0, crit: 0, avoid: 0, dodge: 0, range: '1', uses: 5 },
-    effects: "Restores 15 HP to an ally; increases the target's Resistance by 2 until the mission ends",
+    effects: "Restores 15 HP to an ally; the user's Resistance +2 until the mission ends",
     canCrit: false,
     forgeable: false,
     isMyCastle: true,

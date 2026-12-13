@@ -7,7 +7,7 @@ import type { ItemSource } from '../components/ChapterWeapons'
  * a drop, a foe's or a unit's items, or a chance (Awakening's event tiles); the maps still show every drop. */
 const COMMON_ITEM = /^(vulnerary|elixir|concoction|door key|chest key|torch|antitoxin|pure water)( \((item|\d+ uses)\))?$/i
 const FIXED_KINDS = ['shop', 'town-shop', 'bargain', 'merchant', 'village', 'house', 'chest', 'hidden', 'find', 'gift', 'event', 'talk',
-  'renown', 'quest']
+  'renown', 'quest', 'reward']
 const CHANCES = ['event-tile']
 
 export const isCommonItem = (name: string) => COMMON_ITEM.test(name)

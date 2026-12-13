@@ -8,13 +8,24 @@ const TARGET: Record<string, string> = {
 }
 
 const signed = (n: number) => (n > 0 ? `+${n}` : `${n}`)
+const STAT_WORDS: Record<string, string> = {
+  hp: 'HP', str: 'Strength', mag: 'Magic', skl: 'Skill', spd: 'Speed', lck: 'Luck', def: 'Defense', res: 'Resistance',
+}
+
+/** A saw's on-hit debuff (its amounts, worked like a dagger's: 0x528ec4), in the daggers' words: 'Strength/Magic -4'. */
+function debuff(amounts: Partial<Record<string, number>>): string {
+  const by = new Map<number, string[]>()
+  for (const [k, v] of Object.entries(amounts)) if (v) by.set(v, [...(by.get(v) ?? []), STAT_WORDS[k]])
+  return [...by].map(([v, stats]) => `${stats.join('/')} -${v}`).join(', ')
+}
 
 /**
- * What the weapon does, in the wording the other weapons use: follow-up speed and crit rules from the item's own fields, and
+ * What the weapon does, in the wording the other weapons use: follow-up and crit rules from the item's own flags and fields, and
  * the game's sentences about who may use it and what it does on a hit. Its flavour lines are left out.
  */
 function effectsOf(g: (typeof GAME_ITEMS)[string]): { text: string; noFollowUp: boolean } {
-  const noFollowUp = /cannot make follow-up/i.test(g.help)
+  const noFollowUp = g.noFollowUp
+  const saw = /lowers? enemy stats on a hit/i.test(g.help) && !!g.amounts
   const parts: string[] = []
   if (noFollowUp) parts.push('Cannot make follow-up attacks')
   if (g.followUpSpd) parts.push(`Follow-up attack speed ${signed(g.followUpSpd)}`)
@@ -23,13 +34,15 @@ function effectsOf(g: (typeof GAME_ITEMS)[string]): { text: string; noFollowUp: 
   const sentences = g.help.split(/(?<=\.)\s+/)
   for (const t of sentences) {
     if (/^\w+ only\.$/i.test(t)) parts.push(`${t.slice(0, -1).replace(/ only$/i, '')} only`)
+    else if (saw && /on a hit/i.test(t)) parts.push(`On-hit debuff: ${debuff(g.amounts!)}${/after use in combat/i.test(t) ? `. ${t.split(', but ')[1]?.replace(/\.$/, '') ?? ''}` : ''}`)
     else if (/after use in combat|on a hit|^restores/i.test(t)) parts.push(t.replace(/\.$/, ''))
   }
   return { text: parts.join(', '), noFollowUp }
 }
 
-/** In the item table but not a foe's weapon: Lilith's (an NPC the player never controls), and the automatic dragon-form attack Corrin and Kana use. */
-const NOT_FOE_WEAPONS = new Set(['Draconic Rage', 'Astral Breath', 'Astral Blessing'])
+/** In the item table but not a foe's weapon: Lilith's (an NPC the player never controls), the automatic dragon-form attack Corrin
+ * and Kana use, and the Fujin Yumi's bronze form, which only the opening prologue's allied Takumi holds (left out: the user's call). */
+const NOT_FOE_WEAPONS = new Set(['Draconic Rage', 'Astral Breath', 'Astral Blessing', 'Fujin Yumi (Bronze form)'])
 
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item'
 
@@ -52,10 +65,16 @@ export function foeOnlyWeapons(known: Set<string>): Weapon[] {
         category,
         faction,
         rank: g.rank,
-        stats: { mt: g.mt, hit: g.hit, crit: g.crit, avoid: g.avoid, dodge: g.dodge, range: g.range[0] === g.range[1] ? `${g.range[0]}` : `${g.range[0]}~${g.range[1]}` },
+        stats: {
+          mt: g.mt, hit: g.hit, crit: g.crit, avoid: g.avoid, dodge: g.dodge,
+          range: g.range[0] === g.range[1] ? `${g.range[0]}` : `${g.range[0]}~${g.range[1]}`,
+          ...(g.uses ? { uses: g.uses } : {}),
+        },
         effects: text,
         canCrit: !g.noCritOrSkills,
         ...(noFollowUp ? { canFollowUp: false } : {}),
+        // The magic flag (ISID_魔法武器): the Dragon Breath Anankos's head uses (Mt 20, range 1-5), not the 1-3 one or the Dark Breath.
+        ...(g.magicFlag ? { isMagic: true } : {}),
         forgeable: false,
         ...(vs.length ? { effectiveness: { vs: vs.join(' and '), multiplier: 3, ...(g.weakVsOthers ? { nonEffectivePenalty: { mt: -4, hit: -10 } } : {}) } } : {}),
         availability: { routes: [], source: '' },

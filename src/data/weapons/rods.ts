@@ -146,7 +146,7 @@ export const RODS: Weapon[] = [
     faction: 'Hoshido',
     rank: 'D',
     stats: { mt: 0, hit: 0, crit: 0, avoid: 0, dodge: 0, range: '1~2', uses: 3 },
-    effects: 'Restores 10 HP to an ally, and 10 HP to the user',
+    effects: 'Restores 10 HP to an ally; use to recover 10 HP',
     canCrit: false,
     forgeable: false,
     isMyCastle: true,

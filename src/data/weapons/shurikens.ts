@@ -160,7 +160,7 @@ export const SHURIKENS: Weapon[] = [
     stats: { mt: 11, hit: 95, crit: 10, avoid: -10, dodge: 0, range: '1~2' },
     effects: "Follow-up attack speed +5, enemy's follow-up attack speed +5. On-hit debuff: Strength/Magic/Defense/Resistance -6",
     canCrit: true,
-    forgeable: true,
+    forgeable: false,
     availability: {
       routes: ['Birthright', 'Revelation'],
       source: '',

@@ -155,7 +155,7 @@ export const NAGINATAS: Weapon[] = [
     stats: { mt: 19, hit: 85, crit: 0, avoid: 0, dodge: 20, range: '1' },
     effects: 'After combat, if the user attacked, their Strength is halved until they next attack',
     canCrit: true,
-    forgeable: true,
+    forgeable: false,
     availability: { routes: ['Birthright', 'Revelation'], source: '' },
     iconId: 'waterwheel',
   },

@@ -1,5 +1,4 @@
 import { FATES_PROGRESS, LOTTERY_CHAPTERS, LOTTERY_RANK_LEVELS } from '../data/weapons/fatesCastle'
-import { FATES_GIFTS } from '../data/weapons/fatesGifts'
 import { FATES_BUILDING_CHAPTERS, FATES_SHOPS } from '../data/weapons/fatesShops'
 import type { StoryOrder } from '../data/maps/mapSet'
 import type { Difficulty } from '../data/maps/types'
@@ -139,10 +138,11 @@ export const isCastleItem = (w: Weapon, rewards = false) => !!(w.isAmiibo || (re
  */
 export const isRewardItem = (w: Weapon) =>
   !!w.rankRewards?.length && !w.isMyCastle && !w.game?.allyGift && !w.game?.lottery && !w.isAmiibo && !w.isDlc && !w.purchase &&
-  !w.mapSources?.length && !FATES_SHOPS[w.name] && !FATES_GIFTS[w.name]
+  !w.mapSources?.some((s) => !s.random) && !FATES_SHOPS[w.name]
 
 /** A DLC weapon, or one only the DLC maps give (a foe carrying it there): left off until the DLC is shown. */
-export const isDlcItem = (w: Weapon) => !!w.isDlc || (!!w.mapSources?.length && w.mapSources.every((s) => s.dlc) && !w.purchase && !FATES_SHOPS[w.name])
+export const isDlcItem = (w: Weapon) =>
+  !!w.isDlc || (!!w.mapSources?.length && w.mapSources.every((s) => s.dlc) && !w.purchase && !FATES_SHOPS[w.name] && !w.game?.allyGift && !w.game?.lottery)
 
 /** What the weapon list leaves out until the switches for them are ticked. */
 export const hiddenByDefault = (w: Weapon) => isRewardItem(w) || isDlcItem(w)
@@ -154,22 +154,18 @@ export const holdsOn = (s: { difficulties?: string[] }, difficulty: Difficulty) 
 export const offDifficulty = (w: Weapon, difficulty: Difficulty) =>
   !!w.mapSources?.length &&
   !w.mapSources.some((s) => holdsOn(s, difficulty)) &&
-  !w.purchase && !FATES_SHOPS[w.name] && !FATES_GIFTS[w.name] && !w.isMyCastle && !w.isAmiibo && !w.isDlc &&
+  !w.purchase && !FATES_SHOPS[w.name] && !w.isMyCastle && !w.isAmiibo && !w.isDlc &&
   !w.rankRewards?.length && !w.game?.allyGift && !w.game?.lottery
 
-/** The chapter number the story gives the weapon from, on this route. */
-export const giftFrom = (w: Weapon, route: FatesChapter['route']): number | undefined =>
-  FATES_GIFTS[w.name]?.all ?? (route ? FATES_GIFTS[w.name]?.[route] : undefined)
-
 /**
- * Where in the story (an index) a weapon first turns up: a shop level that stocks it, My Castle opening, a chest or foe's drop
- * on a map of the route (a story map, or a paralogue or DLC map once it opens), what one of your own units starts a chapter
- * holding, the story handing it over, or the DLC maps opening. Infinity when nothing here gives it. A foe who arrives
- * mid-chapter counts from the chapter after.
+ * Where in the story (an index) a weapon first turns up: a shop level that stocks it, My Castle opening, a chest, village, foe's
+ * drop or script's gift on a map of the route (a story map, or a paralogue or DLC map once it opens), what one of your own units
+ * starts a chapter holding, or the DLC maps opening. Infinity when nothing here gives it. A foe who arrives mid-chapter, and a gift
+ * handed over during the battle or at its end, count from the chapter after.
  */
 export function firstChapter(w: Weapon, c: FatesChapter, rewards = false, difficulty: Difficulty = 'Normal'): number {
-  // Only the map lines that hold on the difficulty picked in the bar.
-  const sources = (w.mapSources ?? []).filter((s) => holdsOn(s, difficulty))
+  // Only the map lines that hold on the difficulty picked in the bar; a chance (a random chest prize) never decides it.
+  const sources = (w.mapSources ?? []).filter((s) => holdsOn(s, difficulty) && !s.random)
   // What your own units hold when a chapter begins is yours from then on, whichever route the weapon is usually on.
   const held = sources.filter((s) => s.how.startsWith('Starts with')).map((s) => turnsUpAt(c.story, s.mapId))
   if (!onRoute(w, c.route)) return Math.min(Infinity, ...held)
@@ -190,12 +186,11 @@ export function firstChapter(w: Weapon, c: FatesChapter, rewards = false, diffic
   // A chest, village or foe's gear on a story map counts from that chapter; on a paralogue or DLC map, from the chapter that opens it.
   // A foe who arrives mid-chapter counts from the chapter after.
   for (const s of sources) found.push(turnsUpAt(c.story, s.mapId, s.arrives))
-  const gift = giftFrom(w, c.route)
-  if (gift !== undefined) found.push(c.story.maps.findIndex((m) => m.chapter >= gift))
   return Math.min(Infinity, ...found.filter((i) => i >= 0))
 }
 
-/** What the detail panel says about where to get a weapon, as far as this chapter goes: a shop that stocks it now, or the story's gift. */
+/** What the detail panel says about where to get a weapon, as far as this chapter goes: a shop that stocks it now, My Castle's gifts and
+ * Lottery Shop (the maps' lines, the story's gifts among them, are the panel's own). */
 export function whereLines(w: Weapon, c: FatesChapter): string[] {
   const lines: string[] = []
   const sold = stockedNow(w, c)
@@ -212,7 +207,5 @@ export function whereLines(w: Weapon, c: FatesChapter): string[] {
       if (now.length) lines.push(`A prize in the Lottery Shop's ${l.lottery} Lottery at ${levelText(now)}.`)
     }
   }
-  const gift = giftFrom(w, c.route)
-  if (gift !== undefined) lines.push(gift <= 1 ? 'Yours from the start.' : `Handed over by the story from Chapter ${gift}.`)
   return lines
 }

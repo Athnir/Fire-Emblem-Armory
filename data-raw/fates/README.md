@@ -91,8 +91,16 @@ its addresses are noted here but not re-read by the script:
 
 The weapon texts are Serenes Forest's, set against the game's own descriptions; where the two differ or the game says too little,
 the user checked in the game (2026-10-31):
-- The Bronze Axe can't crit, though its item record lacks the flag every other bronze and brass weapon has (+0x40 bit 0): the
-  forecast shows no crit chance. The game's behaviour wins, so it keeps the no-crit icon.
+- The Bronze Axe can't crit: its record has the no-crit flag (ISID_必殺奥義禁止, flag bit 27: 0x347de8 sets the crit rate to 0), as
+  the forecast shows. What this note once read as that flag (+0x40 bit 0) is the forge class, which table the Smithy's Mt, Hit and
+  Crit getters read (0x53b4cc, 0x53b2bc, 0x53ad80): 0 the crit weapons', 1 the others'. The Bronze Axe alone has class 0 with no
+  crits, so it forges on the crit table (+7: Hit 100, Crit +15 that never applies) (the second audit, 2026-12-13).
+- The record's 64 flag bits are named in GameData.bin itself, by its ISID_ labels in order (`scripts/fates_items.py`): no follow-up
+  (ISID_追撃禁止) and magic damage (ISID_魔法武器: Anankos's Mt 20 Dragon Breath, not the 1-3 one or the Dark Breath) are read for
+  the foe-only weapons; Nosferatu's ISID_吸収半分 drains half the damage (0x364100); ISID_外せない (Ganglari, the Falchions,
+  Ragnell, Thoron) can't be traded; Brynhildr works from any of the five item slots (0x3638f0); the Mushroom Staff's tonic flag
+  (ISID_薬効果自分) gives its Res +2 to its user, the Bouquet Staff's (ISID_薬効果対象) to the target; the Dumpling Rod has no
+  heal-the-user flag (ISID_回復効果自分, the Candy Cane's), so it heals its wielder only when used from the item menu.
 - Dragonstone+ can't make follow-up attacks (a forecast against a much slower foe gives one attack), though its description,
   unlike the Dragonstone's, doesn't say so.
 - After-combat penalties (the Silver weapons, the stones' "+" forms and the like) take 2 from each stat named every fight, stacking
@@ -120,12 +128,55 @@ the weapon texts to the records.
   join the castle: Felicia and Jakob from Chapter 15 on every route, Izana A18 / B22, Fuga C18, Yukimura A22, Flora B18 / C22),
   `CastlePerson.bin` (each person's food titles and accessory likes), `castle_food` and `castle_gemstone`.
 - `src/data/weapons/fatesShops.ts`: the chapter each building level opens after is read from `castle_building.bin.lz`
-  (Armouries and stores 6, 13, 20; Smithy 8, 14, 20), and the script checks Serenes Forest's tables agree. What each shop
-  stocks at levels 1 to 3 (a number, or unlimited) isn't in any file we have, so it still comes from Serenes Forest's Dawn
-  Armoury, Dusk Armoury, Rod Store, Staff Store and Smithy pages (needs a network connection).
-- Serenes' "Armourslayer" and "Short Bow" are the game's "Armorslayer" and "Mini Bow" (prices match); the script maps them.
-- Not in any file we have: the chapters the Yato evolves in (`src/data/weapons/fatesGifts.ts`, from the Fire Emblem Wiki, which
-  agree with the chapter titles in the files). When each paralogue opens is in the chapter records (below, "When characters join").
+  (Armouries and stores 6, 13, 20; Smithy 8, 14, 20). What each shop stocks at levels 1 to 3 is in the item records themselves
+  (`scripts/fates_items.py`: +0x44 to +0x4f, the Dawn Armory, Dusk Armory, Rod Store and Staff Store, three levels each, 0xff
+  unlimited, 0 not sold), with the buying and selling prices (+0x24, +0x28). The second audit (2026-12-13) found them there: every
+  row of Serenes Forest's shop pages, which this came from before, matches, Serenes' "Strength Drop" being the game's Energy Drop.
+- Random prizes: Museum Melee's five chests each give an item from one of its terrain script's prize tables (functions that only
+  list IIDs: basic, joke and personal, silver and killer weapons, the seals, the brave weapons, the slayers, the Eternal Seal and two
+  staves, the stat boosters), picked at random (`prizes` on the map); Ballistician Blitz's village calls ev::ItemGetRandom(0, 0,
+  seed), the program's ally-gift picker (0x3a8b2c, 0x430e5c with kind 0: Hoshido's pool on Birthright, Nohr's on Conquest, either on
+  Revelation, gated by progress). Both are DLC lines marked as chances: they never decide when a weapon or item first turns up.
+- What the chapter scripts hand over outside their chests and villages (`gifts` in `gameChapters.ts`, read by
+  `build-fates-chapters.py`): every ItemGain, ItemGainNoSound and ItemGainMessageOnlyNoSound (the Yato's forms, after
+  ItemReplaceForYatonokami turns it), and an ItemGainSilent only to the player's unit (Chapter 2's Ganglari). Its handler's kind
+  (the low byte) says when: 0x07, 0x08 and 0x0c the chapter's opening (yours from that chapter: the Chapter 27 Yatos), the rest
+  during the battle or at its end (0x0d the win, 0x0f the closing scene, 0x17 a talk), so yours from the next chapter; a function
+  runs when its caller does. Chapter 5's closing scene gives Corrin the Yato and a Dragonstone on every route (so Revelation's Yato
+  is yours from Chapter 6, not the 13 its presets showed), Chapter 19 / Conquest 14 / Revelation 15's the Noble, Grim and Alpha
+  Yato, each route's 27 opening the last forms. What a gift waits on is read from its handler (`SCRIPT_GIFTS`): Conquest 16's Boots
+  if you answer Yes to 'Kill Shura?', Conquest 17's Speedwing if Saizo survives, Revelation 24's vault (Boots, Master Seal, 10,000
+  gold) unless its 発見 flag is set ('the enemy knew we were coming'), Paralogues 4, 5 and 21 by the green units or villagers
+  defeated or alive, Paralogue 20's Missiletainn to Ophelia (or the convoy), Royal Royale's stat booster the first time each team is
+  beaten and its Dread Scroll or Ebon Wing every time, Before Awakening's brands the first win with no green unit defeated.
+  When each paralogue opens is in the chapter records (below, "When characters join").
+
+## Supports (`scripts/build-fates-supports.py` -> `src/data/supports/fatesSupports.ts`)
+
+- A person record (0x98 bytes from its PID pointer) points to its Tag Team table at +0x14 (5 levels, No support to S, of Hit,
+  Crit, Avoid and Dodge, each level what it adds) and its Pair Up table at +0x18 (5 levels of HP to Res; No support empty). The 47
+  adults with tables of their own are the people whose Tag Team table isn't the default (PID_無し's, Hit +10 at No support only),
+  which every child, the Avatar and the chapters' and bosses' records point to. A class record's +0x34 holds its pair-up stats
+  (Mov, then Str to Res); the DLC's classes are in their packs' Job files. All of it matches what Serenes Forest's pages gave,
+  but for its "Pegasus Knight" (a Fire Emblem Cipher class Serenes lists, no class record in the game: left out).
+- The Avatar's 56 boon and bane tables aren't stored (the Avatar's record points to a default one, Hinata's too): the program
+  builds them, not traced, so they still come from Serenes Forest (set aside for a check in the game: `data-raw/final-pass.md`).
+- How Tag Team bonuses stack (added up, divided by 2.5, rounded down; a flat Dodge +5 when paired) and the children's split are
+  Serenes Forest's, not traced in the code; the user remembers the Hit +8 two Hit +10 allies give (the second audit, 2026-12-13).
+
+## The Items tab (`scripts/build-fates-items.py` -> `src/data/weapons/fatesItems.ts`, `src/logic/fatesItems.ts`)
+
+- Every non-weapon record but the skill scrolls (the Roster's), the gold bags (ISID_即換金: gold the moment they're picked up) and
+  the Obstacle. What each does is read from the item effect routine (0x3d7b94), which picks its branch by the item's use kind
+  (+0x13), named in GameData.bin's IUID_ labels and looked up by name: 強化 adds each stat's amount (+0x38, HP to Res) to the
+  unit's gains, held at its maximum (0x533808), which no booster raises (Dragon Herbs' HP amount is 0: every stat but HP, whatever
+  its text says); Boots add +0x2e (1) to the unit's Mov bonus (unit +0x12c), held at 2; 武器レベル強化 (the Arms Scroll) raises each
+  weapon type the unit has experience in to the next rank's threshold, up to its class's limit; 章強化 (the tonics) and 回復+章強化
+  (Asugi's Confect) set one flag a marked stat for the chapter (unit +0x28, bits 8-15), so a second of the same adds nothing (the
+  amounts, HP +5, Lck +4, the rest +2, are the game's text: the flags' reader isn't traced); 支援強化 (the Seed of Trust) gives the
+  pair 1 support point (0x3d3de0); 竜脈習得 (First Blood) sets the unit's Dragon Vein flag. Heals are the record's HP amount.
+- Its sources: the shops' stock by building level on each route, the ally-gift pools and the Lottery (both chances), the rank
+  rewards (behind their switch), and the maps' lines (chests, villages, drops, the scripts' gifts; the DLC's behind its switch).
 
 ## My Castle's ally gifts and Lottery Shop (`scripts/build-fates-items.py`, `scripts/build-fates-castle.py`)
 
@@ -134,7 +185,14 @@ Takumi (Revelation) and Keaton's birthday, stat boosts for Nina, Odin and Keaton
 
 - The item table (GameData.bin, 104-byte records counted from the IID pointer; the program's item objects start 8 bytes earlier,
   so its offsets are 8 more): +0x50 and +0x51 are the item's gate in Hoshido's and Nohr's ally-gift pools (signed, -1 = not in
-  it); +0x52..+0x55 are four more pools of the same picker (gates 0, 15 and 27) whose caller (0x3a8b2c) isn't identified;
+  it); +0x52..+0x55 are four more pools of the same picker (gates 0, 15 and 27): a Hoshidan and a Nohrian pool of basic weapons
+  and consumables, and one of each of A-rank weapons, stat boosters and seals. The script command ev::ItemGetRandom (0x3a8b2c)
+  reaches the picker with its kind (Ballistician Blitz's village passes 0, the ally pools), and so does a reward roll after combat
+  (0x34ccdc, from 0x356594, a virtual function): out of 10000, food 10%, ore 10%, gold 15%, Dragon Vein points 15%, an ally-pool
+  item 2%, the extra pools' 1% and 0.3%. The roll runs only where the chapter state has bit 0x8 (set by 0x408cfc, from 0x40907c and
+  0x40d920, not named), My Castle's features are open (the current chapter's record +0x18 bit 0x10, every chapter from 7: gamestate
+  +0x28 0x8000) and fixed gains aren't off (ChapterSetInvalidFixedGain, which every castle battle sets). What sets bit 0x8 wasn't
+  found (the second audit, 2026-12-13; the user's guess: online battles or visits), so nothing is listed from these pools;
   +0x56 and +0x57 are its rank (1-5, 0 = not a prize) in the Dawn and Dusk lotteries. `gameItems.ts` carries the gift gates and
   lottery ranks (`allyGift`, `lottery`).
 - A "!" event (castle event records, class 0x6a0e70) holds a type byte (+4), the person (+8), a partner (+0xc) and a random seed

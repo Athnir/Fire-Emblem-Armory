@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Weapon } from '../data/types'
 import type { ItemSource } from '../logic/itemSources'
-import { cumulativeForgeBonus } from '../logic/forge'
+import { cumulativeForgeBonus, forgesOnCritTable } from '../logic/forge'
 import { holdsOn } from '../logic/fatesWeapons'
 import { useDifficulty } from './Difficulty'
 import { ForgeTable } from './ForgeTable'
@@ -53,7 +53,7 @@ export function WeaponDetailPanel({
   const mapSources = (block ? block.mapSources : weapon.mapSources)?.filter((s) => !s.how.startsWith('Starts with') && holdsOn(s, difficulty))
   const sellPrice = weapon.purchase?.sell ?? weapon.game?.sell
 
-  const bonus = cumulativeForgeBonus(weapon.canCrit, weapon.forgeable ? forgeLevel : 0)
+  const bonus = cumulativeForgeBonus(forgesOnCritTable(weapon), weapon.forgeable ? forgeLevel : 0)
   const mt = weapon.stats.mt + bonus.mt
   const hit = weapon.stats.hit + bonus.hit
   const crit = weapon.stats.crit + bonus.crit
