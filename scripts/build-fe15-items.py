@@ -1,6 +1,7 @@
 """
 Echoes: Shadows of Valentia's weapons and equipment, from the game's item table (Data/Item.bin), its skill table (Data/Skill.bin)
-and its English text: writes src/data/fe15/fe15Weapons.ts.
+and its English text: writes src/data/fe15/fe15Weapons.ts, and src/data/fe15/fe15Items.ts (the Items tab: the Boots, the provisions that
+raise a stat for good or give EXP, the keepsakes held for their stats, and the DLC's Star Shards; what each does read from the code).
 
 Listed: the swords, lances, axes, bows, shields and rings, and the monsters' weapons (foe-only: their classes' own). Not listed: the classes' unarmed
 defaults ("Sword", "Lance", "Axe", "Bow": what a unit fights with when nothing is equipped), the illusory heroes' weapons (Exalted
@@ -13,11 +14,14 @@ the user's files don't have, are Fire Emblem Wiki's (scripts/fe15_dlc.py), marke
 import json
 import os
 import re
+import struct
 
 import fe15_dlc as DLC
-from fe15_data import EFFECTIVE, KINDS, evolve, forge, item_label, item_name, items, say, skills
+from fe15_bin import load
+from fe15_data import EFFECTIVE, KINDS, STAT_FIELDS, evolve, forge, item_label, item_name, items, on_items_tab, say, skills
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'src', 'data', 'fe15', 'fe15Weapons.ts')
+ITEMS_OUT = os.path.join(os.path.dirname(OUT), 'fe15Items.ts')
 LISTED = {'Sword', 'Lance', 'Axe', 'Bow', 'Shield', 'Ring', 'Monster'}
 # Item.bin's フラグ: 0x02 a class's unarmed default or an illusory hero's weapon (never an item); as the equip check reads them
 # (0x44fe64), 0x80 only for royal blood (SID_リゲル王家, Alm's, or SID_ソフィア王家, Celica's), 0x20 not for women and 0x40 for women
@@ -49,7 +53,22 @@ SKILL_RULES = {
     # (random(6) for each side of a swap); Resistance keeps its own.
     'SID_きまぐれ成長': ("at each level-up, the growths of HP, Strength, Skill, Speed, Luck and Defense are shuffled among themselves "
                     '(eight random swaps); Resistance keeps its own'),
+    # A skill with no name, the Falchion's (Item.bin スキル2): 0x451ac0, from the strike routine (0x30cdfc), nullifies a strike (type 4)
+    # when its target has SID_ドーマの眼光 (Duma's Eyeball spell) and its attacker doesn't have this.
+    'SID_眼光封じ': "while Duma fights with Eyeball, everyone else's strikes against him are nullified; its wielder's land",
 }
+# Item.bin's フラグ 0x01: the shop's trade-in check (ReturnItemSelectMenuItem, 0x393b30) won't take it (the Royal Sword, the Falchion,
+# the Golden Dagger, Beloved Zofia).
+NO_TRADE_IN = 0x01
+# Item.bin's フラグ 0x10000, the Grimoire Ring's alone: the enhanced Illusion summon (IID_強化イリュージョン, flag 0x8000: the Guru's
+# Lemegeton, DLC) picks illusions with person flag 0x10 instead of 0x08 when the caster's equipped item has it (0x304314).
+LEMEGETON = 0x10000
+LEMEGETON_RULE = ("Its holder's Lemegeton (the Guru's spell, DLC) summons stronger illusions: Entombed, a Lich, a Deathgoyle, a Witch, a "
+                  'Fiend and a White Dragon in place of the Revenants, Bonewalker, Gargoyle, Witch and Necrodragon')
+# Job.bin's 武器 bit 0x08 (axes) is on three classes only, all foes': the Brigand, the Titan and Deimos.
+AXE_CLASSES = {'JID_盗賊男', 'JID_タイタン', 'JID_デイモス'}
+AXE_RULE = 'No class of yours can use axes: only Brigands, Titans and Deimos have them'
+
 # A passive skill's bonuses count for the weapon kinds its 効果武器 marks (0x43021c: the skill's +0x1c row, for kind bit 1 << 種類).
 KIND_BITS = {2: 'swords', 4: 'lances', 8: 'axes', 16: 'bows', 32: 'black magic', 64: 'white magic'}
 BONUS = [('威力増減', 'Mt'), ('命中増減', 'Hit'), ('回避増減', 'Avo'), ('必殺増減', 'Crit'), ('射程増減', 'range')]
@@ -87,6 +106,16 @@ def art(sid):
         out['strikes'] = r['回数']
     if r['攻撃率'] not in (0, 100):
         out['attack'] = r['攻撃率']
+    # The battle's stats (0x2f0ca0, from the art in use, the battle unit's +0x18) add its 物理ダメージ減衰 to the user's Def and its
+    # 魔法ダメージ減衰 to its Res (Mistdancer's 10). Its 物理ダメージ率 isn't read for an art: the program reads a damage rate only
+    # from statuses (the shield arts' SID_G skills, 0x30bae8 and 0x2ef900) and from passive skills of flag 0x10000 (0x30d908), so the
+    # Duelist Sword's 104 does nothing. A shield art (flag 0x10000) is a status of its own, read in the statuses' routine
+    # (0x30bae8): its help text says it.
+    if not r['スキルフラグ'] & 0x10000:
+        if r['物理ダメージ減衰']:
+            out['def'] = r['物理ダメージ減衰']
+        if r['魔法ダメージ減衰']:
+            out['res'] = r['魔法ダメージ減衰']
     eff = [t for bit, t in EFFECTIVE.items() if r['特効'] & bit]
     if eff:
         out['effective'] = eff
@@ -136,13 +165,21 @@ def weapon(i, r):
             if s['特効'] & bit and t not in effective:
                 effective.append(t)
         label, help_ = say(s['名前'], 'Skill'), help_text(s)
+        if not label and sid in SKILL_RULES:
+            rules.append(SKILL_RULES[sid][0].upper() + SKILL_RULES[sid][1:] + '.')
         if label and not s['特効']:
             named.append(label)
             does = SKILL_RULES.get(sid) or bonus_text(s) or (help_ if help_ != label else None)
             rules.append(f'{label}: {does[0].upper()}{does[1:]}.' if does and not does.endswith('.') and sid in SKILL_RULES or bonus_text(s)
                          else f'{label}: {does}' if does else label)
     w['effective'] = effective
+    if r['フラグ'] & LEMEGETON:
+        rules.append(LEMEGETON_RULE + '.')
+    if kind == 'Axe':
+        rules.append(AXE_RULE + '.')
     w['rules'] = ([lock] if lock else []) + rules
+    if r['フラグ'] & NO_TRADE_IN:
+        w['noTradeIn'] = True
     arts = [art(r[k]) for k in ('戦技1', '戦技2', '戦技3', '戦技4') if r[k]]
     if arts:
         w['arts'] = arts
@@ -194,7 +231,91 @@ def dlc_weapon(name, d):
     return w
 
 
+STAT_KEYS = ['hp', 'str', 'skl', 'spd', 'lck', 'def', 'res', 'mov']
+STAT_LABEL = {'hp': 'HP', 'str': 'Atk', 'skl': 'Skill', 'spd': 'Spd', 'lck': 'Lck', 'def': 'Def', 'res': 'Res', 'mov': 'Mov'}
+
+
+def tuning():
+    """params.bin's float tuning values (kind 'F'), by name."""
+    b = load('params.bin.lz')
+    return {name: struct.unpack_from('<f', b.d, 0x20 + o + 8)[0] for o, name in b.labels if b.u32(o + 4) == ord('F')}
+
+
+def fatigue_text(n):
+    """A provision's fatigue recovery: its 疲労回復 times the eater's liking for its 好み属性 (0x44d9dc, by Person.bin's likes, 0x4589b0):
+    params.bin's 疲労回復率 for a dislike, the usual, a like and a love. Its EXP (経験取得率) and HP (ＨＰ回復率) rates are 1.0 for all four."""
+    p = tuning()
+    assert all(p[f'{k}({x})'] == 1.0 for k in ('経験取得率', 'ＨＰ回復率') for x in ('苦手', '普通', '好き', '大好'))
+    rate = [p[f'疲労回復率({x})'] for x in ('苦手', '普通', '好き', '大好')]
+    assert rate[1] == 1.0, rate
+    amounts = [f'{n * r:g}' for r in rate]
+    return (f'recovers {n} fatigue ({amounts[0]} for a unit who dislikes it, {amounts[2]} for one who likes it, {amounts[3]} for one '
+            'who loves it)')
+
+
+def signed(n):
+    return f'+{n}' if n > 0 else f'−{-n}'
+
+
+def tab_item(i, r):
+    """An item of the Items tab (fe15_data.on_items_tab), what it does read from the code:
+    - used (the provisions, kind 11, and the Boots): its second stat set is added to the unit's gained points for good, held between 0
+      and 255 and Mov at 2 (0x356968), and a stat never shows past its maximum (0x45195c); its 経験成長 is EXP, its 疲労回復 fatigue
+      (both times the eater's liking, 0x44d77c and 0x44d9dc). The use check (0x44e9c4) lets a provision always be eaten, and anything
+      else only while it would do something: the Boots while the unit's Mov bonus is under 2.
+    - held (a keepsake: kind 8 with a first-set stat): that set counts while it's the unit's equipped item, as a ring's does."""
+    name = item_label(r['アイテム'])
+    first = {k: r[f] for f, k in zip(STAT_FIELDS, STAT_KEYS) if r[f]}
+    gain = {k: r[f + '#2'] for f, k in zip(STAT_FIELDS, STAT_KEYS) if r[f + '#2']}
+    w = {'id': slug(name), 'name': name, 'romId': i, 'rank': '', 'range': '', 'rules': []}
+    if gain or r['経験成長']:
+        w.update(category='Stat booster', uses=1)
+        does = [f"raises its user's {STAT_LABEL[k]} by {n} for good" for k, n in gain.items()]
+        if r['経験成長']:
+            does.append(f"gives its user {r['経験成長']} EXP")
+        if r['種類'] == 11:
+            does.append(fatigue_text(r['疲労回復']))
+            if gain:
+                w['rules'].append('Usable with the stat already at its maximum too (a provision can always be eaten), though the '
+                                  'stat never shows past it')
+        effect = ', and '.join(does)
+        if gain.get('mov'):
+            effect += '; a unit can use two at most (its Mov bonus is held at 2)'
+        w['effect'] = effect[0].upper() + effect[1:] + '.'
+    else:
+        w.update(category='Held item', uses=None, stats=first)
+    if name in DLC.SPOTPASS:
+        w['rules'].append(f"Mila's Bounty {DLC.SPOTPASS[name]}, a free chapter sent by SpotPass, gave one; SpotPass closed on April 8, "
+                          "2024, so it can't be had that way now")
+    return w
+
+
+def dlc_item(name, growths):
+    """A DLC item (scripts/fe15_dlc.py, Fire Emblem Wiki's): the growths it adds while equipped."""
+    w = {'id': slug(name), 'name': name, 'category': 'Held item', 'rank': '', 'range': '', 'uses': None,
+         'effect': 'Growths while equipped: ' + ', '.join(f'{STAT_LABEL[k]} {signed(n)}%' for k, n in growths.items()) + '.',
+         'rules': []}
+    if name in DLC.SPOTPASS:
+        w['rules'].append(f"Mila's Bounty {DLC.SPOTPASS[name]}, a free chapter sent by SpotPass, gave one; SpotPass closed on April 8, "
+                          "2024, so it can't be had that way now")
+    return w
+
+
+def write_items():
+    out = [tab_item(i, r) for i, r in enumerate(items().rows) if on_items_tab(r)]
+    out += [dlc_item(name, g) for name, g in DLC.DLC_ITEMS.items()]
+    assert len({w['name'] for w in out}) == len(out)
+    body = ',\n'.join('  ' + json.dumps(w, ensure_ascii=False) for w in out)
+    with open(ITEMS_OUT, 'w', encoding='utf-8', newline='\n') as f:
+        f.write("import type { ChapterWeapon } from '../../components/ChapterWeapons'\n\n/*\n * GENERATED by scripts/build-fe15-items.py"
+                " from Echoes' own item table (Data/Item.bin) and the code that uses each item, and the DLC's\n * items from Fire Emblem"
+                " Wiki (scripts/fe15_dlc.py). Do not edit by hand.\n */\nexport const FE15_ITEMS: ChapterWeapon[] = [\n" + body + ',\n]\n')
+    print(len(out), 'items')
+
+
 def main():
+    from fe15_data import jobs
+    assert {r['兵種'] for r in jobs().rows if r['武器'] & 0x08} == AXE_CLASSES
     out, seen = [], {}
     for i, r in enumerate(items().rows):
         kind = KINDS.get(r['種類'])
@@ -220,6 +341,7 @@ def main():
                 " Emblem Wiki (scripts/fe15_dlc.py). Do not edit by hand.\n */\n"
                 'export const FE15_WEAPONS: Fe15Weapon[] = [\n' + body + ',\n]\n')
     print(len(out), 'weapons')
+    write_items()
 
 
 if __name__ == '__main__':

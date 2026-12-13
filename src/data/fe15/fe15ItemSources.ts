@@ -11,107 +11,128 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe15-1-1",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigands (0.01%)"
+      "text": "Sometimes dropped by Brigands (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-1-2",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigand (0.01%)"
+      "text": "Sometimes dropped by Brigand (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-1-2",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigands (0.01%)"
+      "text": "Sometimes dropped by Brigands (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-1-3a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigands in Thieves' Shrine (0.01%)"
+      "text": "Sometimes dropped by Brigands in Thieves' Shrine (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-1-3b",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigands (0.01%)"
+      "text": "Sometimes dropped by Brigands (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-1-4",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigand (0.01%)"
+      "text": "Sometimes dropped by Brigand (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-1-4",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigands (0.01%)"
+      "text": "Sometimes dropped by Brigands (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-2-2",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigand (0.01%)"
+      "text": "Sometimes dropped by Brigand (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-2-2",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigands (0.01%)"
+      "text": "Sometimes dropped by Brigands (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-2-3",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigand (0.01%)"
+      "text": "Sometimes dropped by Brigand (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-2-3",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigands (0.01%)"
+      "text": "Sometimes dropped by Brigands (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-2-4",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigands (0.01%)"
+      "text": "Sometimes dropped by Brigands (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-2-8",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigands (0.01%)"
+      "text": "Sometimes dropped by Brigands (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-3c-1",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigands (0.01%)"
+      "text": "Sometimes dropped by Brigands (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-3c-6",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigands (0.01%)"
+      "text": "Sometimes dropped by Brigands (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-4a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigands in Fear Mountain Shrine (0.01%)"
+      "text": "Sometimes dropped by Brigands in Fear Mountain Shrine (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-9",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigands in Secret Shrine (0.01%)"
+      "text": "Sometimes dropped by Brigands in Secret Shrine (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-1",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigand (0.01%)"
+      "text": "Sometimes dropped by Brigand (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-1",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigands (0.01%)"
+      "text": "Sometimes dropped by Brigands (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigands in Thabes Labyrinth (0.01%)"
+      "text": "Sometimes dropped by Brigands in Thabes Labyrinth (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4b",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Brigands in Thabes Labyrinth (0.05%)"
+      "text": "Sometimes dropped by Brigands in Thabes Labyrinth (0.05%)",
+      "random": true
     }
   ],
   "Silver Purse": [
@@ -475,52 +496,62 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe15-1-3a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Draculs in Thieves' Shrine (1.25%)"
+      "text": "Sometimes dropped by Draculs in Thieves' Shrine (1.25%)",
+      "random": true
     },
     {
       "mapId": "fe15-1-3a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Revenants in Thieves' Shrine (0.25%)"
+      "text": "Sometimes dropped by Revenants in Thieves' Shrine (0.25%)",
+      "random": true
     },
     {
       "mapId": "fe15-1-8",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Revenants in Deliverance Hideout (0.25%)"
+      "text": "Sometimes dropped by Revenants in Deliverance Hideout (0.25%)",
+      "random": true
     },
     {
       "mapId": "fe15-2-1",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Revenants (0.25%)"
+      "text": "Sometimes dropped by Revenants (0.25%)",
+      "random": true
     },
     {
       "mapId": "fe15-2-1r",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Revenants (0.25%)"
+      "text": "Sometimes dropped by Revenants (0.25%)",
+      "random": true
     },
     {
       "mapId": "fe15-2-7a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Revenants in Seabound Shrine Interior (0.25%)"
+      "text": "Sometimes dropped by Revenants in Seabound Shrine Interior (0.25%)",
+      "random": true
     },
     {
       "mapId": "fe15-2-7b",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Revenants in Seabound Shrine Interior (0.25%)"
+      "text": "Sometimes dropped by Revenants in Seabound Shrine Interior (0.25%)",
+      "random": true
     },
     {
       "mapId": "fe15-2-7b",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Draculs in Seabound Shrine Interior (1.25%)"
+      "text": "Sometimes dropped by Draculs in Seabound Shrine Interior (1.25%)",
+      "random": true
     },
     {
       "mapId": "fe15-3a-6",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Draculs in Sylvan Shrine (1.25%)"
+      "text": "Sometimes dropped by Draculs in Sylvan Shrine (1.25%)",
+      "random": true
     },
     {
       "mapId": "fe15-3a-6",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Revenants in Sylvan Shrine (0.25%)"
+      "text": "Sometimes dropped by Revenants in Sylvan Shrine (0.25%)",
+      "random": true
     },
     {
       "mapId": "fe15-3c-2",
@@ -528,7 +559,8 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sometimes dropped by Revenants (0.25%)",
       "difficulties": [
         "Normal"
-      ]
+      ],
+      "random": true
     },
     {
       "mapId": "fe15-3c-2",
@@ -536,7 +568,8 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sometimes dropped by Revenants (0.25% or 0.5%)",
       "difficulties": [
         "Hard"
-      ]
+      ],
+      "random": true
     },
     {
       "mapId": "fe15-3c-2r",
@@ -544,7 +577,8 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sometimes dropped by Revenants (0.25%)",
       "difficulties": [
         "Normal"
-      ]
+      ],
+      "random": true
     },
     {
       "mapId": "fe15-3c-2r",
@@ -552,7 +586,8 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sometimes dropped by Revenants (0.25% or 0.5%)",
       "difficulties": [
         "Hard"
-      ]
+      ],
+      "random": true
     },
     {
       "mapId": "fe15-3c-8",
@@ -560,7 +595,8 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sometimes dropped by Revenants in Dragon Shrine (0.25%)",
       "difficulties": [
         "Normal"
-      ]
+      ],
+      "random": true
     },
     {
       "mapId": "fe15-3c-8",
@@ -568,181 +604,221 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sometimes dropped by Revenants in Dragon Shrine (0.5%)",
       "difficulties": [
         "Hard"
-      ]
+      ],
+      "random": true
     },
     {
       "mapId": "fe15-4a-4b",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Revenants in Fear Mountain Shrine (0.5%)"
+      "text": "Sometimes dropped by Revenants in Fear Mountain Shrine (0.5%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-4c",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Revenants in Fear Mountain Shrine (0.5%)"
+      "text": "Sometimes dropped by Revenants in Fear Mountain Shrine (0.5%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-7",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Revenants in Duma Tower (0.5%)"
+      "text": "Sometimes dropped by Revenants in Duma Tower (0.5%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-9",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Revenants in Secret Shrine (0.5%)"
+      "text": "Sometimes dropped by Revenants in Secret Shrine (0.5%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Revenants in Duma Temple (0.5%)"
+      "text": "Sometimes dropped by Revenants in Duma Temple (0.5%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Revenants in Thabes Labyrinth (0.5%)"
+      "text": "Sometimes dropped by Revenants in Thabes Labyrinth (0.5%)",
+      "random": true
     },
     {
       "mapId": "fe15-x-2",
       "kind": "amiibo-random-drop",
-      "text": "Sometimes dropped by Revenants in Mila's Ordeals (0.25%)"
+      "text": "Sometimes dropped by Revenants in Mila's Ordeals (0.25%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-7",
       "kind": "random",
-      "text": "Sometimes in a box in Duma Tower (5%)"
+      "text": "Sometimes in a box in Duma Tower (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Thabes Labyrinth (3.82%)"
+      "text": "Sometimes in a box in Thabes Labyrinth (3.82%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Thabes Labyrinth (3.16%)"
+      "text": "Sometimes in a box in Thabes Labyrinth (3.16%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Thabes Labyrinth (3.21%)"
+      "text": "Sometimes in a box in Thabes Labyrinth (3.21%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-5",
+      "kind": "find-later",
+      "text": "Found in Southern Outpost Interior (Entrance)"
     }
   ],
   "Rusted Sword (Astra)": [
     {
       "mapId": "fe15-3a-1",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Garudas in Thieves' Shrine (0.05%)"
+      "text": "Sometimes dropped by Garudas in Thieves' Shrine (0.05%)",
+      "random": true
     },
     {
       "mapId": "fe15-2-7b",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Gargoyles in Seabound Shrine Interior (0.01%)"
+      "text": "Sometimes dropped by Gargoyles in Seabound Shrine Interior (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-3a-6",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Gargoyles in Sylvan Shrine (0.01%)"
+      "text": "Sometimes dropped by Gargoyles in Sylvan Shrine (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-3a-6",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Garudas in Sylvan Shrine (0.05%)"
+      "text": "Sometimes dropped by Garudas in Sylvan Shrine (0.05%)",
+      "random": true
     },
     {
       "mapId": "fe15-3c-2r",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Gargoyles (0.01%)"
+      "text": "Sometimes dropped by Gargoyles (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-4a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Garudas in Fear Mountain Shrine (0.05%)"
+      "text": "Sometimes dropped by Garudas in Fear Mountain Shrine (0.05%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-4c",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Gargoyles in Fear Mountain Shrine (0.01%)"
+      "text": "Sometimes dropped by Gargoyles in Fear Mountain Shrine (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-2r",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Gargoyles (0.01%)"
+      "text": "Sometimes dropped by Gargoyles (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-7",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Gargoyles in Duma Tower (0.01%)"
+      "text": "Sometimes dropped by Gargoyles in Duma Tower (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Gargoyles in Duma Temple (0.01%)"
+      "text": "Sometimes dropped by Gargoyles in Duma Temple (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1d",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Deathgoyles (0.02%)"
+      "text": "Sometimes dropped by Deathgoyles (0.02%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1d",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Gargoyles (0.01%)"
+      "text": "Sometimes dropped by Gargoyles (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-3",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Deathgoyles (0.02%)"
+      "text": "Sometimes dropped by Deathgoyles (0.02%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Gargoyles in Thabes Labyrinth (0.01%)"
+      "text": "Sometimes dropped by Gargoyles in Thabes Labyrinth (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Deathgoyles in Thabes Labyrinth (0.02%)"
+      "text": "Sometimes dropped by Deathgoyles in Thabes Labyrinth (0.02%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4d",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Garudas (0.05%)"
+      "text": "Sometimes dropped by Garudas (0.05%)",
+      "random": true
     },
     {
       "mapId": "fe15-x-2",
       "kind": "amiibo-random-drop",
-      "text": "Sometimes dropped by Deathgoyles in Mila's Ordeals (0.02%)"
+      "text": "Sometimes dropped by Deathgoyles in Mila's Ordeals (0.02%)",
+      "random": true
     },
     {
       "mapId": "fe15-x-2",
       "kind": "amiibo-random-drop",
-      "text": "Sometimes dropped by Gargoyles in Mila's Ordeals (0.01%)"
+      "text": "Sometimes dropped by Gargoyles in Mila's Ordeals (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a pot in Thabes Labyrinth (0.26%)"
+      "text": "Sometimes in a pot in Thabes Labyrinth (0.26%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Thabes Labyrinth (0.0642%)"
+      "text": "Sometimes in a box in Thabes Labyrinth (0.0642%)",
+      "random": true
     }
   ],
   "Gargoyle Ear": [
     {
       "mapId": "fe15-3a-1",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Gargoyles in Thieves' Shrine (5%)"
+      "text": "Sometimes dropped by Gargoyles in Thieves' Shrine (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-3a-6",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Gargoyles in Sylvan Shrine (5%)"
+      "text": "Sometimes dropped by Gargoyles in Sylvan Shrine (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-4a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Gargoyles in Fear Mountain Shrine (5%)"
+      "text": "Sometimes dropped by Gargoyles in Fear Mountain Shrine (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-2r",
@@ -750,42 +826,50 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sometimes dropped by Gargoyles (5%)",
       "difficulties": [
         "Hard"
-      ]
+      ],
+      "random": true
     },
     {
       "mapId": "fe15-4c-7",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Gargoyles in Duma Tower (5%)"
+      "text": "Sometimes dropped by Gargoyles in Duma Tower (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Gargoyles in Duma Tower (5%)"
+      "text": "Sometimes dropped by Gargoyles in Duma Tower (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Gargoyles in Secret Shrine (5%)"
+      "text": "Sometimes dropped by Gargoyles in Secret Shrine (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Gargoyles in Duma Temple (5%)"
+      "text": "Sometimes dropped by Gargoyles in Duma Temple (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-3",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Gargoyles (5%)"
+      "text": "Sometimes dropped by Gargoyles (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Gargoyles in Thabes Labyrinth (5%)"
+      "text": "Sometimes dropped by Gargoyles in Thabes Labyrinth (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4b",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Deathgoyles in Thabes Labyrinth (5%)"
+      "text": "Sometimes dropped by Deathgoyles in Thabes Labyrinth (5%)",
+      "random": true
     }
   ],
   "Ram Wine": [
@@ -821,6 +905,24 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-2-3",
       "kind": "drop",
       "text": "Dropped by a foe Mercenary"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 5.11%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random-drop",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes carried by its foes, in place of their own item",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 5.11%)",
+      "random": true
     }
   ],
   "Steel Bow": [
@@ -828,6 +930,16 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-1-5",
       "kind": "drop",
       "text": "Dropped by a foe Archer"
+    },
+    {
+      "mapId": "fe15-3c-3",
+      "kind": "find-later",
+      "text": "Found in Desert Stronghold Interior (War Room)"
+    },
+    {
+      "mapId": "fe15-4a-11",
+      "kind": "find-later",
+      "text": "Found in Rigel Castle Interior (Central Hall)"
     },
     {
       "mapId": "fe15-3a-3",
@@ -838,6 +950,24 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-4a-4a",
       "kind": "evolve-later",
       "text": "Evolved from a Rusted Bow (Steel Bow) at a blacksmith (10 silver marks)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 3.65%, medium 5.65%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 3.65%, medium 5.65%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random-drop",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes carried by its foes, in place of their own item",
+      "random": true
     }
   ],
   "Bone Sword": [
@@ -950,22 +1080,26 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe15-1-8",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Bonewalkers in Deliverance Hideout (3%)"
+      "text": "Sometimes dropped by Bonewalkers in Deliverance Hideout (3%)",
+      "random": true
     },
     {
       "mapId": "fe15-3a-1",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Bonewalkers in Deliverance Hideout (3%)"
+      "text": "Sometimes dropped by Bonewalkers in Deliverance Hideout (3%)",
+      "random": true
     },
     {
       "mapId": "fe15-2-7a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Bonewalkers in Seabound Shrine Interior (3%)"
+      "text": "Sometimes dropped by Bonewalkers in Seabound Shrine Interior (3%)",
+      "random": true
     },
     {
       "mapId": "fe15-2-7b",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Bonewalkers in Seabound Shrine Interior (3%)"
+      "text": "Sometimes dropped by Bonewalkers in Seabound Shrine Interior (3%)",
+      "random": true
     },
     {
       "mapId": "fe15-3a-6",
@@ -975,216 +1109,258 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe15-3a-6",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Bonewalkers in Sylvan Shrine (3%)"
+      "text": "Sometimes dropped by Bonewalkers in Sylvan Shrine (3%)",
+      "random": true
     },
     {
       "mapId": "fe15-3c-2r",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Bonewalkers (3%)"
+      "text": "Sometimes dropped by Bonewalkers (3%)",
+      "random": true
     },
     {
       "mapId": "fe15-3c-8",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Bonewalkers in Dragon Shrine (3%)"
+      "text": "Sometimes dropped by Bonewalkers in Dragon Shrine (3%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-4a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Bonewalkers in Fear Mountain Shrine (3%)"
+      "text": "Sometimes dropped by Bonewalkers in Fear Mountain Shrine (3%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-4b",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Bonewalkers in Fear Mountain Shrine (3%)"
+      "text": "Sometimes dropped by Bonewalkers in Fear Mountain Shrine (3%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-4c",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Bonewalkers in Fear Mountain Shrine (3%)"
+      "text": "Sometimes dropped by Bonewalkers in Fear Mountain Shrine (3%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-2r",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Bonewalkers (3%)"
+      "text": "Sometimes dropped by Bonewalkers (3%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-4",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Bonewalkers in the Lost Treescape (3%)"
+      "text": "Sometimes dropped by Bonewalkers in the Lost Treescape (3%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-7",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Bonewalkers in Duma Tower (3%)"
+      "text": "Sometimes dropped by Bonewalkers in Duma Tower (3%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-9",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Bonewalkers in Secret Shrine (3%)"
+      "text": "Sometimes dropped by Bonewalkers in Secret Shrine (3%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Bonewalkers in Duma Temple (3%)"
+      "text": "Sometimes dropped by Bonewalkers in Duma Temple (3%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1c",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Bonewalkers (3%)"
+      "text": "Sometimes dropped by Bonewalkers (3%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Bonewalkers in Thabes Labyrinth (3%)"
+      "text": "Sometimes dropped by Bonewalkers in Thabes Labyrinth (3%)",
+      "random": true
     }
   ],
   "Rusted Bow (Luna)": [
     {
       "mapId": "fe15-1-8",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Guardians in Deliverance Hideout (1.25%)"
+      "text": "Sometimes dropped by Guardians in Deliverance Hideout (1.25%)",
+      "random": true
     },
     {
       "mapId": "fe15-3c-8",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Guardians in Dragon Shrine (1.25%)"
+      "text": "Sometimes dropped by Guardians in Dragon Shrine (1.25%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-4",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Fiends in the Lost Treescape (0.2%)"
+      "text": "Sometimes dropped by Fiends in the Lost Treescape (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-5",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Fiends (0.2%)"
+      "text": "Sometimes dropped by Fiends (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-6",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Fiends (0.2%)"
+      "text": "Sometimes dropped by Fiends (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-7",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Fiends in Duma Tower (0.2%)"
+      "text": "Sometimes dropped by Fiends in Duma Tower (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-7",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Guardians in Duma Tower (1.25%)"
+      "text": "Sometimes dropped by Guardians in Duma Tower (1.25%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Fiends in Duma Temple (0.2%)"
+      "text": "Sometimes dropped by Fiends in Duma Temple (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1b",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Fiends (0.2%)"
+      "text": "Sometimes dropped by Fiends (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-2",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Fiends (0.2%)"
+      "text": "Sometimes dropped by Fiends (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Fiends in Thabes Labyrinth (0.2%)"
+      "text": "Sometimes dropped by Fiends in Thabes Labyrinth (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4b",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Fiends in Thabes Labyrinth (0.2%)"
+      "text": "Sometimes dropped by Fiends in Thabes Labyrinth (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4d",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Guardians (1.25%)"
+      "text": "Sometimes dropped by Guardians (1.25%)",
+      "random": true
     },
     {
       "mapId": "fe15-x-1",
       "kind": "amiibo-random-drop",
-      "text": "Sometimes dropped by Fiends in Duma's Ordeals (0.25%)"
+      "text": "Sometimes dropped by Fiends in Duma's Ordeals (0.25%)",
+      "random": true
     },
     {
       "mapId": "fe15-x-2",
       "kind": "amiibo-random-drop",
-      "text": "Sometimes dropped by Fiends in Mila's Ordeals (0.25%)"
+      "text": "Sometimes dropped by Fiends in Mila's Ordeals (0.25%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a pot in Thabes Labyrinth (0.26%)"
+      "text": "Sometimes in a pot in Thabes Labyrinth (0.26%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Thabes Labyrinth (0.0642%)"
+      "text": "Sometimes in a box in Thabes Labyrinth (0.0642%)",
+      "random": true
     }
   ],
   "Rusted Sword (Shadow Sword)": [
     {
       "mapId": "fe15-3a-1",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Titans in Deliverance Hideout (0.45%)"
+      "text": "Sometimes dropped by Titans in Deliverance Hideout (0.45%)",
+      "random": true
     },
     {
       "mapId": "fe15-3c-8",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Titans in Dragon Shrine (0.45%)"
+      "text": "Sometimes dropped by Titans in Dragon Shrine (0.45%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-4a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Titans in Fear Mountain Shrine (0.45%)"
+      "text": "Sometimes dropped by Titans in Fear Mountain Shrine (0.45%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-4",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Titans in the Lost Treescape (0.45%)"
+      "text": "Sometimes dropped by Titans in the Lost Treescape (0.45%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Titans in Duma Tower (0.45%)"
+      "text": "Sometimes dropped by Titans in Duma Tower (0.45%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Titans in Secret Shrine (0.45%)"
+      "text": "Sometimes dropped by Titans in Secret Shrine (0.45%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Titans in Duma Temple (0.45%)"
+      "text": "Sometimes dropped by Titans in Duma Temple (0.45%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1c",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Liches (0.18%)"
+      "text": "Sometimes dropped by Liches (0.18%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Liches in Thabes Labyrinth (0.18%)"
+      "text": "Sometimes dropped by Liches in Thabes Labyrinth (0.18%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4b",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Liches in Thabes Labyrinth (0.18%)"
+      "text": "Sometimes dropped by Liches in Thabes Labyrinth (0.18%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4d",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Titans (0.45%)"
+      "text": "Sometimes dropped by Titans (0.45%)",
+      "random": true
     },
     {
       "mapId": "fe15-x-2",
       "kind": "amiibo-random-drop",
-      "text": "Sometimes dropped by Bonewalkers in Mila's Ordeals (0.09%)"
+      "text": "Sometimes dropped by Bonewalkers in Mila's Ordeals (0.09%)",
+      "random": true
     }
   ],
   "Dracoshield": [
@@ -1207,6 +1383,12 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3c-2",
       "kind": "evolve-later",
       "text": "Evolved from a Rusted Shield (Dracoshield) at a blacksmith (1 gold mark)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (large 0.13%)",
+      "random": true
     }
   ],
   "Iron Bow": [
@@ -1224,6 +1406,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-4a-4a",
       "kind": "evolve-later",
       "text": "Evolved from a Rusted Bow (Iron Bow) at a blacksmith (10 silver marks)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 5.11%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 5.11%)",
+      "random": true
     }
   ],
   "Iron Lance": [
@@ -1238,9 +1432,32 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "In a chest in Dragon Shrine"
     },
     {
+      "mapId": "fe15-1-5",
+      "kind": "find-later",
+      "text": "Found in Southern Outpost Interior (Entrance)"
+    },
+    {
       "mapId": "fe15-4a-4a",
       "kind": "evolve-later",
       "text": "Evolved from a Rusted Lance (Iron Lance) at a blacksmith (10 silver marks)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 5.11%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random-drop",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes carried by its foes, in place of their own item",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 5.11%)",
+      "random": true
     }
   ],
   "Bread": [
@@ -1284,6 +1501,23 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-2-5",
       "kind": "drop",
       "text": "Dropped by Cantor"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "gift",
+      "text": "Given in Ram Village"
+    },
+    {
+      "mapId": "fe15-3a-3",
+      "kind": "random-later",
+      "text": "Sometimes given in Forest Village (1 in 8 or 1 in 7)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-4a-1",
+      "kind": "random",
+      "text": "Sometimes given in Sluice Gate Interior for 1 Bonewalker Oil (1 in 8 or 1 in 7)",
+      "random": true
     }
   ],
   "Blessed Ring": [
@@ -1296,6 +1530,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-3",
       "kind": "drop",
       "text": "Dropped by Berkut"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 0.66%, medium 1.66%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 0.66%, medium 1.66%, large 2.28%)",
+      "random": true
     }
   ],
   "Fangs": [
@@ -1432,7 +1678,8 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe15-2-6",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Necrodragon (0.04%)"
+      "text": "Sometimes dropped by Necrodragon (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-2-6",
@@ -1440,87 +1687,104 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sometimes dropped by Necrodragons (0.04%)",
       "difficulties": [
         "Hard"
-      ]
+      ],
+      "random": true
     },
     {
       "mapId": "fe15-3c-8",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Necrodragons in Dragon Shrine (0.04%)"
+      "text": "Sometimes dropped by Necrodragons in Dragon Shrine (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-4c",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Fafnirs in Fear Mountain Shrine (0.2%)"
+      "text": "Sometimes dropped by Fafnirs in Fear Mountain Shrine (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-4c",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Necrodragons in Fear Mountain Shrine (0.04%)"
+      "text": "Sometimes dropped by Necrodragons in Fear Mountain Shrine (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-7",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Necrodragon (0.04%)"
+      "text": "Sometimes dropped by Necrodragon (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-7",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Necrodragons (0.04%)"
+      "text": "Sometimes dropped by Necrodragons (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-7r",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Necrodragons (0.04%)"
+      "text": "Sometimes dropped by Necrodragons (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-2",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Necrodragons (0.04%)"
+      "text": "Sometimes dropped by Necrodragons (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-2r",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Necrodragons (0.04%)"
+      "text": "Sometimes dropped by Necrodragons (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-7",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Necrodragons in Duma Tower (0.04%)"
+      "text": "Sometimes dropped by Necrodragons in Duma Tower (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-7",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Fafnirs in Duma Tower (0.2%)"
+      "text": "Sometimes dropped by Fafnirs in Duma Tower (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Fafnirs in Duma Temple (0.2%)"
+      "text": "Sometimes dropped by Fafnirs in Duma Temple (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Necrodragons in Duma Temple (0.04%)"
+      "text": "Sometimes dropped by Necrodragons in Duma Temple (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1e",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Necrodragons (0.04%)"
+      "text": "Sometimes dropped by Necrodragons (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4d",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Fafnirs (0.2%)"
+      "text": "Sometimes dropped by Fafnirs (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-x-1",
       "kind": "amiibo-random-drop",
-      "text": "Sometimes dropped by Necrodragons in Duma's Ordeals (0.04%)"
+      "text": "Sometimes dropped by Necrodragons in Duma's Ordeals (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-x-2",
       "kind": "amiibo-random-drop",
-      "text": "Sometimes dropped by Necrodragons in Mila's Ordeals (0.04%)"
+      "text": "Sometimes dropped by Necrodragons in Mila's Ordeals (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
@@ -1537,7 +1801,8 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe15-6-1",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Dagons in Seabound Shrine Interior (5%)"
+      "text": "Sometimes dropped by Dagons in Seabound Shrine Interior (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-1",
@@ -1547,7 +1812,8 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe15-6-1",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Dagons in Dragon Shrine (5%)"
+      "text": "Sometimes dropped by Dagons in Dragon Shrine (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-3",
@@ -1557,17 +1823,20 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe15-6-3",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Dagons (5%)"
+      "text": "Sometimes dropped by Dagons (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4b",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Dagons in Thabes Labyrinth (5%)"
+      "text": "Sometimes dropped by Dagons in Thabes Labyrinth (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4d",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Dagons (5%)"
+      "text": "Sometimes dropped by Dagons (5%)",
+      "random": true
     }
   ],
   "Talons": [
@@ -1651,9 +1920,32 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "In a chest in Thieves' Shrine"
     },
     {
+      "mapId": "fe15-2-4",
+      "kind": "find-later",
+      "text": "Found in Pirate Throne Interior (Treasure Vault)"
+    },
+    {
       "mapId": "fe15-4a-4a",
       "kind": "evolve-later",
       "text": "Evolved from a Rusted Sword (Iron Sword) at a blacksmith (10 silver marks)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 5.11%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random-drop",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes carried by its foes, in place of their own item",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 5.11%)",
+      "random": true
     }
   ],
   "Javelin": [
@@ -1668,116 +1960,154 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Palla when they join"
     },
     {
+      "mapId": "fe15-3c-6",
+      "kind": "find-later",
+      "text": "Found in Grieth's Citadel Interior (Dungeon 1)"
+    },
+    {
       "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from the Steel Lance at a blacksmith (100 silver marks, once it has 2 stars)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 1.82%, medium 2.82%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 1.82%, medium 2.82%)",
+      "random": true
     }
   ],
   "Rusted Sword (Brave Sword)": [
     {
       "mapId": "fe15-3a-1",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Witches (0.04%)"
+      "text": "Sometimes dropped by Witches (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-3a-4",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Witches (0.04%)"
+      "text": "Sometimes dropped by Witches (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-3a-7",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Witches (0.04%)"
+      "text": "Sometimes dropped by Witches (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-3c-5",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Witches (0.04%)"
+      "text": "Sometimes dropped by Witches (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-3c-6",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Witches (0.04%)"
+      "text": "Sometimes dropped by Witches (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-3c-7",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Witches (0.04%)"
+      "text": "Sometimes dropped by Witches (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-2",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Witches (0.04%)"
+      "text": "Sometimes dropped by Witches (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-4a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Witches in Fear Mountain Shrine (0.04% or 0.4%)"
+      "text": "Sometimes dropped by Witches in Fear Mountain Shrine (0.04% or 0.4%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-4c",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Witches in Fear Mountain Shrine (0.04%)"
+      "text": "Sometimes dropped by Witches in Fear Mountain Shrine (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-1",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Vestals in the Lost Treescape (0.2%)"
+      "text": "Sometimes dropped by Vestals in the Lost Treescape (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-1",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Witches in the Lost Treescape (0.04%)"
+      "text": "Sometimes dropped by Witches in the Lost Treescape (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-5",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Witches (0.04%)"
+      "text": "Sometimes dropped by Witches (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-7",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Witches in Duma Tower (0.04%)"
+      "text": "Sometimes dropped by Witches in Duma Tower (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Witches in Duma Temple (0.04%)"
+      "text": "Sometimes dropped by Witches in Duma Temple (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-1",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Vestals in Duma Temple (0.2%)"
+      "text": "Sometimes dropped by Vestals in Duma Temple (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-1",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Witches in Duma Temple (0.04%)"
+      "text": "Sometimes dropped by Witches in Duma Temple (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Witches in Thabes Labyrinth (0.04%)"
+      "text": "Sometimes dropped by Witches in Thabes Labyrinth (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4d",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Vestals (0.2%)"
+      "text": "Sometimes dropped by Vestals (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-x-1",
       "kind": "amiibo-random-drop",
-      "text": "Sometimes dropped by Witches in Duma's Ordeals (0.01%)"
+      "text": "Sometimes dropped by Witches in Duma's Ordeals (0.01%)",
+      "random": true
     },
     {
       "mapId": "fe15-x-2",
       "kind": "amiibo-random-drop",
-      "text": "Sometimes dropped by Witches in Mila's Ordeals (0.01% or 0.04%)"
+      "text": "Sometimes dropped by Witches in Mila's Ordeals (0.01% or 0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-7",
       "kind": "random",
-      "text": "Sometimes in a box in Duma Tower (0.621%)"
+      "text": "Sometimes in a box in Duma Tower (0.621%)",
+      "random": true
     }
   ],
   "Honey": [
@@ -1794,7 +2124,32 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Clive when they join"
     },
     {
-      "mapId": "fe15-3c-8",
+      "mapId": "fe15-1-9",
+      "kind": "find-later",
+      "text": "Found in Zofia Castle (Central Hall)"
+    },
+    {
+      "mapId": "fe15-3a-4",
+      "kind": "find-later",
+      "text": "Found in Desaix's Fortress Interior (Entrance)"
+    },
+    {
+      "mapId": "fe15-3c-3",
+      "kind": "find-later",
+      "text": "Found in Desert Stronghold Interior (Entrance)"
+    },
+    {
+      "mapId": "fe15-4a-11",
+      "kind": "find-later",
+      "text": "Found in Rigel Castle Interior (Central Hall)"
+    },
+    {
+      "mapId": "fe15-6-3",
+      "kind": "find-later",
+      "text": "Found in Furia Harbor (Entrance)"
+    },
+    {
+      "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from the Iron Lance at a blacksmith (50 silver marks, once it has 1 star)"
     },
@@ -1802,6 +2157,24 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-4a-4a",
       "kind": "evolve-later",
       "text": "Evolved from a Rusted Lance (Steel Lance) at a blacksmith (10 silver marks)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 3.65%, medium 5.65%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 3.65%, medium 5.65%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random-drop",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes carried by its foes, in place of their own item",
+      "random": true
     }
   ],
   "Steel Sword": [
@@ -1811,14 +2184,37 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Given in Pirate Throne Interior"
     },
     {
+      "mapId": "fe15-4a-11",
+      "kind": "find-later",
+      "text": "Found in Rigel Castle Interior (Central Hall)"
+    },
+    {
       "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from the Iron Sword at a blacksmith (50 silver marks, once it has 1 star)"
     },
     {
-      "mapId": "fe15-4a-4a",
+      "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from a Rusted Sword (Steel Sword) at a blacksmith (10 silver marks)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 3.65%, medium 5.65%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 3.65%, medium 5.65%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random-drop",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes carried by its foes, in place of their own item",
+      "random": true
     }
   ],
   "Silver Purse+": [
@@ -2079,6 +2475,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from a Rusted Sword (Brave Sword) at a blacksmith (50 silver marks)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 0.66%, medium 1.66%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 0.66%, medium 1.66%, large 2.28%)",
+      "random": true
     }
   ],
   "Steel Shield": [
@@ -2093,9 +2501,32 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Sonya when they join, if Celica's army takes the north desert"
     },
     {
+      "mapId": "fe15-6-3",
+      "kind": "find-later",
+      "text": "Found in Furia Harbor (Square)"
+    },
+    {
       "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from a Rusted Shield (Steel Shield) at a blacksmith (10 silver marks)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 3.65%, medium 5.65%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 3.65%, medium 5.65%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random-drop",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes carried by its foes, in place of their own item",
+      "random": true
     }
   ],
   "Iron Shield": [
@@ -2105,9 +2536,32 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Knight in Duma's Ordeals"
     },
     {
-      "mapId": "fe15-4a-4a",
+      "mapId": "fe15-1-9",
+      "kind": "find-later",
+      "text": "Found in Zofia Castle (Central Hall)"
+    },
+    {
+      "mapId": "fe15-3c-2",
       "kind": "evolve-later",
       "text": "Evolved from a Rusted Shield (Iron Shield) at a blacksmith (10 silver marks)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 2.55%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random-drop",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes carried by its foes, in place of their own item",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 2.55%)",
+      "random": true
     }
   ],
   "Gold Mark": [
@@ -2190,6 +2644,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from a Rusted Sword (Shadow Sword) at a blacksmith (100 silver marks)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 3.65%, medium 5.65%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 3.65%, medium 5.65%)",
+      "random": true
     }
   ],
   "Numbing Claws": [
@@ -2275,6 +2741,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-4",
       "kind": "gift-later",
       "text": "Given in Desaix's Fortress Interior for 30 silver marks"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 0.66%, medium 1.66%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 0.66%, medium 1.66%, large 2.28%)",
+      "random": true
     }
   ],
   "Pegasus Cheese": [
@@ -2282,6 +2760,26 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-4a-2",
       "kind": "drop",
       "text": "Dropped by Xaizor"
+    },
+    {
+      "mapId": "fe15-3a-1",
+      "kind": "gift",
+      "text": "Given in Zofia Castle for 1 Rion Shield"
+    },
+    {
+      "mapId": "fe15-3c-2",
+      "kind": "gift-later",
+      "text": "Given in Mountain Village for 1 Dried Shieldfish"
+    },
+    {
+      "mapId": "fe15-3a-4",
+      "kind": "find-later",
+      "text": "Found in Desaix's Fortress Interior (War Room)"
+    },
+    {
+      "mapId": "fe15-3c-6",
+      "kind": "find-later",
+      "text": "Found in Grieth's Citadel Interior (War Room)"
     }
   ],
   "Soma": [
@@ -2294,6 +2792,11 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-x-2",
       "kind": "amiibo-drop",
       "text": "Dropped by a foe Deathgoyle in Mila's Ordeals"
+    },
+    {
+      "mapId": "fe15-4c-5",
+      "kind": "find-later",
+      "text": "Found in Sage's Hamlet (Sage's House)"
     }
   ],
   "Gossamer Hair": [
@@ -2305,17 +2808,20 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe15-4a-4d",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Duma's Apostles (5%)"
+      "text": "Sometimes dropped by Duma's Apostles (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-x-1",
       "kind": "amiibo-random-drop",
-      "text": "Sometimes dropped by Duma's Apostles in Duma's Ordeals (5%)"
+      "text": "Sometimes dropped by Duma's Apostles in Duma's Ordeals (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-x-2",
       "kind": "amiibo-random-drop",
-      "text": "Sometimes dropped by Mila's Servants in Mila's Ordeals (5%)"
+      "text": "Sometimes dropped by Mila's Servants in Mila's Ordeals (5%)",
+      "random": true
     }
   ],
   "Mage Ring": [
@@ -2333,6 +2839,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-6-4a",
       "kind": "evolve-later",
       "text": "Evolved from a Rusted Ring (Mage Ring) at a blacksmith (50 silver marks)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (medium 0.08%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (medium 0.08%, large 0.78%)",
+      "random": true
     }
   ],
   "Dragon Scale": [
@@ -2345,6 +2863,17 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-6-2",
       "kind": "drop",
       "text": "Dropped by Arcanist"
+    },
+    {
+      "mapId": "fe15-4a-1",
+      "kind": "random",
+      "text": "Sometimes given in Sluice Gate Interior for 1 Bonewalker Oil (1 in 8 or 1 in 7)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-3c-9",
+      "kind": "find-later",
+      "text": "Found in Temple of Mila Interior (Mila's Chamber)"
     }
   ],
   "Lightning Sword": [
@@ -2352,6 +2881,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-1-5",
       "kind": "gift-later",
       "text": "Given in Southern Outpost Interior"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 0.66%, medium 1.66%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 0.66%, medium 1.66%, large 2.28%)",
+      "random": true
     }
   ],
   "Tackle": [
@@ -2441,88 +2982,116 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from the Steel Lance at a blacksmith (100 silver marks, once it has 1 star)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 0.07%, medium 0.66%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 0.07%, medium 0.66%, large 1.63%)",
+      "random": true
     }
   ],
   "Rusted Lance (Sol)": [
     {
       "mapId": "fe15-4c-6",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Mogalls (0.04%)"
+      "text": "Sometimes dropped by Mogalls (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-7",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Mogalls in Duma Tower (0.04%)"
+      "text": "Sometimes dropped by Mogalls in Duma Tower (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Balors in Duma Tower (0.2%)"
+      "text": "Sometimes dropped by Balors in Duma Tower (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Balors in Secret Shrine (0.2%)"
+      "text": "Sometimes dropped by Balors in Secret Shrine (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Balors in Duma Temple (0.2%)"
+      "text": "Sometimes dropped by Balors in Duma Temple (0.2%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Mogalls in Duma Temple (0.04%)"
+      "text": "Sometimes dropped by Mogalls in Duma Temple (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-1b",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Mogalls (0.04%)"
+      "text": "Sometimes dropped by Mogalls (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-5-2",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Mogalls (0.04%)"
+      "text": "Sometimes dropped by Mogalls (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-2",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Mogalls (0.04%)"
+      "text": "Sometimes dropped by Mogalls (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-3",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Mogalls (0.08%)"
+      "text": "Sometimes dropped by Mogalls (0.08%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Mogalls in Thabes Labyrinth (0.08%)"
+      "text": "Sometimes dropped by Mogalls in Thabes Labyrinth (0.08%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4b",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Mogalls in Thabes Labyrinth (0.08%)"
+      "text": "Sometimes dropped by Mogalls in Thabes Labyrinth (0.08%)",
+      "random": true
     },
     {
       "mapId": "fe15-x-1",
       "kind": "amiibo-random-drop",
-      "text": "Sometimes dropped by Mogalls in Duma's Ordeals (0.04%)"
+      "text": "Sometimes dropped by Mogalls in Duma's Ordeals (0.04%)",
+      "random": true
     },
     {
       "mapId": "fe15-x-2",
       "kind": "amiibo-random-drop",
-      "text": "Sometimes dropped by Mogalls in Mila's Ordeals (0.08%)"
+      "text": "Sometimes dropped by Mogalls in Mila's Ordeals (0.08%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a pot in Thabes Labyrinth (0.26%)"
+      "text": "Sometimes in a pot in Thabes Labyrinth (0.26%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Thabes Labyrinth (0.0642%)"
+      "text": "Sometimes in a box in Thabes Labyrinth (0.0642%)",
+      "random": true
     }
   ],
   "Silver Bow": [
@@ -2540,6 +3109,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from the Steel Bow at a blacksmith (100 silver marks, once it has 1 star)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 0.07%, medium 0.66%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 0.07%, medium 0.66%, large 1.63%)",
+      "random": true
     }
   ],
   "Silver Sword": [
@@ -2557,13 +3138,26 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from the Steel Sword at a blacksmith (100 silver marks, once it has 1 star)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 0.07%, medium 0.66%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 0.07%, medium 0.66%, large 1.63%)",
+      "random": true
     }
   ],
   "Mana Herbs": [
     {
       "mapId": "fe15-4c-7",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Arcanists in Duma Tower (10%)"
+      "text": "Sometimes dropped by Arcanists in Duma Tower (10%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-8",
@@ -2573,7 +3167,8 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe15-4a-8",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Arcanists (10%)"
+      "text": "Sometimes dropped by Arcanists (10%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-11",
@@ -2586,12 +3181,14 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sometimes dropped by Arcanists (10%)",
       "difficulties": [
         "Hard"
-      ]
+      ],
+      "random": true
     },
     {
       "mapId": "fe15-5-1a",
       "kind": "random-drop",
-      "text": "Sometimes dropped by Arcanists in Duma Temple (10%)"
+      "text": "Sometimes dropped by Arcanists in Duma Temple (10%)",
+      "random": true
     },
     {
       "mapId": "fe15-3a-3",
@@ -2609,6 +3206,21 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-6-4a",
       "kind": "chest",
       "text": "In a chest in Thabes Labyrinth"
+    },
+    {
+      "mapId": "fe15-2-1",
+      "kind": "gift",
+      "text": "Given in Priory"
+    },
+    {
+      "mapId": "fe15-4a-6",
+      "kind": "gift-later",
+      "text": "Given in Rigelian Village for 1 Yogurt and 1 Duma Moss and 1 Orange"
+    },
+    {
+      "mapId": "fe15-4c-5",
+      "kind": "find-later",
+      "text": "Found in Sage's Hamlet (Sage's House)"
     }
   ],
   "Angel Ring": [
@@ -2626,6 +3238,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from a Rusted Ring (Angel Ring) at a blacksmith (50 silver marks)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (medium 0.08%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (medium 0.08%, large 0.78%)",
+      "random": true
     }
   ],
   "Ridersbane": [
@@ -2633,6 +3257,24 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-1-9",
       "kind": "gift-later",
       "text": "Given in Zofia Castle"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 0.66%, medium 1.66%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 0.66%, medium 1.66%, large 2.28%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random-drop",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes carried by its foes, in place of their own item",
+      "random": true
     }
   ],
   "Silver Shield": [
@@ -2659,6 +3301,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-8",
       "kind": "kit-later",
       "text": "Carried by Delthea when they join"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 0.07%, medium 0.66%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 0.07%, medium 0.66%, large 1.63%)",
+      "random": true
     }
   ],
   "Club": [
@@ -2716,29 +3370,44 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe15-4a-4a",
       "kind": "random",
-      "text": "Sometimes in a pot in Fear Mountain Shrine (4%)"
+      "text": "Sometimes in a pot in Fear Mountain Shrine (4%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-5",
       "kind": "gift-later",
       "text": "Given in Sage's Hamlet for 3 Gargoyle Ears"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (medium 0.08%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (medium 0.08%, large 0.78%)",
+      "random": true
     }
   ],
   "Devil Axe": [
     {
-      "mapId": "fe15-6-1",
-      "kind": "foe",
-      "text": "Carried by Brigand"
+      "mapId": "fe15-3c-6",
+      "kind": "find-later",
+      "text": "Found in Grieth's Citadel Interior (Entrance)"
     },
     {
-      "mapId": "fe15-6-4a",
-      "kind": "foe",
-      "text": "Carried by a foe Brigand in Thabes Labyrinth"
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (medium 0.08%)",
+      "random": true
     },
     {
-      "mapId": "fe15-6-4b",
-      "kind": "foe",
-      "text": "Carried by a foe Brigand in Thabes Labyrinth"
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (medium 0.08%, large 0.78%)",
+      "random": true
     }
   ],
   "Ham": [
@@ -2759,12 +3428,14 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe15-4a-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Fear Mountain Shrine (3.45%)"
+      "text": "Sometimes in a box in Fear Mountain Shrine (3.45%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Fear Mountain Shrine (4%)"
+      "text": "Sometimes in a box in Fear Mountain Shrine (4%)",
+      "random": true
     }
   ],
   "Rusted Axe": [
@@ -2785,12 +3456,14 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe15-4a-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Fear Mountain Shrine (3.45%)"
+      "text": "Sometimes in a box in Fear Mountain Shrine (3.45%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Fear Mountain Shrine (4%)"
+      "text": "Sometimes in a box in Fear Mountain Shrine (4%)",
+      "random": true
     }
   ],
   "Venin Axe": [
@@ -2864,6 +3537,16 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-1-3a",
       "kind": "find",
       "text": "Found glinting on the ground in Thieves' Shrine"
+    },
+    {
+      "mapId": "fe15-3a-3",
+      "kind": "gift-later",
+      "text": "Given in Forest Village"
+    },
+    {
+      "mapId": "fe15-3c-2",
+      "kind": "gift-later",
+      "text": "Given in Mountain Village"
     }
   ],
   "Blessed Sword": [
@@ -2871,6 +3554,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-2-7a",
       "kind": "chest",
       "text": "In a chest in Seabound Shrine Interior"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 0.66%, medium 1.66%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 0.66%, medium 1.66%, large 2.28%)",
+      "random": true
     }
   ],
   "Nethergranate": [
@@ -2928,6 +3623,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-4a-4a",
       "kind": "chest",
       "text": "In a chest in Fear Mountain Shrine"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (medium 0.08%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (medium 0.08%, large 0.78%)",
+      "random": true
     }
   ],
   "Blessed Shield": [
@@ -2942,6 +3649,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-4a-4a",
       "kind": "chest",
       "text": "In a chest in Fear Mountain Shrine"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (medium 0.08%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (medium 0.08%, large 0.78%)",
+      "random": true
     }
   ],
   "Nectar": [
@@ -2949,6 +3668,16 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-4a-9",
       "kind": "chest",
       "text": "In a chest in Secret Shrine"
+    },
+    {
+      "mapId": "fe15-3c-9",
+      "kind": "gift-later",
+      "text": "Given in Temple of Mila Interior for 1 Silver Platter"
+    },
+    {
+      "mapId": "fe15-6-1",
+      "kind": "gift",
+      "text": "Given in Sage's Hamlet for 1 Medicinal Syrup and 1 Gargoyle Ear and 1 Bonewalker Oil and 1 Duma Moss, ready 3 world map turns after they're handed over"
     }
   ],
   "Ladyblade": [
@@ -2956,6 +3685,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-4c-7",
       "kind": "chest",
       "text": "In a chest in Duma Tower"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 0.07%, medium 0.66%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 0.07%, medium 0.66%, large 1.63%)",
+      "random": true
     }
   ],
   "Memory Prism": [
@@ -2980,6 +3721,12 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from the Blessed Lance at a blacksmith (5 gold marks, once it has 3 stars)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (large 0.13%)",
+      "random": true
     }
   ],
   "Boots": [
@@ -2996,162 +3743,226 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "In a chest in Thabes Labyrinth"
     }
   ],
+  "Coral Fragment": [
+    {
+      "mapId": "fe15-2-7a",
+      "kind": "random",
+      "text": "Sometimes in a barrel in Seabound Shrine Interior (11.8%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-2-7a",
+      "kind": "random",
+      "text": "Sometimes in a pot in Seabound Shrine Interior (11.8%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-2-7a",
+      "kind": "random",
+      "text": "Sometimes in a patch of grass in Seabound Shrine Interior (16.7%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-2-7a",
+      "kind": "random",
+      "text": "Sometimes in a box in Seabound Shrine Interior (8.7%)",
+      "random": true
+    }
+  ],
   "Rusted Sword (Steel Sword)": [
     {
       "mapId": "fe15-4a-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Fear Mountain Shrine (2.17%)"
+      "text": "Sometimes in a box in Fear Mountain Shrine (2.17%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-7",
       "kind": "random",
-      "text": "Sometimes in a box in Duma Tower (5%)"
+      "text": "Sometimes in a box in Duma Tower (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Thabes Labyrinth (3.82%)"
+      "text": "Sometimes in a box in Thabes Labyrinth (3.82%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Thabes Labyrinth (3.16%)"
+      "text": "Sometimes in a box in Thabes Labyrinth (3.16%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Thabes Labyrinth (3.21%)"
+      "text": "Sometimes in a box in Thabes Labyrinth (3.21%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-5",
+      "kind": "find-later",
+      "text": "Found in Southern Outpost Interior (War Room)"
     }
   ],
   "Rusted Lance (Steel Lance)": [
     {
       "mapId": "fe15-4a-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Fear Mountain Shrine (2.17%)"
+      "text": "Sometimes in a box in Fear Mountain Shrine (2.17%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-7",
       "kind": "random",
-      "text": "Sometimes in a box in Duma Tower (5%)"
+      "text": "Sometimes in a box in Duma Tower (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Thabes Labyrinth (3.82%)"
+      "text": "Sometimes in a box in Thabes Labyrinth (3.82%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Thabes Labyrinth (3.16%)"
+      "text": "Sometimes in a box in Thabes Labyrinth (3.16%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Thabes Labyrinth (3.21%)"
+      "text": "Sometimes in a box in Thabes Labyrinth (3.21%)",
+      "random": true
     }
   ],
   "Rusted Bow (Steel Bow)": [
     {
       "mapId": "fe15-4a-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Fear Mountain Shrine (4.35%)"
+      "text": "Sometimes in a box in Fear Mountain Shrine (4.35%)",
+      "random": true
     },
     {
       "mapId": "fe15-4c-7",
       "kind": "random",
-      "text": "Sometimes in a box in Duma Tower (5%)"
+      "text": "Sometimes in a box in Duma Tower (5%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Thabes Labyrinth (3.82%)"
+      "text": "Sometimes in a box in Thabes Labyrinth (3.82%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Thabes Labyrinth (3.16%)"
+      "text": "Sometimes in a box in Thabes Labyrinth (3.16%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Thabes Labyrinth (3.21%)"
+      "text": "Sometimes in a box in Thabes Labyrinth (3.21%)",
+      "random": true
     }
   ],
   "Rusted Sword (Venin Sword)": [
     {
       "mapId": "fe15-4a-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Fear Mountain Shrine (3.45%)"
+      "text": "Sometimes in a box in Fear Mountain Shrine (3.45%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a pot in Thabes Labyrinth (2.37%)"
+      "text": "Sometimes in a pot in Thabes Labyrinth (2.37%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a pot in Thabes Labyrinth (2.6%)"
+      "text": "Sometimes in a pot in Thabes Labyrinth (2.6%)",
+      "random": true
     }
   ],
   "Rusted Lance (Iron Lance)": [
     {
       "mapId": "fe15-4a-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Fear Mountain Shrine (3.45%)"
+      "text": "Sometimes in a box in Fear Mountain Shrine (3.45%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Fear Mountain Shrine (4%)"
+      "text": "Sometimes in a box in Fear Mountain Shrine (4%)",
+      "random": true
     }
   ],
   "Rusted Shield (Iron Shield)": [
     {
       "mapId": "fe15-4a-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Fear Mountain Shrine (3.45%)"
+      "text": "Sometimes in a box in Fear Mountain Shrine (3.45%)",
+      "random": true
     },
     {
       "mapId": "fe15-4a-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Fear Mountain Shrine (4%)"
+      "text": "Sometimes in a box in Fear Mountain Shrine (4%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-2-4",
+      "kind": "find-later",
+      "text": "Found in Pirate Throne Interior (Treasure Vault)"
     }
   ],
   "Rusted Ring (Mage Ring)": [
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a pot in Thabes Labyrinth (0.463%)"
+      "text": "Sometimes in a pot in Thabes Labyrinth (0.463%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a box in Thabes Labyrinth (0.0642%)"
+      "text": "Sometimes in a box in Thabes Labyrinth (0.0642%)",
+      "random": true
     }
   ],
   "Rusted Lance (Venin Lance)": [
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a pot in Thabes Labyrinth (2.37%)"
+      "text": "Sometimes in a pot in Thabes Labyrinth (2.37%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a pot in Thabes Labyrinth (2.6%)"
+      "text": "Sometimes in a pot in Thabes Labyrinth (2.6%)",
+      "random": true
     }
   ],
   "Rusted Bow (Venin Bow)": [
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a pot in Thabes Labyrinth (2.37%)"
+      "text": "Sometimes in a pot in Thabes Labyrinth (2.37%)",
+      "random": true
     },
     {
       "mapId": "fe15-6-4a",
       "kind": "random",
-      "text": "Sometimes in a pot in Thabes Labyrinth (2.6%)"
+      "text": "Sometimes in a pot in Thabes Labyrinth (2.6%)",
+      "random": true
     }
   ],
   "Golden Dagger": [
@@ -3192,6 +4003,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-4c-3",
       "kind": "kit-later",
       "text": "Carried by Conrad when they join"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 0.66%, medium 1.66%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 0.66%, medium 1.66%, large 2.28%)",
+      "random": true
     }
   ],
   "Royal Sword": [
@@ -3199,6 +4022,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-4",
       "kind": "gift-later",
       "text": "Given in Desaix's Fortress Interior"
+    }
+  ],
+  "Golden Apple": [
+    {
+      "mapId": "fe15-3c-1",
+      "kind": "gift",
+      "text": "Given in Zofia Harbor for 1 Fugue Shield"
+    },
+    {
+      "mapId": "fe15-2-4",
+      "kind": "find-later",
+      "text": "Found in Pirate Throne Interior (Treasure Vault)"
     }
   ],
   "Falchion": [
@@ -3213,6 +4048,57 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-5-1a",
       "kind": "gift",
       "text": "Given in Duma Temple"
+    }
+  ],
+  "Splitting Axe": [
+    {
+      "mapId": "fe15-1-1",
+      "kind": "find",
+      "text": "Found in Ram Village (Mycen's House)"
+    },
+    {
+      "mapId": "fe15-3c-3",
+      "kind": "find-later",
+      "text": "Found in Desert Stronghold Interior (War Room)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 2.55%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random-drop",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes carried by its foes, in place of their own item",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 2.55%)",
+      "random": true
+    }
+  ],
+  "Rion Shield": [
+    {
+      "mapId": "fe15-3c-3",
+      "kind": "find-later",
+      "text": "Found in Desert Stronghold Interior (War Room)"
+    }
+  ],
+  "Fugue Shield": [
+    {
+      "mapId": "fe15-3c-6",
+      "kind": "find-later",
+      "text": "Found in Grieth's Citadel Interior (War Room)"
+    }
+  ],
+  "Silver Platter": [
+    {
+      "mapId": "fe15-3c-9",
+      "kind": "find-later",
+      "text": "Found in Temple of Mila Interior (Landing)"
     }
   ],
   "Rusted Ring (Demon Ring)": [
@@ -3255,6 +4141,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from the Steel Sword at a blacksmith (1 gold mark, once it has 2 stars)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 0.07%, medium 0.66%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 0.07%, medium 0.66%, large 1.63%)",
+      "random": true
     }
   ],
   "Rapier": [
@@ -3262,6 +4160,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from the Brave Sword at a blacksmith (1 gold mark)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (medium 0.08%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (medium 0.08%, large 0.78%)",
+      "random": true
     }
   ],
   "Ilwoon": [
@@ -3269,6 +4179,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from the Shadow Sword at a blacksmith (1 gold mark, once it has 1 star)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (medium 0.08%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (medium 0.08%, large 0.78%)",
+      "random": true
     }
   ],
   "Mercurius": [
@@ -3276,6 +4198,12 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3c-2",
       "kind": "evolve-later",
       "text": "Evolved from the Blessed Sword at a blacksmith (5 gold marks, once it has 3 stars)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (large 0.13%)",
+      "random": true
     }
   ],
   "Beloved Zofia": [
@@ -3290,6 +4218,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from the Javelin at a blacksmith (1 gold mark, once it has 1 star)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (medium 0.08%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (medium 0.08%, large 0.78%)",
+      "random": true
     }
   ],
   "Rhomphaia": [
@@ -3297,6 +4237,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from the Ridersbane at a blacksmith (1 gold mark, once it has 1 star)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (medium 0.08%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (medium 0.08%, large 0.78%)",
+      "random": true
     }
   ],
   "Longbow": [
@@ -3304,6 +4256,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from the Steel Bow at a blacksmith (1 gold mark, once it has 2 stars)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 0.07%, medium 0.66%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 0.07%, medium 0.66%, large 1.63%)",
+      "random": true
     }
   ],
   "Killer Bow": [
@@ -3311,6 +4275,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from the Silver Bow at a blacksmith (100 silver marks, once it has 1 star)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (medium 0.08%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (medium 0.08%, large 0.78%)",
+      "random": true
     }
   ],
   "Radiant Bow": [
@@ -3318,6 +4294,18 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-3a-3",
       "kind": "evolve-later",
       "text": "Evolved from the Silver Bow at a blacksmith (1 gold mark, once it has 2 stars)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (medium 0.08%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (medium 0.08%, large 0.78%)",
+      "random": true
     }
   ],
   "Parthia": [
@@ -3325,6 +4313,12 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-4a-4a",
       "kind": "evolve-later",
       "text": "Evolved from the Blessed Bow at a blacksmith (5 gold marks, once it has 3 stars)"
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (large 0.13%)",
+      "random": true
     }
   ],
   "Astra": [
@@ -3409,6 +4403,209 @@ export const FE15_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe15-1-1",
       "kind": "dlc-reward",
       "text": "DLC map Cipher Legends II (Cipher Companions): given when Yuzu is recruited at its end, once"
+    }
+  ],
+  "Emperor Lance": [
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 0.07%, medium 0.66%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 0.07%, medium 0.66%, large 1.63%)",
+      "random": true
+    }
+  ],
+  "Emperor Shield": [
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot (small 0.07%, medium 0.66%)",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot (small 0.07%, medium 0.66%, large 1.63%)",
+      "random": true
+    }
+  ],
+  "Aries Shard": [
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot",
+      "random": true
+    }
+  ],
+  "Taurus Shard": [
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot",
+      "random": true
+    }
+  ],
+  "Gemini Shard": [
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot",
+      "random": true
+    }
+  ],
+  "Cancer Shard": [
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot",
+      "random": true
+    }
+  ],
+  "Leo Shard": [
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot",
+      "random": true
+    }
+  ],
+  "Virgo Shard": [
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot",
+      "random": true
+    }
+  ],
+  "Libra Shard": [
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot",
+      "random": true
+    }
+  ],
+  "Scorpio Shard": [
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot",
+      "random": true
+    }
+  ],
+  "Sagittarius Shard": [
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot",
+      "random": true
+    }
+  ],
+  "Capricorn Shard": [
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot",
+      "random": true
+    }
+  ],
+  "Aquarius Shard": [
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot",
+      "random": true
+    }
+  ],
+  "Pisces Shard": [
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Astral Temple (Fledgling Warriors): sometimes in a pot",
+      "random": true
+    },
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-random",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): sometimes in a pot",
+      "random": true
+    }
+  ],
+  "Star Jacinth": [
+    {
+      "mapId": "fe15-1-1",
+      "kind": "dlc-gift",
+      "text": "DLC map The Inner Sanctum (Undaunted Heroes): given by its hermit for all twelve Star Shards and a Black Pearl"
     }
   ]
 }

@@ -5,6 +5,7 @@ import { Fe15Supports } from '../components/Fe15Supports'
 import { Fe15WeaponExtra } from '../components/Fe15Weapon'
 import { MapViewer } from '../components/MapViewer'
 import { FE15_ITEM_SOURCES } from '../data/fe15/fe15ItemSources'
+import { FE15_ITEMS } from '../data/fe15/fe15Items'
 import { FE15_LISTED } from '../data/fe15/fe15Listed'
 import { FE15_BLOCK, FE15_MAP_SET, FE15_STORY } from '../data/fe15/fe15MapSet'
 import type { Fe15Weapon } from '../data/fe15/fe15Types'
@@ -39,9 +40,22 @@ const WEAPONS: ChapterWeaponsConfig = {
   extra: (w) => createElement(Fe15WeaponExtra, { weapon: w as Fe15Weapon }),
 }
 
+/** The Items tab: the Boots, the provisions that raise a stat for good or give EXP, the keepsakes held for their stats and the DLC's
+ * Star Shards, where something in the game gives them. The shields and rings stay with the weapons: they take the weapon's slot,
+ * forge, evolve and teach arts. */
+const ITEMS: ChapterWeaponsConfig = {
+  ...WEAPONS,
+  weapons: FE15_ITEMS.filter((w) => FE15_ITEM_SOURCES[w.name]?.length),
+  categories: ['Stat booster', 'Held item'],
+  effectiveMultiplier: undefined,
+  extra: undefined,
+  itemsMode: true,
+}
+
 /** Fire Emblem Echoes: Shadows of Valentia's screens and data: loaded on their own the first time the game is picked. */
 const parts: GameParts = {
   weapons: () => createElement(ChapterWeapons, { config: WEAPONS }),
+  items: () => createElement(ChapterWeapons, { config: ITEMS }),
   maps: () => createElement(MapViewer, { set: FE15_MAP_SET }),
   supports: Fe15Supports,
   // Echoes has no weapon triangle: its data has no triangle table and its hit and attack routines no triangle step.

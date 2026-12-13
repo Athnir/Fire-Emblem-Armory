@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FE15_ITEM_SOURCES } from '../../data/fe15/fe15ItemSources'
+import { FE15_ITEMS } from '../../data/fe15/fe15Items'
 import { FE15_LISTED } from '../../data/fe15/fe15Listed'
 import { FE15_MAPS } from '../../data/fe15/fe15Maps'
 import { FE15_BLOCK, FE15_MAP_SET, FE15_STORY } from '../../data/fe15/fe15MapSet'
@@ -222,7 +223,14 @@ describe("Echoes' weapons", () => {
       "Fixed Power: Its attack is its Mt alone, without the wielder's Strength.",
     ])
     expect(weapon('Ladyblade').rules).toEqual(['Lethal Lady: Its Mt counts twice when a woman wields it.'])
-    expect(weapon('Grimoire Ring').rules).toEqual(['Magic +5: Mt +5 for black magic.'])
+    expect(weapon('Grimoire Ring').rules![0]).toBe('Magic +5: Mt +5 for black magic.')
+    // Item.bin's flag 0x10000, the Grimoire Ring's alone: the Guru's Lemegeton summons the stronger illusions (0x304314).
+    expect(weapon('Grimoire Ring').rules![1]).toMatch(/^Its holder's Lemegeton \(the Guru's spell, DLC\) summons stronger illusions/)
+    // The Falchion's unnamed skill lets its wielder through Duma's Eyeball (0x451ac0); the lords' weapons can't be traded in.
+    expect(weapon('Falchion').rules).toContain("While Duma fights with Eyeball, everyone else's strikes against him are nullified; its wielder's land.")
+    expect(['Royal Sword', 'Falchion', 'Golden Dagger', 'Beloved Zofia'].every((n) => weapon(n).noTradeIn)).toBe(true)
+    // An art's 魔法ダメージ減衰 is added to its user's Res for the battle (0x2f0ca0); the Duelist Sword's damage rate is never read.
+    expect(weapon('Silver Lance').arts!.find((a) => a.name === 'Mistdancer')!.res).toBe(10)
     expect(weapon('Devil Axe').rules![0]).toMatch(/^Hex: Each hit that lands has a \(41 - Luck\) ÷ 2 % chance to strike the wielder instead/)
     expect(weapon('Falchion').rules).toContain(
       "Deicide: Once Duma's HP is 52 or less, only a weapon with Deicide (or Nosferatu) damages him; above 52, no hit can take him below 1 HP.",
@@ -301,10 +309,20 @@ describe("Echoes' weapons", () => {
     expect(FE15_ITEM_SOURCES['Steel Lance'].some((s) => s.mapId === 'fe15-4a-10')).toBe(false)
     // Conrad joins in Dolth Keep's closing scene (JoinUnit), with his Blessed Lance from the next map.
     expect(FE15_ITEM_SOURCES['Blessed Lance']).toContainEqual({ mapId: 'fe15-4c-3', kind: 'kit-later', text: 'Carried by Conrad when they join' })
-    // The Rusted Axe only foes carry (its record doesn't drop it), so nothing evolves into the Devil Axe: it's foe-only.
+    // The Rusted Axe only foes carry (its record doesn't drop it), so nothing evolves into the Devil Axe; it's found in Grieth's
+    // Citadel's entrance instead (Access.bin's examination points, kind 266: the second audit, 2026-12-13).
     const foeOnly = FE15_LISTED.filter((w) => w.foeOnly).map((w) => w.name)
-    expect(foeOnly).toEqual(expect.arrayContaining(['Rusted Axe', 'Devil Axe']))
+    expect(foeOnly).toContain('Rusted Axe')
+    expect(foeOnly).not.toContain('Devil Axe')
     expect(FE15_ITEM_SOURCES['Devil Axe'].some((s) => s.kind.startsWith('evolve'))).toBe(false)
+    expect(FE15_ITEM_SOURCES['Devil Axe']).toContainEqual(expect.objectContaining({ text: "Found in Grieth's Citadel Interior (Entrance)" }))
+    // The debug sequences set requests up for testing: nothing of theirs is a source (the Rigelian Village's Dragon Scales).
+    expect(FE15_ITEM_SOURCES['Dragon Scale'].some((s) => /for 4 Dragon Scales/.test(s.text))).toBe(false)
+    // A request's random gift is a chance: the Sluice Gate's, one of eight things for a Bonewalker Oil.
+    expect(FE15_ITEM_SOURCES['Fruit of Life']).toContainEqual(expect.objectContaining({
+      kind: 'random', random: true, text: 'Sometimes given in Sluice Gate Interior for 1 Bonewalker Oil (1 in 8 or 1 in 7)' }))
+    // The DLC dungeons' pots, behind the DLC switch.
+    expect(FE15_ITEM_SOURCES['Emperor Lance'].every((s) => s.kind.startsWith('dlc-'))).toBe(true)
     // The armies keep their own convoys until Act 5: Celica's Golden Dagger evolves at her first blacksmith (the Mountain Village).
     expect(FE15_ITEM_SOURCES['Beloved Zofia']).toEqual([expect.objectContaining({ mapId: 'fe15-3c-2', kind: 'evolve-later' })])
     // A request's gift says what it takes.
@@ -660,5 +678,32 @@ describe("Echoes' tiles drawn as the game names them", () => {
     expect(map('fe15-2-2').bridgeSpans?.['12,11']).toBe('ew')
     expect(map('fe15-6-2').bridgeSpans?.['20,9']).toBe('ew')
     expect(map('fe15-x-2').wallLooks?.['7,8']).toBe('stone')
+  })
+})
+
+describe("Echoes' Items tab (the second audit, 2026-12-13)", () => {
+  const item = (name: string) => FE15_ITEMS.find((w) => w.name === name)!
+
+  it('lists the lasting gains and the keepsakes held for their stats, not meals, cosmetics or marks', () => {
+    const names = FE15_ITEMS.map((w) => w.name)
+    for (const n of ['Boots', 'Golden Apple', 'Pegasus Cheese', 'Nethergranate', 'Dragon Scale', 'Mila Carving', 'Aries Shard']) expect(names).toContain(n)
+    for (const n of ['Bread', 'Ale', 'Bear Carving', 'Red Tricorn', 'Silver Mark', 'Memory Prism', 'Pitchfork', 'Talisman']) expect(names).not.toContain(n)
+  })
+
+  it('says what each does, from the code', () => {
+    // 0x356968 adds the second stat set for good (Mov held at 2); 0x44d9dc scales fatigue by liking (params.bin: 0.5, 1, 1.5, 3).
+    expect(item('Pegasus Cheese').effect).toBe(
+      "Raises its user's Spd by 2 for good, and recovers 40 fatigue (20 for a unit who dislikes it, 60 for one who likes it, 120 for one who loves it).")
+    expect(item('Golden Apple').effect).toMatch(/^Gives its user 100 EXP/)
+    expect(item('Boots').effect).toBe("Raises its user's Mov by 1 for good; a unit can use two at most (its Mov bonus is held at 2).")
+    expect(item('Dragon Scale').stats).toEqual({ def: 2, res: 2 })
+    // Mila's Bounty came by SpotPass, closed: never a source, said on the item.
+    expect(item('Boots').rules!.some((r) => r.includes('SpotPass closed on April 8, 2024'))).toBe(true)
+  })
+
+  it('takes their sources from the same places as the weapons, the DLC behind its switch', () => {
+    expect(FE15_ITEM_SOURCES['Golden Apple']).toContainEqual(expect.objectContaining({ text: 'Found in Pirate Throne Interior (Treasure Vault)' }))
+    expect(FE15_ITEM_SOURCES['Star Jacinth'].every((s) => s.kind.startsWith('dlc-'))).toBe(true)
+    expect(GAMES.find((g) => g.id === 'fe15')).toBeTruthy()
   })
 })

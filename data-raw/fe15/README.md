@@ -151,6 +151,8 @@ the exefs `.code`, BLZ-decompressed, loaded at 0x100000). Only data built from t
 ## Sources of items
 
 Dungeon chests and glinting finds (`Data/Access.bin`: per floor, 76-byte records: +0 the part, +4 kind 1 chest / 10 find, +8 the item),
+what a place's rooms hold to examine (the same file's `拠点_<place>_<room>` parts, kind 266: "Found in Grieth's Citadel Interior
+(Entrance)", the room by its own name, a fort's under its interior; one an event also hands over counted once, as the gift),
 barrels, pots, boxes and grass (`Data/Dungeon.bin`'s DG_<floor>: container -> a DL_ list of [item, weight]), drops (a placement's drop
 flag; a person's random drop with its rate), what foes carry (an item or their class's own weapon), villagers' and the story's gifts
 (`Data/Event/<place>.bin`'s アイテム入手, with the act the calls leading to it need; a request's gift says its price, read from the
@@ -161,9 +163,25 @@ the rest from the events' 仲間入り, and Conrad from Dolth Keep's closing sce
 Village's, the Mountain Village's, Rigelian Village's, the Sage's Hamlet's and Furia Harbor's). An evolution counts from when an army
 holds a copy it can use and has reached a blacksmith of its own (the armies keep their own convoys until Act 5: Alm's first is the
 Forest Village's, Celica's the Mountain Village's); a copy only foes carry is never yours, so the Rusted Axe, which Thabes' Brigand
-Risen carry without the drop flag (`戦場_汎用配置４`, `テーベの下級屍兵Ａ`), evolves for no one, and the Devil Axe is foe-only. A place's sources count from the next chapter after the battle beside it on the world map; an act's start (Ram Village,
+Risen carry without the drop flag (`戦場_汎用配置４`, `テーベの下級屍兵Ａ`), evolves for no one (the Devil Axe is found in Grieth's Citadel's entrance). A place's sources count from the next chapter after the battle beside it on the world map; an act's start (Ram Village,
 the Priory) from that act's first battle. The amiibo dungeons' sources sit behind their own switch. Left out: the 7-Eleven quest's Seven
 Sword and Eleven Shield (a Japanese promotion), the illusory heroes' weapons, the classes' unarmed defaults and the spells.
+
+## The Items tab (`scripts/build-fe15-items.py`, `src/data/fe15/fe15Items.ts`)
+
+What `fe15_data.on_items_tab` picks from Item.bin: the Boots and the provisions (kind 11) that raise a stat for good or give EXP (their
+second stat set, `経験成長`: Pegasus Cheese, Nectar, Fruit of Life, Ambrosia, Soma, Nethergranate, the Golden Apple), and the keepsakes
+held for their stats (kind 8 with a first-set stat: Dragon Scale, Mila and Duma Carvings, Coral Fragment). Not the meals, the keepsakes
+that do nothing held (the requests' Handmade Doll and the rest), the cosmetics (kind 12), the marks (13, 14) or the story's prisms and
+cogs (15). The shields and rings stay on the weapon page: they take the weapon's slot, forge, evolve and teach arts. What each does, in
+the code: the use check (`0x44e9c4`) lets a provision always be eaten and anything else only while it would do something (the Boots while
+the unit's Mov bonus is under 2); the use adds the second stat set to the unit's gained points (`0x356968`, held 0-255 and Mov at 2), and
+a stat never shows past its maximum (`0x45195c`); EXP and fatigue go through the eater's liking for the item's `好み属性` (`0x44d77c`,
+`0x44d9dc`), params.bin's `疲労回復率` 0.5, 1, 1.5 and 3 for a dislike, the usual, a like and a love, its `経験取得率` 1 for all four. An
+equipped item's third stat set adds to the growths at a level-up (`0x356238`), as the DLC's Star Shards do. Their sources are the
+weapons' (the same readers, `listed` in `build-fe15-maps.py`). The event sheets' debug sequences (`SUBnn_デバッグ…`, which set a request up
+for testing) give nothing, and a request that draws a random number (`乱数生成`, its gifts checked against `*乱数`) is a chance: the Sluice
+Gate's Dragon Scale or Fruit of Life for a Bonewalker Oil, 1 in 8 while both are left, 1 in 7 once one is taken.
 
 ## Downloadable content (not in the user's files)
 
@@ -175,8 +193,16 @@ its stats are totals (the cartridge's Steel Lance and Blessed Lance read the sam
 star's cost and bonus. Their arts are the cartridge's own (Skill.bin by English name), each checked against the SP the wiki gives; Armor
 Disruptor, Heaven or Hell and Solo Triangle Attack are only the DLC's. The rewards count from Act 1's first battle (the DLC is played
 from the world map's Connect menu: Prima Games' and Twinfinite's guides) behind "Show DLC items". Left out: the Ancient Ring (Clair holds
-it only during Flight from the Ruins) and the DLC's non-weapon items. Not drawn: the DLC's 22 maps (the wikis have no tiles for them;
-Cipher Legends I and II replay Ram Valley and Novis Cemetery with new units).
+it only during Flight from the Ruins) and the DLC's accessories (cosmetic). Not drawn: the DLC's 22 maps (the wikis have no tiles for them;
+Cipher Legends I and II replay Ram Valley and Novis Cemetery with new units). The two treasure dungeons, the Astral Temple (Fledgling
+Warriors) and the Inner Sanctum (Undaunted Heroes), are played again and again: their pots, small, medium and large, each give a random
+item, and some of their foes carry one in place of their own. `DUNGEON_ITEMS` gives each weapon's chance per pot size and whether the
+foes may carry it, from each weapon's page (the dungeons' pages give no list; the Blessed Bow's says it's in the table at 0%), as random
+lines behind the same switch ("sometimes in a pot (small 0.07%, medium 0.66%)"). The Items tab's DLC items, from the wiki's DLC page:
+the twelve Star Shards (growths while equipped, from either dungeon's pots, no chances given) and the Star Jacinth (the Inner Sanctum's
+hermit's, for the twelve and a Black Pearl). Mila's Bounty 1 to 5 were free chapters sent by SpotPass, closed with the 3DS's online
+services on April 8, 2024, so they're never a source (as Shadow Dragon's online shop): the Boots and the Taurus Shard say so; the
+Pitchfork, the Talisman and the Gold Purse, which they alone gave, aren't listed.
 
 ## Mechanics checked in the program (`scripts/fe15_code.py`)
 
@@ -213,6 +239,18 @@ Cipher Legends I and II replay Ram Valley and Novis Cemetery with new units).
   the start of its army's turn, beside the tile's. Reconstruct (`SID_きまぐれ成長`, the Demon Ring, `0x356c0c`): eight random swaps among
   the growths of HP, Strength, Skill, Speed, Luck and Defense before a level-up's rolls; Resistance keeps its own.
 - An art's `内射程` is its nearest reach (Thunderclap and Longearche only from 2 tiles).
+- An art's damage numbers (`0x2f0ca0`, the battle's stats from the art in use, the battle unit's +0x18): its `物理ダメージ減衰` is added to
+  the user's Defense and its `魔法ダメージ減衰` to its Resistance for that battle (Mistdancer's Res +10). Its `物理ダメージ率` is never
+  read for an art: a damage rate is read only from statuses (the shield arts, `SID_G…`, flag 0x10000: `0x30bae8`, `0x2ef900`) and the
+  passive skills of that flag (`0x30d908`), so the Duelist Sword's 104 does nothing. An art's `攻撃率` (Astral Blade's 50) multiplies the
+  attack and its `パラメータ影響率` adds that share of a stat (`0x2f0aa0`).
+- The Falchion's unnamed second skill (`SID_眼光封じ`, Item.bin スキル2): the strike routine (`0x30cdfc`, through `0x451ac0`) nullifies a
+  strike on a unit with `SID_ドーマの眼光` (the Eyeball spell's, which Duma learns) by an attacker without it, so while Duma fights with
+  Eyeball only the Falchion's wielder's strikes land.
+- Item.bin's `フラグ` 0x01: the shop's trade-in check (`ReturnItemSelectMenuItem`, `0x393b30`) won't take it (the Royal Sword, the
+  Falchion, the Golden Dagger, Beloved Zofia). 0x10000, the Grimoire Ring's alone: the enhanced Illusion (the Guru's Lemegeton, DLC)
+  picks illusions of person flag 0x10 instead of 0x08 when the caster's equipped item has it (`0x304314`).
+- Axes: Job.bin's `武器` bit 0x08 is on the Brigand, the Titan and Deimos only, so no class of yours can use one.
 - Hard levels (`0x42df34`): a placed unit's level is its record's +7 (0: its person's `LV`), plus the record's +8 when the difficulty
   byte is 1 (Hard; +9 for a 2, which every record leaves at 0). The amiibo ordeals' guards carry +1 to +5 by room this way, as Fire
   Emblem Wiki gives. A summoned unit's level is its summoner's person +0x27 (`召喚レベル`), plus +0x28 (`召喚ハード`) on Hard
@@ -230,8 +268,8 @@ Cipher Legends I and II replay Ram Valley and Novis Cemetery with new units).
 - The Sage's and Hexlock Shields' misnamed arts: what the game does with them.
 - Whether a flier gets a tile's Avoid: no read of a tile's `回避` was found in the battle's setup or strike routines (only the AI's
   tile scoring reads it), so the terrain table's Avoid is shown for every class.
-- What an art's other numbers do (Roundhouse's `防御貫通率` 50, Duelist Sword's `物理ダメージ率` 104, Tigerstance's and Dragonhaze's
-  `パラメータ影響率`; Thunderclap's help says it halves terrain bonuses, its `地形効果` is 100) and the item skills not read in the
+- What an art's other numbers do (Roundhouse's `防御貫通率` 50, Tigerstance's and Dragonhaze's `パラメータ影響率`; Thunderclap's help
+  says it halves terrain bonuses, its `地形効果` is 100) and the item skills not read in the
   program (Miracle, the damage-halving skills, Evade Critical, Vengeful Cry, the poison and stun strikes): their help text.
 - The Final Battle's setting sets one of Duma's capabilities (`UnitSetCapability(Duma, 7, 3)`) on Hard: which one.
 - What wakes Rigel Castle's Rudolf and six Bow Knights on Hard (`AI_AC_Null`: their orders wait on nothing their records name). Its

@@ -61,6 +61,23 @@ def item_bin():
     return load('Data/Item.bin.lz')
 
 
+# Item.bin's three stat sets: the first counts while the item is equipped, the second is added for good when it's used (0x356968,
+# to the unit's gained points), the third to the growths at each level-up while it's equipped (0x356238).
+STAT_FIELDS = ['HP+', '力+', '技+', '速さ+', '運+', '守備+', '魔防+', '移動+']
+
+
+def on_items_tab(r):
+    """An item the Armory's Items tab lists (the second audit, 2026-12-13): one used for a lasting gain (the Boots, and the provisions
+    that raise a stat for good or give EXP: their second stat set, 経験成長) or a keepsake held for its stats (the Dragon Scale: kind 8
+    with a first-set stat). Not the meals, the keepsakes that do nothing held, the cosmetics, the marks, nor the story's prisms and
+    cogs."""
+    if r['種類'] not in (8, 11):
+        return False
+    gain = any(r[f + '#2'] for f in STAT_FIELDS) or r['経験成長']
+    held = r['種類'] == 8 and any(r[f] for f in STAT_FIELDS)
+    return bool(gain or held)
+
+
 def item_name(iid):
     r = items().by_id.get(iid)
     return say(r['名前'], 'Item') if r else None

@@ -13,6 +13,9 @@ export interface Fe15Art {
   avo?: number
   crit?: number
   range?: number
+  /** Added to the user's Def and Res in the battle it's used in (Skill.bin's 物理ダメージ減衰 and 魔法ダメージ減衰: 0x2f0ca0). */
+  def?: number
+  res?: number
   /** The nearest a foe can be for the art (Skill.bin's 内射程, where it's past the weapon's own: Thunderclap, Longearche). */
   minRange?: number
   /** Fought against the foe's Resistance (スキルフラグ 0x200, which sets the battle's magic flag: 0x2f071c). */
@@ -49,6 +52,8 @@ export interface Fe15Weapon extends ChapterWeapon {
   /** The first row of its forge list: its value in marks (a blacksmith trades it in for half of that and of its stars' costs, rounded
    * down: 0x466128 silver, 0x4660a4 gold). */
   markValue?: { silver: number; gold: number }
+  /** A blacksmith won't take it in trade (Item.bin's フラグ 0x01: the shop's trade-in check, 0x393b30). */
+  noTradeIn?: true
   forge?: Fe15Star[]
   evolve?: Fe15Evolution[]
   /** Downloadable content (scripts/fe15_dlc.py). */

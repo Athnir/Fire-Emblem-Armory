@@ -1288,12 +1288,18 @@ def event_gifts():
                 a = max(act, min_act(parent, seen + (seq,)))
                 best = a if best is None else min(best, a)
             return best or 0
+        # A sequence that draws a random number (乱数生成, 0 to 引数２ - 1) gives the item a row checks it against (条件1 '*乱数'):
+        # the Sluice Gate's and the Forest Village's requests, one of several things at random.
+        draws = {seq: r['引数２'] for seq, r in rows if r['コマンド'] == '乱数生成'}
         for seq, r in rows:
             if r['コマンド'] == 'アイテム入手':
                 iid = r['引数１（ジャンプ先）'] if isinstance(r['引数１（ジャンプ先）'], str) else None
                 if iid and iid.startswith('IID_'):
-                    out.append({'location': loc, 'seq': seq or '', 'iid': iid, 'act': max(act_condition(r), min_act(seq)),
-                                'cost': request_cost(rows, seq or '')})
+                    g = {'location': loc, 'seq': seq or '', 'iid': iid, 'act': max(act_condition(r), min_act(seq)),
+                         'cost': request_cost(rows, seq or '')}
+                    if r.get('条件1') == '*乱数' and draws.get(seq):
+                        g['chance'] = draws[seq]
+                    out.append(g)
             if r['コマンド'] == '仲間入り':
                 for a in (r.get('引数１（ジャンプ先）'), r.get('引数２'), r.get('引数３'), r.get('引数４')):
                     if isinstance(a, str) and a and not a.startswith('*'):
@@ -1367,6 +1373,11 @@ SCRIPT_NODE = {'Dng_迷路_戦神の試練': '戦神の試練', 'Dng_迷路_女�
 # skip-the-scene copies of real joins.
 LEFT_OUT = ('SUB711', 'アドベンチャーをスキップ')
 WEAPON_KINDS = {1, 2, 3, 4, 7, 9, 10}
+
+
+def listed(r):
+    """An item whose sources are written: a weapon, shield or ring, or one the Items tab lists (fe15_data.on_items_tab)."""
+    return r['種類'] in WEAPON_KINDS or D.on_items_tab(r)
 BLACKSMITHS = ['森の村内部', '山の村', 'リゲルの村', '賢者の里', 'フリアの港']
 
 
@@ -1502,7 +1513,7 @@ def main():
                 chance[iid] += w
             for iid, w in chance.items():
                 r = ITEMS.by_id.get(iid)
-                if r and r['種類'] in WEAPON_KINDS:
+                if r and listed(r):
                     add(iid, mid, 'random' + ('-later' if later else ''),
                         f"Sometimes in a {CONTAINER.get(container, container)} in {place(node)} ({100 * w / total:.3g}%)")
     # Who joins carrying what: each army's lord from their army's first map (Alm in Act 1, Celica in Act 2); the events' 仲間入り give
@@ -1514,15 +1525,26 @@ def main():
         if it:
             add(it, first_of_act[(act, army)], 'kit', f'Carried by {unit_name(pid)} when they join')
     # Events: what villagers and the story hand over, and who joins carrying what.
+    # A random gift's draws (1 in 8 while both of the Sluice Gate's once-only items are left, 1 in 7 once one is taken) are one line.
+    chances = defaultdict(set)
+    for g in event_gifts():
+        if g.get('chance'):
+            chances[(g['location'], g['iid'], g['cost'])].add(g['chance'])
     for g in sorted(event_gifts(), key=lambda g: where.rank(g['location'], g['act'])):
-        if g['seq'].startswith(LEFT_OUT) or g['location'] in ('Sample',) or not where.known(g['location']):
+        # The debug sequences (SUBnn_デバッグ…) set a request up for testing: no one plays them.
+        if g['seq'].startswith(LEFT_OUT) or 'デバッグ' in g['seq'] or g['location'] in ('Sample',) or not where.known(g['location']):
             continue
         mid, later = where.of(g['location'], g['act'])
         if 'iid' in g:
             r = ITEMS.by_id.get(g['iid'])
-            if r and r['種類'] in WEAPON_KINDS:
-                add(g['iid'], mid, 'gift' + ('-later' if later else ''),
-                    f"Given in {place(where.node(g['location']))}" + (f" {g['cost']}" if g.get('cost') else ''))
+            if r and listed(r):
+                odds = sorted(chances.get((g['location'], g['iid'], g['cost']), ()), reverse=True)
+                text = f"Given in {place(where.node(g['location']))}" + (f" {g['cost']}" if g.get('cost') else '')
+                if odds:
+                    add(g['iid'], mid, 'random' + ('-later' if later else ''),
+                        f"Sometimes given in {text[len('Given in '):]} ({' or '.join(f'1 in {n}' for n in odds)})")
+                else:
+                    add(g['iid'], mid, 'gift' + ('-later' if later else ''), text)
         else:
             pid = 'PID_' + g['join']
             p = person(pid)
@@ -1533,6 +1555,22 @@ def main():
             if it:
                 way = f", if Celica's army takes the {DESERT_JOINS[pid]} desert" if pid in DESERT_JOINS else ''
                 add(it, mid, 'kit' + ('-later' if later else ''), f'Carried by {unit_name(pid)} when they join{way}')
+    # Examining a place's rooms (Access.bin's 拠点_<place>_<room> points of kind 266): what lies there to pick up, once, counted from
+    # the place's map as its event gifts are. Three hand their item over through an event sequence (the Southern Outpost's Lightning
+    # Sword, Zofia Castle's Ridersbane, the Pirate Throne's Steel Sword): those are the gifts above (the second audit, 2026-12-13).
+    given = {(g['location'], g['iid']) for g in event_gifts() if 'iid' in g}
+    for part, points in access_points().items():
+        m_ = re.fullmatch(r'拠点_(.+)_([^_]+)', part)
+        if not m_ or not where.known(m_.group(1)):
+            continue
+        loc, room = m_.groups()
+        # A fort's rooms are named under its interior (MID_拠点_南の砦内部_玄関), the place the examination is made in.
+        node = loc + '内部' if D.say(f'MID_拠点_{loc}内部_{room}', 'Name') else loc
+        mid, later = where.of(node if where.known(node) else loc)
+        for pt in points:
+            r = ITEMS.by_id.get(pt['item'])
+            if pt['kind'] == 266 and r and listed(r) and not given & {(loc, pt['item']), (node, pt['item'])}:
+                add(pt['item'], mid, 'find' + ('-later' if later else ''), f'Found in {place(node)} ({room_name(node, room)})')
     # Scripts' ItemGain: the story's rewards in battles and dungeons.
     for path in sorted(os.listdir(os.path.join(ROMFS, 'Scripts'))):
         key = path[:-4]
@@ -1544,7 +1582,7 @@ def main():
         for hd in ch.hs:
             for iid in convoy_gains(hd):
                 r = ITEMS.by_id.get(iid)
-                if r and r['種類'] in WEAPON_KINDS:
+                if r and listed(r):
                     add(iid, battle_ids[battle] if battle else node_map[node], 'gift', text.format(place=place(node)))
             for (pid,) in ch.calls(hd, 'ev::JoinUnit'):
                 p = person(pid)
@@ -1615,6 +1653,26 @@ def main():
     # their own switch.
     for name, (pack, dlc_map, how) in DLC.REWARDS.items():
         sources[name].append({'mapId': DLC.OPENS_AT, 'kind': 'dlc-reward', 'text': f'DLC map {dlc_map} ({pack}): {how}, once'})
+    # And the two treasure dungeons' random items: a pot's chance by its size, and the foes that may carry one.
+    for name, by in DLC.DUNGEON_ITEMS.items():
+        assert name in {item_name(iid) for iid, r in ITEMS.by_id.items() if r['種類'] in WEAPON_KINDS}, name
+        for key, (small, medium, large, *foes) in by.items():
+            dungeon, pack = DLC.DUNGEONS[key]
+            pots = ', '.join(f'{size} {chance:g}%' for size, chance in (('small', small), ('medium', medium), ('large', large))
+                             if chance is not None)
+            sources[name].append({'mapId': DLC.OPENS_AT, 'kind': 'dlc-random',
+                                  'text': f'DLC map {dungeon} ({pack}): sometimes in a pot ({pots})'})
+            if foes:
+                sources[name].append({'mapId': DLC.OPENS_AT, 'kind': 'dlc-random-drop',
+                                      'text': f'DLC map {dungeon} ({pack}): sometimes carried by its foes, in place of their own item'})
+    # The DLC's items (the Items tab's): the Star Shards from either dungeon's pots, the Star Jacinth from the Inner Sanctum's hermit.
+    for name in DLC.DLC_ITEMS:
+        if name == 'Star Jacinth':
+            dungeon, pack = DLC.DUNGEONS[DLC.STAR_JACINTH[0]]
+            sources[name].append({'mapId': DLC.OPENS_AT, 'kind': 'dlc-gift', 'text': f'DLC map {dungeon} ({pack}): {DLC.STAR_JACINTH[1]}'})
+            continue
+        for dungeon, pack in DLC.DUNGEONS.values():
+            sources[name].append({'mapId': DLC.OPENS_AT, 'kind': 'dlc-random', 'text': f'DLC map {dungeon} ({pack}): sometimes in a pot'})
     # The list each map is in: the story (the battles everyone fights), the optional battles (the skippable ones, Act 6 and the amiibo
     # ordeals) and the skirmishes (the dungeons' wandering foes). And the story map from which each of the others opens: the first
     # story map after it; Act 6 with the Final Battle (the story is over: the user's spoiler rule), the amiibo dungeons with Act 3 (their
@@ -1645,6 +1703,12 @@ def main():
         for gr in m.get('reinforcements', []):
             gr['units'] = merge_levels(gr['units'])
     gm.write_maps(GAME, TITLE, SCRIPT, [encode_grid(m) for m in maps])
+    # A chance (a container's pick, a random drop or gift, the DLC dungeons' pots): under the spoiler block an item on the Items tab
+    # never first turns up from one (the user's call, 2026-12-06).
+    for lst in sources.values():
+        for s_ in lst:
+            if re.sub(r'^(amiibo|dlc)-', '', s_['kind']).startswith('random'):
+                s_['random'] = True
     gm.write_sources(GAME, TITLE, SCRIPT, sources, prefixes=('amiibo-', 'dlc-'), diffs=DIFFS)
     gm.write(GAME, f'{GAME}Opens.ts', [
         '/*',

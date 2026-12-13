@@ -128,7 +128,7 @@ new game, so the same fixes don't have to be caught again. When the user settles
   Archanean Chronicles and DLC chapters: the user's call, 2026-11-26); a side story of several chapters whose finish pays into the
   main game (Fell Xenologue, Cindered Shadows) is listed behind its switch instead. A shop that needed an online service, now closed
   (Shadow Dragon's online shop over Nintendo Wi-Fi Connection), is never a source: what it sold says so on its datasheet (the user's
-  call, 2026-12-05).
+  call, 2026-12-05). The same for gifts sent by SpotPass (Echoes' Mila's Bounty, closed on April 8, 2024).
 - **Your units' gear counts once, from the chapter each unit first joins** (`kitAt` on a weapon in Path of Radiance and Radiant
   Dawn, `kit` in Fates): the weapon page says nothing about it, the weapon simply turns up in the list at the right chapter. In Path
   of Radiance (`build-fe9-items.py`'s `kit()`) a group a script places on your side (Ranulf's in Ch.23's opening), the first

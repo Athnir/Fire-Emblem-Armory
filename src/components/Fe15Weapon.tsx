@@ -39,6 +39,8 @@ export function Fe15WeaponExtra({ weapon: w }: { weapon: Fe15Weapon }) {
                       a.avo ? `Avo ${signed(a.avo)}` : '',
                       a.crit ? `Crit ${signed(a.crit)}` : '',
                       a.range ? `Range ${signed(a.range)}` : '',
+                      a.def ? `Def ${signed(a.def)}` : '',
+                      a.res ? `Res ${signed(a.res)}` : '',
                       a.minRange ? `only from ${a.minRange} tiles away` : '',
                       a.strikes ? `${a.strikes} hits` : '',
                       a.attack ? `${a.attack}% attack` : '',
@@ -54,7 +56,7 @@ export function Fe15WeaponExtra({ weapon: w }: { weapon: Fe15Weapon }) {
                 </li>
               ) : (
                 <li key={i} className="text-neutral-500">
-                  An art the item names as <code>{a.id}</code>, which no skill has (see the notes below).
+                  It teaches no art: the item names <code>{a.id}</code>, which no skill has.
                 </li>
               ),
             )}
@@ -113,8 +115,10 @@ export function Fe15WeaponExtra({ weapon: w }: { weapon: Fe15Weapon }) {
       )}
       {w.markValue && (w.markValue.silver > 0 || w.markValue.gold > 0) && (
         <p className="text-xs text-neutral-500">
-          Value: {markWords(w.markValue.silver, w.markValue.gold)}. A blacksmith trades it in for half of that and of what its stars cost,
-          rounded down.
+          Value: {markWords(w.markValue.silver, w.markValue.gold)}.{' '}
+          {w.noTradeIn
+            ? "It can't be traded in."
+            : 'A blacksmith trades it in for half of that and of what its stars cost, rounded down.'}
         </p>
       )}
     </div>
