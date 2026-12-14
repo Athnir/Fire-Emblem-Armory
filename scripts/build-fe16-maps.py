@@ -476,6 +476,9 @@ PROLOGUE_ARMY = [0, 2, 3, 4]
 # every house; Catherine from 4 and Cyril from 5 for the Blue Lions and the Golden Deer only, on the Black Eagles' side only on Silver
 # Snow from Chapter 12 (where both join on their own), never on Crimson Flower.
 RECRUITS = (32, 34, 33, 28, 29, 31)
+# The Expansion Pass's recruits, by the monastery chapter their talk opens: the Ashen Wolves (Yuri, Balthus, Constance, Hapi) in the Abyss
+# from Chapter 2 (the update's LO11_01: no chapter condition, the Abyss open from Chapter 2), Anna from Chapter 3 (LO11_00's event 3).
+PASS_RECRUITS = {1040: 2, 1041: 2, 1042: 2, 1043: 2, 1046: 3}
 PLAYER_SLOT = 299        # the person a slot you fill holds ("Player")
 NO_ARMY = 4              # a unit record's army byte: 0 yours, 1 the foe, 2 green, 3 a third army, 4 none (never on the map)
 # A unit record's rank (+33) of 4, 5 or 6 isn't a unit but a reinforcement point: from the turn it's placed, a copy of the record comes in
@@ -494,6 +497,9 @@ NAME_SHARED = {}
 for _r in D.persons():
     _n = struct.unpack_from('<H', _r, 18)[0]
     NAME_SHARED[_n] = NAME_SHARED.get(_n, 0) + 1
+
+
+EMPTIED = -1   # Battle.granted: a start event's RemoveInventory, which empties the unit's items before what it's given
 
 
 def is_person(u):
@@ -905,7 +911,9 @@ class Battle:
 
     def granted(self, diff):
         """What the start's events hand units ({slot: [global item]}: GrantItem to a unit's slot, a foe's weapon by difficulty:
-        Insurmountable's Steel Bows)."""
+        Insurmountable's Steel Bows), in order, `EMPTIED` where one empties the unit's items first (RemoveInventory: The Battle of Garreg
+        Mach's Maddening Cavalier loses its Crescent Sickle for a Silver Lance; Clash at the Imperial Capital's Hegemon Edelgard is
+        given Crest of Flames Power (227) on Normal and Hard, (228) on Maddening)."""
         _, ran = self.start(diff)
         out = {}
         for e in self.events:
@@ -913,6 +921,8 @@ class Battle:
                 for name, args in e['actions']:
                     if name == 'GrantItem' and args[0] and args[0] < 300:
                         out.setdefault(args[0], []).append(args[1])
+                    elif name == 'RemoveInventory' and args[0] and args[0] < 300:
+                        out[args[0]] = [EMPTIED]
         return out
 
     def is_point(self, slot):
@@ -995,9 +1005,11 @@ def unit_entry(b, slot, tile, diff, victory, came=None):
     cls = unit_class(u)
     lv = level_of(b, u, diff)
     inv = inventory(u, lv)
-    # What the opening hands it goes in its first free slot.
+    # What the opening hands it goes in its first free slot, after emptying its items where the opening does (`EMPTIED`).
     for g in b.grants(diff).get(slot, []):
-        if len(inv) < 6 and g not in [x for x, _ in inv]:
+        if g == EMPTIED:
+            inv = []
+        elif len(inv) < 6 and g not in [x for x, _ in inv]:
             inv.append([g, False])
     army = u['army']
     commander = u['rank'] == 0 and army == 1
@@ -3606,6 +3618,46 @@ def persuade_notes(b, m):
                     u['note'] = f"{u['note']}; {words}" if u.get('note') else words[0].upper() + words[1:]
 
 
+def mid_battle_gear(b, map_id, source):
+    """What an event after the start gives a foe (GrantItem to its slot: Hegemon Edelgard's Twin-Crest Power) or a foe it turns into
+    (ReplaceUnitBAI, the new record's items: Combat at Tailtean Plains' Kingdom soldiers become Demonic Beasts with Lost Crest Stones), on
+    each difficulty where the event can run: 'foe-later' and 'drop-later' lines, seen from the next chapter."""
+    for d, dname in enumerate(b.diffs):
+        _, ran = b.start(d)
+        ctx = {'diff': d, 'routes': b.house[3], 'recruited': b.army, 'left': b.left}
+        for e in b.events:
+            if e['num'] in ran or not can_run(b, e, ctx):
+                continue
+            for name, args in e['actions']:
+                if name == 'GrantItem' and 0 < args[0] < 300 and D.listed_item(args[1]):
+                    r = b.record(args[0])
+                    if r['army'] in (1, 3):
+                        kind, verb = carried(args[1], 'foe-later')
+                        source(item_name(args[1]), map_id, kind, f'{verb} {foe_words(r)}, mid-chapter', [dname])
+                elif name == 'ReplaceUnitBAI':
+                    r = b.record(args[0])
+                    if r['army'] not in (1, 3):
+                        continue
+                    for g, dropping in inventory(r, level_of(b, r, d)):
+                        if D.listed_item(g):
+                            kind, verb = ('drop-later', 'Dropped by') if dropping else carried(g, 'foe-later')
+                            source(item_name(g), map_id, kind, f'{verb} {foe_words(r)}, mid-chapter', [dname])
+
+
+def carried(g, kind):
+    """A foe's item it doesn't drop, as a source line's kind and first words: a thief's to steal where Steal can take it
+    (`D.stealable`: equipment and items, never a weapon, a spell or the regalia), as 'steal' or 'steal-later'; else what shows who
+    carries a foe-only item (`kind`, 'foe' or 'foe-later', which the writer keeps only where nothing else gives it)."""
+    if D.stealable(g):
+        return kind.replace('foe-generic', 'steal').replace('foe', 'steal'), 'Steal from'
+    return kind, 'Carried by'
+
+
+def foe_words(r):
+    """A foe's record as a source line names it: its person, or 'a foe' and its class."""
+    return D.person_shown_name(r['person']) if is_person(r) else f'a foe {class_name(unit_class(r))}'
+
+
 def battle_list():
     """Every story battle once per way it's fought: White Clouds (the Prologue to Chapter 11) once, or once per house where the houses
     fight it differently (`PER_HOUSE`); from Chapter 12 each route's own battles (fixed_flow.bin), once per route that fights them."""
@@ -3768,11 +3820,12 @@ def main():
                         continue
                     who = e['name'] if not e.get('generic') else f"a foe {e['name']}" if u['army'] == 1 else f"a {e['name']}"
                     for g, dropping in inv:
-                        if dropping and 10 <= g < 600:
+                        if dropping and D.listed_item(g):
                             source(item_name(g), map_id, 'drop', f'Dropped by {who}', [dname])
-                        elif 10 <= g < 600 and u['army'] in (1, 3):
-                            kind = 'foe-generic' if e.get('generic') else 'foe'
-                            source(item_name(g), map_id, kind, f"Carried by {who}{'' if e.get('generic') else ', a foe'}", [dname])
+                        elif D.listed_item(g) and u['army'] in (1, 3):
+                            kind, verb = carried(g, 'foe-generic' if e.get('generic') else 'foe')
+                            tail = '' if e.get('generic') or verb != 'Carried by' else ', a foe'
+                            source(item_name(g), map_id, kind, f'{verb} {who}{tail}', [dname])
                 per_diff.append(units)
             m['units'] = gm._merge_units(per_diff, b.diffs)
             if b.diffs != DIFFS:
@@ -3815,7 +3868,7 @@ def main():
                 if b.rows[c['y']][c['x']][0] != D.CHEST_TERRAIN:
                     continue
                 m['objects'].append({'type': 'chest', 'tile': b.app(c['x'], c['y']), 'contents': item_name(c['item'])})
-                if 10 <= c['item'] < 600:
+                if D.listed_item(c['item']):
                     source(item_name(c['item']), map_id, 'chest', 'In a chest', list(b.diffs))
             scen_ids.setdefault(s, []).append(map_id)
             # What the battle's script gives (GrantItem: a slot, a global item number) once it's won; a gift that checks the count of
@@ -3834,8 +3887,9 @@ def main():
                         names = [item_name(g) for g in gifts]
                         m['notes'].append(f"When {words}: {', '.join(names[:-1]) + ' and ' + names[-1] if len(names) > 1 else names[0]}.")
                         for g in gifts:
-                            if 10 <= g < 600:
-                                source(item_name(g), map_id, 'event', f'Given when {words}', list(b.diffs))
+                            if D.listed_item(g):
+                                # A talk's gift mid-battle counts from the next chapter (the ruleset's talk-later).
+                                source(item_name(g), map_id, 'event-later', f'Given when {words}', list(b.diffs))
                     continue
                 conds = [c for c in _flat(e['raw']) if c[0] == 'CheckVariableValue']
                 if loot and any(c[1][1] == loot['count'] for c in conds):
@@ -3852,7 +3906,7 @@ def main():
                         if line not in rewards:
                             rewards.append(line)
                 for g in gifts:
-                    if 10 <= g < 600:
+                    if D.listed_item(g):
                         source(item_name(g), map_id, 'event-later', 'Given when the battle is won' + (f', {words}' if words else ''))
             if loot:
                 kinds = [plural(k) for k in dict.fromkeys(class_name(unit_class(b.record(slot))) for slot in sorted(b.loot))]
@@ -3873,8 +3927,14 @@ def main():
                     for u, inv in units:
                         who = u['name'] if not u.get('generic') else f"a foe {u['name']}"
                         for g, dropping in inv:
-                            if dropping and 10 <= g < 600:
+                            if dropping and D.listed_item(g):
                                 source(item_name(g), map_id, 'drop-later', f'Dropped by {who}, arriving mid-chapter', [dname])
+                            elif D.listed_item(g) and u['type'] != 'ally':
+                                # What an arrival carries (the foe-only weapons' carriers: Rhea's Sword of Seiros, the Golems' Lance of
+                                # Light, the Black Beast's Crest Stone; a thief's to steal), seen from the next chapter.
+                                kind, verb = carried(g, 'foe-later')
+                                source(item_name(g), map_id, kind, f'{verb} {who}, arriving mid-chapter', [dname])
+            mid_battle_gear(b, map_id, source)
             for u in m['units']:
                 if u.get('difficulties') == list(b.diffs):
                     u.pop('difficulties')
@@ -4238,31 +4298,82 @@ def main():
     # Starting gear (fixed_persondata.bin section 6): Byleth and the lords from the Prologue, each house's students from its Chapter 1.
     for p in PROLOGUE_ARMY:
         for g in D.starting_items(p):
-            if 10 <= g < 600:
+            if D.listed_item(g):
                 source(item_name(g), 'fe16-0', 'kit', f'Carried by {D.person_shown_name(p)} from the start')
     for key, people in STUDENTS.items():
         for p in people:
             if p in PROLOGUE_ARMY:
                 continue
             for g in D.starting_items(p):
-                if 10 <= g < 600:
+                if D.listed_item(g):
                     source(item_name(g), f'fe16-1-{key}', 'kit', f'Carried by {D.person_shown_name(p)} on joining')
     # The faculty and knights you can recruit (the monastery's script, file 360: each RecruitTalk's route and chapter checks) bring their
     # own gear (persondata section 6): Catherine her Thunderbrand from Chapter 4 for the Blue Lions and the Golden Deer, from Chapter 12
     # on Silver Snow.
+    # Every join but the house's own students' at the start adds the person's join items too (`D.join_items`: the faculty's
+    # Intermediate Seal, the Ashen Wolves' Abyssian Exam Pass, Anna's Large Bullion).
     for p in RECRUITS:
         for map_id, kind in recruit_maps(p):
-            for g in D.starting_items(p):
-                if 10 <= g < 600:
+            for g in D.starting_items(p) + D.join_items(p):
+                if D.listed_item(g):
                     source(item_name(g), map_id, kind, f'Carried by {D.person_shown_name(p)} on joining')
+    # Those who join on their own (`STORY_JOINS`, read in the program) bring their gear (persondata section 6) as they join: Flayn from
+    # Chapter 7 in every house, Seteth from Chapter 12 on Silver Snow, Azure Moon and Verdant Wind, Gilbert at Azure Moon's time skip.
+    # Catherine, Cyril and Shamir, recruits too, have their lines above.
+    for p, (chapter, routes) in STORY_JOINS.items():
+        if p in RECRUITS:
+            continue
+        if chapter < PART_TWO:
+            houses = {HOUSE_OF[k] for k in routes} | ({'be'} if 'ss' in routes else set())
+            join_maps = chapter_maps(chapter, houses=sorted(houses))
+        else:
+            join_maps = chapter_maps(chapter, keys=routes)
+        for map_id in join_maps:
+            for g in D.starting_items(p) + D.join_items(p):
+                if D.listed_item(g):
+                    source(item_name(g), map_id, 'kit', f'Carried by {D.person_shown_name(p)} on joining')
+    # The Expansion Pass's recruits (its own monastery scripts: the Abyss's Ashen Wolves from Chapter 2, LO11_01; Anna from Chapter 3,
+    # LO11_00, in every house) bring theirs too, behind the pass's switch (the line says 'the Expansion Pass').
+    for p, chapter in PASS_RECRUITS.items():
+        for g in D.starting_items(p) + D.join_items(p):
+            if D.listed_item(g):
+                source(item_name(g), f'fe16-{chapter}', 'kit', f'Carried by {D.person_shown_name(p)} on joining (the Expansion Pass)')
+    # A student another house recruits (the monastery script's RecruitTalk: `can_have`) brings their join item, from the first chapter
+    # that house can have them: Bullion from most nobles, a greenhouse booster from most commoners (their own gear is counted already,
+    # in their house's Chapter 1).
+    for own, people in STUDENTS.items():
+        for p in people:
+            for key, _, _, _ in HOUSES:
+                first = next((c for c in range(1, PART_TWO) if key != own and can_have(p, key, c)), None)
+                if first is None:
+                    continue
+                map_id = f'fe16-{first}-{key}' if first in PER_HOUSE else f'fe16-{first}'
+                for g in D.join_items(p):
+                    source(item_name(g), map_id, 'kit', f'Brought by {D.person_shown_name(p)}, recruited from another house')
     scene_gifts(source, scen_ids)
+    quest_and_tournament_sources(source)
     # The monastery's armory (fixed_shopdata.bin section 0): open from Chapter 1 (after the Prologue), its stock by the shop's level
-    # (+16, +17, +18: how many, 0xFF unlimited, 0 none). What raises the level isn't traced yet (README).
-    shop_lines(sources, D.table(D.SHOPDATA, 0), "Sold at the monastery's armory", 16)
+    # (+16, +17, +18: how many, 0xFF unlimited, 0 none), the level by the month (`level_maps`).
+    shop_lines(sources, D.table(D.SHOPDATA, 0), "Sold at the monastery's armory", 16, timed=True)
     # The Abyss's Pagan Altar (the Expansion Pass; fixed_shopdata.bin section 9: +0 the renown, +8 the weapon, +12 availability, +15
     # to +17 its stock by level), read as the armory is: open from Chapter 1 on (Fire Emblem Wiki: the Blessed Lance 'Pagan Altar,
     # Chapter 1 onward'), what raises its level not traced.
     shop_lines(sources, D.table(D.SHOPDATA, 9), "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass)", 15)
+    # The armory's equipment and the item shop (sections 1 and 2: +8 u16 the equipment or item, +12 availability, +13 to +15 its stock
+    # by level), the same way; the Pagan Altar's equipment and items (sections 10 and 11: +10 availability, +12 to +14 the stock).
+    equipment = lambda r: struct.unpack_from('<H', r, 8)[0] + 600  # noqa: E731
+    items = lambda r: struct.unpack_from('<H', r, 8)[0] + 1000  # noqa: E731
+    shop_lines(sources, D.table(D.SHOPDATA, 1), "Sold at the monastery's armory", 13, timed=True, item=equipment)
+    shop_lines(sources, D.table(D.SHOPDATA, 2), "Sold at the monastery's item shop", 13, timed=True, item=items)
+    shop_lines(sources, D.table(D.SHOPDATA, 10), "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass)", 12, item=equipment,
+               avail_at=10)
+    shop_lines(sources, D.table(D.SHOPDATA, 11), "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass)", 12, item=items,
+               avail_at=10)
+    # Anna's shop (section 7: +4 the global item, +6 availability, +7 its one stock), open once the quest 'The Secret Shop' is done, in
+    # every route's Chapter 15 (Fire Emblem Wiki's quest list: README, Unconfirmed).
+    shop_lines(sources, D.table(D.SHOPDATA, 7), "Sold at Anna's shop", 7, item=lambda r: struct.unpack_from('<H', r, 4)[0], avail_at=6,
+               levels=1, opens=chapter_maps(ANNA_SHOP))
+    wiki_item_sources(sources)
     for (name, map_id, kind, text), ds in held.items():
         line = {'mapId': map_id, 'kind': kind, 'text': text}
         if len(ds) < len(DIFFS):
@@ -4298,28 +4409,66 @@ def outline_named_areas(m):
             g['areas'] = areas
 
 
-def shop_lines(sources, records, words, stock_at):
-    """A shop's weapons (a fixed_shopdata.bin section: +8 u16 the weapon, +12 availability, three bytes from `stock_at` its stock at
-    levels 1-3: how many, 0xFF unlimited, 0 none) as sources open from Chapter 1: a line per level that stocks it ('once it reaches
-    level 2'), the count where it's limited, up to the first level with unlimited stock. Regular stock (availability 1) is its level's
-    count each month; a limited offer (2) gains on a raise only what the new level's count adds to the old one's (the shops' update,
-    `0x3de7b0`: README), so it has a line only where that adds some, with what it adds."""
+# The monastery's shops' level (fixed_lobby_common.bin, file 24, section 0: a record per month, 12 bytes): the shops' update
+# (`0x3de7b0`) reads each chapter's month (fixed_flow.bin +25, through 0x3d8620) and raises the shops to the month's level, never
+# lowering it (the guild's at +11, 0x3de9c4; the item shops' at +7, 0x3dedb8; the armory's +9, every month the same as the other two):
+# 1 from the start, 2 from Chapter 8's month, 3 from Part II's second (Crimson Flower's Chapter 12, the other routes' Chapter 14).
+MONTHS, ARMORY_LEVEL = 24, 9
+LEVEL_ROUTES = {'cf': ('be', D.CRIMSON_FLOWER), 'ss': ('be', D.SILVER_SNOW), 'am': ('bl', D.AZURE_MOON), 'vw': ('gd', D.VERDANT_WIND)}
+
+
+def level_maps(level):
+    """The maps where the armory first reaches `level`, on each route: a White Clouds chapter (its house's own map where the chapter is
+    one) or the route's own from Chapter 12."""
+    months = D.table(MONTHS, 0)
+    out = set()
+    for key, (house, section) in LEVEL_ROUTES.items():
+        flow, battles, held = D.table(D.FLOW, section), D.flow(section), 1
+        for chapter in range(1, len(flow)):
+            m = flow[chapter][25]
+            held = max(held, months[m if m < len(months) else 0][ARMORY_LEVEL])
+            if held >= level:
+                if chapter < PART_TWO:
+                    out.add(f'fe16-{chapter}-{house}' if chapter in PER_HOUSE else f'fe16-{chapter}')
+                else:
+                    out.add(f'fe16-{battles[chapter]}-{key}')
+                break
+    return sorted(out)
+
+
+def shop_lines(sources, records, words, stock_at, timed=False, item=None, avail_at=12, levels=3, opens=None):
+    """A shop's stock (a fixed_shopdata.bin section: `item(r)` the global item, +8 u16 a weapon by default; `avail_at` its
+    availability; `levels` bytes from `stock_at` its stock at levels 1-3: how many, 0xFF unlimited, 0 none) as sources open from Chapter
+    1: a line per level that stocks it ('once it reaches level 2'), the count where it's limited, up to the first level with unlimited
+    stock. Regular stock (availability 1) is its level's count each month; a limited offer (2) gains on a raise only what the new level's
+    count adds to the old one's (the shops' update, `0x3de7b0`: README), so it has a line only where that adds some, with what it adds.
+    `timed`: the monastery's armory and item shop, whose levels 2 and 3 come with the months (`level_maps`); the Pagan Altar's levels
+    aren't traced, so its lines stay from Chapter 1. `opens`: the maps a shop of one level opens at, where it isn't Chapter 1 (Anna's)."""
+    item = item or (lambda r: struct.unpack_from('<H', r, 8)[0] + 10)
     for r in records:
-        w = struct.unpack_from('<H', r, 8)[0]
-        if not (6 <= w < 500) or not r[12]:
+        g = item(r)
+        if not D.listed_item(g) or not r[avail_at] or (g < 600 and not 6 <= g - 10 < 500):
             continue
-        name = D.weapon_label(w)
+        name = item_name(g)
         before = 0
-        for lv in range(3):
+        for lv in range(levels):
             n = r[stock_at + lv]
-            if r[12] == D.LIMITED and n != 0xFF:
+            if r[avail_at] == D.LIMITED and n != 0xFF:
                 n, before = max(0, n - before), max(before, n)
             if n == 0:
                 continue
-            entry = {'mapId': 'fe16-0', 'kind': 'town-shop-later', 'text': words + ('' if lv == 0 else f' once it reaches level {lv + 1}')}
-            if n != 0xFF:
-                entry['limited'] = n
-            sources.setdefault(name, []).append(entry)
+            text = words + ('' if lv == 0 else f' once it reaches level {lv + 1}')
+            if opens:
+                places = [(m, 'town-shop') for m in opens]
+            elif lv == 0 or not timed:
+                places = [('fe16-0', 'town-shop-later')]
+            else:
+                places = [(m, 'town-shop') for m in level_maps(lv + 1)]
+            for map_id, kind in places:
+                entry = {'mapId': map_id, 'kind': kind, 'text': text}
+                if n != 0xFF:
+                    entry['limited'] = n
+                sources.setdefault(name, []).append(entry)
             if n == 0xFF:
                 break   # unlimited from this level on: the higher levels add nothing
 
@@ -4349,6 +4498,9 @@ STORY_SCENES = [
 # or in the scene before it, TALK_EV03_{2k}), and the DLC paralogues' (the update's TALK_EV06_001, _003 and _005, after The Secret
 # Merchant, Black Market Scheme and A Cursed Relic: Anna, Balthus and Hapi, Yuri and Constance speak in them). A weapon the scene
 # gives only on a condition (Fire Emblem Wiki's words; The Face Beneath's is the battle's own flag) says it.
+# Eternal Guardian's (38) persons are Rhea alone (the flow's paralogue table), who isn't in its closing scene: Seteth hands over the
+# Seiros Shield there (with the route's leader, and Gilbert).
+SCENE_ALSO = {38: {26}}
 DLC_SCENES = {'TALK_EV06_001.bin': (97, {1046}), 'TALK_EV06_003.bin': (93, {1041, 1043}), 'TALK_EV06_005.bin': (94, {1040, 1042})}
 SCENE_IF = {
     # Fire Emblem Wiki: 'if it was not claimed in Chapter 5'.
@@ -4372,7 +4524,7 @@ JOINERS = [(1045, 'fe16-32-cf')]
 WIKI_SOURCES = [
     ('Aymr', 'fe16-32-cf', 'kit', 'Carried by Edelgard from Part II'),
     ('Failnaught', 'fe16-13-vw', 'kit', 'Carried by Claude from Part II'),
-    ('Sublime Creator Sword', 'fe16-10', 'event', "Byleth's Sword of the Creator becomes it once Kronya is defeated"),
+    ('Sublime Creator Sword', 'fe16-10', 'event-later', "Byleth's Sword of the Creator becomes it once Kronya is defeated"),
     ('Vajra-Mushti', 'fe16-87-cs', 'kit', 'Carried by Balthus on joining'),
     ('Rusted Sword (Iron Sword)', 'fe16-87-cs', 'gift', 'Found in the scrap heap'),
     ('Rusted Lance (Iron Lance)', 'fe16-87-cs', 'gift', 'Found in the scrap heap'),
@@ -4386,7 +4538,7 @@ def scene_gifts(source, scen_ids):
     Emblem Wiki alone gives (`WIKI_SOURCES`), as sources: a scene's 'Given at the end of the chapter' (or 'of the paralogue', on each
     map the paralogue is fought as) counts from the next chapter."""
     def gifts(f):
-        return [(g, p) for g, p in D.event_grants(f) if 10 <= g < 600]
+        return [(g, p) for g, p in D.event_grants(f) if D.listed_item(g)]
     for f, ids, speakers, weapon, words in STORY_SCENES:
         assert speakers <= D.event_speakers(f), (f, speakers)
         found = gifts(f)
@@ -4403,7 +4555,7 @@ def scene_gifts(source, scen_ids):
         if not found:
             continue
         # The scene is the paralogue's: one of its persons speaks in it or in the scene before (TALK_EV03), or the DLC's own.
-        who = DLC_SCENES[f][1] if f in DLC_SCENES else set(persons.get(s, ()))
+        who = DLC_SCENES[f][1] if f in DLC_SCENES else set(persons.get(s, ())) | SCENE_ALSO.get(s, set())
         heard = D.event_speakers(f) | (D.event_speakers(f - 1) if isinstance(f, int) else set())
         assert who & heard, (f, s)
         for name in dict.fromkeys(item_name(g) for g, _ in found):   # Death Toll's Short Axe is in both its sets: one line
@@ -4415,11 +4567,127 @@ def scene_gifts(source, scen_ids):
     assert set(SCENE_IF) <= used, set(SCENE_IF) - used
     for p, map_id in JOINERS:
         for g in D.starting_items(p):
-            if 10 <= g < 600:
+            if D.listed_item(g):
                 source(item_name(g), map_id, 'kit', f'Carried by {D.person_shown_name(p)} on joining')
     for name, map_id, kind, words in WIKI_SOURCES:
         assert name in {D.weapon_label(w) for w in range(500)}, name
         source(name, map_id, kind, words, CS_DIFFS if map_id.endswith('-cs') else None)
+
+
+# Quests that give items (fixed_lobby_quest.bin, file 25, section 0: 151 records of 52 bytes, +4 the person who asks, +32 five u16
+# rewards, global item numbers; the name text 12361 + the record; the records named Unused, Library Request and the like hold an Iron
+# Sword as a placeholder and aren't named here). The table holds no month: each quest's chapter is Fire Emblem Wiki's quest list's.
+QUEST_FILE, QUEST_NAME = 25, 12361
+QUEST_CHAPTERS = {'Informal Introductions': 1, 'Troubling Rumors': 2, 'Bolstering Forces': 3, 'Words of Wisdom': 3, 'Only the Bold': 4,
+                  'Maintaining Your Training': 5, 'No Stone Unturned': 6, "Catherine's Request": 8, "Shamir's Request": 8,
+                  'Thieves at the Throat': 14, 'In Hiding': 4, 'Fishing Tournament': 7, 'Missing Students': 8,
+                  # Not on Crimson Flower (Fire Emblem Wiki: 'Not available in the Black Eagles route if Byleth sides with Edelgard').
+                  'Eagle Eye': (12, ['ss', 'am', 'vw'])}
+# Balthus's quest, the Expansion Pass's (Fire Emblem Wiki: 'Paid DLC exclusive; added in version 1.2.0'), on every route.
+PASS_QUESTS = {'Thieves at the Throat'}
+# No Stone Unturned's three records, one asked by each house leader (+4): the Black Eagles', the Blue Lions', the Golden Deer's.
+QUEST_HOUSE = {2: 'be', 3: 'bl', 4: 'gd'}
+HOUSE_NAMES = {'be': 'the Black Eagles', 'bl': 'the Blue Lions', 'gd': 'the Golden Deer'}
+# The Training Grounds' monthly tournaments, the prize for the first win in each (Fire Emblem Wiki's Arena page, 'List of tournaments':
+# the tournament data isn't among the files read), by the chapter of its month: White Clouds' in every house, then each route's.
+TOURNAMENTS = {
+    None: {4: 'Steel Sword+', 5: 'Intermediate Seal', 6: 'Steel Axe+', 7: 'Intermediate Seal', 8: 'Steel Gauntlets+', 9: 'Silver Shield',
+           10: 'Advanced Seal', 11: 'Advanced Seal'},
+    'ss': {12: 'Silver Lance', 14: 'Silver Sword+', 15: 'Silver Lance+', 16: 'Silver Bow+', 17: 'Magic Staff', 18: 'Silver Axe+',
+           20: 'Silver Gauntlets+', 21: 'Master Seal'},
+    'am': {12: 'Silver Lance', 14: 'Silver Sword+', 15: 'Silver Lance+', 16: 'Silver Bow+', 17: 'Magic Staff', 18: 'Silver Axe+',
+           19: 'Silver Gauntlets+', 20: 'Master Seal', 21: 'Master Seal'},
+    'vw': {12: 'Silver Lance', 14: 'Silver Sword+', 15: 'Silver Lance+', 16: 'Silver Bow+', 17: 'Silver Axe+', 18: 'Silver Gauntlets+',
+           19: 'Master Seal', 21: 'Master Seal', 22: 'Master Seal'},
+    'cf': {13: 'Silver Sword+', 14: 'Silver Lance+', 15: 'Silver Bow+', 16: 'Silver Axe+', 17: 'Master Seal'},
+}
+# Chapter 7's fishing contest: a Steel Sword for beating Catherine (Fire Emblem Wiki's Steel Sword).
+FISHING = (7, 'Steel Sword', 'Prize for beating Catherine in the fishing contest')
+
+
+# Anna's shop opens with the quest 'The Secret Shop', in every route's Chapter 15 (Fire Emblem Wiki's quest list).
+ANNA_SHOP = 15
+# The greenhouse (open from Chapter 1, with the quest 'Green Thumb Beginnings'): the seeds whose harvest can hold each of the lesser
+# stat boosters (Fire Emblem Wiki's item pages; the greenhouse's own table isn't read).
+GREENHOUSE = {
+    'Rocky Burdock': 'Mixed Herb, Angelica or Purple Flower Seeds', 'Premium Magic Herbs': 'Southern Fódlan or Yellow Flower Seeds',
+    'Ailell Pomegranate': 'Morfis-Plum, Morfis or Green Flower Seeds', 'Speed Carrot': 'Nordsalat or Pale-Blue Flower Seeds',
+    'Miracle Bean': 'Boa-Fruit or Mixed Fruit Seeds', 'Ambrosia': 'Root Vegetable or Eastern Fódlan Seeds',
+    'White Verona': 'Vegetable or Red Flower Seeds', 'Golden Apple': 'Northern Fódlan, Albinean or White Flower Seeds',
+    'Fruit of Life': 'Western Fódlan or Blue Flower Seeds',
+}
+# The Expansion Pass's quest 'A Peculiar Trend' (Anna, from Chapter 4; repeatable, for Trade Secrets): one of the nine stat boosters at
+# random each time (Fire Emblem Wiki's quest list; the quest table holds no reward for it).
+PECULIAR_TREND = ['Seraph Robe', 'Energy Drop', 'Spirit Dust', 'Secret Book', 'Speedwing', 'Goddess Icon', 'Giant Shell', 'Talisman',
+                  'Black Pearl']
+# What Fire Emblem Wiki alone gives (no file read so far): (item, map ids, kind, words, the Expansion Pass's).
+WIKI_ITEMS = [
+    # 'DLC Supplies: Byleth's bed, take the Sacred Items Set' and 'the Cindered Shadows Reward (only available if Chapter 7 of
+    # Cindered Shadows was completed)': at the monastery, from Chapter 1.
+    *[(n, ['fe16-0'], 'gift-later', "Taken from Byleth's bed, the Sacred Items Set", True)
+      for n in ('Sacred Galewind Shoes', 'Sacred Floral Robe', 'Sacred Snowmelt Drop', 'Sacred Moonstone')],
+    ('Chalice of Beginnings', ['fe16-0'], 'gift-later', "Taken from Byleth's bed once Cindered Shadows is cleared", True),
+    # 'Automatically on Byleth's birthday' (the day picked at the start of the game), from your house.
+    ('Black Eagle Pendant', ['fe16-1-be'], 'gift',
+     "Given on Byleth's birthday (the day picked at the start), unless it falls in the Lone Moon and Byleth sides with the Church", False),
+    ('Blue Lion Brooch', ['fe16-1-bl'], 'gift', "Given on Byleth's birthday (the day picked at the start)", False),
+    ('Golden Deer Bracelet', ['fe16-1-gd'], 'gift', "Given on Byleth's birthday (the day picked at the start)", False),
+    ('White Dragon Scarf', ['fe16-6'], 'event-later',
+     "Given by Seteth at the end of the chapter, if Flayn was rescued in the Horsebow Moon's first week", False),
+    ('White Dragon Scarf', 'ss12', 'gift', "Given on Byleth's birthday where it falls in the Lone Moon (in place of the Black Eagle Pendant)",
+     False),
+]
+
+
+def wiki_item_sources(sources):
+    """The greenhouse's boosters, A Peculiar Trend's and the other items only Fire Emblem Wiki gives (`WIKI_ITEMS`), as sources: the
+    greenhouse and the quest's are chances (`random`), and the Expansion Pass's lines say so (its switch)."""
+    def add(name, map_id, kind, text, **more):
+        assert any(D.listed_item(g) and item_name(g) == name for g in range(600, 1200)), name
+        sources.setdefault(name, []).append({'mapId': map_id, 'kind': kind, 'text': text, **more})
+    for name, seeds in GREENHOUSE.items():
+        for map_id in chapter_maps(1):
+            add(name, map_id, 'garden', f'Sometimes harvested in the greenhouse, from {seeds}', random=True)
+    for name in PECULIAR_TREND:
+        for map_id in chapter_maps(4):
+            add(name, map_id, 'quest', 'Reward for the quest "A Peculiar Trend", one of the nine stat boosters at random (the Expansion Pass)',
+                random=True)
+    for name, ids, kind, text, pass_ in WIKI_ITEMS:
+        for map_id in (chapter_maps(12, keys=['ss']) if ids == 'ss12' else ids):
+            add(name, map_id, kind, text + (' (the Expansion Pass)' if pass_ else ''))
+
+
+def chapter_maps(chapter, keys=None, houses=None):
+    """A chapter's maps on the routes `keys` (all four by default) or, in White Clouds, the houses `houses`: its house's own map where
+    the chapter is one, else the shared one; from Chapter 12 each route's own."""
+    if chapter < PART_TWO:
+        hs = houses or ['be', 'bl', 'gd']
+        return [f'fe16-{chapter}-{h}' for h in hs] if chapter in PER_HOUSE else [f'fe16-{chapter}']
+    return [f'fe16-{D.flow(route)[chapter]}-{key}' for key, _, _, (route,) in ROUTES if keys is None or key in keys]
+
+
+def quest_and_tournament_sources(source):
+    """Quests' rewards (the quest table, chaptered from the wiki) and the tournaments' and fishing contest's prizes (the wiki's)."""
+    for i, r in enumerate(D.table(QUEST_FILE, 0)):
+        name = D.text(QUEST_NAME + i)
+        if name not in QUEST_CHAPTERS:
+            continue
+        house = QUEST_HOUSE.get(r[4]) if name == 'No Stone Unturned' else None
+        words = f'Reward for the quest "{name}"' + (f' (in {HOUSE_NAMES[house]})' if house else '') + \
+            (' (the Expansion Pass)' if name in PASS_QUESTS else '')
+        chapter, keys = QUEST_CHAPTERS[name] if isinstance(QUEST_CHAPTERS[name], tuple) else (QUEST_CHAPTERS[name], None)
+        for g in struct.unpack_from('<5H', r, 32):
+            if D.listed_item(g):
+                for map_id in chapter_maps(chapter, keys=keys, houses=[house] if house else None):
+                    source(item_name(g), map_id, 'quest', words)
+    for key, prizes in TOURNAMENTS.items():
+        for chapter, prize in prizes.items():
+            assert item_name(next(g for g in range(10, 1400) if item_name(g) == prize)) == prize, prize
+            for map_id in chapter_maps(chapter, keys=None if key is None else [key]):
+                source(prize, map_id, 'reward', "Prize for first winning the month's tournament at the Training Grounds")
+    chapter, prize, words = FISHING
+    for map_id in chapter_maps(chapter):
+        source(prize, map_id, 'reward', words)
 
 
 # The blacksmith's forging (fixed_shopdata.bin section 4): a weapon, gold and a material make another weapon, from the professor level

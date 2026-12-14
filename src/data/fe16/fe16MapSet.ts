@@ -3,6 +3,7 @@ import type { MapSet, StoryFork, StoryOrder } from '../maps/mapSet'
 import type { ChapterMap, ThreeHousesRoute } from '../maps/types'
 import { FE16_MAPS } from './fe16Maps'
 import { FE16_OPENS } from './fe16Opens'
+import { FE16_PASS_MAPS } from './fe16Pass'
 import { FE16_MOVE_CLASSES, FE16_MOVE_CLASS_EXAMPLES } from './fe16Terrain'
 
 const byId = new Map(FE16_MAPS.map((m) => [m.id, m]))
@@ -180,7 +181,8 @@ export const FE16_MAP_SET: MapSet = {
       return HOUSES.find((h) => h.id === r.house)!.label
     },
   },
-  sideStory: { game: 'fe16', route: CINDERED, label: 'Show Cindered Shadows' },
+  // The Expansion Pass: Cindered Shadows' route, and its paralogues and auxiliary battles in the main story's lists.
+  sideStory: { game: 'fe16', route: CINDERED, label: 'Show the Expansion Pass', also: (m) => FE16_PASS_MAPS.has(m.id) },
   difficulties: [
     { value: 'Normal', label: 'Normal' },
     { value: 'Hard', label: 'Hard' },

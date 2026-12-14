@@ -69,6 +69,7 @@ QUESTS = [
     ('Pirates in the North', {r: 14 for r in ROUTES}, ['Pirates', 'Rogues']),
     ('Dealing with Deserters', {'cf': 13, 'ss': 14, 'am': 14, 'vw': 14}, ['Alliance Youths']),
     ('Floral Tribute', {'vw': 14}, ['Morfis Magic Corps']),
+    ('Floral Tribute', {'am': 18}, ['Duscur Cavalry']),
     ('Fighting Alongside Death', {'cf': 14}, ['Reaper Knights']),
     ('Undercover Commerce', {r: 15 for r in ROUTES}, ['Almyra Mercenaries']),
     ('Taking Care of Business', {r: 16 for r in ROUTES}, ['Thieves']),
@@ -205,6 +206,43 @@ def guild_prices():
     return out
 
 
+# The lords' own battalions, which the program assigns to their units (0x3dc1e0 with battalions 0x46-0x49): Supreme Armored Co. to
+# Edelgard and Vestra Sorcery Engineers to Hubert (person 5) on Crimson Flower (0x3dacb8, 0x3dad24), King of Lions Corps to Dimitri and
+# Immortal Corps to Claude at the time skip on their routes (0x3d91b0: 0x3d9ac0, 0x3d9c78). The chapters are Fire Emblem Wiki's
+# ('Automatically assigned to Edelgard in Chapter 12', 'to Dimitri in Chapter 13', 'to Claude in Chapter 13').
+LORD_BATTALIONS = {70: ('Edelgard', 'cf', 12), 73: ('Hubert', 'cf', 12), 71: ('Dimitri', 'am', 13), 72: ('Claude', 'vw', 13)}
+# persondata section 0 +0x28: a person's own battalion (200 none), which the join (0x3d0dc0, at 0x3d1d28 and 0x3d1e2c) adds for the unit
+# as they join, by recruiting or on their own: the Church's faculty and knights.
+OWN_BATTALION, NO_BATTALION = 0x28, 200
+
+
+def join_sources():
+    """{battalion: [source]}: the battalions the Church's people bring as they join (`OWN_BATTALION`), where their gear counts
+    from (the maps' `recruit_maps` for a recruit, `STORY_JOINS` for one who joins on their own), and the lords' (`LORD_BATTALIONS`)."""
+    out = {}
+    people = D.persons()
+    for p in sorted(set(M.RECRUITS) | set(M.STORY_JOINS)):
+        b = people[p][OWN_BATTALION]
+        if b == NO_BATTALION:
+            continue
+        name = D.person_shown_name(p)
+        if p in M.RECRUITS:
+            places = M.recruit_maps(p)
+        else:
+            chapter, routes = M.STORY_JOINS[p]
+            if chapter < M.PART_TWO:
+                houses = {M.HOUSE_OF[k] for k in routes} | ({'be'} if 'ss' in routes else set())
+                places = [(m, 'kit') for m in M.chapter_maps(chapter, houses=sorted(houses))]
+            else:
+                places = [(m, 'kit') for m in M.chapter_maps(chapter, keys=routes)]
+        for map_id, kind in places:
+            out.setdefault(b, []).append({'mapId': map_id, 'kind': kind, 'text': f'Comes with {name} as they join'})
+    for b, (who, key, chapter) in LORD_BATTALIONS.items():
+        for map_id in M.chapter_maps(chapter, keys=[key]):
+            out.setdefault(b, []).append({'mapId': map_id, 'kind': 'kit', 'text': f'Assigned to {who}'})
+    return out
+
+
 def battle_sources():
     """{battalion: [source]} from the battles: what each one's end gives (`battalion_grants`), and the foes that lead a battalion
     ({battalion: [(map id, kind, who, difficulties)]})."""
@@ -220,14 +258,21 @@ def battle_sources():
             gifts.setdefault(x, []).append({'mapId': entry['id'], 'kind': 'event-later', 'text': text})
         for d, dname in enumerate(b.diffs):
             placed, _ = b.start(d)
-            for slot in sorted(b.on_map(d)):
+            # The units on the map at the start and those the battle places later (`on_map`: its spawns), and those an event walks in
+            # (a Walk of a scripted unit not on the map: The Remire Calamity's Solon once Kronya falls) or turns a foe into
+            # (ReplaceUnitBAI's new record).
+            later = {a[1][0] for e in b.events for a in e['actions']
+                     if (a[0] == 'Walk' and a[1][0] not in placed and a[1][0] < 300 and b.record(a[1][0])['scripted'])
+                     or (a[0] == 'ReplaceUnitBAI' and a[1][0] < 300)}
+            for slot in sorted(set(b.on_map(d)) | later):
                 r = b.record(slot)
                 if r['battalion'] is None or r['army'] not in (1, 3):
                     continue
                 who = D.person_shown_name(r['person']) if M.is_person(r) else f"a foe {M.class_name(M.unit_class(r))}"
                 kind = 'foe' if slot in placed else 'foe-later'
                 key = (entry['id'], kind, who)
-                foes.setdefault(r['battalion'], {}).setdefault(key, []).append(dname)
+                if dname not in foes.setdefault(r['battalion'], {}).setdefault(key, []):
+                    foes[r['battalion']][key].append(dname)
     return gifts, foes
 
 
@@ -244,6 +289,8 @@ def main():
         sources[b] += ss
     gifts, foes = battle_sources()
     for b, ss in gifts.items():
+        sources[b] += ss
+    for b, ss in join_sources().items():
         sources[b] += ss
     for quest, chapters, bats in QUESTS:
         for bname in bats:

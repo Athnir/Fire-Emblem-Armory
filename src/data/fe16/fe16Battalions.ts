@@ -4761,8 +4761,7 @@ export const FE16_BATTALIONS: Fe16Battalion[] = [
     10
    ]
   },
-  "gambit": 29,
-  "foeOnly": true
+  "gambit": 29
  },
  {
   "id": 71,
@@ -4828,8 +4827,7 @@ export const FE16_BATTALIONS: Fe16Battalion[] = [
     10
    ]
   },
-  "gambit": 30,
-  "foeOnly": true
+  "gambit": 30
  },
  {
   "id": 72,
@@ -4895,8 +4893,7 @@ export const FE16_BATTALIONS: Fe16Battalion[] = [
     10
    ]
   },
-  "gambit": 28,
-  "foeOnly": true
+  "gambit": 28
  },
  {
   "id": 73,
@@ -4962,8 +4959,7 @@ export const FE16_BATTALIONS: Fe16Battalion[] = [
     7
    ]
   },
-  "gambit": 12,
-  "foeOnly": true
+  "gambit": 12
  },
  {
   "id": 74,
@@ -8951,6 +8947,73 @@ export const FE16_BATTALIONS: Fe16Battalion[] = [
   "foeOnly": true
  },
  {
+  "id": 145,
+  "name": "Solon Subordinates",
+  "rank": "E",
+  "kind": "Infantry",
+  "endurance": 75,
+  "stats": {
+   "Phys": [
+    -2,
+    -2,
+    -2,
+    -2,
+    -2
+   ],
+   "Mag": [
+    3,
+    3,
+    4,
+    4,
+    5
+   ],
+   "Hit": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Crit": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Avo": [
+    -5,
+    -5,
+    -5,
+    -5,
+    -5
+   ],
+   "Prot": [
+    0,
+    0,
+    1,
+    1,
+    2
+   ],
+   "Res": [
+    2,
+    2,
+    3,
+    3,
+    4
+   ],
+   "Cha": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "gambit": 10,
+  "foeOnly": true
+ },
+ {
   "id": 146,
   "name": "Kronya Subordinates",
   "rank": "E",
@@ -10423,6 +10486,72 @@ export const FE16_BATTALIONS: Fe16Battalion[] = [
   },
   "gambit": 7,
   "foeOnly": true
+ },
+ {
+  "id": 170,
+  "name": "Duscur Cavalry",
+  "rank": "E",
+  "kind": "Cavalry",
+  "endurance": 75,
+  "stats": {
+   "Phys": [
+    2,
+    2,
+    3,
+    3,
+    4
+   ],
+   "Mag": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Hit": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Crit": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Avo": [
+    -10,
+    -10,
+    -10,
+    -10,
+    -10
+   ],
+   "Prot": [
+    0,
+    0,
+    1,
+    1,
+    2
+   ],
+   "Res": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "Cha": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "gambit": 7
  },
  {
   "id": 172,
@@ -13470,6 +13599,21 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "text": "No longer offered by the Battalion Guild"
   },
   {
+   "mapId": "fe16-4-bl",
+   "kind": "kit-later",
+   "text": "Comes with Cyril as they join"
+  },
+  {
+   "mapId": "fe16-4-gd",
+   "kind": "kit-later",
+   "text": "Comes with Cyril as they join"
+  },
+  {
+   "mapId": "fe16-12-ss",
+   "kind": "kit",
+   "text": "Comes with Cyril as they join"
+  },
+  {
    "mapId": "fe16-2",
    "kind": "quest",
    "text": "Reward for the quest \"Leading the Charge\""
@@ -13491,6 +13635,21 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "mapId": "fe16-31-cf",
    "kind": "guild-gone",
    "text": "No longer offered by the Battalion Guild"
+  },
+  {
+   "mapId": "fe16-4-bl",
+   "kind": "kit",
+   "text": "Comes with Catherine as they join"
+  },
+  {
+   "mapId": "fe16-4-gd",
+   "kind": "kit",
+   "text": "Comes with Catherine as they join"
+  },
+  {
+   "mapId": "fe16-12-ss",
+   "kind": "kit",
+   "text": "Comes with Catherine as they join"
   },
   {
    "mapId": "fe16-2",
@@ -13532,6 +13691,26 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "mapId": "fe16-31-cf",
    "kind": "guild-gone",
    "text": "No longer offered by the Battalion Guild"
+  },
+  {
+   "mapId": "fe16-7-be",
+   "kind": "kit",
+   "text": "Comes with Flayn as they join"
+  },
+  {
+   "mapId": "fe16-7-bl",
+   "kind": "kit",
+   "text": "Comes with Flayn as they join"
+  },
+  {
+   "mapId": "fe16-7-gd",
+   "kind": "kit",
+   "text": "Comes with Flayn as they join"
+  },
+  {
+   "mapId": "fe16-8",
+   "kind": "kit",
+   "text": "Comes with Manuela as they join"
   }
  ],
  "Seiros Magic Corps": [
@@ -13550,6 +13729,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "mapId": "fe16-31-cf",
    "kind": "guild-gone",
    "text": "No longer offered by the Battalion Guild"
+  },
+  {
+   "mapId": "fe16-8",
+   "kind": "kit",
+   "text": "Comes with Hanneman as they join"
   }
  ],
  "Seiros Pegasus Co.": [
@@ -13568,6 +13752,21 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "mapId": "fe16-31-cf",
    "kind": "guild-gone",
    "text": "No longer offered by the Battalion Guild"
+  },
+  {
+   "mapId": "fe16-12-ss",
+   "kind": "kit",
+   "text": "Comes with Seteth as they join"
+  },
+  {
+   "mapId": "fe16-12-am",
+   "kind": "kit",
+   "text": "Comes with Seteth as they join"
+  },
+  {
+   "mapId": "fe16-12-vw",
+   "kind": "kit",
+   "text": "Comes with Seteth as they join"
   }
  ],
  "Knights of Seiros": [
@@ -13586,6 +13785,21 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "mapId": "fe16-31-cf",
    "kind": "guild-gone",
    "text": "No longer offered by the Battalion Guild"
+  },
+  {
+   "mapId": "fe16-11-be",
+   "kind": "kit",
+   "text": "Comes with Alois as they join"
+  },
+  {
+   "mapId": "fe16-11-bl",
+   "kind": "kit",
+   "text": "Comes with Alois as they join"
+  },
+  {
+   "mapId": "fe16-11-gd",
+   "kind": "kit",
+   "text": "Comes with Alois as they join"
   }
  ],
  "Holy Knights of Seiros": [
@@ -14256,100 +14470,30 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
  ],
  "Supreme Armored Co.": [
   {
-   "mapId": "fe16-24-ss",
-   "kind": "foe",
-   "text": "Led by Edelgard"
-  },
-  {
-   "mapId": "fe16-17-am",
-   "kind": "foe",
-   "text": "Led by Edelgard"
-  },
-  {
-   "mapId": "fe16-17-vw",
-   "kind": "foe",
-   "text": "Led by Edelgard"
-  },
-  {
-   "mapId": "fe16-24-vw",
-   "kind": "foe",
-   "text": "Led by Edelgard"
+   "mapId": "fe16-31-cf",
+   "kind": "kit",
+   "text": "Assigned to Edelgard"
   }
  ],
  "King of Lions Corps": [
   {
-   "mapId": "fe16-36-cf",
-   "kind": "foe",
-   "text": "Led by Dimitri"
-  },
-  {
-   "mapId": "fe16-17-vw",
-   "kind": "foe",
-   "text": "Led by Dimitri"
+   "mapId": "fe16-13-am",
+   "kind": "kit",
+   "text": "Assigned to Dimitri"
   }
  ],
  "Immortal Corps": [
   {
-   "mapId": "fe16-33-cf",
-   "kind": "foe",
-   "text": "Led by Claude"
-  },
-  {
-   "mapId": "fe16-17-am",
-   "kind": "foe",
-   "text": "Led by Claude"
+   "mapId": "fe16-13-vw",
+   "kind": "kit",
+   "text": "Assigned to Claude"
   }
  ],
  "Vestra Sorcery Engineers": [
   {
-   "mapId": "fe16-12-ss",
-   "kind": "foe",
-   "text": "Led by Hubert"
-  },
-  {
-   "mapId": "fe16-22-ss",
-   "kind": "foe",
-   "text": "Led by Hubert"
-  },
-  {
-   "mapId": "fe16-12-am",
-   "kind": "foe",
-   "text": "Led by Hubert"
-  },
-  {
-   "mapId": "fe16-17-am",
-   "kind": "foe",
-   "text": "Led by Hubert"
-  },
-  {
-   "mapId": "fe16-27-am",
-   "kind": "foe",
-   "text": "Led by Hubert"
-  },
-  {
-   "mapId": "fe16-12-vw",
-   "kind": "foe",
-   "text": "Led by Hubert"
-  },
-  {
-   "mapId": "fe16-17-vw",
-   "kind": "foe",
-   "text": "Led by Hubert"
-  },
-  {
-   "mapId": "fe16-22-vw",
-   "kind": "foe",
-   "text": "Led by Hubert"
-  },
-  {
-   "mapId": "fe16-p39",
-   "kind": "foe",
-   "text": "Led by Hubert"
-  },
-  {
-   "mapId": "fe16-p53-ss",
-   "kind": "foe-later",
-   "text": "Led by Hubert"
+   "mapId": "fe16-31-cf",
+   "kind": "kit",
+   "text": "Assigned to Hubert"
   }
  ],
  "Aegir Astral Knights": [
@@ -14748,6 +14892,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "mapId": "fe16-31-cf",
    "kind": "guild-gone",
    "text": "No longer offered by the Battalion Guild"
+  },
+  {
+   "mapId": "fe16-13-am",
+   "kind": "kit",
+   "text": "Comes with Gilbert as they join"
   }
  ],
  "Seiros Archers": [
@@ -14771,6 +14920,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "mapId": "fe16-p60",
    "kind": "event-later",
    "text": "Given when the battle is won, if Shamir is in your army"
+  },
+  {
+   "mapId": "fe16-5",
+   "kind": "kit",
+   "text": "Comes with Shamir as they join"
   }
  ],
  "Essar Research Group": [
@@ -14844,7 +14998,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   {
    "mapId": "fe16-0",
    "kind": "foe",
-   "text": "Led by a foe Thief"
+   "text": "Led by a foe Thief",
+   "difficulties": [
+    "Hard",
+    "Maddening"
+   ]
   },
   {
    "mapId": "fe16-2",
@@ -14906,7 +15064,6 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "kind": "foe",
    "text": "Led by a foe Mercenary",
    "difficulties": [
-    "Maddening",
     "Maddening"
    ]
   }
@@ -15018,6 +15175,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "mapId": "fe16-p45",
    "kind": "foe",
    "text": "Led by a foe Assassin"
+  },
+  {
+   "mapId": "fe16-p45",
+   "kind": "foe-later",
+   "text": "Led by a foe Assassin"
   }
  ],
  "West Church Mercenaries": [
@@ -15029,7 +15191,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   {
    "mapId": "fe16-4-be",
    "kind": "foe",
-   "text": "Led by a foe Fighter"
+   "text": "Led by a foe Fighter",
+   "difficulties": [
+    "Hard",
+    "Maddening"
+   ]
   },
   {
    "mapId": "fe16-4-bl",
@@ -15039,7 +15205,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   {
    "mapId": "fe16-4-bl",
    "kind": "foe",
-   "text": "Led by a foe Fighter"
+   "text": "Led by a foe Fighter",
+   "difficulties": [
+    "Hard",
+    "Maddening"
+   ]
   },
   {
    "mapId": "fe16-4-gd",
@@ -15049,7 +15219,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   {
    "mapId": "fe16-4-gd",
    "kind": "foe",
-   "text": "Led by a foe Fighter"
+   "text": "Led by a foe Fighter",
+   "difficulties": [
+    "Hard",
+    "Maddening"
+   ]
   },
   {
    "mapId": "fe16-p58",
@@ -15098,6 +15272,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   {
    "mapId": "fe16-p45",
    "kind": "foe",
+   "text": "Led by a foe Pegasus Knight"
+  },
+  {
+   "mapId": "fe16-p45",
+   "kind": "foe-later",
    "text": "Led by a foe Pegasus Knight"
   }
  ],
@@ -15150,6 +15329,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   {
    "mapId": "fe16-10",
    "kind": "foe",
+   "text": "Led by a foe Brigand"
+  },
+  {
+   "mapId": "fe16-10",
+   "kind": "foe-later",
    "text": "Led by a foe Brigand"
   },
   {
@@ -15241,7 +15425,6 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "kind": "foe-later",
    "text": "Led by a foe Sniper",
    "difficulties": [
-    "Maddening",
     "Maddening"
    ]
   }
@@ -15270,11 +15453,7 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   {
    "mapId": "fe16-10",
    "kind": "foe-later",
-   "text": "Led by a foe Priest",
-   "difficulties": [
-    "Hard",
-    "Maddening"
-   ]
+   "text": "Led by a foe Priest"
   }
  ],
  "Mysterious Magic Users": [
@@ -15342,6 +15521,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   },
   {
    "mapId": "fe16-5",
+   "kind": "foe-later",
+   "text": "Led by Miklan"
+  },
+  {
+   "mapId": "fe16-5",
    "kind": "foe",
    "text": "Led by a foe Thief"
   },
@@ -15368,12 +15552,19 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   {
    "mapId": "fe16-5",
    "kind": "foe-later",
-   "text": "Led by a foe Mage"
+   "text": "Led by a foe Mage",
+   "difficulties": [
+    "Hard",
+    "Maddening"
+   ]
   },
   {
    "mapId": "fe16-5",
    "kind": "foe",
-   "text": "Led by a foe Archer"
+   "text": "Led by a foe Archer",
+   "difficulties": [
+    "Maddening"
+   ]
   },
   {
    "mapId": "fe16-5",
@@ -15568,6 +15759,18 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "text": "Led by a foe Commoner"
   }
  ],
+ "Solon Subordinates": [
+  {
+   "mapId": "fe16-8",
+   "kind": "foe-later",
+   "text": "Led by Solon"
+  },
+  {
+   "mapId": "fe16-10",
+   "kind": "foe-later",
+   "text": "Led by Solon"
+  }
+ ],
  "Kronya Subordinates": [
   {
    "mapId": "fe16-10",
@@ -15717,7 +15920,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   {
    "mapId": "fe16-15-ss",
    "kind": "foe-later",
-   "text": "Led by a foe Paladin"
+   "text": "Led by a foe Paladin",
+   "difficulties": [
+    "Hard",
+    "Maddening"
+   ]
   },
   {
    "mapId": "fe16-15-ss",
@@ -15761,7 +15968,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   {
    "mapId": "fe16-15-am",
    "kind": "foe-later",
-   "text": "Led by a foe Paladin"
+   "text": "Led by a foe Paladin",
+   "difficulties": [
+    "Hard",
+    "Maddening"
+   ]
   },
   {
    "mapId": "fe16-15-am",
@@ -15805,7 +16016,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   {
    "mapId": "fe16-15-vw",
    "kind": "foe-later",
-   "text": "Led by a foe Paladin"
+   "text": "Led by a foe Paladin",
+   "difficulties": [
+    "Hard",
+    "Maddening"
+   ]
   },
   {
    "mapId": "fe16-15-vw",
@@ -15936,6 +16151,21 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   },
   {
    "mapId": "fe16-26-ss",
+   "kind": "foe-later",
+   "text": "Led by a foe War Master"
+  },
+  {
+   "mapId": "fe16-26-ss",
+   "kind": "foe-later",
+   "text": "Led by a foe Mortal Savant"
+  },
+  {
+   "mapId": "fe16-26-ss",
+   "kind": "foe-later",
+   "text": "Led by a foe Grappler"
+  },
+  {
+   "mapId": "fe16-26-ss",
    "kind": "foe",
    "text": "Led by a foe Dark Knight"
   },
@@ -15952,6 +16182,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   {
    "mapId": "fe16-26-ss",
    "kind": "foe",
+   "text": "Led by a foe Warrior"
+  },
+  {
+   "mapId": "fe16-26-ss",
+   "kind": "foe-later",
    "text": "Led by a foe Warrior"
   },
   {
@@ -15973,7 +16208,6 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "kind": "foe-later",
    "text": "Led by a foe Swordmaster",
    "difficulties": [
-    "Maddening",
     "Maddening"
    ]
   },
@@ -16009,6 +16243,21 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   },
   {
    "mapId": "fe16-26-vw",
+   "kind": "foe-later",
+   "text": "Led by a foe War Master"
+  },
+  {
+   "mapId": "fe16-26-vw",
+   "kind": "foe-later",
+   "text": "Led by a foe Mortal Savant"
+  },
+  {
+   "mapId": "fe16-26-vw",
+   "kind": "foe-later",
+   "text": "Led by a foe Grappler"
+  },
+  {
+   "mapId": "fe16-26-vw",
    "kind": "foe",
    "text": "Led by a foe Dark Knight"
   },
@@ -16025,6 +16274,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   {
    "mapId": "fe16-26-vw",
    "kind": "foe",
+   "text": "Led by a foe Warrior"
+  },
+  {
+   "mapId": "fe16-26-vw",
+   "kind": "foe-later",
    "text": "Led by a foe Warrior"
   },
   {
@@ -16046,7 +16300,6 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "kind": "foe-later",
    "text": "Led by a foe Swordmaster",
    "difficulties": [
-    "Maddening",
     "Maddening"
    ]
   },
@@ -16083,6 +16336,21 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "text": "Led by a foe Dark Bishop"
   },
   {
+   "mapId": "fe16-24-ss",
+   "kind": "foe-later",
+   "text": "Led by a foe Warlock"
+  },
+  {
+   "mapId": "fe16-26-ss",
+   "kind": "foe-later",
+   "text": "Led by Bias"
+  },
+  {
+   "mapId": "fe16-26-ss",
+   "kind": "foe-later",
+   "text": "Led by Pittacus"
+  },
+  {
    "mapId": "fe16-26-ss",
    "kind": "foe",
    "text": "Led by Myson"
@@ -16094,6 +16362,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   },
   {
    "mapId": "fe16-26-ss",
+   "kind": "foe-later",
+   "text": "Led by Thales"
+  },
+  {
+   "mapId": "fe16-26-ss",
    "kind": "foe",
    "text": "Led by a foe Dark Bishop"
   },
@@ -16101,6 +16374,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "mapId": "fe16-26-ss",
    "kind": "foe",
    "text": "Led by a foe Bishop"
+  },
+  {
+   "mapId": "fe16-26-ss",
+   "kind": "foe-later",
+   "text": "Led by a foe Dark Bishop"
   },
   {
    "mapId": "fe16-30-am",
@@ -16118,6 +16396,21 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "text": "Led by a foe Dark Bishop"
   },
   {
+   "mapId": "fe16-24-vw",
+   "kind": "foe-later",
+   "text": "Led by a foe Warlock"
+  },
+  {
+   "mapId": "fe16-26-vw",
+   "kind": "foe-later",
+   "text": "Led by Bias"
+  },
+  {
+   "mapId": "fe16-26-vw",
+   "kind": "foe-later",
+   "text": "Led by Pittacus"
+  },
+  {
    "mapId": "fe16-26-vw",
    "kind": "foe",
    "text": "Led by Myson"
@@ -16129,6 +16422,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   },
   {
    "mapId": "fe16-26-vw",
+   "kind": "foe-later",
+   "text": "Led by Thales"
+  },
+  {
+   "mapId": "fe16-26-vw",
    "kind": "foe",
    "text": "Led by a foe Dark Bishop"
   },
@@ -16136,6 +16434,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "mapId": "fe16-26-vw",
    "kind": "foe",
    "text": "Led by a foe Bishop"
+  },
+  {
+   "mapId": "fe16-26-vw",
+   "kind": "foe-later",
+   "text": "Led by a foe Dark Bishop"
   },
   {
    "mapId": "fe16-29-vw",
@@ -16500,7 +16803,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   {
    "mapId": "fe16-p41",
    "kind": "foe-later",
-   "text": "Led by a foe Wyvern Lord"
+   "text": "Led by a foe Wyvern Lord",
+   "difficulties": [
+    "Hard",
+    "Maddening"
+   ]
   },
   {
    "mapId": "fe16-p52",
@@ -16522,6 +16829,13 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "difficulties": [
     "Hard"
    ]
+  }
+ ],
+ "Duscur Cavalry": [
+  {
+   "mapId": "fe16-21-am",
+   "kind": "quest",
+   "text": "Reward for the quest \"Floral Tribute\""
   }
  ],
  "Merchant Military": [
@@ -16718,7 +17032,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   {
    "mapId": "fe16-p56",
    "kind": "foe",
-   "text": "Led by a foe Dark Bishop"
+   "text": "Led by a foe Dark Bishop",
+   "difficulties": [
+    "Hard",
+    "Maddening"
+   ]
   }
  ],
  "Phantasmal Archers": [
@@ -16745,7 +17063,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
   {
    "mapId": "fe16-p56",
    "kind": "foe",
-   "text": "Led by a foe Sniper"
+   "text": "Led by a foe Sniper",
+   "difficulties": [
+    "Hard",
+    "Maddening"
+   ]
   }
  ],
  "Gaspard Archers": [
@@ -16787,6 +17109,11 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
  "Flame Emperor Co.": [
   {
    "mapId": "fe16-11-be",
+   "kind": "foe-later",
+   "text": "Led by Flame Emperor"
+  },
+  {
+   "mapId": "fe16-11-be",
    "kind": "foe",
    "text": "Led by Edelgard"
   },
@@ -16796,9 +17123,19 @@ export const FE16_BATTALION_SOURCES: Record<string, Fe16BattalionSource[]> = {
    "text": "Led by Flame Emperor"
   },
   {
+   "mapId": "fe16-11-bl",
+   "kind": "foe-later",
+   "text": "Led by Edelgard"
+  },
+  {
    "mapId": "fe16-11-gd",
    "kind": "foe",
    "text": "Led by Flame Emperor"
+  },
+  {
+   "mapId": "fe16-11-gd",
+   "kind": "foe-later",
+   "text": "Led by Edelgard"
   },
   {
    "mapId": "fe16-12-ss",

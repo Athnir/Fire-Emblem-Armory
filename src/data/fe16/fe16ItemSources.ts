@@ -34,6 +34,36 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Manuela on joining"
     },
     {
+      "mapId": "fe16-2",
+      "kind": "kit",
+      "text": "Carried by Yuri on joining (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe16-2",
+      "kind": "kit",
+      "text": "Carried by Constance on joining (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe16-3",
+      "kind": "kit",
+      "text": "Carried by Anna on joining (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "quest",
+      "text": "Reward for the quest \"Informal Introductions\""
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "quest",
+      "text": "Reward for the quest \"Informal Introductions\""
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "quest",
+      "text": "Reward for the quest \"Informal Introductions\""
+    },
+    {
       "mapId": "fe16-87-cs",
       "kind": "forge",
       "text": "Forged from a Rusted Sword (Iron Sword) at the blacksmith (professor level E+): 210 gold and 2 Smithing Stone"
@@ -47,8 +77,8 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "limited": 3
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2"
     },
     {
@@ -67,6 +97,31 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Given when the battle is won, on a count the battle keeps"
     },
     {
+      "mapId": "fe16-2",
+      "kind": "quest",
+      "text": "Reward for the quest \"Troubling Rumors\""
+    },
+    {
+      "mapId": "fe16-5",
+      "kind": "quest",
+      "text": "Reward for the quest \"Maintaining Your Training\""
+    },
+    {
+      "mapId": "fe16-7-be",
+      "kind": "reward",
+      "text": "Prize for beating Catherine in the fishing contest"
+    },
+    {
+      "mapId": "fe16-7-bl",
+      "kind": "reward",
+      "text": "Prize for beating Catherine in the fishing contest"
+    },
+    {
+      "mapId": "fe16-7-gd",
+      "kind": "reward",
+      "text": "Prize for beating Catherine in the fishing contest"
+    },
+    {
       "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from an Iron Sword at the blacksmith (professor level D+): 360 gold and 6 Smithing Stone"
@@ -79,14 +134,29 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Silver Sword": [
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2",
       "limited": 3
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 3"
     },
     {
@@ -110,7 +180,27 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Jeritza on joining"
     },
     {
+      "mapId": "fe16-8",
+      "kind": "quest",
+      "text": "Reward for the quest \"Catherine's Request\""
+    },
+    {
       "mapId": "fe16-5",
+      "kind": "forge",
+      "text": "Forged from a Steel Sword at the blacksmith (professor level B+): 560 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-7-be",
+      "kind": "forge",
+      "text": "Forged from a Steel Sword at the blacksmith (professor level B+): 560 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-7-bl",
+      "kind": "forge",
+      "text": "Forged from a Steel Sword at the blacksmith (professor level B+): 560 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-7-gd",
       "kind": "forge",
       "text": "Forged from a Steel Sword at the blacksmith (professor level B+): 560 gold and 10 Smithing Stone"
     },
@@ -127,8 +217,26 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Brave Sword": [
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 3",
       "limited": 1
     },
@@ -159,12 +267,12 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Silver Sword at the blacksmith (professor level B+): 840 gold and 4 Wootz Steel"
     },
     {
-      "mapId": "fe16-13-ss",
+      "mapId": "fe16-13-am",
       "kind": "forge",
       "text": "Forged from a Silver Sword at the blacksmith (professor level B+): 840 gold and 4 Wootz Steel"
     },
     {
-      "mapId": "fe16-13-am",
+      "mapId": "fe16-13-ss",
       "kind": "forge",
       "text": "Forged from a Silver Sword at the blacksmith (professor level B+): 840 gold and 4 Wootz Steel"
     },
@@ -174,7 +282,22 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Silver Sword at the blacksmith (professor level B+): 840 gold and 4 Wootz Steel"
     },
     {
-      "mapId": "fe16-32-cf",
+      "mapId": "fe16-31-cf",
+      "kind": "forge",
+      "text": "Forged from a Silver Sword at the blacksmith (professor level B+): 840 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-7-be",
+      "kind": "forge",
+      "text": "Forged from a Silver Sword at the blacksmith (professor level B+): 840 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-7-bl",
+      "kind": "forge",
+      "text": "Forged from a Silver Sword at the blacksmith (professor level B+): 840 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-7-gd",
       "kind": "forge",
       "text": "Forged from a Silver Sword at the blacksmith (professor level B+): 840 gold and 4 Wootz Steel"
     },
@@ -186,14 +309,29 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Killing Edge": [
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2",
       "limited": 3
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 3"
     },
     {
@@ -286,6 +424,21 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Leonie on joining"
     },
     {
+      "mapId": "fe16-12-ss",
+      "kind": "kit",
+      "text": "Carried by Seteth on joining"
+    },
+    {
+      "mapId": "fe16-12-am",
+      "kind": "kit",
+      "text": "Carried by Seteth on joining"
+    },
+    {
+      "mapId": "fe16-12-vw",
+      "kind": "kit",
+      "text": "Carried by Seteth on joining"
+    },
+    {
       "mapId": "fe16-87-cs",
       "kind": "forge",
       "text": "Forged from a Rusted Lance (Iron Lance) at the blacksmith (professor level E+): 220 gold and 2 Smithing Stone"
@@ -299,9 +452,19 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "limited": 3
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2"
+    },
+    {
+      "mapId": "fe16-3",
+      "kind": "quest",
+      "text": "Reward for the quest \"Bolstering Forces\""
+    },
+    {
+      "mapId": "fe16-6",
+      "kind": "quest",
+      "text": "Reward for the quest \"No Stone Unturned\" (in the Blue Lions)"
     },
     {
       "mapId": "fe16-5",
@@ -314,6 +477,21 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from an Iron Lance at the blacksmith (professor level D+): 360 gold and 6 Smithing Stone"
     },
     {
+      "mapId": "fe16-12-ss",
+      "kind": "forge",
+      "text": "Forged from an Iron Lance at the blacksmith (professor level D+): 360 gold and 6 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-12-am",
+      "kind": "forge",
+      "text": "Forged from an Iron Lance at the blacksmith (professor level D+): 360 gold and 6 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-12-vw",
+      "kind": "forge",
+      "text": "Forged from an Iron Lance at the blacksmith (professor level D+): 360 gold and 6 Smithing Stone"
+    },
+    {
       "mapId": "fe16-87-cs",
       "kind": "forge",
       "text": "Forged from an Iron Lance at the blacksmith (professor level D+): 360 gold and 6 Smithing Stone"
@@ -321,14 +499,29 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Silver Lance": [
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2",
       "limited": 3
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 3"
     },
     {
@@ -352,12 +545,42 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Given when the battle is won, on a count the battle keeps"
     },
     {
+      "mapId": "fe16-12-ss",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-12-am",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-12-vw",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
       "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from a Steel Lance at the blacksmith (professor level B+): 620 gold and 10 Smithing Stone"
     },
     {
       "mapId": "fe16-91-cs",
+      "kind": "forge",
+      "text": "Forged from a Steel Lance at the blacksmith (professor level B+): 620 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-12-ss",
+      "kind": "forge",
+      "text": "Forged from a Steel Lance at the blacksmith (professor level B+): 620 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-12-am",
+      "kind": "forge",
+      "text": "Forged from a Steel Lance at the blacksmith (professor level B+): 620 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-12-vw",
       "kind": "forge",
       "text": "Forged from a Steel Lance at the blacksmith (professor level B+): 620 gold and 10 Smithing Stone"
     },
@@ -374,8 +597,26 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Brave Lance": [
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 3",
       "limited": 1
     },
@@ -406,17 +647,22 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Silver Lance at the blacksmith (professor level B+): 890 gold and 4 Wootz Steel"
     },
     {
-      "mapId": "fe16-13-ss",
+      "mapId": "fe16-12-am",
       "kind": "forge",
       "text": "Forged from a Silver Lance at the blacksmith (professor level B+): 890 gold and 4 Wootz Steel"
     },
     {
-      "mapId": "fe16-13-am",
+      "mapId": "fe16-12-ss",
       "kind": "forge",
       "text": "Forged from a Silver Lance at the blacksmith (professor level B+): 890 gold and 4 Wootz Steel"
     },
     {
-      "mapId": "fe16-13-vw",
+      "mapId": "fe16-12-vw",
+      "kind": "forge",
+      "text": "Forged from a Silver Lance at the blacksmith (professor level B+): 890 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-31-cf",
       "kind": "forge",
       "text": "Forged from a Silver Lance at the blacksmith (professor level B+): 890 gold and 4 Wootz Steel"
     },
@@ -438,14 +684,29 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Killer Lance": [
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2",
       "limited": 3
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 3"
     },
     {
@@ -485,6 +746,21 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from an Iron Lance at the blacksmith (professor level C+): 670 gold and 2 Black-Sand Steel"
     },
     {
+      "mapId": "fe16-12-ss",
+      "kind": "forge",
+      "text": "Forged from an Iron Lance at the blacksmith (professor level C+): 670 gold and 2 Black-Sand Steel"
+    },
+    {
+      "mapId": "fe16-12-am",
+      "kind": "forge",
+      "text": "Forged from an Iron Lance at the blacksmith (professor level C+): 670 gold and 2 Black-Sand Steel"
+    },
+    {
+      "mapId": "fe16-12-vw",
+      "kind": "forge",
+      "text": "Forged from an Iron Lance at the blacksmith (professor level C+): 670 gold and 2 Black-Sand Steel"
+    },
+    {
       "mapId": "fe16-87-cs",
       "kind": "forge",
       "text": "Forged from an Iron Lance at the blacksmith (professor level C+): 670 gold and 2 Black-Sand Steel"
@@ -495,6 +771,21 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe16-0",
       "kind": "town-shop-later",
       "text": "Sold at the monastery's armory"
+    },
+    {
+      "mapId": "fe16-7-be",
+      "kind": "kit",
+      "text": "Carried by Flayn on joining"
+    },
+    {
+      "mapId": "fe16-7-bl",
+      "kind": "kit",
+      "text": "Carried by Flayn on joining"
+    },
+    {
+      "mapId": "fe16-7-gd",
+      "kind": "kit",
+      "text": "Carried by Flayn on joining"
     }
   ],
   "Iron Axe": [
@@ -566,8 +857,8 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "limited": 3
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2"
     },
     {
@@ -596,6 +887,31 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Alois on joining"
     },
     {
+      "mapId": "fe16-13-am",
+      "kind": "kit",
+      "text": "Carried by Gilbert on joining"
+    },
+    {
+      "mapId": "fe16-4-be",
+      "kind": "quest",
+      "text": "Reward for the quest \"Only the Bold\""
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "quest",
+      "text": "Reward for the quest \"Only the Bold\""
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "quest",
+      "text": "Reward for the quest \"Only the Bold\""
+    },
+    {
+      "mapId": "fe16-6",
+      "kind": "quest",
+      "text": "Reward for the quest \"No Stone Unturned\" (in the Black Eagles)"
+    },
+    {
       "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from an Iron Axe at the blacksmith (professor level D+): 390 gold and 6 Smithing Stone"
@@ -618,14 +934,29 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Silver Axe": [
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2",
       "limited": 3
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 3"
     },
     {
@@ -634,17 +965,7 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Steel Axe at the blacksmith (professor level B+): 700 gold and 10 Smithing Stone"
     },
     {
-      "mapId": "fe16-11-be",
-      "kind": "forge",
-      "text": "Forged from a Steel Axe at the blacksmith (professor level B+): 700 gold and 10 Smithing Stone"
-    },
-    {
-      "mapId": "fe16-11-bl",
-      "kind": "forge",
-      "text": "Forged from a Steel Axe at the blacksmith (professor level B+): 700 gold and 10 Smithing Stone"
-    },
-    {
-      "mapId": "fe16-11-gd",
+      "mapId": "fe16-13-am",
       "kind": "forge",
       "text": "Forged from a Steel Axe at the blacksmith (professor level B+): 700 gold and 10 Smithing Stone"
     },
@@ -671,8 +992,26 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Brave Axe": [
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 3",
       "limited": 1
     },
@@ -713,27 +1052,27 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Silver Axe at the blacksmith (professor level B+): 960 gold and 4 Wootz Steel"
     },
     {
-      "mapId": "fe16-11-be",
-      "kind": "forge",
-      "text": "Forged from a Silver Axe at the blacksmith (professor level B+): 960 gold and 4 Wootz Steel"
-    },
-    {
-      "mapId": "fe16-11-bl",
-      "kind": "forge",
-      "text": "Forged from a Silver Axe at the blacksmith (professor level B+): 960 gold and 4 Wootz Steel"
-    },
-    {
-      "mapId": "fe16-11-gd",
-      "kind": "forge",
-      "text": "Forged from a Silver Axe at the blacksmith (professor level B+): 960 gold and 4 Wootz Steel"
-    },
-    {
-      "mapId": "fe16-91-cs",
+      "mapId": "fe16-13-am",
       "kind": "forge",
       "text": "Forged from a Silver Axe at the blacksmith (professor level B+): 960 gold and 4 Wootz Steel"
     },
     {
       "mapId": "fe16-12-ss",
+      "kind": "forge",
+      "text": "Forged from a Silver Axe at the blacksmith (professor level B+): 960 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from a Silver Axe at the blacksmith (professor level B+): 960 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "forge",
+      "text": "Forged from a Silver Axe at the blacksmith (professor level B+): 960 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-91-cs",
       "kind": "forge",
       "text": "Forged from a Silver Axe at the blacksmith (professor level B+): 960 gold and 4 Wootz Steel"
     },
@@ -800,9 +1139,19 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "limited": 3
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2"
+    },
+    {
+      "mapId": "fe16-3",
+      "kind": "quest",
+      "text": "Reward for the quest \"Words of Wisdom\""
+    },
+    {
+      "mapId": "fe16-6",
+      "kind": "quest",
+      "text": "Reward for the quest \"No Stone Unturned\" (in the Golden Deer)"
     },
     {
       "mapId": "fe16-5",
@@ -812,14 +1161,29 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Silver Bow": [
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2",
       "limited": 3
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 3"
     },
     {
@@ -855,6 +1219,11 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "In a chest"
     },
     {
+      "mapId": "fe16-8",
+      "kind": "quest",
+      "text": "Reward for the quest \"Shamir's Request\""
+    },
+    {
       "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from a Steel Bow at the blacksmith (professor level B+): 620 gold and 10 Smithing Stone"
@@ -877,8 +1246,26 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Brave Bow": [
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 3",
       "limited": 1
     },
@@ -914,17 +1301,22 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Silver Bow at the blacksmith (professor level B+): 890 gold and 4 Wootz Steel"
     },
     {
-      "mapId": "fe16-13-ss",
-      "kind": "forge",
-      "text": "Forged from a Silver Bow at the blacksmith (professor level B+): 890 gold and 4 Wootz Steel"
-    },
-    {
       "mapId": "fe16-13-am",
       "kind": "forge",
       "text": "Forged from a Silver Bow at the blacksmith (professor level B+): 890 gold and 4 Wootz Steel"
     },
     {
+      "mapId": "fe16-13-ss",
+      "kind": "forge",
+      "text": "Forged from a Silver Bow at the blacksmith (professor level B+): 890 gold and 4 Wootz Steel"
+    },
+    {
       "mapId": "fe16-13-vw",
+      "kind": "forge",
+      "text": "Forged from a Silver Bow at the blacksmith (professor level B+): 890 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-31-cf",
       "kind": "forge",
       "text": "Forged from a Silver Bow at the blacksmith (professor level B+): 890 gold and 4 Wootz Steel"
     },
@@ -973,6 +1365,11 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Raphael on joining"
     },
     {
+      "mapId": "fe16-2",
+      "kind": "kit",
+      "text": "Carried by Balthus on joining (the Expansion Pass)"
+    },
+    {
       "mapId": "fe16-89-cs",
       "kind": "forge",
       "text": "Forged from Rusted Gauntlets (Iron Gauntlets) at the blacksmith (professor level E+): 190 gold and 2 Smithing Stone"
@@ -986,8 +1383,8 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "limited": 3
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2"
     },
     {
@@ -1003,14 +1400,29 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Silver Gauntlets": [
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2",
       "limited": 3
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 3"
     },
     {
@@ -1048,8 +1460,8 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Levin Sword": [
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2",
       "limited": 1
     },
@@ -1075,6 +1487,21 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Steel Sword at the blacksmith (professor level C+): 640 gold and 2 Arcane Crystal"
     },
     {
+      "mapId": "fe16-7-be",
+      "kind": "forge",
+      "text": "Forged from a Steel Sword at the blacksmith (professor level C+): 640 gold and 2 Arcane Crystal"
+    },
+    {
+      "mapId": "fe16-7-bl",
+      "kind": "forge",
+      "text": "Forged from a Steel Sword at the blacksmith (professor level C+): 640 gold and 2 Arcane Crystal"
+    },
+    {
+      "mapId": "fe16-7-gd",
+      "kind": "forge",
+      "text": "Forged from a Steel Sword at the blacksmith (professor level C+): 640 gold and 2 Arcane Crystal"
+    },
+    {
       "mapId": "fe16-87-cs",
       "kind": "forge",
       "text": "Forged from a Steel Sword at the blacksmith (professor level C+): 640 gold and 2 Arcane Crystal"
@@ -1088,21 +1515,36 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "limited": 3
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2",
       "limited": 10
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 3"
     }
   ],
   "Short Spear": [
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2",
       "limited": 1
     },
@@ -1120,6 +1562,26 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from a Javelin at the blacksmith (professor level C+): 640 gold and 2 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-am",
+      "kind": "forge",
+      "text": "Forged from a Javelin at the blacksmith (professor level C+): 640 gold and 2 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "forge",
+      "text": "Forged from a Javelin at the blacksmith (professor level C+): 640 gold and 2 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from a Javelin at the blacksmith (professor level C+): 640 gold and 2 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "forge",
+      "text": "Forged from a Javelin at the blacksmith (professor level C+): 640 gold and 2 Wootz Steel"
     }
   ],
   "Hand Axe": [
@@ -1130,21 +1592,36 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "limited": 3
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2",
       "limited": 10
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 3"
     }
   ],
   "Short Axe": [
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2",
       "limited": 1
     },
@@ -1162,6 +1639,26 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from a Hand Axe at the blacksmith (professor level C+): 700 gold and 2 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-am",
+      "kind": "forge",
+      "text": "Forged from a Hand Axe at the blacksmith (professor level C+): 700 gold and 2 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "forge",
+      "text": "Forged from a Hand Axe at the blacksmith (professor level C+): 700 gold and 2 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from a Hand Axe at the blacksmith (professor level C+): 700 gold and 2 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "forge",
+      "text": "Forged from a Hand Axe at the blacksmith (professor level C+): 700 gold and 2 Wootz Steel"
     }
   ],
   "Mini Bow": [
@@ -1173,14 +1670,29 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Armorslayer": [
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2",
       "limited": 3
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 3"
     },
     {
@@ -1206,14 +1718,29 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Horseslayer": [
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2",
       "limited": 3
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 3"
     },
     {
@@ -1234,14 +1761,29 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Hammer": [
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-8",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 2",
       "limited": 3
     },
     {
-      "mapId": "fe16-0",
-      "kind": "town-shop-later",
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
       "text": "Sold at the monastery's armory once it reaches level 3"
     },
     {
@@ -1371,17 +1913,7 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Steel Axe at the blacksmith (professor level B+): 770 gold and 2 Arcane Crystal"
     },
     {
-      "mapId": "fe16-11-be",
-      "kind": "forge",
-      "text": "Forged from a Steel Axe at the blacksmith (professor level B+): 770 gold and 2 Arcane Crystal"
-    },
-    {
-      "mapId": "fe16-11-bl",
-      "kind": "forge",
-      "text": "Forged from a Steel Axe at the blacksmith (professor level B+): 770 gold and 2 Arcane Crystal"
-    },
-    {
-      "mapId": "fe16-11-gd",
+      "mapId": "fe16-13-am",
       "kind": "forge",
       "text": "Forged from a Steel Axe at the blacksmith (professor level B+): 770 gold and 2 Arcane Crystal"
     },
@@ -1450,6 +1982,26 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from a Short Spear at the blacksmith (professor level B+): 960 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-am",
+      "kind": "forge",
+      "text": "Forged from a Short Spear at the blacksmith (professor level B+): 960 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "forge",
+      "text": "Forged from a Short Spear at the blacksmith (professor level B+): 960 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from a Short Spear at the blacksmith (professor level B+): 960 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "forge",
+      "text": "Forged from a Short Spear at the blacksmith (professor level B+): 960 gold and 4 Wootz Steel"
     }
   ],
   "Tomahawk": [
@@ -1471,6 +2023,26 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe16-5",
+      "kind": "forge",
+      "text": "Forged from a Short Axe at the blacksmith (professor level B+): 1,020 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-am",
+      "kind": "forge",
+      "text": "Forged from a Short Axe at the blacksmith (professor level B+): 1,020 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "forge",
+      "text": "Forged from a Short Axe at the blacksmith (professor level B+): 1,020 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from a Short Axe at the blacksmith (professor level B+): 1,020 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-31-cf",
       "kind": "forge",
       "text": "Forged from a Short Axe at the blacksmith (professor level B+): 1,020 gold and 4 Wootz Steel"
     }
@@ -1627,6 +2199,26 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Killing Edge at the blacksmith (professor level B+): 1,080 gold and 6 Black-Sand Steel"
     },
     {
+      "mapId": "fe16-14-am",
+      "kind": "forge",
+      "text": "Forged from a Killing Edge at the blacksmith (professor level B+): 1,080 gold and 6 Black-Sand Steel"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "forge",
+      "text": "Forged from a Killing Edge at the blacksmith (professor level B+): 1,080 gold and 6 Black-Sand Steel"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from a Killing Edge at the blacksmith (professor level B+): 1,080 gold and 6 Black-Sand Steel"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "forge",
+      "text": "Forged from a Killing Edge at the blacksmith (professor level B+): 1,080 gold and 6 Black-Sand Steel"
+    },
+    {
       "mapId": "fe16-87-cs",
       "kind": "forge",
       "text": "Forged from a Killing Edge at the blacksmith (professor level B+): 1,080 gold and 6 Black-Sand Steel"
@@ -1645,12 +2237,22 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from Silver Gauntlets at the blacksmith (professor level A+): 2,000 gold and 20 Wootz Steel"
     },
     {
-      "mapId": "fe16-24-ss",
+      "mapId": "fe16-14-am",
       "kind": "forge",
       "text": "Forged from Silver Gauntlets at the blacksmith (professor level A+): 2,000 gold and 20 Wootz Steel"
     },
     {
-      "mapId": "fe16-24-vw",
+      "mapId": "fe16-14-ss",
+      "kind": "forge",
+      "text": "Forged from Silver Gauntlets at the blacksmith (professor level A+): 2,000 gold and 20 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from Silver Gauntlets at the blacksmith (professor level A+): 2,000 gold and 20 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-31-cf",
       "kind": "forge",
       "text": "Forged from Silver Gauntlets at the blacksmith (professor level A+): 2,000 gold and 20 Wootz Steel"
     },
@@ -1700,6 +2302,21 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe16-91-cs",
+      "kind": "forge",
+      "text": "Forged from an Iron Lance at the blacksmith (professor level C+): 2,000 gold and 2 Venomstone"
+    },
+    {
+      "mapId": "fe16-12-ss",
+      "kind": "forge",
+      "text": "Forged from an Iron Lance at the blacksmith (professor level C+): 2,000 gold and 2 Venomstone"
+    },
+    {
+      "mapId": "fe16-12-am",
+      "kind": "forge",
+      "text": "Forged from an Iron Lance at the blacksmith (professor level C+): 2,000 gold and 2 Venomstone"
+    },
+    {
+      "mapId": "fe16-12-vw",
       "kind": "forge",
       "text": "Forged from an Iron Lance at the blacksmith (professor level C+): 2,000 gold and 2 Venomstone"
     },
@@ -1824,7 +2441,37 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 2"
     },
     {
+      "mapId": "fe16-4-be",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
       "mapId": "fe16-5",
+      "kind": "forge",
+      "text": "Forged from a Steel Sword at the blacksmith (professor level D+): 550 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-7-be",
+      "kind": "forge",
+      "text": "Forged from a Steel Sword at the blacksmith (professor level D+): 550 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-7-bl",
+      "kind": "forge",
+      "text": "Forged from a Steel Sword at the blacksmith (professor level D+): 550 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-7-gd",
       "kind": "forge",
       "text": "Forged from a Steel Sword at the blacksmith (professor level D+): 550 gold and 10 Smithing Stone"
     },
@@ -1856,12 +2503,27 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       ]
     },
     {
-      "mapId": "fe16-5",
-      "kind": "forge",
-      "text": "Forged from a Silver Sword at the blacksmith (professor level B+): 850 gold and 16 Smithing Stone"
+      "mapId": "fe16-14-ss",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
     },
     {
-      "mapId": "fe16-13-ss",
+      "mapId": "fe16-14-am",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-32-cf",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from a Silver Sword at the blacksmith (professor level B+): 850 gold and 16 Smithing Stone"
     },
@@ -1871,12 +2533,32 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Silver Sword at the blacksmith (professor level B+): 850 gold and 16 Smithing Stone"
     },
     {
+      "mapId": "fe16-13-ss",
+      "kind": "forge",
+      "text": "Forged from a Silver Sword at the blacksmith (professor level B+): 850 gold and 16 Smithing Stone"
+    },
+    {
       "mapId": "fe16-13-vw",
       "kind": "forge",
       "text": "Forged from a Silver Sword at the blacksmith (professor level B+): 850 gold and 16 Smithing Stone"
     },
     {
-      "mapId": "fe16-32-cf",
+      "mapId": "fe16-31-cf",
+      "kind": "forge",
+      "text": "Forged from a Silver Sword at the blacksmith (professor level B+): 850 gold and 16 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-7-be",
+      "kind": "forge",
+      "text": "Forged from a Silver Sword at the blacksmith (professor level B+): 850 gold and 16 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-7-bl",
+      "kind": "forge",
+      "text": "Forged from a Silver Sword at the blacksmith (professor level B+): 850 gold and 16 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-7-gd",
       "kind": "forge",
       "text": "Forged from a Silver Sword at the blacksmith (professor level B+): 850 gold and 16 Smithing Stone"
     },
@@ -1915,6 +2597,21 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from an Iron Lance at the blacksmith (professor level E+): 340 gold and 6 Smithing Stone"
     },
     {
+      "mapId": "fe16-12-ss",
+      "kind": "forge",
+      "text": "Forged from an Iron Lance at the blacksmith (professor level E+): 340 gold and 6 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-12-am",
+      "kind": "forge",
+      "text": "Forged from an Iron Lance at the blacksmith (professor level E+): 340 gold and 6 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-12-vw",
+      "kind": "forge",
+      "text": "Forged from an Iron Lance at the blacksmith (professor level E+): 340 gold and 6 Smithing Stone"
+    },
+    {
       "mapId": "fe16-87-cs",
       "kind": "forge",
       "text": "Forged from an Iron Lance at the blacksmith (professor level E+): 340 gold and 6 Smithing Stone"
@@ -1943,6 +2640,21 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Steel Lance at the blacksmith (professor level D+): 550 gold and 10 Smithing Stone"
     },
     {
+      "mapId": "fe16-12-ss",
+      "kind": "forge",
+      "text": "Forged from a Steel Lance at the blacksmith (professor level D+): 550 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-12-am",
+      "kind": "forge",
+      "text": "Forged from a Steel Lance at the blacksmith (professor level D+): 550 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-12-vw",
+      "kind": "forge",
+      "text": "Forged from a Steel Lance at the blacksmith (professor level D+): 550 gold and 10 Smithing Stone"
+    },
+    {
       "mapId": "fe16-87-cs",
       "kind": "forge",
       "text": "Forged from a Steel Lance at the blacksmith (professor level D+): 550 gold and 10 Smithing Stone"
@@ -1961,22 +2673,47 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 3"
     },
     {
+      "mapId": "fe16-15-ss",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-33-cf",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
       "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from a Silver Lance at the blacksmith (professor level B+): 940 gold and 16 Smithing Stone"
     },
     {
-      "mapId": "fe16-13-ss",
+      "mapId": "fe16-12-am",
       "kind": "forge",
       "text": "Forged from a Silver Lance at the blacksmith (professor level B+): 940 gold and 16 Smithing Stone"
     },
     {
-      "mapId": "fe16-13-am",
+      "mapId": "fe16-12-ss",
       "kind": "forge",
       "text": "Forged from a Silver Lance at the blacksmith (professor level B+): 940 gold and 16 Smithing Stone"
     },
     {
-      "mapId": "fe16-13-vw",
+      "mapId": "fe16-12-vw",
+      "kind": "forge",
+      "text": "Forged from a Silver Lance at the blacksmith (professor level B+): 940 gold and 16 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-31-cf",
       "kind": "forge",
       "text": "Forged from a Silver Lance at the blacksmith (professor level B+): 940 gold and 16 Smithing Stone"
     },
@@ -1999,6 +2736,21 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe16-5",
+      "kind": "forge",
+      "text": "Forged from a Training Lance at the blacksmith (professor level E+): 170 gold and 4 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-7-be",
+      "kind": "forge",
+      "text": "Forged from a Training Lance at the blacksmith (professor level E+): 170 gold and 4 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-7-bl",
+      "kind": "forge",
+      "text": "Forged from a Training Lance at the blacksmith (professor level E+): 170 gold and 4 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-7-gd",
       "kind": "forge",
       "text": "Forged from a Training Lance at the blacksmith (professor level E+): 170 gold and 4 Smithing Stone"
     }
@@ -2043,22 +2795,17 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 2"
     },
     {
+      "mapId": "fe16-6",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
       "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from a Steel Axe at the blacksmith (professor level D+): 590 gold and 10 Smithing Stone"
     },
     {
-      "mapId": "fe16-11-be",
-      "kind": "forge",
-      "text": "Forged from a Steel Axe at the blacksmith (professor level D+): 590 gold and 10 Smithing Stone"
-    },
-    {
-      "mapId": "fe16-11-bl",
-      "kind": "forge",
-      "text": "Forged from a Steel Axe at the blacksmith (professor level D+): 590 gold and 10 Smithing Stone"
-    },
-    {
-      "mapId": "fe16-11-gd",
+      "mapId": "fe16-13-am",
       "kind": "forge",
       "text": "Forged from a Steel Axe at the blacksmith (professor level D+): 590 gold and 10 Smithing Stone"
     },
@@ -2091,32 +2838,52 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 3"
     },
     {
+      "mapId": "fe16-22-ss",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-21-am",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-17-vw",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-35-cf",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
       "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from a Silver Axe at the blacksmith (professor level B+): 1,040 gold and 16 Smithing Stone"
     },
     {
-      "mapId": "fe16-11-be",
-      "kind": "forge",
-      "text": "Forged from a Silver Axe at the blacksmith (professor level B+): 1,040 gold and 16 Smithing Stone"
-    },
-    {
-      "mapId": "fe16-11-bl",
-      "kind": "forge",
-      "text": "Forged from a Silver Axe at the blacksmith (professor level B+): 1,040 gold and 16 Smithing Stone"
-    },
-    {
-      "mapId": "fe16-11-gd",
-      "kind": "forge",
-      "text": "Forged from a Silver Axe at the blacksmith (professor level B+): 1,040 gold and 16 Smithing Stone"
-    },
-    {
-      "mapId": "fe16-91-cs",
+      "mapId": "fe16-13-am",
       "kind": "forge",
       "text": "Forged from a Silver Axe at the blacksmith (professor level B+): 1,040 gold and 16 Smithing Stone"
     },
     {
       "mapId": "fe16-12-ss",
+      "kind": "forge",
+      "text": "Forged from a Silver Axe at the blacksmith (professor level B+): 1,040 gold and 16 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from a Silver Axe at the blacksmith (professor level B+): 1,040 gold and 16 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "forge",
+      "text": "Forged from a Silver Axe at the blacksmith (professor level B+): 1,040 gold and 16 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-91-cs",
       "kind": "forge",
       "text": "Forged from a Silver Axe at the blacksmith (professor level B+): 1,040 gold and 16 Smithing Stone"
     },
@@ -2181,12 +2948,27 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 3"
     },
     {
-      "mapId": "fe16-5",
-      "kind": "forge",
-      "text": "Forged from a Silver Bow at the blacksmith (professor level B+): 940 gold and 16 Smithing Stone"
+      "mapId": "fe16-16-ss",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
     },
     {
-      "mapId": "fe16-13-ss",
+      "mapId": "fe16-16-am",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-16-vw",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from a Silver Bow at the blacksmith (professor level B+): 940 gold and 16 Smithing Stone"
     },
@@ -2196,7 +2978,17 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Silver Bow at the blacksmith (professor level B+): 940 gold and 16 Smithing Stone"
     },
     {
+      "mapId": "fe16-13-ss",
+      "kind": "forge",
+      "text": "Forged from a Silver Bow at the blacksmith (professor level B+): 940 gold and 16 Smithing Stone"
+    },
+    {
       "mapId": "fe16-13-vw",
+      "kind": "forge",
+      "text": "Forged from a Silver Bow at the blacksmith (professor level B+): 940 gold and 16 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-31-cf",
       "kind": "forge",
       "text": "Forged from a Silver Bow at the blacksmith (professor level B+): 940 gold and 16 Smithing Stone"
     },
@@ -2258,6 +3050,11 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 2"
     },
     {
+      "mapId": "fe16-8",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
       "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from Steel Gauntlets at the blacksmith (professor level D+): 380 gold and 10 Smithing Stone"
@@ -2281,17 +3078,42 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 3"
     },
     {
+      "mapId": "fe16-26-ss",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-23-am",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-20-vw",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
       "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from Silver Gauntlets at the blacksmith (professor level B+): 770 gold and 16 Smithing Stone"
     },
     {
-      "mapId": "fe16-24-ss",
+      "mapId": "fe16-14-am",
       "kind": "forge",
       "text": "Forged from Silver Gauntlets at the blacksmith (professor level B+): 770 gold and 16 Smithing Stone"
     },
     {
-      "mapId": "fe16-24-vw",
+      "mapId": "fe16-14-ss",
+      "kind": "forge",
+      "text": "Forged from Silver Gauntlets at the blacksmith (professor level B+): 770 gold and 16 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from Silver Gauntlets at the blacksmith (professor level B+): 770 gold and 16 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-31-cf",
       "kind": "forge",
       "text": "Forged from Silver Gauntlets at the blacksmith (professor level B+): 770 gold and 16 Smithing Stone"
     },
@@ -2313,11 +3135,3844 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from Training Gauntlets at the blacksmith (professor level E+): 140 gold and 4 Smithing Stone"
     }
   ],
+  "Leather Shield": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold at the monastery's armory"
+    },
+    {
+      "mapId": "fe16-7-be",
+      "kind": "steal",
+      "text": "Steal from Dedue"
+    },
+    {
+      "mapId": "fe16-7-bl",
+      "kind": "steal",
+      "text": "Steal from Ferdinand"
+    },
+    {
+      "mapId": "fe16-7-gd",
+      "kind": "steal",
+      "text": "Steal from Ferdinand"
+    },
+    {
+      "mapId": "fe16-7-gd",
+      "kind": "steal",
+      "text": "Steal from Dedue"
+    },
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Assassin"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Assassin"
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Assassin"
+    },
+    {
+      "mapId": "fe16-88-cs",
+      "kind": "steal",
+      "text": "Steal from a foe Fortress Knight",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-2",
+      "kind": "quest",
+      "text": "Reward for the quest \"Troubling Rumors\""
+    }
+  ],
+  "Iron Shield": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold at the monastery's armory",
+      "limited": 3
+    },
+    {
+      "mapId": "fe16-8",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 2"
+    },
+    {
+      "mapId": "fe16-86-cs",
+      "kind": "steal",
+      "text": "Steal from a foe Fortress Knight",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-88-cs",
+      "kind": "steal-later",
+      "text": "Steal from a foe Fortress Knight, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-90-cs",
+      "kind": "steal",
+      "text": "Steal from a foe Fortress Knight",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-91-cs",
+      "kind": "steal",
+      "text": "Steal from a foe Fortress Knight",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-p46",
+      "kind": "steal",
+      "text": "Steal from a foe Archer"
+    },
+    {
+      "mapId": "fe16-p46",
+      "kind": "steal",
+      "text": "Steal from a foe Armored Knight"
+    },
+    {
+      "mapId": "fe16-p46",
+      "kind": "steal",
+      "text": "Steal from a foe Brigand"
+    },
+    {
+      "mapId": "fe16-p46",
+      "kind": "steal",
+      "text": "Steal from a foe Dark Mage"
+    },
+    {
+      "mapId": "fe16-p94",
+      "kind": "steal",
+      "text": "Steal from a foe Thief"
+    },
+    {
+      "mapId": "fe16-p94",
+      "kind": "steal-later",
+      "text": "Steal from a foe Thief, mid-chapter"
+    },
+    {
+      "mapId": "fe16-8",
+      "kind": "quest",
+      "text": "Reward for the quest \"Missing Students\""
+    }
+  ],
+  "Steel Shield": [
+    {
+      "mapId": "fe16-8",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 2",
+      "limited": 3
+    },
+    {
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-89-cs",
+      "kind": "steal",
+      "text": "Steal from a Fortress Knight",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-p45",
+      "kind": "drop",
+      "text": "Dropped by a foe Dark Bishop"
+    },
+    {
+      "mapId": "fe16-12-ss",
+      "kind": "quest",
+      "text": "Reward for the quest \"Eagle Eye\""
+    },
+    {
+      "mapId": "fe16-12-am",
+      "kind": "quest",
+      "text": "Reward for the quest \"Eagle Eye\""
+    },
+    {
+      "mapId": "fe16-12-vw",
+      "kind": "quest",
+      "text": "Reward for the quest \"Eagle Eye\""
+    }
+  ],
+  "Silver Shield": [
+    {
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's armory once it reaches level 3",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop"
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop"
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop"
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop"
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-28-ss",
+      "kind": "steal",
+      "text": "Steal from a foe Bishop"
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-23-am",
+      "kind": "steal",
+      "text": "Steal from a foe Fortress Knight"
+    },
+    {
+      "mapId": "fe16-23-am",
+      "kind": "steal",
+      "text": "Steal from a foe Hero"
+    },
+    {
+      "mapId": "fe16-23-am",
+      "kind": "steal-later",
+      "text": "Steal from a foe Hero, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-30-am",
+      "kind": "steal",
+      "text": "Steal from a foe Fortress Knight",
+      "difficulties": [
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-p40",
+      "kind": "drop",
+      "text": "Dropped by a foe Sniper"
+    },
+    {
+      "mapId": "fe16-p51",
+      "kind": "steal",
+      "text": "Steal from a foe Sniper"
+    },
+    {
+      "mapId": "fe16-9",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    }
+  ],
+  "Vulnerary": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold at the monastery's item shop"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "steal",
+      "text": "Steal from Hanneman"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "drop",
+      "text": "Dropped by Manuela"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "steal",
+      "text": "Steal from Hanneman"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "drop",
+      "text": "Dropped by Manuela"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "steal",
+      "text": "Steal from Hanneman"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "drop",
+      "text": "Dropped by Manuela"
+    },
+    {
+      "mapId": "fe16-5",
+      "kind": "steal",
+      "text": "Steal from a foe Thief"
+    },
+    {
+      "mapId": "fe16-5",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe16-5",
+      "kind": "drop",
+      "text": "Dropped by a foe Armored Knight"
+    },
+    {
+      "mapId": "fe16-5",
+      "kind": "drop",
+      "text": "Dropped by a foe Fighter"
+    },
+    {
+      "mapId": "fe16-6",
+      "kind": "drop",
+      "text": "Dropped by a foe Archer"
+    },
+    {
+      "mapId": "fe16-11-be",
+      "kind": "drop",
+      "text": "Dropped by a foe Priest",
+      "difficulties": [
+        "Hard",
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe16-11-bl",
+      "kind": "drop",
+      "text": "Dropped by a foe Priest",
+      "difficulties": [
+        "Hard",
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe16-11-gd",
+      "kind": "drop",
+      "text": "Dropped by a foe Priest",
+      "difficulties": [
+        "Hard",
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe16-25-am",
+      "kind": "steal",
+      "text": "Steal from Linhardt"
+    },
+    {
+      "mapId": "fe16-27-am",
+      "kind": "steal",
+      "text": "Steal from Dorothea"
+    },
+    {
+      "mapId": "fe16-27-am",
+      "kind": "steal",
+      "text": "Steal from Petra"
+    },
+    {
+      "mapId": "fe16-86-cs",
+      "kind": "drop",
+      "text": "Dropped by a foe Grappler",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-88-cs",
+      "kind": "drop",
+      "text": "Dropped by a foe Paladin",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-88-cs",
+      "kind": "drop",
+      "text": "Dropped by a foe Sniper",
+      "difficulties": [
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-90-cs",
+      "kind": "drop",
+      "text": "Dropped by a foe Fortress Knight",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-p46",
+      "kind": "event-later",
+      "text": "Given when the battle is won, on a count the battle keeps"
+    },
+    {
+      "mapId": "fe16-0",
+      "kind": "kit",
+      "text": "Carried by Byleth from the start"
+    },
+    {
+      "mapId": "fe16-0",
+      "kind": "kit",
+      "text": "Carried by Edelgard from the start"
+    },
+    {
+      "mapId": "fe16-0",
+      "kind": "kit",
+      "text": "Carried by Dimitri from the start"
+    },
+    {
+      "mapId": "fe16-0",
+      "kind": "kit",
+      "text": "Carried by Claude from the start"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Carried by Hubert on joining"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Carried by Ferdinand on joining"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Carried by Linhardt on joining"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Carried by Caspar on joining"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Carried by Bernadetta on joining"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Carried by Dorothea on joining"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Carried by Petra on joining"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Carried by Dedue on joining"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Carried by Felix on joining"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Carried by Ashe on joining"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Carried by Sylvain on joining"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Carried by Mercedes on joining"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Carried by Annette on joining"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Carried by Ingrid on joining"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Carried by Lorenz on joining"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Carried by Raphael on joining"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Carried by Ignatz on joining"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Carried by Lysithea on joining"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Carried by Marianne on joining"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Carried by Hilda on joining"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Carried by Leonie on joining"
+    },
+    {
+      "mapId": "fe16-7-be",
+      "kind": "kit",
+      "text": "Carried by Flayn on joining"
+    },
+    {
+      "mapId": "fe16-7-bl",
+      "kind": "kit",
+      "text": "Carried by Flayn on joining"
+    },
+    {
+      "mapId": "fe16-7-gd",
+      "kind": "kit",
+      "text": "Carried by Flayn on joining"
+    },
+    {
+      "mapId": "fe16-2",
+      "kind": "kit",
+      "text": "Carried by Yuri on joining (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe16-2",
+      "kind": "kit",
+      "text": "Carried by Balthus on joining (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe16-2",
+      "kind": "kit",
+      "text": "Carried by Constance on joining (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe16-2",
+      "kind": "kit",
+      "text": "Carried by Hapi on joining (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe16-3",
+      "kind": "kit",
+      "text": "Carried by Anna on joining (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "quest",
+      "text": "Reward for the quest \"Informal Introductions\""
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "quest",
+      "text": "Reward for the quest \"Informal Introductions\""
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "quest",
+      "text": "Reward for the quest \"Informal Introductions\""
+    }
+  ],
+  "Concoction": [
+    {
+      "mapId": "fe16-8",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 2",
+      "limited": 5
+    },
+    {
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Mercenary"
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Fortress Knight"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Mercenary"
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Fortress Knight"
+    },
+    {
+      "mapId": "fe16-17-am",
+      "kind": "steal",
+      "text": "Steal from Edelgard"
+    },
+    {
+      "mapId": "fe16-17-am",
+      "kind": "steal",
+      "text": "Steal from Hubert"
+    },
+    {
+      "mapId": "fe16-17-am",
+      "kind": "steal",
+      "text": "Steal from Petra"
+    },
+    {
+      "mapId": "fe16-17-am",
+      "kind": "steal",
+      "text": "Steal from Claude"
+    },
+    {
+      "mapId": "fe16-17-am",
+      "kind": "steal",
+      "text": "Steal from Lysithea"
+    },
+    {
+      "mapId": "fe16-17-am",
+      "kind": "steal",
+      "text": "Steal from Raphael"
+    },
+    {
+      "mapId": "fe16-17-am",
+      "kind": "steal",
+      "text": "Steal from Ignatz"
+    },
+    {
+      "mapId": "fe16-17-am",
+      "kind": "steal",
+      "text": "Steal from Bernadetta"
+    },
+    {
+      "mapId": "fe16-17-am",
+      "kind": "steal-later",
+      "text": "Steal from Leonie, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-17-am",
+      "kind": "steal-later",
+      "text": "Steal from Hilda, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-23-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Mortal Savant"
+    },
+    {
+      "mapId": "fe16-23-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Bishop",
+      "difficulties": [
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Mercenary"
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Fortress Knight"
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "event-later",
+      "text": "Given when Byleth talks with Judith"
+    },
+    {
+      "mapId": "fe16-17-vw",
+      "kind": "steal",
+      "text": "Steal from Edelgard"
+    },
+    {
+      "mapId": "fe16-17-vw",
+      "kind": "steal",
+      "text": "Steal from Hubert"
+    },
+    {
+      "mapId": "fe16-17-vw",
+      "kind": "steal",
+      "text": "Steal from Petra"
+    },
+    {
+      "mapId": "fe16-17-vw",
+      "kind": "steal",
+      "text": "Steal from Dimitri"
+    },
+    {
+      "mapId": "fe16-17-vw",
+      "kind": "steal",
+      "text": "Steal from Dedue"
+    },
+    {
+      "mapId": "fe16-17-vw",
+      "kind": "steal",
+      "text": "Steal from Felix"
+    },
+    {
+      "mapId": "fe16-17-vw",
+      "kind": "steal",
+      "text": "Steal from Mercedes"
+    },
+    {
+      "mapId": "fe16-17-vw",
+      "kind": "steal",
+      "text": "Steal from Bernadetta"
+    },
+    {
+      "mapId": "fe16-17-vw",
+      "kind": "steal-later",
+      "text": "Steal from Ingrid, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-17-vw",
+      "kind": "steal-later",
+      "text": "Steal from Sylvain, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-86-cs",
+      "kind": "steal",
+      "text": "Steal from a foe Bishop",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-86-cs",
+      "kind": "steal",
+      "text": "Steal from a foe Assassin",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-87-cs",
+      "kind": "steal-later",
+      "text": "Steal from a foe Paladin, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-88-cs",
+      "kind": "steal-later",
+      "text": "Steal from a foe Assassin, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-89-cs",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Sniper, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-89-cs",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Mercenary, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-90-cs",
+      "kind": "steal",
+      "text": "Steal from a foe Fortress Knight",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-90-cs",
+      "kind": "steal-later",
+      "text": "Steal from a foe Sniper, arriving mid-chapter",
+      "difficulties": [
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-91-cs",
+      "kind": "steal",
+      "text": "Steal from a foe Fortress Knight",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-92-cs",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Verrat, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-p60",
+      "kind": "steal",
+      "text": "Steal from a foe Brigand"
+    },
+    {
+      "mapId": "fe16-p97",
+      "kind": "drop",
+      "text": "Dropped by a foe Warrior"
+    },
+    {
+      "mapId": "fe16-p97",
+      "kind": "drop",
+      "text": "Dropped by a foe Mage"
+    },
+    {
+      "mapId": "fe16-p97",
+      "kind": "drop",
+      "text": "Dropped by a foe Grappler"
+    },
+    {
+      "mapId": "fe16-4-be",
+      "kind": "quest",
+      "text": "Reward for the quest \"In Hiding\""
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "quest",
+      "text": "Reward for the quest \"In Hiding\""
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "quest",
+      "text": "Reward for the quest \"In Hiding\""
+    },
+    {
+      "mapId": "fe16-8",
+      "kind": "quest",
+      "text": "Reward for the quest \"Missing Students\""
+    }
+  ],
+  "Elixir": [
+    {
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3",
+      "limited": 5
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3",
+      "limited": 5
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3",
+      "limited": 5
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3",
+      "limited": 5
+    },
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop"
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop"
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop"
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop"
+    },
+    {
+      "mapId": "fe16-33-cf",
+      "kind": "steal",
+      "text": "Steal from Claude"
+    },
+    {
+      "mapId": "fe16-33-cf",
+      "kind": "steal",
+      "text": "Steal from Hilda"
+    },
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "steal-later",
+      "text": "Steal from Flayn, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-35-cf",
+      "kind": "steal",
+      "text": "Steal from Rodrigue"
+    },
+    {
+      "mapId": "fe16-35-cf",
+      "kind": "steal",
+      "text": "Steal from Felix"
+    },
+    {
+      "mapId": "fe16-35-cf",
+      "kind": "steal",
+      "text": "Steal from Ingrid"
+    },
+    {
+      "mapId": "fe16-20-ss",
+      "kind": "steal",
+      "text": "Steal from a foe Warrior"
+    },
+    {
+      "mapId": "fe16-22-ss",
+      "kind": "steal",
+      "text": "Steal from Hubert"
+    },
+    {
+      "mapId": "fe16-21-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Dark Bishop"
+    },
+    {
+      "mapId": "fe16-25-am",
+      "kind": "steal",
+      "text": "Steal from Linhardt"
+    },
+    {
+      "mapId": "fe16-25-am",
+      "kind": "steal",
+      "text": "Steal from Caspar"
+    },
+    {
+      "mapId": "fe16-27-am",
+      "kind": "steal",
+      "text": "Steal from Hubert"
+    },
+    {
+      "mapId": "fe16-27-am",
+      "kind": "steal",
+      "text": "Steal from Dorothea"
+    },
+    {
+      "mapId": "fe16-30-am",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-20-vw",
+      "kind": "steal",
+      "text": "Steal from Caspar"
+    },
+    {
+      "mapId": "fe16-22-vw",
+      "kind": "steal",
+      "text": "Steal from Hubert"
+    },
+    {
+      "mapId": "fe16-p39",
+      "kind": "steal",
+      "text": "Steal from Hubert"
+    },
+    {
+      "mapId": "fe16-p39",
+      "kind": "steal",
+      "text": "Steal from Hanneman"
+    },
+    {
+      "mapId": "fe16-p39",
+      "kind": "steal",
+      "text": "Steal from Manuela"
+    },
+    {
+      "mapId": "fe16-p41",
+      "kind": "drop",
+      "text": "Dropped by a Assassin"
+    },
+    {
+      "mapId": "fe16-p41",
+      "kind": "steal",
+      "text": "Steal from a Assassin"
+    },
+    {
+      "mapId": "fe16-p47",
+      "kind": "steal",
+      "text": "Steal from Death Knight"
+    },
+    {
+      "mapId": "fe16-p97",
+      "kind": "drop",
+      "text": "Dropped by a foe Warrior"
+    },
+    {
+      "mapId": "fe16-p97",
+      "kind": "drop",
+      "text": "Dropped by a foe Sniper"
+    },
+    {
+      "mapId": "fe16-p97",
+      "kind": "drop",
+      "text": "Dropped by a foe Grappler"
+    },
+    {
+      "mapId": "fe16-12-ss",
+      "kind": "quest",
+      "text": "Reward for the quest \"Eagle Eye\""
+    },
+    {
+      "mapId": "fe16-12-am",
+      "kind": "quest",
+      "text": "Reward for the quest \"Eagle Eye\""
+    },
+    {
+      "mapId": "fe16-12-vw",
+      "kind": "quest",
+      "text": "Reward for the quest \"Eagle Eye\""
+    }
+  ],
+  "Beginner Seal": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold at the monastery's item shop"
+    },
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass)"
+    }
+  ],
+  "Intermediate Seal": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold at the monastery's item shop",
+      "limited": 3
+    },
+    {
+      "mapId": "fe16-8",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 2"
+    },
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass)",
+      "limited": 3
+    },
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 2"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "drop",
+      "text": "Dropped by Hanneman"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "drop",
+      "text": "Dropped by Hanneman"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "drop",
+      "text": "Dropped by Hanneman"
+    },
+    {
+      "mapId": "fe16-4-be",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "kit",
+      "text": "Carried by Catherine on joining"
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "kit",
+      "text": "Carried by Catherine on joining"
+    },
+    {
+      "mapId": "fe16-12-ss",
+      "kind": "kit",
+      "text": "Carried by Catherine on joining"
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "kit-later",
+      "text": "Carried by Cyril on joining"
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "kit-later",
+      "text": "Carried by Cyril on joining"
+    },
+    {
+      "mapId": "fe16-12-ss",
+      "kind": "kit",
+      "text": "Carried by Cyril on joining"
+    },
+    {
+      "mapId": "fe16-5",
+      "kind": "kit",
+      "text": "Carried by Shamir on joining"
+    },
+    {
+      "mapId": "fe16-8",
+      "kind": "kit",
+      "text": "Carried by Hanneman on joining"
+    },
+    {
+      "mapId": "fe16-8",
+      "kind": "kit",
+      "text": "Carried by Manuela on joining"
+    },
+    {
+      "mapId": "fe16-11-be",
+      "kind": "kit",
+      "text": "Carried by Alois on joining"
+    },
+    {
+      "mapId": "fe16-11-bl",
+      "kind": "kit",
+      "text": "Carried by Alois on joining"
+    },
+    {
+      "mapId": "fe16-11-gd",
+      "kind": "kit",
+      "text": "Carried by Alois on joining"
+    },
+    {
+      "mapId": "fe16-7-be",
+      "kind": "kit",
+      "text": "Carried by Flayn on joining"
+    },
+    {
+      "mapId": "fe16-7-bl",
+      "kind": "kit",
+      "text": "Carried by Flayn on joining"
+    },
+    {
+      "mapId": "fe16-7-gd",
+      "kind": "kit",
+      "text": "Carried by Flayn on joining"
+    },
+    {
+      "mapId": "fe16-12-ss",
+      "kind": "kit",
+      "text": "Carried by Seteth on joining"
+    },
+    {
+      "mapId": "fe16-12-am",
+      "kind": "kit",
+      "text": "Carried by Seteth on joining"
+    },
+    {
+      "mapId": "fe16-12-vw",
+      "kind": "kit",
+      "text": "Carried by Seteth on joining"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "kit",
+      "text": "Carried by Gilbert on joining"
+    },
+    {
+      "mapId": "fe16-5",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-7-be",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-7-bl",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-7-gd",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    }
+  ],
+  "Advanced Seal": [
+    {
+      "mapId": "fe16-8",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 2",
+      "limited": 3
+    },
+    {
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 2",
+      "limited": 3
+    },
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-8",
+      "kind": "event-later",
+      "text": "Given when the battle is won, on a count the battle keeps"
+    },
+    {
+      "mapId": "fe16-11-be",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if no Crest Stone is carried off the map"
+    },
+    {
+      "mapId": "fe16-11-be",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if 1 to 10 Crest Stones are carried off the map"
+    },
+    {
+      "mapId": "fe16-11-bl",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if no Crest Stone is carried off the map"
+    },
+    {
+      "mapId": "fe16-11-bl",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if 1 to 10 Crest Stones are carried off the map"
+    },
+    {
+      "mapId": "fe16-11-gd",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if no Crest Stone is carried off the map"
+    },
+    {
+      "mapId": "fe16-11-gd",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if 1 to 10 Crest Stones are carried off the map"
+    },
+    {
+      "mapId": "fe16-p39",
+      "kind": "drop",
+      "text": "Dropped by Manuela"
+    },
+    {
+      "mapId": "fe16-p46",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe16-p54",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe16-p58",
+      "kind": "drop",
+      "text": "Dropped by a foe Bishop"
+    },
+    {
+      "mapId": "fe16-10",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-11-be",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-11-bl",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-11-gd",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    }
+  ],
+  "Master Seal": [
+    {
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3",
+      "limited": 5
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3",
+      "limited": 5
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3",
+      "limited": 5
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3",
+      "limited": 5
+    },
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 3",
+      "limited": 5
+    },
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop"
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop"
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop"
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop"
+    },
+    {
+      "mapId": "fe16-33-cf",
+      "kind": "steal",
+      "text": "Steal from Lysithea"
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "steal",
+      "text": "Steal from Ashe"
+    },
+    {
+      "mapId": "fe16-16-ss",
+      "kind": "steal",
+      "text": "Steal from a foe Paladin"
+    },
+    {
+      "mapId": "fe16-16-ss",
+      "kind": "steal-later",
+      "text": "Steal from Lorenz, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "steal",
+      "text": "Steal from a foe Archer"
+    },
+    {
+      "mapId": "fe16-16-am",
+      "kind": "steal",
+      "text": "Steal from Ferdinand",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-16-am",
+      "kind": "steal-later",
+      "text": "Steal from Lorenz, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-17-am",
+      "kind": "steal",
+      "text": "Steal from Edelgard"
+    },
+    {
+      "mapId": "fe16-17-am",
+      "kind": "steal",
+      "text": "Steal from Claude"
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "steal",
+      "text": "Steal from Ashe"
+    },
+    {
+      "mapId": "fe16-16-vw",
+      "kind": "steal",
+      "text": "Steal from Ferdinand",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-16-vw",
+      "kind": "steal-later",
+      "text": "Steal from a foe Paladin, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-17-vw",
+      "kind": "steal",
+      "text": "Steal from Edelgard"
+    },
+    {
+      "mapId": "fe16-17-vw",
+      "kind": "steal",
+      "text": "Steal from Dimitri"
+    },
+    {
+      "mapId": "fe16-28-ss",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-25-am",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-27-am",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-22-vw",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-26-vw",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-29-vw",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-36-cf",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    }
+  ],
+  "Torch": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold at the monastery's item shop"
+    },
+    {
+      "mapId": "fe16-p45",
+      "kind": "drop",
+      "text": "Dropped by a foe Mage"
+    }
+  ],
+  "Antitoxin": [
+    {
+      "mapId": "fe16-8",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 2",
+      "limited": 5
+    },
+    {
+      "mapId": "fe16-14-am",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Mercenary"
+    },
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Brawler"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Mercenary"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Brawler"
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Mercenary"
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Brawler"
+    },
+    {
+      "mapId": "fe16-p49",
+      "kind": "drop",
+      "text": "Dropped by a foe Priest"
+    },
+    {
+      "mapId": "fe16-p49",
+      "kind": "steal",
+      "text": "Steal from a foe Archer"
+    },
+    {
+      "mapId": "fe16-p56",
+      "kind": "drop",
+      "text": "Dropped by a foe Sniper",
+      "difficulties": [
+        "Hard",
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe16-p56",
+      "kind": "drop",
+      "text": "Dropped by a foe Dark Bishop",
+      "difficulties": [
+        "Hard",
+        "Maddening"
+      ]
+    }
+  ],
+  "Pure Water": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold at the monastery's item shop",
+      "limited": 5
+    },
+    {
+      "mapId": "fe16-8",
+      "kind": "town-shop",
+      "text": "Sold at the monastery's item shop once it reaches level 2"
+    },
+    {
+      "mapId": "fe16-p41",
+      "kind": "drop",
+      "text": "Dropped by a Assassin"
+    },
+    {
+      "mapId": "fe16-p97",
+      "kind": "drop",
+      "text": "Dropped by a foe Mage"
+    },
+    {
+      "mapId": "fe16-7-be",
+      "kind": "quest",
+      "text": "Reward for the quest \"Fishing Tournament\""
+    },
+    {
+      "mapId": "fe16-7-bl",
+      "kind": "quest",
+      "text": "Reward for the quest \"Fishing Tournament\""
+    },
+    {
+      "mapId": "fe16-7-gd",
+      "kind": "quest",
+      "text": "Reward for the quest \"Fishing Tournament\""
+    }
+  ],
+  "Door Key": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold at the monastery's item shop"
+    },
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe16-6",
+      "kind": "drop",
+      "text": "Dropped by a foe Soldier"
+    },
+    {
+      "mapId": "fe16-6",
+      "kind": "drop",
+      "text": "Dropped by a foe Mage"
+    },
+    {
+      "mapId": "fe16-6",
+      "kind": "drop",
+      "text": "Dropped by a foe Archer"
+    },
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Brawler"
+    },
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Assassin"
+    },
+    {
+      "mapId": "fe16-24-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Grappler"
+    },
+    {
+      "mapId": "fe16-24-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Assassin"
+    },
+    {
+      "mapId": "fe16-24-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Warlock"
+    },
+    {
+      "mapId": "fe16-26-ss",
+      "kind": "drop",
+      "text": "Dropped by Chilon"
+    },
+    {
+      "mapId": "fe16-26-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Bishop"
+    },
+    {
+      "mapId": "fe16-26-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Paladin"
+    },
+    {
+      "mapId": "fe16-26-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Grappler"
+    },
+    {
+      "mapId": "fe16-26-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Swordmaster"
+    },
+    {
+      "mapId": "fe16-26-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Dark Bishop"
+    },
+    {
+      "mapId": "fe16-26-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Warrior"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Brawler"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Assassin"
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Brawler"
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Assassin"
+    },
+    {
+      "mapId": "fe16-24-vw",
+      "kind": "drop",
+      "text": "Dropped by Dorothea"
+    },
+    {
+      "mapId": "fe16-24-vw",
+      "kind": "drop",
+      "text": "Dropped by Petra"
+    },
+    {
+      "mapId": "fe16-24-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Grappler"
+    },
+    {
+      "mapId": "fe16-26-vw",
+      "kind": "drop",
+      "text": "Dropped by Chilon"
+    },
+    {
+      "mapId": "fe16-26-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Bishop"
+    },
+    {
+      "mapId": "fe16-26-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Paladin"
+    },
+    {
+      "mapId": "fe16-26-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Grappler"
+    },
+    {
+      "mapId": "fe16-26-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Swordmaster"
+    },
+    {
+      "mapId": "fe16-26-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Dark Bishop"
+    },
+    {
+      "mapId": "fe16-26-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Warrior"
+    },
+    {
+      "mapId": "fe16-86-cs",
+      "kind": "drop",
+      "text": "Dropped by a foe Assassin",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-p44",
+      "kind": "drop",
+      "text": "Dropped by a foe Mercenary"
+    }
+  ],
+  "Chest Key": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold at the monastery's item shop"
+    },
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe16-2",
+      "kind": "drop",
+      "text": "Dropped by a foe Fighter"
+    },
+    {
+      "mapId": "fe16-4-be",
+      "kind": "drop",
+      "text": "Dropped by a foe Dark Mage"
+    },
+    {
+      "mapId": "fe16-4-be",
+      "kind": "drop",
+      "text": "Dropped by a foe Archer"
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "drop",
+      "text": "Dropped by a foe Dark Mage"
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "drop",
+      "text": "Dropped by a foe Archer"
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "drop",
+      "text": "Dropped by a foe Dark Mage"
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "drop",
+      "text": "Dropped by a foe Archer"
+    },
+    {
+      "mapId": "fe16-5",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe16-6",
+      "kind": "drop",
+      "text": "Dropped by a foe Armored Knight"
+    },
+    {
+      "mapId": "fe16-7-be",
+      "kind": "drop",
+      "text": "Dropped by Ashe"
+    },
+    {
+      "mapId": "fe16-7-bl",
+      "kind": "drop",
+      "text": "Dropped by Bernadetta"
+    },
+    {
+      "mapId": "fe16-7-gd",
+      "kind": "drop",
+      "text": "Dropped by Bernadetta"
+    },
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Archer"
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Sniper",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Archer"
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Sniper",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Archer"
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Sniper",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    }
+  ],
+  "Talisman Shield": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 2",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-p43",
+      "kind": "drop",
+      "text": "Dropped by a foe Cavalier"
+    }
+  ],
+  "Hexlock Shield": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 2",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-32-cf",
+      "kind": "drop",
+      "text": "Dropped by Judith"
+    },
+    {
+      "mapId": "fe16-33-cf",
+      "kind": "steal",
+      "text": "Steal from Claude"
+    },
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Assassin"
+    },
+    {
+      "mapId": "fe16-28-ss",
+      "kind": "steal",
+      "text": "Steal from Frenzied Church Leader"
+    },
+    {
+      "mapId": "fe16-28-ss",
+      "kind": "steal",
+      "text": "Steal from Rampaging Cardinal"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Assassin"
+    },
+    {
+      "mapId": "fe16-30-am",
+      "kind": "steal",
+      "text": "Steal from Myson"
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Assassin"
+    },
+    {
+      "mapId": "fe16-p56",
+      "kind": "drop",
+      "text": "Dropped by a foe Bishop"
+    },
+    {
+      "mapId": "fe16-p57",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if at least 4 green units survive"
+    }
+  ],
+  "Accuracy Ring": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 2",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-5",
+      "kind": "drop",
+      "text": "Dropped by a foe Fortress Knight"
+    },
+    {
+      "mapId": "fe16-7-bl",
+      "kind": "steal",
+      "text": "Steal from Edelgard"
+    },
+    {
+      "mapId": "fe16-7-gd",
+      "kind": "steal",
+      "text": "Steal from Edelgard"
+    },
+    {
+      "mapId": "fe16-33-cf",
+      "kind": "steal",
+      "text": "Steal from Hilda"
+    },
+    {
+      "mapId": "fe16-p47",
+      "kind": "steal",
+      "text": "Steal from Death Knight"
+    }
+  ],
+  "Critical Ring": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 2",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-16-ss",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-16-am",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-16-vw",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-89-cs",
+      "kind": "steal-later",
+      "text": "Steal from a foe Archer, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-p45",
+      "kind": "event-later",
+      "text": "Given when the battle is won"
+    }
+  ],
+  "Evasion Ring": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 2",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-7-be",
+      "kind": "steal",
+      "text": "Steal from Dimitri"
+    },
+    {
+      "mapId": "fe16-7-be",
+      "kind": "steal",
+      "text": "Steal from Claude"
+    },
+    {
+      "mapId": "fe16-7-bl",
+      "kind": "steal",
+      "text": "Steal from Claude"
+    },
+    {
+      "mapId": "fe16-7-gd",
+      "kind": "steal",
+      "text": "Steal from Dimitri"
+    },
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Mercenary, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-16-ss",
+      "kind": "steal-later",
+      "text": "Steal from Acheron, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-20-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Swordmaster"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Mercenary, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-16-am",
+      "kind": "steal-later",
+      "text": "Steal from Acheron, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Mercenary, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-16-vw",
+      "kind": "steal-later",
+      "text": "Steal from Acheron, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-20-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Swordmaster"
+    },
+    {
+      "mapId": "fe16-87-cs",
+      "kind": "steal",
+      "text": "Steal from a foe Assassin",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-p51",
+      "kind": "chest",
+      "text": "In a chest"
+    }
+  ],
+  "Speed Ring": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 2",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-10",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop-later",
+      "text": "Dropped by Pallardó, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop-later",
+      "text": "Dropped by Pallardó, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-17-am",
+      "kind": "steal",
+      "text": "Steal from Lysithea"
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop-later",
+      "text": "Dropped by Pallardó, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-17-vw",
+      "kind": "steal",
+      "text": "Steal from Dedue"
+    }
+  ],
+  "Goddess Ring": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 2",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Fortress Knight",
+      "difficulties": [
+        "Hard",
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe16-14-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Fortress Knight",
+      "difficulties": [
+        "Hard",
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Fortress Knight",
+      "difficulties": [
+        "Hard",
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe16-87-cs",
+      "kind": "steal-later",
+      "text": "Steal from a foe Warlock, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-p46",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe16-p49",
+      "kind": "event-later",
+      "text": "Given at the end of the paralogue"
+    }
+  ],
+  "Prayer Ring": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 2",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-37-cf",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-12-ss",
+      "kind": "steal",
+      "text": "Steal from Hubert",
+      "difficulties": [
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe16-12-am",
+      "kind": "steal",
+      "text": "Steal from Hubert",
+      "difficulties": [
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe16-12-vw",
+      "kind": "steal",
+      "text": "Steal from Hubert",
+      "difficulties": [
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe16-p49",
+      "kind": "drop",
+      "text": "Dropped by a foe Brigand"
+    }
+  ],
+  "Magic Staff": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 2",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-6",
+      "kind": "steal",
+      "text": "Steal from a foe Mage"
+    },
+    {
+      "mapId": "fe16-6",
+      "kind": "steal",
+      "text": "Steal from a foe Priest",
+      "difficulties": [
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe16-10",
+      "kind": "drop",
+      "text": "Dropped by a foe Dark Mage"
+    },
+    {
+      "mapId": "fe16-p46",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe16-20-ss",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    },
+    {
+      "mapId": "fe16-17-am",
+      "kind": "reward",
+      "text": "Prize for first winning the month's tournament at the Training Grounds"
+    }
+  ],
+  "Healing Staff": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 2",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-9",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-p49",
+      "kind": "chest",
+      "text": "In a chest"
+    }
+  ],
+  "Master Key": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 2",
+      "limited": 3
+    },
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 3"
+    }
+  ],
+  "Abyssian Exam Pass": [
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 2",
+      "limited": 3
+    },
+    {
+      "mapId": "fe16-0",
+      "kind": "town-shop-later",
+      "text": "Sold for renown at the Abyss's Pagan Altar (the Expansion Pass) once it reaches level 3"
+    },
+    {
+      "mapId": "fe16-2",
+      "kind": "kit",
+      "text": "Carried by Yuri on joining (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe16-2",
+      "kind": "kit",
+      "text": "Carried by Balthus on joining (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe16-2",
+      "kind": "kit",
+      "text": "Carried by Constance on joining (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe16-2",
+      "kind": "kit",
+      "text": "Carried by Hapi on joining (the Expansion Pass)"
+    }
+  ],
+  "Seraph Robe": [
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-4-be",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-p39",
+      "kind": "steal",
+      "text": "Steal from a foe War Master"
+    },
+    {
+      "mapId": "fe16-p40",
+      "kind": "steal",
+      "text": "Steal from a foe Wyvern Lord"
+    },
+    {
+      "mapId": "fe16-p41",
+      "kind": "steal",
+      "text": "Steal from a foe Warlock"
+    },
+    {
+      "mapId": "fe16-p50",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-p60",
+      "kind": "event-later",
+      "text": "Given when the battle is won"
+    }
+  ],
+  "Energy Drop": [
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-4-be",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-9",
+      "kind": "event-later",
+      "text": "Given when the battle is won, on a count the battle keeps"
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "event-later",
+      "text": "Given when Byleth talks with Judith"
+    },
+    {
+      "mapId": "fe16-30-am",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-p39",
+      "kind": "steal",
+      "text": "Steal from a foe Paladin"
+    },
+    {
+      "mapId": "fe16-p40",
+      "kind": "steal",
+      "text": "Steal from a foe Wyvern Lord"
+    },
+    {
+      "mapId": "fe16-p41",
+      "kind": "steal",
+      "text": "Steal from a foe Sniper"
+    },
+    {
+      "mapId": "fe16-p46",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    }
+  ],
+  "Spirit Dust": [
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-4-be",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-be",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-22-ss",
+      "kind": "event-later",
+      "text": "Given when the battle is won"
+    },
+    {
+      "mapId": "fe16-27-am",
+      "kind": "event-later",
+      "text": "Given when the battle is won"
+    },
+    {
+      "mapId": "fe16-22-vw",
+      "kind": "event-later",
+      "text": "Given when the battle is won"
+    },
+    {
+      "mapId": "fe16-p38",
+      "kind": "drop",
+      "text": "Dropped by Phantom General"
+    },
+    {
+      "mapId": "fe16-p52",
+      "kind": "drop",
+      "text": "Dropped by a foe Warlock"
+    }
+  ],
+  "Secret Book": [
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-4-be",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-3",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if none of the 3 green units (Catherine and 2 Myrmidons) fall"
+    },
+    {
+      "mapId": "fe16-29-vw",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-p45",
+      "kind": "drop",
+      "text": "Dropped by a foe Dark Bishop"
+    },
+    {
+      "mapId": "fe16-p51",
+      "kind": "chest",
+      "text": "In a chest"
+    }
+  ],
+  "Speedwing": [
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-4-be",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-35-cf",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-37-cf",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-20-ss",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-22-ss",
+      "kind": "event-later",
+      "text": "Given when the battle is won"
+    },
+    {
+      "mapId": "fe16-27-am",
+      "kind": "event-later",
+      "text": "Given when the battle is won"
+    },
+    {
+      "mapId": "fe16-20-vw",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-22-vw",
+      "kind": "event-later",
+      "text": "Given when the battle is won"
+    },
+    {
+      "mapId": "fe16-p46",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    }
+  ],
+  "Goddess Icon": [
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-4-be",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-3",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if none of the 3 green units (Catherine and 2 Myrmidons) fall"
+    },
+    {
+      "mapId": "fe16-3",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if 1 of the 3 green units (Catherine and 2 Myrmidons) falls"
+    },
+    {
+      "mapId": "fe16-32-cf",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-22-ss",
+      "kind": "drop",
+      "text": "Dropped by Hubert"
+    },
+    {
+      "mapId": "fe16-23-am",
+      "kind": "event-later",
+      "text": "Given when the battle is won"
+    },
+    {
+      "mapId": "fe16-22-vw",
+      "kind": "drop",
+      "text": "Dropped by Hubert"
+    },
+    {
+      "mapId": "fe16-p39",
+      "kind": "steal",
+      "text": "Steal from a foe Fortress Knight"
+    },
+    {
+      "mapId": "fe16-p40",
+      "kind": "steal",
+      "text": "Steal from a foe Bow Knight"
+    },
+    {
+      "mapId": "fe16-p41",
+      "kind": "steal",
+      "text": "Steal from a foe Warlock"
+    }
+  ],
+  "Giant Shell": [
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-4-be",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-8",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-36-cf",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Gremory, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-24-ss",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-23-am",
+      "kind": "event-later",
+      "text": "Given when the battle is won"
+    },
+    {
+      "mapId": "fe16-24-vw",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-29-vw",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-p56",
+      "kind": "drop",
+      "text": "Dropped by a foe Wild Demonic Beast"
+    }
+  ],
+  "Talisman": [
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-4-be",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-33-cf",
+      "kind": "event-later",
+      "text": "Given when the battle is won"
+    },
+    {
+      "mapId": "fe16-16-ss",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-24-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Gremory"
+    },
+    {
+      "mapId": "fe16-16-am",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-30-am",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-16-vw",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-24-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Gremory"
+    },
+    {
+      "mapId": "fe16-p46",
+      "kind": "event-later",
+      "text": "Given when the battle is won, on a count the battle keeps"
+    },
+    {
+      "mapId": "fe16-p51",
+      "kind": "chest",
+      "text": "In a chest"
+    }
+  ],
+  "Black Pearl": [
+    {
+      "mapId": "fe16-34-cf",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "town-shop",
+      "text": "Sold at Anna's shop",
+      "limited": 1
+    },
+    {
+      "mapId": "fe16-4-be",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "quest",
+      "text": "Reward for the quest \"A Peculiar Trend\", one of the nine stat boosters at random (the Expansion Pass)",
+      "random": true
+    },
+    {
+      "mapId": "fe16-25-am",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-p48",
+      "kind": "drop",
+      "text": "Dropped by a foe Sniper"
+    },
+    {
+      "mapId": "fe16-p58",
+      "kind": "drop",
+      "text": "Dropped by a foe Bishop"
+    }
+  ],
+  "Rocky Burdock": [
+    {
+      "mapId": "fe16-1-be",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Mixed Herb, Angelica or Purple Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Mixed Herb, Angelica or Purple Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Mixed Herb, Angelica or Purple Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Brought by Raphael, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Brought by Raphael, recruited from another house"
+    }
+  ],
+  "Premium Magic Herbs": [
+    {
+      "mapId": "fe16-1-be",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Southern Fódlan or Yellow Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Southern Fódlan or Yellow Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Southern Fódlan or Yellow Flower Seeds",
+      "random": true
+    }
+  ],
+  "Ailell Pomegranate": [
+    {
+      "mapId": "fe16-1-be",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Morfis-Plum, Morfis or Green Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Morfis-Plum, Morfis or Green Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Morfis-Plum, Morfis or Green Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Brought by Leonie, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Brought by Leonie, recruited from another house"
+    }
+  ],
+  "Speed Carrot": [
+    {
+      "mapId": "fe16-1-be",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Nordsalat or Pale-Blue Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Nordsalat or Pale-Blue Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Nordsalat or Pale-Blue Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Brought by Ashe, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Brought by Ashe, recruited from another house"
+    }
+  ],
+  "Miracle Bean": [
+    {
+      "mapId": "fe16-1-be",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Boa-Fruit or Mixed Fruit Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Boa-Fruit or Mixed Fruit Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Boa-Fruit or Mixed Fruit Seeds",
+      "random": true
+    }
+  ],
+  "Ambrosia": [
+    {
+      "mapId": "fe16-1-be",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Root Vegetable or Eastern Fódlan Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Root Vegetable or Eastern Fódlan Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Root Vegetable or Eastern Fódlan Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Brought by Petra, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Brought by Petra, recruited from another house"
+    }
+  ],
+  "White Verona": [
+    {
+      "mapId": "fe16-1-be",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Vegetable or Red Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Vegetable or Red Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Vegetable or Red Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Brought by Ignatz, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Brought by Ignatz, recruited from another house"
+    }
+  ],
+  "Golden Apple": [
+    {
+      "mapId": "fe16-1-be",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Northern Fódlan, Albinean or White Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Northern Fódlan, Albinean or White Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Northern Fódlan, Albinean or White Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Brought by Dorothea, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Brought by Dorothea, recruited from another house"
+    }
+  ],
+  "Fruit of Life": [
+    {
+      "mapId": "fe16-1-be",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Western Fódlan or Blue Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Western Fódlan or Blue Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "garden",
+      "text": "Sometimes harvested in the greenhouse, from Western Fódlan or Blue Flower Seeds",
+      "random": true
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Brought by Mercedes, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Brought by Mercedes, recruited from another house"
+    }
+  ],
+  "Sacred Galewind Shoes": [
+    {
+      "mapId": "fe16-0",
+      "kind": "gift-later",
+      "text": "Taken from Byleth's bed, the Sacred Items Set (the Expansion Pass)"
+    }
+  ],
+  "Sacred Floral Robe": [
+    {
+      "mapId": "fe16-0",
+      "kind": "gift-later",
+      "text": "Taken from Byleth's bed, the Sacred Items Set (the Expansion Pass)"
+    }
+  ],
+  "Sacred Snowmelt Drop": [
+    {
+      "mapId": "fe16-0",
+      "kind": "gift-later",
+      "text": "Taken from Byleth's bed, the Sacred Items Set (the Expansion Pass)"
+    }
+  ],
+  "Sacred Moonstone": [
+    {
+      "mapId": "fe16-0",
+      "kind": "gift-later",
+      "text": "Taken from Byleth's bed, the Sacred Items Set (the Expansion Pass)"
+    }
+  ],
+  "Chalice of Beginnings": [
+    {
+      "mapId": "fe16-0",
+      "kind": "gift-later",
+      "text": "Taken from Byleth's bed once Cindered Shadows is cleared (the Expansion Pass)"
+    }
+  ],
+  "Black Eagle Pendant": [
+    {
+      "mapId": "fe16-1-be",
+      "kind": "gift",
+      "text": "Given on Byleth's birthday (the day picked at the start), unless it falls in the Lone Moon and Byleth sides with the Church"
+    }
+  ],
+  "Blue Lion Brooch": [
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "gift",
+      "text": "Given on Byleth's birthday (the day picked at the start)"
+    }
+  ],
+  "Golden Deer Bracelet": [
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "gift",
+      "text": "Given on Byleth's birthday (the day picked at the start)"
+    }
+  ],
+  "White Dragon Scarf": [
+    {
+      "mapId": "fe16-6",
+      "kind": "event-later",
+      "text": "Given by Seteth at the end of the chapter, if Flayn was rescued in the Horsebow Moon's first week"
+    },
+    {
+      "mapId": "fe16-12-ss",
+      "kind": "gift",
+      "text": "Given on Byleth's birthday where it falls in the Lone Moon (in place of the Black Eagle Pendant)"
+    }
+  ],
+  "Large Bullion": [
+    {
+      "mapId": "fe16-2",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-8",
+      "kind": "event-later",
+      "text": "Given when the battle is won, on a count the battle keeps"
+    },
+    {
+      "mapId": "fe16-90-cs",
+      "kind": "drop",
+      "text": "Dropped by Metodey",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-p43",
+      "kind": "event-later",
+      "text": "Given when the battle is won"
+    },
+    {
+      "mapId": "fe16-p44",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if 1 or 2 of the 5 green Commoners fall"
+    },
+    {
+      "mapId": "fe16-p46",
+      "kind": "event-later",
+      "text": "Given when the battle is won, on a count the battle keeps"
+    },
+    {
+      "mapId": "fe16-p57",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if at least 4 green units survive"
+    },
+    {
+      "mapId": "fe16-p57",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if at least 2 green units survive"
+    },
+    {
+      "mapId": "fe16-p60",
+      "kind": "event-later",
+      "text": "Given when the battle is won"
+    },
+    {
+      "mapId": "fe16-p97",
+      "kind": "drop",
+      "text": "Dropped by a foe Bow Knight"
+    },
+    {
+      "mapId": "fe16-p97",
+      "kind": "drop",
+      "text": "Dropped by a foe Sniper"
+    },
+    {
+      "mapId": "fe16-3",
+      "kind": "kit",
+      "text": "Carried by Anna on joining (the Expansion Pass)"
+    }
+  ],
   "Scythe of Sariel": [
     {
       "mapId": "fe16-p47",
       "kind": "event-later",
       "text": "Given at the end of the paralogue, if Caspar defeated the Death Knight"
+    },
+    {
+      "mapId": "fe16-32-cf",
+      "kind": "kit",
+      "text": "Carried by Jeritza on joining"
+    }
+  ],
+  "Dark Seal": [
+    {
+      "mapId": "fe16-4-be",
+      "kind": "drop",
+      "text": "Dropped by Death Knight"
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "drop",
+      "text": "Dropped by Death Knight"
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "drop",
+      "text": "Dropped by Death Knight"
+    },
+    {
+      "mapId": "fe16-6",
+      "kind": "drop",
+      "text": "Dropped by Death Knight"
+    },
+    {
+      "mapId": "fe16-8",
+      "kind": "drop-later",
+      "text": "Dropped by Death Knight, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-12-ss",
+      "kind": "drop",
+      "text": "Dropped by Death Knight"
+    },
+    {
+      "mapId": "fe16-20-ss",
+      "kind": "drop",
+      "text": "Dropped by Death Knight"
+    },
+    {
+      "mapId": "fe16-22-ss",
+      "kind": "drop-later",
+      "text": "Dropped by Death Knight, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-12-am",
+      "kind": "drop",
+      "text": "Dropped by Death Knight"
+    },
+    {
+      "mapId": "fe16-12-vw",
+      "kind": "drop",
+      "text": "Dropped by Death Knight"
+    },
+    {
+      "mapId": "fe16-20-vw",
+      "kind": "drop",
+      "text": "Dropped by Death Knight"
+    },
+    {
+      "mapId": "fe16-22-vw",
+      "kind": "drop-later",
+      "text": "Dropped by Death Knight, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-87-cs",
+      "kind": "steal-later",
+      "text": "Steal from Death Knight, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-p47",
+      "kind": "drop",
+      "text": "Dropped by Death Knight"
     },
     {
       "mapId": "fe16-32-cf",
@@ -2354,6 +7009,57 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Given at the end of the paralogue, if Sylvain didn't take it in Chapter 5"
     }
   ],
+  "Crest Stone (Gautier)": [
+    {
+      "mapId": "fe16-5",
+      "kind": "foe-later",
+      "text": "Carried by Black Beast, arriving mid-chapter"
+    }
+  ],
+  "March Ring": [
+    {
+      "mapId": "fe16-6",
+      "kind": "chest",
+      "text": "In a chest"
+    }
+  ],
+  "Extra Large Bullion": [
+    {
+      "mapId": "fe16-8",
+      "kind": "event-later",
+      "text": "Given when the battle is won, on a count the battle keeps"
+    },
+    {
+      "mapId": "fe16-25-am",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-p43",
+      "kind": "event-later",
+      "text": "Given when the battle is won"
+    },
+    {
+      "mapId": "fe16-p44",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if none of the 5 green Commoners fall"
+    },
+    {
+      "mapId": "fe16-p46",
+      "kind": "event-later",
+      "text": "Given when the battle is won, on a count the battle keeps"
+    },
+    {
+      "mapId": "fe16-p52",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-p55",
+      "kind": "event-later",
+      "text": "Given at the end of the paralogue"
+    }
+  ],
   "Crescent Sickle": [
     {
       "mapId": "fe16-8",
@@ -2363,17 +7069,29 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe16-12-ss",
       "kind": "drop",
-      "text": "Dropped by a foe Cavalier"
+      "text": "Dropped by a foe Cavalier",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
     },
     {
       "mapId": "fe16-12-am",
       "kind": "drop",
-      "text": "Dropped by a foe Cavalier"
+      "text": "Dropped by a foe Cavalier",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
     },
     {
       "mapId": "fe16-12-vw",
       "kind": "drop",
-      "text": "Dropped by a foe Cavalier"
+      "text": "Dropped by a foe Cavalier",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
     },
     {
       "mapId": "fe16-87-cs",
@@ -2397,6 +7115,11 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by a foe Exp. Demonic Beast"
     },
     {
+      "mapId": "fe16-10",
+      "kind": "foe-later",
+      "text": "Carried by a foe Exp. Demonic Beast, arriving mid-chapter"
+    },
+    {
       "mapId": "fe16-11-be",
       "kind": "foe",
       "text": "Carried by a foe Exp. Demonic Beast"
@@ -2410,6 +7133,11 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe16-11-gd",
       "kind": "foe",
       "text": "Carried by a foe Exp. Demonic Beast"
+    },
+    {
+      "mapId": "fe16-p94",
+      "kind": "foe-later",
+      "text": "Carried by a foe Exp. Demonic Beast, mid-chapter"
     }
   ],
   "Athame": [
@@ -2417,6 +7145,13 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe16-10",
       "kind": "foe",
       "text": "Carried by Kronya, a foe"
+    }
+  ],
+  "Circe Staff": [
+    {
+      "mapId": "fe16-10",
+      "kind": "foe-later",
+      "text": "Carried by Solon, arriving mid-chapter"
     }
   ],
   "Rusted Bow (Silver Bow)": [
@@ -2486,11 +7221,141 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a rare monster (King of Wings) at random"
     }
   ],
+  "Knowledge Gem": [
+    {
+      "mapId": "fe16-11-be",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if no Crest Stone is carried off the map"
+    },
+    {
+      "mapId": "fe16-11-bl",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if no Crest Stone is carried off the map"
+    },
+    {
+      "mapId": "fe16-11-gd",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if no Crest Stone is carried off the map"
+    },
+    {
+      "mapId": "fe16-p42",
+      "kind": "chest",
+      "text": "In a chest"
+    }
+  ],
+  "Caduceus Staff": [
+    {
+      "mapId": "fe16-p58",
+      "kind": "event-later",
+      "text": "Given at the end of the paralogue"
+    }
+  ],
   "Spear of Assal": [
     {
       "mapId": "fe16-p58",
       "kind": "event-later",
       "text": "Given at the end of the paralogue"
+    }
+  ],
+  "Ochain Shield": [
+    {
+      "mapId": "fe16-p51",
+      "kind": "event-later",
+      "text": "Given when the battle is won, on a count the battle keeps"
+    }
+  ],
+  "Sword of Seiros": [
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "foe-later",
+      "text": "Carried by Rhea, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-36-cf",
+      "kind": "foe-later",
+      "text": "Carried by Rhea, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-17-am",
+      "kind": "foe",
+      "text": "Carried by Edelgard, a foe"
+    },
+    {
+      "mapId": "fe16-17-vw",
+      "kind": "foe",
+      "text": "Carried by Edelgard, a foe"
+    }
+  ],
+  "Seiros Shield": [
+    {
+      "mapId": "fe16-p38",
+      "kind": "event-later",
+      "text": "Given at the end of the paralogue"
+    }
+  ],
+  "Lance of Light": [
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "foe-later",
+      "text": "Carried by a foe Golem, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-88-cs",
+      "kind": "foe",
+      "text": "Carried by a foe Golem",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-88-cs",
+      "kind": "foe-later",
+      "text": "Carried by a foe Golem, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-89-cs",
+      "kind": "foe",
+      "text": "Carried by a Guardian Golem",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-89-cs",
+      "kind": "foe-later",
+      "text": "Carried by a foe Guardian Golem, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    }
+  ],
+  "Thunderbrand": [
+    {
+      "mapId": "fe16-37-cf",
+      "kind": "drop",
+      "text": "Dropped by Catherine"
+    },
+    {
+      "mapId": "fe16-4-bl",
+      "kind": "kit",
+      "text": "Carried by Catherine on joining"
+    },
+    {
+      "mapId": "fe16-4-gd",
+      "kind": "kit",
+      "text": "Carried by Catherine on joining"
+    },
+    {
+      "mapId": "fe16-12-ss",
+      "kind": "kit",
+      "text": "Carried by Catherine on joining"
     }
   ],
   "Bow of Zoltan": [
@@ -2534,6 +7399,85 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Given at the end of the paralogue"
     }
   ],
+  "Lampos Shield": [
+    {
+      "mapId": "fe16-33-cf",
+      "kind": "drop",
+      "text": "Dropped by a foe Paladin"
+    },
+    {
+      "mapId": "fe16-15-ss",
+      "kind": "steal",
+      "text": "Steal from Gwendal"
+    },
+    {
+      "mapId": "fe16-15-am",
+      "kind": "steal",
+      "text": "Steal from Gwendal"
+    },
+    {
+      "mapId": "fe16-17-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Paladin"
+    },
+    {
+      "mapId": "fe16-15-vw",
+      "kind": "steal",
+      "text": "Steal from Gwendal"
+    },
+    {
+      "mapId": "fe16-17-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Paladin"
+    },
+    {
+      "mapId": "fe16-17-vw",
+      "kind": "chest",
+      "text": "In a chest"
+    }
+  ],
+  "Aurora Shield": [
+    {
+      "mapId": "fe16-33-cf",
+      "kind": "drop-later",
+      "text": "Dropped by Nader, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-16-ss",
+      "kind": "steal",
+      "text": "Steal from Ladislava"
+    },
+    {
+      "mapId": "fe16-20-ss",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-16-am",
+      "kind": "steal",
+      "text": "Steal from Ladislava"
+    },
+    {
+      "mapId": "fe16-23-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Pegasus Knight"
+    },
+    {
+      "mapId": "fe16-16-vw",
+      "kind": "steal",
+      "text": "Steal from Ladislava"
+    },
+    {
+      "mapId": "fe16-20-vw",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-p40",
+      "kind": "steal",
+      "text": "Steal from Nader"
+    }
+  ],
   "Axe of Zoltan": [
     {
       "mapId": "fe16-34-cf",
@@ -2573,6 +7517,13 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "In a chest"
     }
   ],
+  "Aegis Shield": [
+    {
+      "mapId": "fe16-p44",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if none of the 5 green Commoners fall"
+    }
+  ],
   "Lúin": [
     {
       "mapId": "fe16-p49",
@@ -2592,6 +7543,11 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by a foe Titanus"
     },
     {
+      "mapId": "fe16-26-ss",
+      "kind": "foe-later",
+      "text": "Carried by a foe Titanus, arriving mid-chapter"
+    },
+    {
       "mapId": "fe16-21-am",
       "kind": "foe",
       "text": "Carried by a foe Titanus"
@@ -2600,6 +7556,11 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe16-26-vw",
       "kind": "foe",
       "text": "Carried by a foe Titanus"
+    },
+    {
+      "mapId": "fe16-26-vw",
+      "kind": "foe-later",
+      "text": "Carried by a foe Titanus, arriving mid-chapter"
     }
   ],
   "Areadbhar": [
@@ -2609,33 +7570,84 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Given to Dimitri by Rodrigue at the end of the chapter"
     }
   ],
+  "Kadmos Shield": [
+    {
+      "mapId": "fe16-36-cf",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Fortress Knight, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-24-ss",
+      "kind": "chest",
+      "text": "In a chest"
+    },
+    {
+      "mapId": "fe16-24-vw",
+      "kind": "chest",
+      "text": "In a chest"
+    }
+  ],
+  "Rafail Gem": [
+    {
+      "mapId": "fe16-p47",
+      "kind": "event-later",
+      "text": "Given at the end of the paralogue"
+    }
+  ],
+  "Lance of Light+": [
+    {
+      "mapId": "fe16-36-cf",
+      "kind": "foe-later",
+      "text": "Carried by a foe Altered Golem, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-28-ss",
+      "kind": "foe",
+      "text": "Carried by a foe Altered Golem"
+    },
+    {
+      "mapId": "fe16-88-cs",
+      "kind": "foe",
+      "text": "Carried by Marcelle, a foe",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-88-cs",
+      "kind": "foe",
+      "text": "Carried by Simone, a foe",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-p38",
+      "kind": "foe",
+      "text": "Carried by a foe Altered Golem"
+    }
+  ],
+  "Lost Crest Stone": [
+    {
+      "mapId": "fe16-36-cf",
+      "kind": "foe-later",
+      "text": "Carried by a foe Altered Demonic Beast, mid-chapter"
+    }
+  ],
+  "Lost Crest Stone (Lg)": [
+    {
+      "mapId": "fe16-36-cf",
+      "kind": "foe-later",
+      "text": "Carried by Stone Demonic Beast, mid-chapter"
+    }
+  ],
   "Crest Stone of Seiros": [
     {
       "mapId": "fe16-37-cf",
       "kind": "foe",
       "text": "Carried by a foe The Immaculate One"
-    }
-  ],
-  "Thunderbrand": [
-    {
-      "mapId": "fe16-37-cf",
-      "kind": "drop",
-      "text": "Dropped by Catherine"
-    },
-    {
-      "mapId": "fe16-4-bl",
-      "kind": "kit",
-      "text": "Carried by Catherine on joining"
-    },
-    {
-      "mapId": "fe16-4-gd",
-      "kind": "kit",
-      "text": "Carried by Catherine on joining"
-    },
-    {
-      "mapId": "fe16-12-ss",
-      "kind": "kit",
-      "text": "Carried by Catherine on joining"
     }
   ],
   "Crusher": [
@@ -2666,9 +7678,19 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by a foe Flying Demonic Beast"
     },
     {
+      "mapId": "fe16-12-ss",
+      "kind": "foe-later",
+      "text": "Carried by a foe Flying Demonic Beast, arriving mid-chapter"
+    },
+    {
       "mapId": "fe16-22-ss",
       "kind": "foe",
       "text": "Carried by a foe Flying Demonic Beast"
+    },
+    {
+      "mapId": "fe16-22-ss",
+      "kind": "foe-later",
+      "text": "Carried by a foe Flying Demonic Beast, arriving mid-chapter"
     },
     {
       "mapId": "fe16-12-am",
@@ -2676,9 +7698,19 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by a foe Flying Demonic Beast"
     },
     {
+      "mapId": "fe16-12-am",
+      "kind": "foe-later",
+      "text": "Carried by a foe Flying Demonic Beast, arriving mid-chapter"
+    },
+    {
       "mapId": "fe16-27-am",
       "kind": "foe",
       "text": "Carried by a foe Flying Demonic Beast"
+    },
+    {
+      "mapId": "fe16-27-am",
+      "kind": "foe-later",
+      "text": "Carried by a foe Flying Demonic Beast, arriving mid-chapter"
     },
     {
       "mapId": "fe16-12-vw",
@@ -2686,9 +7718,19 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by a foe Flying Demonic Beast"
     },
     {
+      "mapId": "fe16-12-vw",
+      "kind": "foe-later",
+      "text": "Carried by a foe Flying Demonic Beast, arriving mid-chapter"
+    },
+    {
       "mapId": "fe16-22-vw",
       "kind": "foe",
       "text": "Carried by a foe Flying Demonic Beast"
+    },
+    {
+      "mapId": "fe16-22-vw",
+      "kind": "foe-later",
+      "text": "Carried by a foe Flying Demonic Beast, arriving mid-chapter"
     },
     {
       "mapId": "fe16-29-vw",
@@ -2696,9 +7738,536 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by a foe Flying Demonic Beast"
     },
     {
+      "mapId": "fe16-29-vw",
+      "kind": "foe-later",
+      "text": "Carried by a foe Flying Demonic Beast, arriving mid-chapter"
+    },
+    {
       "mapId": "fe16-p50",
       "kind": "foe",
       "text": "Carried by a foe Flying Demonic Beast"
+    }
+  ],
+  "Artificial Crest Stone S": [
+    {
+      "mapId": "fe16-12-ss",
+      "kind": "foe-later",
+      "text": "Carried by a foe Demonic Beast, arriving mid-chapter",
+      "difficulties": [
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe16-16-ss",
+      "kind": "foe",
+      "text": "Carried by a foe Demonic Beast"
+    },
+    {
+      "mapId": "fe16-20-ss",
+      "kind": "foe",
+      "text": "Carried by a foe Demonic Beast"
+    },
+    {
+      "mapId": "fe16-24-ss",
+      "kind": "foe",
+      "text": "Carried by a foe Demonic Beast",
+      "difficulties": [
+        "Normal"
+      ]
+    },
+    {
+      "mapId": "fe16-12-am",
+      "kind": "foe-later",
+      "text": "Carried by a foe Demonic Beast, arriving mid-chapter",
+      "difficulties": [
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe16-16-am",
+      "kind": "foe",
+      "text": "Carried by a foe Demonic Beast"
+    },
+    {
+      "mapId": "fe16-17-am",
+      "kind": "foe",
+      "text": "Carried by a foe Demonic Beast"
+    },
+    {
+      "mapId": "fe16-12-vw",
+      "kind": "foe-later",
+      "text": "Carried by a foe Demonic Beast, arriving mid-chapter",
+      "difficulties": [
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe16-16-vw",
+      "kind": "foe",
+      "text": "Carried by a foe Demonic Beast"
+    },
+    {
+      "mapId": "fe16-17-vw",
+      "kind": "foe",
+      "text": "Carried by a foe Demonic Beast"
+    },
+    {
+      "mapId": "fe16-20-vw",
+      "kind": "foe",
+      "text": "Carried by a foe Demonic Beast"
+    },
+    {
+      "mapId": "fe16-24-vw",
+      "kind": "foe",
+      "text": "Carried by a foe Demonic Beast",
+      "difficulties": [
+        "Normal"
+      ]
+    },
+    {
+      "mapId": "fe16-p50",
+      "kind": "foe",
+      "text": "Carried by a foe Demonic Beast"
+    }
+  ],
+  "Bullion": [
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Brawler"
+    },
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Assassin"
+    },
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Sniper"
+    },
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop",
+      "text": "Dropped by a foe Archer"
+    },
+    {
+      "mapId": "fe16-13-ss",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Thief, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Brawler"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Assassin"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Sniper"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop",
+      "text": "Dropped by a foe Archer"
+    },
+    {
+      "mapId": "fe16-13-am",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Thief, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Brawler"
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Assassin"
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Sniper"
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Thief"
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop",
+      "text": "Dropped by a foe Archer"
+    },
+    {
+      "mapId": "fe16-13-vw",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Thief, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-86-cs",
+      "kind": "drop",
+      "text": "Dropped by a foe Assassin",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-86-cs",
+      "kind": "drop",
+      "text": "Dropped by a foe Sniper",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-87-cs",
+      "kind": "drop",
+      "text": "Dropped by a foe Assassin",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-87-cs",
+      "kind": "drop",
+      "text": "Dropped by a foe Holy Knight",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-87-cs",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Assassin, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-87-cs",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Valkyrie, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-88-cs",
+      "kind": "drop",
+      "text": "Dropped by a foe Assassin",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-88-cs",
+      "kind": "drop",
+      "text": "Dropped by a foe Warrior",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-88-cs",
+      "kind": "drop",
+      "text": "Dropped by a foe Paladin",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-88-cs",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Warrior, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-89-cs",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Brigand, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-89-cs",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Grappler, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-89-cs",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Warrior, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-89-cs",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Assassin, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-90-cs",
+      "kind": "drop",
+      "text": "Dropped by a foe Assassin",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-90-cs",
+      "kind": "drop",
+      "text": "Dropped by a foe Sniper",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-90-cs",
+      "kind": "drop",
+      "text": "Dropped by a foe Fortress Knight",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-90-cs",
+      "kind": "drop-later",
+      "text": "Dropped by a foe Sniper, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-91-cs",
+      "kind": "drop",
+      "text": "Dropped by a foe Bishop",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-91-cs",
+      "kind": "drop",
+      "text": "Dropped by a foe Warrior",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-91-cs",
+      "kind": "drop",
+      "text": "Dropped by a foe Warlock",
+      "difficulties": [
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-p43",
+      "kind": "event-later",
+      "text": "Given when the battle is won"
+    },
+    {
+      "mapId": "fe16-p44",
+      "kind": "event-later",
+      "text": "Given when the battle is won, if 3 or 4 of the 5 green Commoners fall"
+    },
+    {
+      "mapId": "fe16-p46",
+      "kind": "event-later",
+      "text": "Given when the battle is won, on a count the battle keeps"
+    },
+    {
+      "mapId": "fe16-p60",
+      "kind": "event-later",
+      "text": "Given when the battle is won"
+    },
+    {
+      "mapId": "fe16-p97",
+      "kind": "drop",
+      "text": "Dropped by a foe Mage"
+    },
+    {
+      "mapId": "fe16-p97",
+      "kind": "drop",
+      "text": "Dropped by a foe Paladin"
+    },
+    {
+      "mapId": "fe16-p97",
+      "kind": "drop",
+      "text": "Dropped by a foe Grappler"
+    },
+    {
+      "mapId": "fe16-p97",
+      "kind": "drop",
+      "text": "Dropped by a foe Sniper"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Brought by Ferdinand, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Brought by Ferdinand, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Brought by Linhardt, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Brought by Linhardt, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Brought by Caspar, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Brought by Caspar, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Brought by Bernadetta, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Brought by Bernadetta, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Brought by Felix, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Brought by Felix, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Brought by Sylvain, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Brought by Sylvain, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Brought by Annette, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Brought by Annette, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Brought by Ingrid, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-gd",
+      "kind": "kit",
+      "text": "Brought by Ingrid, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Brought by Lorenz, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Brought by Lorenz, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Brought by Lysithea, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Brought by Lysithea, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-be",
+      "kind": "kit",
+      "text": "Brought by Marianne, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Brought by Marianne, recruited from another house"
+    },
+    {
+      "mapId": "fe16-1-bl",
+      "kind": "kit",
+      "text": "Brought by Hilda, recruited from another house"
+    },
+    {
+      "mapId": "fe16-p55",
+      "kind": "event-later",
+      "text": "Given at the end of the paralogue"
     }
   ],
   "Cursed Ashiya Sword": [
@@ -2733,64 +8302,6 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe16-13-vw",
       "kind": "chest",
       "text": "In a chest"
-    }
-  ],
-  "Artificial Crest Stone S": [
-    {
-      "mapId": "fe16-16-ss",
-      "kind": "foe",
-      "text": "Carried by a foe Demonic Beast"
-    },
-    {
-      "mapId": "fe16-20-ss",
-      "kind": "foe",
-      "text": "Carried by a foe Demonic Beast"
-    },
-    {
-      "mapId": "fe16-24-ss",
-      "kind": "foe",
-      "text": "Carried by a foe Demonic Beast",
-      "difficulties": [
-        "Normal"
-      ]
-    },
-    {
-      "mapId": "fe16-16-am",
-      "kind": "foe",
-      "text": "Carried by a foe Demonic Beast"
-    },
-    {
-      "mapId": "fe16-17-am",
-      "kind": "foe",
-      "text": "Carried by a foe Demonic Beast"
-    },
-    {
-      "mapId": "fe16-16-vw",
-      "kind": "foe",
-      "text": "Carried by a foe Demonic Beast"
-    },
-    {
-      "mapId": "fe16-17-vw",
-      "kind": "foe",
-      "text": "Carried by a foe Demonic Beast"
-    },
-    {
-      "mapId": "fe16-20-vw",
-      "kind": "foe",
-      "text": "Carried by a foe Demonic Beast"
-    },
-    {
-      "mapId": "fe16-24-vw",
-      "kind": "foe",
-      "text": "Carried by a foe Demonic Beast",
-      "difficulties": [
-        "Normal"
-      ]
-    },
-    {
-      "mapId": "fe16-p50",
-      "kind": "foe",
-      "text": "Carried by a foe Demonic Beast"
     }
   ],
   "Aymr": [
@@ -2829,55 +8340,32 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe16-28-ss",
       "kind": "foe",
       "text": "Carried by a foe White Beast"
-    }
-  ],
-  "Lance of Light+": [
+    },
     {
       "mapId": "fe16-28-ss",
-      "kind": "foe",
-      "text": "Carried by a foe Altered Golem"
-    },
+      "kind": "foe-later",
+      "text": "Carried by a foe White Beast, arriving mid-chapter"
+    }
+  ],
+  "Real Seiros Crest Stone": [
     {
-      "mapId": "fe16-88-cs",
-      "kind": "foe",
-      "text": "Carried by Marcelle, a foe",
-      "difficulties": [
-        "Normal",
-        "Hard"
-      ]
-    },
-    {
-      "mapId": "fe16-88-cs",
-      "kind": "foe",
-      "text": "Carried by Simone, a foe",
-      "difficulties": [
-        "Normal",
-        "Hard"
-      ]
-    },
-    {
-      "mapId": "fe16-p38",
-      "kind": "foe",
-      "text": "Carried by a foe Altered Golem"
+      "mapId": "fe16-28-ss",
+      "kind": "foe-later",
+      "text": "Carried by a foe The Immaculate One, mid-chapter"
     }
   ],
   "Sword of Moralta": [
     {
       "mapId": "fe16-15-am",
-      "kind": "event",
+      "kind": "event-later",
       "text": "Given when Byleth talks with Rodrigue"
     }
   ],
-  "Sword of Seiros": [
+  "Asclepius": [
     {
-      "mapId": "fe16-17-am",
+      "mapId": "fe16-21-am",
       "kind": "foe",
-      "text": "Carried by Edelgard, a foe"
-    },
-    {
-      "mapId": "fe16-17-vw",
-      "kind": "foe",
-      "text": "Carried by Edelgard, a foe"
+      "text": "Carried by Cornelia, a foe"
     }
   ],
   "Tathlum Bow": [
@@ -2887,11 +8375,36 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a foe Sniper, arriving mid-chapter"
     }
   ],
-  "Crest of Flames Power": [
+  "Venin Lance+": [
     {
-      "mapId": "fe16-30-am",
-      "kind": "foe",
-      "text": "Carried by Hegemon Edelgard, a foe"
+      "mapId": "fe16-5",
+      "kind": "forge",
+      "text": "Forged from a Venin Lance at the blacksmith (professor level C+): 3,000 gold and 4 Venomstone"
+    },
+    {
+      "mapId": "fe16-91-cs",
+      "kind": "forge",
+      "text": "Forged from a Venin Lance at the blacksmith (professor level C+): 3,000 gold and 4 Venomstone"
+    },
+    {
+      "mapId": "fe16-12-ss",
+      "kind": "forge",
+      "text": "Forged from a Venin Lance at the blacksmith (professor level C+): 3,000 gold and 4 Venomstone"
+    },
+    {
+      "mapId": "fe16-12-am",
+      "kind": "forge",
+      "text": "Forged from a Venin Lance at the blacksmith (professor level C+): 3,000 gold and 4 Venomstone"
+    },
+    {
+      "mapId": "fe16-12-vw",
+      "kind": "forge",
+      "text": "Forged from a Venin Lance at the blacksmith (professor level C+): 3,000 gold and 4 Venomstone"
+    },
+    {
+      "mapId": "fe16-87-cs",
+      "kind": "forge",
+      "text": "Forged from a Venin Lance at the blacksmith (professor level C+): 3,000 gold and 4 Venomstone"
     }
   ],
   "Crest of Flames Power (227)": [
@@ -2911,6 +8424,16 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by a foe Altered Demonic Beast"
     }
   ],
+  "Crest of Flames Power": [
+    {
+      "mapId": "fe16-30-am",
+      "kind": "foe",
+      "text": "Carried by Hegemon Edelgard, a foe",
+      "difficulties": [
+        "Hard"
+      ]
+    }
+  ],
   "Crest of Flames Power (228)": [
     {
       "mapId": "fe16-30-am",
@@ -2919,6 +8442,13 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "difficulties": [
         "Maddening"
       ]
+    }
+  ],
+  "Twin-Crest Power": [
+    {
+      "mapId": "fe16-30-am",
+      "kind": "foe-later",
+      "text": "Carried by Hegemon Edelgard, mid-chapter"
     }
   ],
   "Dark Creator Sword": [
@@ -2963,6 +8493,13 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Gautier, a foe"
     }
   ],
+  "Dark Thyrsus": [
+    {
+      "mapId": "fe16-29-vw",
+      "kind": "foe",
+      "text": "Carried by Gloucester, a foe"
+    }
+  ],
   "Failnaught Τ": [
     {
       "mapId": "fe16-29-vw",
@@ -2982,11 +8519,32 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Given when the battle is won"
     }
   ],
+  "Dark Aegis Shield": [
+    {
+      "mapId": "fe16-29-vw",
+      "kind": "foe",
+      "text": "Carried by Fraldarius, a foe"
+    }
+  ],
   "Dark Crusher": [
     {
       "mapId": "fe16-29-vw",
       "kind": "foe",
       "text": "Carried by Dominic, a foe"
+    }
+  ],
+  "Dark Rafail Gem": [
+    {
+      "mapId": "fe16-29-vw",
+      "kind": "foe",
+      "text": "Carried by Lamine, a foe"
+    }
+  ],
+  "Fetters of Dromi": [
+    {
+      "mapId": "fe16-p94",
+      "kind": "event-later",
+      "text": "Given at the end of the paralogue"
     }
   ],
   "Vajra-Mushti": [
@@ -3005,20 +8563,27 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       ]
     }
   ],
-  "Lance of Light": [
+  "Dark Stone (Crawler)": [
     {
-      "mapId": "fe16-88-cs",
-      "kind": "foe",
-      "text": "Carried by a foe Golem",
+      "mapId": "fe16-86-cs",
+      "kind": "foe-later",
+      "text": "Carried by a foe Giant Crawler, arriving mid-chapter",
       "difficulties": [
         "Normal",
         "Hard"
       ]
     },
     {
-      "mapId": "fe16-89-cs",
+      "mapId": "fe16-p41",
       "kind": "foe",
-      "text": "Carried by a Guardian Golem",
+      "text": "Carried by a foe Giant Crawler"
+    }
+  ],
+  "Spellbreak Key": [
+    {
+      "mapId": "fe16-88-cs",
+      "kind": "drop",
+      "text": "Dropped by Marcelle",
       "difficulties": [
         "Normal",
         "Hard"
@@ -3036,6 +8601,15 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       ]
     },
     {
+      "mapId": "fe16-90-cs",
+      "kind": "foe-later",
+      "text": "Carried by a foe Giant Bird, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
       "mapId": "fe16-p40",
       "kind": "foe",
       "text": "Carried by a foe Giant Bird"
@@ -3046,9 +8620,55 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by a foe Giant Bird"
     },
     {
+      "mapId": "fe16-p42",
+      "kind": "foe-later",
+      "text": "Carried by a foe Giant Bird, arriving mid-chapter"
+    },
+    {
       "mapId": "fe16-p57",
       "kind": "foe",
       "text": "Carried by a foe Giant Bird"
+    }
+  ],
+  "Dark Stone (Wolf)": [
+    {
+      "mapId": "fe16-90-cs",
+      "kind": "foe-later",
+      "text": "Carried by a foe Giant Wolf, arriving mid-chapter",
+      "difficulties": [
+        "Normal",
+        "Hard"
+      ]
+    },
+    {
+      "mapId": "fe16-p42",
+      "kind": "foe",
+      "text": "Carried by a foe Giant Wolf"
+    },
+    {
+      "mapId": "fe16-p42",
+      "kind": "foe-later",
+      "text": "Carried by a foe Giant Wolf, arriving mid-chapter"
+    },
+    {
+      "mapId": "fe16-p47",
+      "kind": "foe",
+      "text": "Carried by a foe Giant Wolf"
+    },
+    {
+      "mapId": "fe16-p55",
+      "kind": "foe",
+      "text": "Carried by a foe Giant Wolf"
+    },
+    {
+      "mapId": "fe16-p56",
+      "kind": "foe",
+      "text": "Carried by a foe Giant Wolf"
+    },
+    {
+      "mapId": "fe16-p56",
+      "kind": "foe-later",
+      "text": "Carried by a foe Giant Wolf, arriving mid-chapter"
     }
   ],
   "Chalice of Blood": [
@@ -3060,6 +8680,128 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
         "Normal",
         "Hard"
       ]
+    }
+  ],
+  "Trade Secret": [
+    {
+      "mapId": "fe16-a61",
+      "kind": "steal-later",
+      "text": "Steal from a foe Archer, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a61",
+      "kind": "steal-later",
+      "text": "Steal from a foe Thief, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a62",
+      "kind": "steal-later",
+      "text": "Steal from a foe Mercenary, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a62",
+      "kind": "steal-later",
+      "text": "Steal from a foe Thief, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a63",
+      "kind": "steal-later",
+      "text": "Steal from a foe Archer, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a63",
+      "kind": "steal-later",
+      "text": "Steal from a foe Thief, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a64",
+      "kind": "steal-later",
+      "text": "Steal from a foe Thief, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a65",
+      "kind": "steal-later",
+      "text": "Steal from a foe Mercenary, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a65",
+      "kind": "steal-later",
+      "text": "Steal from a foe Archer, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a66",
+      "kind": "steal-later",
+      "text": "Steal from a foe Thief, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a67",
+      "kind": "steal-later",
+      "text": "Steal from a foe Thief, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a67",
+      "kind": "steal-later",
+      "text": "Steal from a foe Fighter, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a68",
+      "kind": "steal-later",
+      "text": "Steal from a foe Mercenary, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a68",
+      "kind": "steal-later",
+      "text": "Steal from a foe Fighter, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a72",
+      "kind": "steal-later",
+      "text": "Steal from a foe Archer, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a72",
+      "kind": "steal-later",
+      "text": "Steal from a foe Myrmidon, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a74",
+      "kind": "steal-later",
+      "text": "Steal from a foe Brigand, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a74",
+      "kind": "steal-later",
+      "text": "Steal from a foe Mercenary, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a77",
+      "kind": "steal-later",
+      "text": "Steal from a foe Archer, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a77",
+      "kind": "steal-later",
+      "text": "Steal from a foe Brawler, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a78",
+      "kind": "steal-later",
+      "text": "Steal from a foe Mercenary, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a78",
+      "kind": "steal-later",
+      "text": "Steal from a foe Archer, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a79",
+      "kind": "steal-later",
+      "text": "Steal from a foe Swordmaster, mid-chapter"
+    },
+    {
+      "mapId": "fe16-a79",
+      "kind": "steal-later",
+      "text": "Steal from a foe Brigand, mid-chapter"
     }
   ],
   "Rusted Sword (Silver Sword)": [
@@ -3409,13 +9151,6 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Dropped by a Assassin"
     }
   ],
-  "Dark Stone (Crawler)": [
-    {
-      "mapId": "fe16-p41",
-      "kind": "foe",
-      "text": "Carried by a foe Giant Crawler"
-    }
-  ],
   "Cracked Crest Stone": [
     {
       "mapId": "fe16-p42",
@@ -3433,26 +9168,11 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by a foe Wild Demonic Beast"
     }
   ],
-  "Dark Stone (Wolf)": [
+  "Shoes of the Wind": [
     {
-      "mapId": "fe16-p42",
-      "kind": "foe",
-      "text": "Carried by a foe Giant Wolf"
-    },
-    {
-      "mapId": "fe16-p47",
-      "kind": "foe",
-      "text": "Carried by a foe Giant Wolf"
-    },
-    {
-      "mapId": "fe16-p55",
-      "kind": "foe",
-      "text": "Carried by a foe Giant Wolf"
-    },
-    {
-      "mapId": "fe16-p56",
-      "kind": "foe",
-      "text": "Carried by a foe Giant Wolf"
+      "mapId": "fe16-p45",
+      "kind": "event-later",
+      "text": "Given when the battle is won"
     }
   ],
   "Lance of Zoltan": [
@@ -3476,6 +9196,20 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Carried by Wandering Beast, a foe"
     }
   ],
+  "Experience Gem": [
+    {
+      "mapId": "fe16-p59",
+      "kind": "drop",
+      "text": "Dropped by a foe Archer"
+    }
+  ],
+  "Crest Stone (Chevalier)": [
+    {
+      "mapId": "fe16-p93",
+      "kind": "foe-later",
+      "text": "Carried by Forlorn Beast, mid-chapter"
+    }
+  ],
   "Sword of Begalta": [
     {
       "mapId": "fe16-p41",
@@ -3490,6 +9224,13 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Given at the end of the paralogue"
     }
   ],
+  "Thyrsus": [
+    {
+      "mapId": "fe16-p54",
+      "kind": "event-later",
+      "text": "Given at the end of the paralogue"
+    }
+  ],
   "Blutgang": [
     {
       "mapId": "fe16-p56",
@@ -3500,7 +9241,7 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Sublime Creator Sword": [
     {
       "mapId": "fe16-10",
-      "kind": "event",
+      "kind": "event-later",
       "text": "Byleth's Sword of the Creator becomes it once Kronya is defeated"
     }
   ],
@@ -3548,9 +9289,41 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       ]
     }
   ],
-  "Brave Sword+": [
+  "Killer Knuckles+": [
+    {
+      "mapId": "fe16-33-cf",
+      "kind": "quest",
+      "text": "Reward for the quest \"Thieves at the Throat\" (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "quest",
+      "text": "Reward for the quest \"Thieves at the Throat\" (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe16-14-am",
+      "kind": "quest",
+      "text": "Reward for the quest \"Thieves at the Throat\" (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "quest",
+      "text": "Reward for the quest \"Thieves at the Throat\" (the Expansion Pass)"
+    },
     {
       "mapId": "fe16-5",
+      "kind": "forge",
+      "text": "Forged from Killer Knuckles at the blacksmith (professor level B+): 3,000 gold and 10 Black-Sand Steel"
+    },
+    {
+      "mapId": "fe16-89-cs",
+      "kind": "forge",
+      "text": "Forged from Killer Knuckles at the blacksmith (professor level B+): 3,000 gold and 10 Black-Sand Steel"
+    }
+  ],
+  "Brave Sword+": [
+    {
+      "mapId": "fe16-13-am",
       "kind": "forge",
       "text": "Forged from a Brave Sword at the blacksmith (professor level B+): 1,260 gold and 6 Wootz Steel"
     },
@@ -3560,17 +9333,32 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Brave Sword at the blacksmith (professor level B+): 1,260 gold and 6 Wootz Steel"
     },
     {
-      "mapId": "fe16-13-am",
-      "kind": "forge",
-      "text": "Forged from a Brave Sword at the blacksmith (professor level B+): 1,260 gold and 6 Wootz Steel"
-    },
-    {
       "mapId": "fe16-13-vw",
       "kind": "forge",
       "text": "Forged from a Brave Sword at the blacksmith (professor level B+): 1,260 gold and 6 Wootz Steel"
     },
     {
-      "mapId": "fe16-32-cf",
+      "mapId": "fe16-31-cf",
+      "kind": "forge",
+      "text": "Forged from a Brave Sword at the blacksmith (professor level B+): 1,260 gold and 6 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-5",
+      "kind": "forge",
+      "text": "Forged from a Brave Sword at the blacksmith (professor level B+): 1,260 gold and 6 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-7-be",
+      "kind": "forge",
+      "text": "Forged from a Brave Sword at the blacksmith (professor level B+): 1,260 gold and 6 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-7-bl",
+      "kind": "forge",
+      "text": "Forged from a Brave Sword at the blacksmith (professor level B+): 1,260 gold and 6 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-7-gd",
       "kind": "forge",
       "text": "Forged from a Brave Sword at the blacksmith (professor level B+): 1,260 gold and 6 Wootz Steel"
     },
@@ -3587,6 +9375,26 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Killing Edge at the blacksmith (professor level C+): 880 gold and 4 Black-Sand Steel"
     },
     {
+      "mapId": "fe16-14-am",
+      "kind": "forge",
+      "text": "Forged from a Killing Edge at the blacksmith (professor level C+): 880 gold and 4 Black-Sand Steel"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "forge",
+      "text": "Forged from a Killing Edge at the blacksmith (professor level C+): 880 gold and 4 Black-Sand Steel"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from a Killing Edge at the blacksmith (professor level C+): 880 gold and 4 Black-Sand Steel"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "forge",
+      "text": "Forged from a Killing Edge at the blacksmith (professor level C+): 880 gold and 4 Black-Sand Steel"
+    },
+    {
       "mapId": "fe16-87-cs",
       "kind": "forge",
       "text": "Forged from a Killing Edge at the blacksmith (professor level C+): 880 gold and 4 Black-Sand Steel"
@@ -3594,22 +9402,27 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Brave Lance+": [
     {
+      "mapId": "fe16-12-am",
+      "kind": "forge",
+      "text": "Forged from a Brave Lance at the blacksmith (professor level B+): 1,330 gold and 6 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-12-ss",
+      "kind": "forge",
+      "text": "Forged from a Brave Lance at the blacksmith (professor level B+): 1,330 gold and 6 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-12-vw",
+      "kind": "forge",
+      "text": "Forged from a Brave Lance at the blacksmith (professor level B+): 1,330 gold and 6 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "forge",
+      "text": "Forged from a Brave Lance at the blacksmith (professor level B+): 1,330 gold and 6 Wootz Steel"
+    },
+    {
       "mapId": "fe16-5",
-      "kind": "forge",
-      "text": "Forged from a Brave Lance at the blacksmith (professor level B+): 1,330 gold and 6 Wootz Steel"
-    },
-    {
-      "mapId": "fe16-13-ss",
-      "kind": "forge",
-      "text": "Forged from a Brave Lance at the blacksmith (professor level B+): 1,330 gold and 6 Wootz Steel"
-    },
-    {
-      "mapId": "fe16-13-am",
-      "kind": "forge",
-      "text": "Forged from a Brave Lance at the blacksmith (professor level B+): 1,330 gold and 6 Wootz Steel"
-    },
-    {
-      "mapId": "fe16-13-vw",
       "kind": "forge",
       "text": "Forged from a Brave Lance at the blacksmith (professor level B+): 1,330 gold and 6 Wootz Steel"
     },
@@ -3627,6 +9440,26 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Killer Lance+": [
     {
       "mapId": "fe16-5",
+      "kind": "forge",
+      "text": "Forged from a Killer Lance at the blacksmith (professor level C+): 1,010 gold and 4 Black-Sand Steel"
+    },
+    {
+      "mapId": "fe16-12-am",
+      "kind": "forge",
+      "text": "Forged from a Killer Lance at the blacksmith (professor level C+): 1,010 gold and 4 Black-Sand Steel"
+    },
+    {
+      "mapId": "fe16-12-ss",
+      "kind": "forge",
+      "text": "Forged from a Killer Lance at the blacksmith (professor level C+): 1,010 gold and 4 Black-Sand Steel"
+    },
+    {
+      "mapId": "fe16-12-vw",
+      "kind": "forge",
+      "text": "Forged from a Killer Lance at the blacksmith (professor level C+): 1,010 gold and 4 Black-Sand Steel"
+    },
+    {
+      "mapId": "fe16-31-cf",
       "kind": "forge",
       "text": "Forged from a Killer Lance at the blacksmith (professor level C+): 1,010 gold and 4 Black-Sand Steel"
     },
@@ -3658,12 +9491,7 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Brave Axe+": [
     {
-      "mapId": "fe16-5",
-      "kind": "forge",
-      "text": "Forged from a Brave Axe at the blacksmith (professor level B+): 1,440 gold and 6 Wootz Steel"
-    },
-    {
-      "mapId": "fe16-35-cf",
+      "mapId": "fe16-13-am",
       "kind": "forge",
       "text": "Forged from a Brave Axe at the blacksmith (professor level B+): 1,440 gold and 6 Wootz Steel"
     },
@@ -3673,27 +9501,17 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Brave Axe at the blacksmith (professor level B+): 1,440 gold and 6 Wootz Steel"
     },
     {
-      "mapId": "fe16-25-am",
+      "mapId": "fe16-14-vw",
       "kind": "forge",
       "text": "Forged from a Brave Axe at the blacksmith (professor level B+): 1,440 gold and 6 Wootz Steel"
     },
     {
-      "mapId": "fe16-20-vw",
+      "mapId": "fe16-31-cf",
       "kind": "forge",
       "text": "Forged from a Brave Axe at the blacksmith (professor level B+): 1,440 gold and 6 Wootz Steel"
     },
     {
-      "mapId": "fe16-11-be",
-      "kind": "forge",
-      "text": "Forged from a Brave Axe at the blacksmith (professor level B+): 1,440 gold and 6 Wootz Steel"
-    },
-    {
-      "mapId": "fe16-11-bl",
-      "kind": "forge",
-      "text": "Forged from a Brave Axe at the blacksmith (professor level B+): 1,440 gold and 6 Wootz Steel"
-    },
-    {
-      "mapId": "fe16-11-gd",
+      "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from a Brave Axe at the blacksmith (professor level B+): 1,440 gold and 6 Wootz Steel"
     },
@@ -3732,17 +9550,12 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Brave Bow+": [
     {
-      "mapId": "fe16-5",
-      "kind": "forge",
-      "text": "Forged from a Brave Bow at the blacksmith (professor level B+): 1,330 gold and 6 Wootz Steel"
-    },
-    {
-      "mapId": "fe16-32-cf",
-      "kind": "forge",
-      "text": "Forged from a Brave Bow at the blacksmith (professor level B+): 1,330 gold and 6 Wootz Steel"
-    },
-    {
       "mapId": "fe16-13-am",
+      "kind": "forge",
+      "text": "Forged from a Brave Bow at the blacksmith (professor level B+): 1,330 gold and 6 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-13-ss",
       "kind": "forge",
       "text": "Forged from a Brave Bow at the blacksmith (professor level B+): 1,330 gold and 6 Wootz Steel"
     },
@@ -3752,7 +9565,12 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Brave Bow at the blacksmith (professor level B+): 1,330 gold and 6 Wootz Steel"
     },
     {
-      "mapId": "fe16-13-ss",
+      "mapId": "fe16-31-cf",
+      "kind": "forge",
+      "text": "Forged from a Brave Bow at the blacksmith (professor level B+): 1,330 gold and 6 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from a Brave Bow at the blacksmith (professor level B+): 1,330 gold and 6 Wootz Steel"
     },
@@ -3801,6 +9619,21 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Levin Sword at the blacksmith (professor level C+): 960 gold and 4 Arcane Crystal"
     },
     {
+      "mapId": "fe16-7-be",
+      "kind": "forge",
+      "text": "Forged from a Levin Sword at the blacksmith (professor level C+): 960 gold and 4 Arcane Crystal"
+    },
+    {
+      "mapId": "fe16-7-bl",
+      "kind": "forge",
+      "text": "Forged from a Levin Sword at the blacksmith (professor level C+): 960 gold and 4 Arcane Crystal"
+    },
+    {
+      "mapId": "fe16-7-gd",
+      "kind": "forge",
+      "text": "Forged from a Levin Sword at the blacksmith (professor level C+): 960 gold and 4 Arcane Crystal"
+    },
+    {
       "mapId": "fe16-87-cs",
       "kind": "forge",
       "text": "Forged from a Levin Sword at the blacksmith (professor level C+): 960 gold and 4 Arcane Crystal"
@@ -3818,27 +9651,12 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Bolt Axe at the blacksmith (professor level B+): 1,150 gold and 4 Arcane Crystal"
     },
     {
-      "mapId": "fe16-15-am",
+      "mapId": "fe16-13-am",
       "kind": "forge",
       "text": "Forged from a Bolt Axe at the blacksmith (professor level B+): 1,150 gold and 4 Arcane Crystal"
     },
     {
       "mapId": "fe16-15-vw",
-      "kind": "forge",
-      "text": "Forged from a Bolt Axe at the blacksmith (professor level B+): 1,150 gold and 4 Arcane Crystal"
-    },
-    {
-      "mapId": "fe16-11-be",
-      "kind": "forge",
-      "text": "Forged from a Bolt Axe at the blacksmith (professor level B+): 1,150 gold and 4 Arcane Crystal"
-    },
-    {
-      "mapId": "fe16-11-bl",
-      "kind": "forge",
-      "text": "Forged from a Bolt Axe at the blacksmith (professor level B+): 1,150 gold and 4 Arcane Crystal"
-    },
-    {
-      "mapId": "fe16-11-gd",
       "kind": "forge",
       "text": "Forged from a Bolt Axe at the blacksmith (professor level B+): 1,150 gold and 4 Arcane Crystal"
     },
@@ -3880,11 +9698,51 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from a Javelin at the blacksmith (professor level D+): 420 gold and 6 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-14-am",
+      "kind": "forge",
+      "text": "Forged from a Javelin at the blacksmith (professor level D+): 420 gold and 6 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "forge",
+      "text": "Forged from a Javelin at the blacksmith (professor level D+): 420 gold and 6 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from a Javelin at the blacksmith (professor level D+): 420 gold and 6 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "forge",
+      "text": "Forged from a Javelin at the blacksmith (professor level D+): 420 gold and 6 Smithing Stone"
     }
   ],
   "Short Spear+": [
     {
       "mapId": "fe16-5",
+      "kind": "forge",
+      "text": "Forged from a Short Spear at the blacksmith (professor level C+): 960 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-am",
+      "kind": "forge",
+      "text": "Forged from a Short Spear at the blacksmith (professor level C+): 960 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "forge",
+      "text": "Forged from a Short Spear at the blacksmith (professor level C+): 960 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from a Short Spear at the blacksmith (professor level C+): 960 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-31-cf",
       "kind": "forge",
       "text": "Forged from a Short Spear at the blacksmith (professor level C+): 960 gold and 4 Wootz Steel"
     }
@@ -3894,6 +9752,26 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from a Spear at the blacksmith (professor level B+): 1,440 gold and 6 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-am",
+      "kind": "forge",
+      "text": "Forged from a Spear at the blacksmith (professor level B+): 1,440 gold and 6 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "forge",
+      "text": "Forged from a Spear at the blacksmith (professor level B+): 1,440 gold and 6 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from a Spear at the blacksmith (professor level B+): 1,440 gold and 6 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "forge",
+      "text": "Forged from a Spear at the blacksmith (professor level B+): 1,440 gold and 6 Wootz Steel"
     }
   ],
   "Hand Axe+": [
@@ -3901,11 +9779,51 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from a Hand Axe at the blacksmith (professor level D+): 450 gold and 6 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-14-am",
+      "kind": "forge",
+      "text": "Forged from a Hand Axe at the blacksmith (professor level D+): 450 gold and 6 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "forge",
+      "text": "Forged from a Hand Axe at the blacksmith (professor level D+): 450 gold and 6 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from a Hand Axe at the blacksmith (professor level D+): 450 gold and 6 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-31-cf",
+      "kind": "forge",
+      "text": "Forged from a Hand Axe at the blacksmith (professor level D+): 450 gold and 6 Smithing Stone"
     }
   ],
   "Short Axe+": [
     {
       "mapId": "fe16-5",
+      "kind": "forge",
+      "text": "Forged from a Short Axe at the blacksmith (professor level C+): 1,050 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-am",
+      "kind": "forge",
+      "text": "Forged from a Short Axe at the blacksmith (professor level C+): 1,050 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "forge",
+      "text": "Forged from a Short Axe at the blacksmith (professor level C+): 1,050 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from a Short Axe at the blacksmith (professor level C+): 1,050 gold and 4 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-31-cf",
       "kind": "forge",
       "text": "Forged from a Short Axe at the blacksmith (professor level C+): 1,050 gold and 4 Wootz Steel"
     }
@@ -3917,7 +9835,22 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Tomahawk at the blacksmith (professor level B+): 1,530 gold and 6 Wootz Steel"
     },
     {
-      "mapId": "fe16-27-am",
+      "mapId": "fe16-14-am",
+      "kind": "forge",
+      "text": "Forged from a Tomahawk at the blacksmith (professor level B+): 1,530 gold and 6 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "forge",
+      "text": "Forged from a Tomahawk at the blacksmith (professor level B+): 1,530 gold and 6 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from a Tomahawk at the blacksmith (professor level B+): 1,530 gold and 6 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-31-cf",
       "kind": "forge",
       "text": "Forged from a Tomahawk at the blacksmith (professor level B+): 1,530 gold and 6 Wootz Steel"
     }
@@ -3943,17 +9876,22 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from an Armorslayer at the blacksmith (professor level D+): 870 gold and 10 Smithing Stone"
     },
     {
-      "mapId": "fe16-13-ss",
-      "kind": "forge",
-      "text": "Forged from an Armorslayer at the blacksmith (professor level D+): 870 gold and 10 Smithing Stone"
-    },
-    {
       "mapId": "fe16-13-am",
       "kind": "forge",
       "text": "Forged from an Armorslayer at the blacksmith (professor level D+): 870 gold and 10 Smithing Stone"
     },
     {
+      "mapId": "fe16-13-ss",
+      "kind": "forge",
+      "text": "Forged from an Armorslayer at the blacksmith (professor level D+): 870 gold and 10 Smithing Stone"
+    },
+    {
       "mapId": "fe16-13-vw",
+      "kind": "forge",
+      "text": "Forged from an Armorslayer at the blacksmith (professor level D+): 870 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-31-cf",
       "kind": "forge",
       "text": "Forged from an Armorslayer at the blacksmith (professor level D+): 870 gold and 10 Smithing Stone"
     }
@@ -3967,14 +9905,54 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Horseslayer+": [
     {
-      "mapId": "fe16-5",
+      "mapId": "fe16-8",
+      "kind": "forge",
+      "text": "Forged from a Horseslayer at the blacksmith (professor level D+): 990 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-14-am",
+      "kind": "forge",
+      "text": "Forged from a Horseslayer at the blacksmith (professor level D+): 990 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "forge",
+      "text": "Forged from a Horseslayer at the blacksmith (professor level D+): 990 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from a Horseslayer at the blacksmith (professor level D+): 990 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-31-cf",
       "kind": "forge",
       "text": "Forged from a Horseslayer at the blacksmith (professor level D+): 990 gold and 10 Smithing Stone"
     }
   ],
   "Hammer+": [
     {
-      "mapId": "fe16-5",
+      "mapId": "fe16-8",
+      "kind": "forge",
+      "text": "Forged from a Hammer at the blacksmith (professor level D+): 1,110 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-14-am",
+      "kind": "forge",
+      "text": "Forged from a Hammer at the blacksmith (professor level D+): 1,110 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-14-ss",
+      "kind": "forge",
+      "text": "Forged from a Hammer at the blacksmith (professor level D+): 1,110 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from a Hammer at the blacksmith (professor level D+): 1,110 gold and 10 Smithing Stone"
+    },
+    {
+      "mapId": "fe16-31-cf",
       "kind": "forge",
       "text": "Forged from a Hammer at the blacksmith (professor level D+): 1,110 gold and 10 Smithing Stone"
     }
@@ -4049,17 +10027,22 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from a Wo Dao at the blacksmith (professor level B+): 1,620 gold and 10 Black-Sand Steel"
     },
     {
-      "mapId": "fe16-22-ss",
+      "mapId": "fe16-14-ss",
       "kind": "forge",
       "text": "Forged from a Wo Dao at the blacksmith (professor level B+): 1,620 gold and 10 Black-Sand Steel"
     },
     {
-      "mapId": "fe16-21-am",
+      "mapId": "fe16-14-am",
       "kind": "forge",
       "text": "Forged from a Wo Dao at the blacksmith (professor level B+): 1,620 gold and 10 Black-Sand Steel"
     },
     {
-      "mapId": "fe16-22-vw",
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from a Wo Dao at the blacksmith (professor level B+): 1,620 gold and 10 Black-Sand Steel"
+    },
+    {
+      "mapId": "fe16-31-cf",
       "kind": "forge",
       "text": "Forged from a Wo Dao at the blacksmith (professor level B+): 1,620 gold and 10 Black-Sand Steel"
     },
@@ -4195,12 +10178,22 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Forged from Dragon Claws at the blacksmith (professor level A+): 3,000 gold and 10 Wootz Steel"
     },
     {
-      "mapId": "fe16-24-ss",
+      "mapId": "fe16-14-am",
       "kind": "forge",
       "text": "Forged from Dragon Claws at the blacksmith (professor level A+): 3,000 gold and 10 Wootz Steel"
     },
     {
-      "mapId": "fe16-24-vw",
+      "mapId": "fe16-14-ss",
+      "kind": "forge",
+      "text": "Forged from Dragon Claws at the blacksmith (professor level A+): 3,000 gold and 10 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-14-vw",
+      "kind": "forge",
+      "text": "Forged from Dragon Claws at the blacksmith (professor level A+): 3,000 gold and 10 Wootz Steel"
+    },
+    {
+      "mapId": "fe16-31-cf",
       "kind": "forge",
       "text": "Forged from Dragon Claws at the blacksmith (professor level A+): 3,000 gold and 10 Wootz Steel"
     },
@@ -4227,23 +10220,6 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe16-87-cs",
       "kind": "forge",
       "text": "Forged from a Venin Edge at the blacksmith (professor level C+): 3,000 gold and 4 Venomstone"
-    }
-  ],
-  "Venin Lance+": [
-    {
-      "mapId": "fe16-5",
-      "kind": "forge",
-      "text": "Forged from a Venin Lance at the blacksmith (professor level C+): 3,000 gold and 4 Venomstone"
-    },
-    {
-      "mapId": "fe16-91-cs",
-      "kind": "forge",
-      "text": "Forged from a Venin Lance at the blacksmith (professor level C+): 3,000 gold and 4 Venomstone"
-    },
-    {
-      "mapId": "fe16-87-cs",
-      "kind": "forge",
-      "text": "Forged from a Venin Lance at the blacksmith (professor level C+): 3,000 gold and 4 Venomstone"
     }
   ],
   "Venin Axe+": [
@@ -4273,18 +10249,6 @@ export const FE16_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe16-5",
       "kind": "forge",
       "text": "Forged from a Venin Bow at the blacksmith (professor level C+): 3,000 gold and 4 Venomstone"
-    }
-  ],
-  "Killer Knuckles+": [
-    {
-      "mapId": "fe16-5",
-      "kind": "forge",
-      "text": "Forged from Killer Knuckles at the blacksmith (professor level B+): 3,000 gold and 10 Black-Sand Steel"
-    },
-    {
-      "mapId": "fe16-89-cs",
-      "kind": "forge",
-      "text": "Forged from Killer Knuckles at the blacksmith (professor level B+): 3,000 gold and 10 Black-Sand Steel"
     }
   ],
   "Aura Knuckles+": [

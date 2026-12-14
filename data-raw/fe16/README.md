@@ -556,7 +556,72 @@ clear colour), Silver Snow 20's light stone paths, a64's lawns and a62's dirt fr
 - `scripts/build-fe16-items.py`: the weapons (fixed_data.bin section 0), with crest stones and other monster weapons as Monster.
   The Rusted weapons (records 94-117: Mt 0, Hit 30, five of each kind named alike) are named for what the blacksmith forges each
   into: the forge list is `fixed_shopdata.bin` section 4 (12 bytes: +0 price, +4 the weapon forged from, +6 the material, +8 the
-  weapon made, +10 the professor level, +11 how much material).
+  weapon made, +10 the professor level, +11 how much material). What a weapon does is read in the program (the second audit,
+  2026-12-14):
+  - The relics (+22 0x80): after each combat a unit with no Crest at all (both its person's crest bytes, +0x2c/+0x2d, are 86: the
+    check `0x422ad0`) loses 10 HP, never below 1 (`0x15d770`: min(10, HP - 1), the 10 at `0x1a2720c`), the Sword of the Creator and
+    the Sublime Creator Sword spared (`0x40cc90`: globals 0x48 and 0xbf); the equipped equipment's relic flag deals the same, once
+    more (`0x15d850`). A relic's combat art (section 7: +0 u16 the global item it needs, the name text 6014 + the art) needs its
+    Crest, major or minor (`0x40ee50` through `0x40ef60`, which counts a held Dragon Sign of it too); the Creator swords' arts are
+    Byleth's (`0x40ee44`).
+  - Effect 91 (the Church's Crest weapons and equipment: the Sword of Seiros, the Ochain and Seiros Shields, the Caduceus Staff...):
+    at the start of the turn (`0x188c28` for the equipped weapon, unit +0x2e, `0x188c68` for the equipped equipment, +0x30, both
+    through `0x189ac0`) a share of max HP by the unit's level of the item's Crest (`0x40ef60`): 10% with none, 20% minor, 30% major,
+    15% from a Dragon Sign (the constants at `0x1a27254`, `0x1a2725c`, `0x1a27260`, `0x1a27258`). Fire Emblem Wiki's 11.85%, 20%
+    and 33% disagree; the code wins.
+  - Effect 29 (the Blessed weapons, the Goddess and Prayer Rings): its value in percent of max HP at the turn's start, Renewal's
+    property (`0x188bd8`). Effect 82 (the Devil weapons, the Cursed Ashiya Sword): after combat the wielder loses the value, never
+    below 1 (`0x15d574`). Effect 84 (the Creator swords): Wt +10 for anyone but Byleth (the attack speed `0xc5164`, the 10 at
+    `0x1a27248`). A max range of 150: the range routine (`0xaffe0`) gives 2 to Byleth (persons 0 and 1) or Nemesis (56), else 1
+    (`0xb00b4`).
+  - +14's 0x80 matches no class: the follow-up check (`0xd6be8`) gives no follow-up with it when the two units are 1 tile apart.
+    +14's 0x10 is the Demonic Beasts and their kin (class type +81's 0x10), never the wyverns: a target of its own on the page.
+  - Crests 44 and 45 (the Agarthan Crest, the Crest of the Forge) are markers no person bears: they pick an item's icon or menu group.
+  - The price is `fixed_shopdata.bin` section 0's +0; what a shop pays, its +4 (Unconfirmed). The regalia (+22 0x40) get no price.
+  - The blacksmith's datasheet section (`src/data/fe16/fe16Forge.ts`, `src/components/Fe16Forge.tsx`): the recipes a weapon starts
+    (section 4: what it's forged into with that weapon's numbers, the gold, material and professor level) and a repair's material and
+    amount (section 0's +13 and +14, the material text 5056 + n), shown from Chapter 5, when the blacksmith opens; none for a weapon
+    only foes carry.
+- The Items tab (`build-fe16-items.py`'s `items()`, `src/data/fe16/fe16Items.ts`): the equipment (section 5: +13 0 a shield, 1 a
+  ring, 2 a staff, 3 a gem; +16 Prt, +19 Wt, +11 its uses, 100 for none) and the items (section 6: +4 how it's used, +11 uses, +16
+  an amount, +17 a stat), not the meals (+13 12 and 13), the spare and unnamed records, or the Crest Stone, the Spellbreak Key and the
+  Trade Secret (event items). The equipment's two effects (+20/+21, their values +2/+3) are skill properties: the property sum
+  (`0x15dd50`) adds an equipped weapon's (unit +0x2e) and equipment's (+0x30) to the abilities' (`0x15e0b4`, `0x15e140`), so each
+  means what it means on the abilities that use it (`fixed_skill.bin` section 0, their help texts with their values): 7 Spd, 8 Lck,
+  11 Mov, 12 Cha, 14 Hit, 15 Crit, 16 Avo, 19 Res in combat (Warding Blow's, shown as Rsl), 23 Mag in combat (Fiendish Blow's), 29
+  the turn's heal, 33 Miracle, 34 no effectiveness against the wearer by bits (as the weapons' +14: Rafail Gem's and the Chalice's 15
+  are infantry, armored, cavalry and fliers, not dragons or monsters), 36 no crits against the wearer (Vital Defense), 37 white
+  magic's heal + the value, 46 Canto, 55 EXP x (100 + value) / 100 (Paragon's), 57 skill EXP the same (Discipline's), 85 a counter
+  at any range. 27 (the Caduceus Staff, Thyrsus) no ability has: the range routine adds it to a spell's max range when the spell
+  attacks (its +4 0, 5 or 6: `0x9d8b4`), never to healing. A potion's +16 is the HP it heals and a booster's +16 how much it adds to
+  its +17 stat (0 Str .. 8 Cha, 9 max HP). The prices are sections 1 and 2's +0 and +4, as the weapons'. Only what something gives
+  the player is listed: Solon's Circe Staff and the Dark relics are foes' alone.
+- Where the items turn up (`build-fe16-maps.py`, every item but the meals and the monastery's goods, 1400 on: `fe16_data.listed_item`):
+  the same chests, drops, rewards, scenes and starting gear as the weapons; the armory's equipment and the item shop (sections 1 and 2)
+  by level as the armory's weapons; the Pagan Altar's equipment and items (sections 10 and 11: +10 availability, +12-14 the stock);
+  Anna's shop (section 7, one level), from each route's Chapter 15 (Unconfirmed); what a foe holds and doesn't drop, 'Steal from'
+  where Steal can take it (`fe16_data.stealable`: equipment and items, never a weapon, a spell or the regalia), else a foe-only line;
+  and the joins' items (`fe16_data.join_items`): the join (`0x3d0dc0`) adds `fixed_lobby_common.bin` section 4's two items (+2, +4:
+  Bullion for most nobles, a greenhouse booster for most commoners, an Intermediate Seal for the faculty and knights, an Abyssian Exam
+  Pass for the Ashen Wolves, a Large Bullion for Anna) unless its fourth argument is set, which only the house's own students' join at
+  the start passes (`0x3d20ac`): a student another house recruits brings it from the first chapter that house can recruit them, the
+  faculty, Flayn, Seteth, Gilbert and the Expansion Pass's recruits as they join.
+- Quests (`quest_and_tournament_sources`): `fixed_lobby_quest.bin` (file 25) section 0's rewards (+32, five u16 global items), each
+  quest's chapter from Fire Emblem Wiki's quest list (`QUEST_CHAPTERS`; No Stone Unturned's three records by the house leader who asks,
+  +4; Eagle Eye on Silver Snow, Azure Moon and Verdant Wind alone). The Training Grounds' tournaments' first-win prizes and Chapter 7's
+  fishing contest are the wiki's (`TOURNAMENTS`, `FISHING`). The Expansion Pass's Thieves at the Throat and A Peculiar Trend (a random
+  stat booster, Anna's quest for Trade Secrets) are behind its switch.
+- What only Fire Emblem Wiki gives an item (`wiki_item_sources`): the greenhouse's lesser boosters, by the seeds that can yield each
+  (random lines); the Expansion Pass's Sacred Items Set and the Chalice of Beginnings (Cindered Shadows' reward), taken from Byleth's
+  bed; the house tokens on Byleth's birthday; the White Dragon Scarf from Seteth after Chapter 6 (Flayn rescued in the Horsebow Moon's
+  first week) or on a Lone Moon birthday on Silver Snow.
+- Joins and the battles' later gear: those who join on their own (`STORY_JOINS`: Flayn from Chapter 7 in every house, Seteth from
+  Chapter 12 on Silver Snow, Azure Moon and Verdant Wind, Gilbert at Azure Moon's time skip) and the Expansion Pass's recruits
+  (`PASS_RECRUITS`: the Ashen Wolves from Chapter 2, Anna from 3) bring their gear; an arrival's items, a GrantItem to a foe after the
+  start (Hegemon Edelgard's Twin-Crest Power) and a ReplaceUnitBAI's new record's items (the Kingdom soldiers' Lost Crest Stones) are
+  '-later' lines (`mid_battle_gear`); a start's RemoveInventory empties a unit's slots before its grants (Clash at the Imperial
+  Capital: the plain Crest of Flames Power is Hegemon Edelgard's on Hard alone; The Battle of Garreg Mach's Maddening Cavalier has
+  no Crescent Sickle). A talk's gift mid-battle and Byleth's Sublime Creator Sword count from the next chapter.
 - `scripts/build-fe16-maps.py`: the Prologue and Chapters 1 to 11, then each route's chapters from 12 (`fixed_flow.bin`), once per
   route that fights them, the paralogues (the routes and chapters each opens in: `src/data/fe16/fe16Opens.ts`) and the auxiliary
   battles (a route's own units: its leader, its students, the stand-ins for students it hasn't got). Chapters 1, 4, 7
@@ -569,10 +634,13 @@ clear colour), Silver Snow 20's light stone paths, a64's lawns and a62's dirt fr
   (a chain of events step by step, its areas numbered by step); events after the battle ends (EndMission, and what waits for it) are
   the end scene and place no one. A student the start tests 'is recruited' for is replaced by a soldier of their class on the same
   tile: a stand-in. A leader the lose condition names whom nothing places is a unit you must deploy. The armory's stock is open from
-  Chapter 1 by its level, and so is the Pagan Altar's (`shop_lines`): a line per level that stocks a weapon, regular stock with its
-  monthly count, a limited offer only where a level adds to the one before, with what it adds (the shops' update: the Levin Sword's
-  one at level 2, none more at 3; the Pagan Altar's Rapier one at level 1 and two more at 2); starting gear comes from persondata
-  section 6.
+  Chapter 1 (`shop_lines`): a line per level that stocks a weapon, regular stock with its monthly count, a limited offer only where a
+  level adds to the one before, with what it adds (the shops' update: the Levin Sword's one at level 2, none more at 3; the Pagan
+  Altar's Rapier one at level 1 and two more at 2). The shops' level comes with the month (`level_maps`): the update (`0x3de7b0`)
+  reads each chapter's month (`fixed_flow.bin` +25) and raises the shops to `fixed_lobby_common.bin` section 0's level for it (12
+  bytes a month: the item shops' +7, read at `0x3dedb8`, the armory's +9, the guild's +11, at `0x3de9c4`): 2 from Chapter 8's month,
+  3 from Part II's second (Crimson Flower's Chapter 12, the other routes' 14). The Pagan Altar's lines stay from Chapter 1. Starting
+  gear comes from persondata section 6.
 - Chests (`D.chests`): each on the map with what it holds (`objects`), and a weapon in one a source ('In a chest').
 - What the scenes give (`scene_gifts`): the talk events' weapons (above), each 'Given ... at the end of the chapter' or 'of the
   paralogue' on the maps it follows, counted from the next chapter; Jeritza's gear (persondata section 6, record 43) from Crimson
@@ -602,7 +670,14 @@ clear colour), Silver Snow 20's light stone paths, a64's lawns and a62's dirt fr
   and those only foes lead (foe-only, with who leads them: their unit records' +34), with its stats by level, its gambit and the
   gambit's area, and where it turns up: the guild (by house in White Clouds, the house's routes in `routes`, and by route from
   Chapter 12, where a route's guild offers one its house's didn't or stops offering one: Crimson Flower's has no Church battalion,
-  'guild-gone'), the battles' gifts (`battalion_grants` in `build-fe16-maps.py`), quests (below) and the Online Liaison reward.
+  'guild-gone'), the battles' gifts (`battalion_grants` in `build-fe16-maps.py`), quests (below) and the Online Liaison reward. The
+  joins' battalions (the second audit, 2026-12-14): persondata section 0's +0x28 is a person's own battalion (200 none), which the join
+  (`0x3d0dc0`, at `0x3d1d28` and `0x3d1e2c`) adds as they join, the Church's faculty and knights; the lords' (`0x3dc1e0` with
+  battalions 0x46-0x49) go to Edelgard and Hubert on Crimson Flower (`0x3dacb8`, `0x3dad24`) and to Dimitri and Claude at the time
+  skip on theirs (`0x3d91b0`: `0x3d9ac0`, `0x3d9c78`), in the chapters Fire Emblem Wiki gives. The foes a battle walks in or turns
+  into others (a Walk of a scripted record, ReplaceUnitBAI's new record) lead theirs too: The Remire Calamity's Solon.
+- Supports' gambit boosts for foes: `0xd9330` checks whether two units can support only for your army; a foe's gambit adds the first
+  row for each ally that joins, whatever their bond.
 - `battalion_grants` (`build-fe16-maps.py`): a battle's GrantBattalion (action 700: a battalion number) in its end scene, under the
   event's checks besides the win (DidCompleteMap, and an event every victory waits on: Foreign Land and Sky's closing talk), each check
   an atom: a person in your army (IsRecruited, WasRecruitedPreTimeskip, CharacterRecruitedButDead, or an opening event that tests
@@ -652,11 +727,19 @@ clear colour), Silver Snow 20's light stone paths, a64's lawns and a62's dirt fr
 - MoveToUnitAI2's targets 294-299 (records 94-99, blank in every table) may be units the battle creates; the notes name none of them.
 - A note's changes go in the script's order, not in time; where two could come in either order, the note says the script's.
 
-- What raises the armory's level (the stock's three columns); the app names the level, from Chapter 1.
+- What a shop pays for an item: the shop records' +4 (Bullion's half its price, a Vulnerary's a third, a relic's a quarter, a seal's a
+  fifth); the sell screen isn't traced.
+- The items whose effect is their help text's, said so on the page: the Antitoxin, Pure Water (Res +7, which no field holds), the
+  Torch, the keys, the seals and Dragon Signs; the Seiros Shield's halving of monsters' damage (effect 35, value 50: no ability has it
+  and no check of it was found); the relic equipment's chance to halve damage (the Aegis Shield's with its Crest, Thyrsus's, the
+  Rafail Gem's and the Fetters of Dromi's).
+- The Talisman Shield's Rsl is 2 in the files; Fire Emblem Wiki says 3. The files' is shown.
+- Anna's shop opening in each route's Chapter 15 (the quest 'The Secret Shop'), the greenhouse's boosters by seed, A Peculiar Trend's
+  boosters, the house tokens and the White Dragon Scarf, the Sacred Items Set and the Chalice of Beginnings, the quests' chapters, the
+  tournaments' prizes and the fishing contest's are Fire Emblem Wiki's; no file read so far gives them.
 - Chapter 2: the files place six Fighters on Normal and Hard (records 25-30); Fire Emblem Wiki counts five.
 - Chapter 4: the two start groups and the turn-7 / turn-5 arrivals hang on event flag 61, set in the Blue Sea Moon monastery script
   (file 342) when "The Goddess's Rite of Rebirth" (quest 42-44, by house) is marked 4; what that state means in play.
-- The Creator swords' max range byte is 150; the app shows 1-2 (Fire Emblem Wiki: 2 for Byleth only, 1 and Wt 19 for anyone else).
 - The levels of named units met as foes (the loader has other paths for some persons); the app shows the general rule's.
 - Whether fliers get terrain bonuses (not traced yet).
 - The restock of Anna's shop and the Pagan Altar isn't traced: their availability byte is read as the monastery shops' is (`0x3dcc50`),
@@ -701,11 +784,11 @@ clear colour), Silver Snow 20's light stone paths, a64's lawns and a62's dirt fr
   scenario's +16 byte (2 to 17, rising with the battle's foes' level) may be the chapter each is first offered from, which would put
   Gronder Field's and the Chapel Ruins' in Part I where the wiki has them in Part II alone. How their foes' classes and items are
   picked (`fixed_freescenariodata.bin` section 2, 250 records of 10 bytes, may be the pools).
-- Quest rewards (`fixed_lobby_quest.bin` section 0, 151 records of 52 bytes: +32-41 five reward items) hold only weapons other
-  sources give (Steel and Silver weapons, a Killer Knuckles+; 56 records hold an Iron Sword as a placeholder); when each quest is
-  offered isn't decoded, so quests aren't sources yet. No quest gives a relic.
-- The Pagan Altar's weapons are open from Chapter 1 (Fire Emblem Wiki's Blessed Lance: 'Pagan Altar, Chapter 1 onward'), with the
-  Expansion Pass; what raises its level, as the armory's, isn't traced.
+- Quest rewards (`fixed_lobby_quest.bin` section 0, 151 records of 52 bytes: +32-41 five reward items; 56 records hold an Iron Sword
+  as a placeholder): when each quest is offered isn't in the table, so the chapters are Fire Emblem Wiki's (`QUEST_CHAPTERS`, above).
+  No quest gives a relic.
+- The Pagan Altar's stock is open from Chapter 1 (Fire Emblem Wiki's Blessed Lance: 'Pagan Altar, Chapter 1 onward'), with the
+  Expansion Pass; what raises its level isn't traced.
 - Taken from Fire Emblem Wiki (`build-fe16-maps.py`'s `STORY_SCENES`, `SCENE_IF`, `JOINERS` and `WIKI_SOURCES`), no file read giving
   them: which chapter plays each story scene that gives a weapon (Areadbhar at the end of Azure Moon's Chapter 15, Failnaught at the
   end of its Chapter 19), and what a scene waits on, its branches not being decoded (Chapter 5's Lance of Ruin 'if Sylvain has been
@@ -738,4 +821,7 @@ clear colour), Silver Snow 20's light stone paths, a64's lawns and a62's dirt fr
 
 **When Cindered Shadows opens.** It's started from the main menu's Side Story, with its own save, at any time once the DLC is in
 (Twinfinite's and HyperX's guides): no story chapter opens it, so the spoiler block opens it all at once, behind its switch (off by
-default: the user's call, 2026-11-26).
+default: the user's call, 2026-11-26). The switch is the whole Expansion Pass's ('Show the Expansion Pass', `src/data/fe16/fe16Pass.ts`,
+the second audit, 2026-12-14): Cindered Shadows, the paralogues it adds (Black Market Scheme, A Cursed Relic, The Secret Merchant), the
+auxiliary battles 81 to 85, the Pagan Altar, the Ashen Wolves' and Anna's joins and the pass's quests and gifts, on the weapon, item,
+map and battalion pages alike.

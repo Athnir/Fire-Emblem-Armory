@@ -3,6 +3,7 @@ import type { ChapterMap } from '../data/maps/types'
 import { FE16_BATTALIONS, FE16_BATTALION_SOURCES, FE16_GAMBITS } from '../data/fe16/fe16Battalions'
 import type { Fe16Battalion, Fe16BattalionSource, Fe16BattalionStat } from '../data/fe16/fe16BattalionTypes'
 import { FE16_STORY } from '../data/fe16/fe16MapSet'
+import { fe16PassMap } from '../data/fe16/fe16Pass'
 import { PixelIcon } from '../icons/PixelSprite'
 import type { Sprite } from '../icons/sprites'
 import { ARMOR_HELM, HORSE_HEAD, MAGIC, NOT_FOR_PLAYER, SWORD_ICON, WING } from '../icons/sprites'
@@ -34,14 +35,15 @@ export function Fe16Battalions({ routeName }: { routeName: (m: ChapterMap) => st
   const story = reach.story ?? FE16_STORY
   const open = reach.on && reach.route ? OPEN_ROUTES[reach.route] : undefined
   const sourceAt = (s: Fe16BattalionSource) => turnsUpAt(story, s.mapId, s.kind.endsWith('-later'))
-  // Cindered Shadows' battalions only with its switch ticked (the weapon page's and the map page's switch).
+  // The Expansion Pass's battalions (Cindered Shadows', its paralogues') only with its switch ticked (the weapon page's and the map
+  // page's switch).
   const sides = useSideStories()
   const cindered = !!sides.fe16
   const sourcesOf = (b: Fe16Battalion) =>
     (FE16_BATTALION_SOURCES[b.name] ?? []).filter(
       (s) =>
         onDifficulty(difficulty, s.difficulties) &&
-        (cindered || !s.mapId.endsWith('-cs')) &&
+        (cindered || !fe16PassMap(s.mapId)) &&
         (!open || !s.routes || s.routes.some((r) => open.includes(r))),
     )
   /** The first chapter a battalion turns up in (its story index); a guild line that stops offering it doesn't count. */

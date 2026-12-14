@@ -1,13 +1,16 @@
 import { createElement } from 'react'
 import { ChapterWeapons } from '../components/ChapterWeapons'
 import { Fe16Battalions } from '../components/Fe16Battalions'
+import { Fe16Forge } from '../components/Fe16Forge'
 import { Fe16Supports } from '../components/Fe16Supports'
 import type { ChapterWeaponsConfig } from '../components/ChapterWeapons'
 import { MapViewer } from '../components/MapViewer'
 import { onDifficulty } from '../components/Difficulty'
 import { FE16_ITEM_SOURCES } from '../data/fe16/fe16ItemSources'
+import { FE16_ITEMS } from '../data/fe16/fe16Items'
 import { FE16_LISTED } from '../data/fe16/fe16Listed'
 import { FE16_FORK, FE16_MAP_SET, FE16_STORY } from '../data/fe16/fe16MapSet'
+import { fe16PassSource } from '../data/fe16/fe16Pass'
 import type { ChapterMap } from '../data/maps/types'
 import { turnsUpAt, walkFork } from '../logic/spoiler'
 import type { GameParts } from '.'
@@ -17,8 +20,6 @@ const ROUTE_NAMES: Record<string, string> = {
   be: 'Black Eagles', bl: 'Blue Lions', gd: 'Golden Deer', cf: 'Crimson Flower', ss: 'Silver Snow', am: 'Azure Moon',
   vw: 'Verdant Wind', cs: 'Cindered Shadows',
 }
-/** A Cindered Shadows map (its id's suffix). */
-const CINDERED = (mapId: string) => mapId.endsWith('-cs')
 const routeName = (m: ChapterMap) =>
   m.route === 'Paralogue'
     ? 'Paralogues'
@@ -39,13 +40,33 @@ const WEAPONS: ChapterWeaponsConfig = {
   rankLabel: (w) => (w.rank ? `${w.category === 'Gauntlets' ? 'Brawling' : w.category} ${w.rank}` : ''),
   shopName: 'armory',
   routeName,
-  // Cindered Shadows, the DLC's side story: off until ticked (the user's call, 2026-11-26), the map page's switch the same.
-  optional: [{ label: 'Show Cindered Shadows', covers: (s) => CINDERED(s.mapId), sideStory: 'fe16' }],
+  // The Expansion Pass (Cindered Shadows, its paralogues and auxiliary battles, the Pagan Altar): off until ticked (the user's call,
+  // 2026-11-26), the map page's and the battalions' switch the same.
+  optional: [{ label: 'Show the Expansion Pass', covers: fe16PassSource, sideStory: 'fe16' }],
+  /** What the blacksmith forges the weapon into and what a repair takes (fixed_shopdata.bin sections 4 and 0), once it's open. */
+  extra: (w) => createElement(Fe16Forge, { weapon: w }),
+}
+
+/** The Items tab: the equipment (shields, rings, staves and gems, one equipped at a time) and the items (consumables, seals, keys, stat
+ * boosters, bullion), where something gives the player them: an item only foes hold (Solon's Circe Staff, the Dark relics) isn't
+ * listed. */
+const ITEMS: ChapterWeaponsConfig = {
+  ...WEAPONS,
+  weapons: FE16_ITEMS.filter((w) => (FE16_ITEM_SOURCES[w.name] ?? []).some((s) => !s.kind.startsWith('foe'))),
+  categories: ['Consumable', 'Stat booster', 'Seal', 'Key', 'Treasure', 'Shield', 'Ring', 'Staff', 'Gem'],
+  statNames: { prt: 'Prt', rsl: 'Rsl', spd: 'Spd', lck: 'Lck', mov: 'Mov', cha: 'Cha', hit: 'Hit', crit: 'Crit', avo: 'Avo', mag: 'Mag' },
+  effectiveMultiplier: undefined,
+  rankLabel: () => '',
+  shopName: 'shop',
+  extra: undefined,
+  itemsMode: true,
+  heldLabel: 'While equipped: ',
 }
 
 /** Fire Emblem: Three Houses' screens and data: loaded on their own the first time the game is picked. */
 const parts: GameParts = {
   weapons: () => createElement(ChapterWeapons, { config: WEAPONS }),
+  items: () => createElement(ChapterWeapons, { config: ITEMS }),
   maps: () => createElement(MapViewer, { set: FE16_MAP_SET }),
   battalions: () => createElement(Fe16Battalions, { routeName }),
   supports: Fe16Supports,
@@ -56,8 +77,8 @@ const parts: GameParts = {
     const story = walkFork(FE16_FORK, route).story
     const at = story.maps.findIndex((m) => m.id === mapId)
     return FE16_LISTED.filter((w) => {
-      // What the list shows by default: no Cindered Shadows.
-      const sources = (FE16_ITEM_SOURCES[w.name] ?? []).filter((s) => !CINDERED(s.mapId) && onDifficulty(difficulty, s.difficulties))
+      // What the list shows by default: nothing of the Expansion Pass.
+      const sources = (FE16_ITEM_SOURCES[w.name] ?? []).filter((s) => !fe16PassSource(s) && onDifficulty(difficulty, s.difficulties))
       const first = Math.min(Infinity, ...sources.map((s) => turnsUpAt(story, s.mapId, s.kind.endsWith('-later'))))
       return first === at
     }).length

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { FE16_BATTALIONS, FE16_BATTALION_SOURCES, FE16_GAMBITS } from '../../data/fe16/fe16Battalions'
+import { FE16_FORGE } from '../../data/fe16/fe16Forge'
 import { FE16_ITEM_SOURCES } from '../../data/fe16/fe16ItemSources'
+import { FE16_ITEMS } from '../../data/fe16/fe16Items'
 import { FE16_SUPPORTS } from '../../data/fe16/fe16Supports'
 import { FE16_LISTED } from '../../data/fe16/fe16Listed'
 import { FE16_MAPS } from '../../data/fe16/fe16Maps'
@@ -558,7 +560,7 @@ describe("Three Houses' White Clouds weapons", () => {
   it("reads the record's stats and effectiveness", () => {
     expect(weapon('Iron Sword')).toMatchObject({ rank: 'E', mt: 5, hit: 90, crit: 0, wt: 5, uses: 40 })
     expect(weapon('Armorslayer')?.effective).toEqual(['armour'])
-    expect(weapon('Iron Gauntlets')?.rules).toContain('Strikes twice when it attacks')
+    expect(weapon('Iron Gauntlets')?.rules).toContain('Strikes twice when its wielder starts the fight')
   })
 
   it("names each Rusted weapon for what the blacksmith forges it into (the Holy Tomb's reward)", () => {
@@ -635,13 +637,15 @@ describe("Three Houses' relics and the rest: every way the files (and, where the
     ])
     // Shamir from Chapter 5 in every house.
     expect(src('Iron Bow').filter((s) => s.text === 'Carried by Shamir on joining').map((s) => s.mapId)).toEqual(['fe16-5'])
+    // A change mid-battle counts from the next chapter (the audit, 2026-12-14).
     expect(src('Sublime Creator Sword')).toEqual([
-      { mapId: 'fe16-10', kind: 'event', text: "Byleth's Sword of the Creator becomes it once Kronya is defeated" },
+      { mapId: 'fe16-10', kind: 'event-later', text: "Byleth's Sword of the Creator becomes it once Kronya is defeated" },
     ])
   })
 
   it("gives Ambush at Ailell's Sword of Moralta when Byleth talks with Rodrigue, on Azure Moon alone (the battle's talk list)", () => {
-    expect(src('Sword of Moralta')).toEqual([{ mapId: 'fe16-15-am', kind: 'event', text: 'Given when Byleth talks with Rodrigue' }])
+    // A talk's gift mid-battle counts from the next chapter (the ruleset's talk-later).
+    expect(src('Sword of Moralta')).toEqual([{ mapId: 'fe16-15-am', kind: 'event-later', text: 'Given when Byleth talks with Rodrigue' }])
     expect(map('fe16-15-am').notes).toContain('When Byleth talks with Rodrigue: Sword of Moralta.')
     expect(map('fe16-15-ss').notes.join(' ')).not.toContain('Sword of Moralta')
   })
@@ -668,8 +672,9 @@ describe("Three Houses' relics and the rest: every way the files (and, where the
     })
     // The Rapier: one at level 1, three at level 2 (two more); the armory's Levin Sword one at level 2 and none more at 3.
     expect(src('Rapier').filter((s) => s.kind === 'town-shop-later').map((s) => s.limited)).toEqual([1, 2])
+    // The armory reaches level 2 with Chapter 8's month (fixed_lobby_common.bin section 0's +9, every route the same).
     expect(src('Levin Sword').filter((s) => s.text.startsWith("Sold at the monastery's armory"))).toEqual([
-      { mapId: 'fe16-0', kind: 'town-shop-later', text: "Sold at the monastery's armory once it reaches level 2", limited: 1 },
+      { mapId: 'fe16-8', kind: 'town-shop', text: "Sold at the monastery's armory once it reaches level 2", limited: 1 },
     ])
   })
 
@@ -1545,5 +1550,74 @@ describe("Three Houses' maps as its stages draw them", () => {
       expect(apart(f.ta!, f.td!), id).toBeGreaterThan(30)
       expect(apart(f.wb!, f.td!), id).toBeGreaterThan(60)
     }
+  })
+})
+
+describe("Three Houses, the second audit's marks (2026-12-14)", () => {
+  const src = (name: string) => FE16_ITEM_SOURCES[name] ?? []
+  const item = (name: string) => FE16_ITEMS.find((w) => w.name === name)!
+
+  it("reads the relics' arts and recoil, the Crest weapons' healing and the Creator swords' range from the code", () => {
+    expect(weapon('Aymr')!.rules).toEqual([
+      'Linked to the Crest of Seiros', 'Raging Storm, its combat art, needs the Crest of Seiros, major or minor',
+      'A wielder with no Crest at all loses 10 HP after each combat (never below 1)',
+    ])
+    // 0x40cc90 spares the Sword of the Creator; 150 is the owner's range (0xb00b4).
+    expect(weapon('Sword of the Creator')!.rules!.join(' ')).not.toContain('loses 10 HP')
+    expect(weapon('Sword of the Creator')!.range).toBe('1-2')
+    expect(weapon('Sword of Seiros')!.rules).toContain(
+      "Restores 10% of its wielder's max HP at the start of each turn: 20% for a wielder with the minor Crest of Seiros, 30% with the major one, 15% from a Dragon Sign of it")
+    expect(weapon('Devil Sword')!.rules).toContain('Its wielder loses 10 HP after each combat (never below 1)')
+    expect(weapon('Dragon Claws')!.effective).toContain('fe16-dragon')
+  })
+
+  it("gives the blacksmith's recipes and repairs, from the Smithy's chapter", () => {
+    expect(FE16_FORGE['Iron Sword'].forge).toContainEqual(expect.objectContaining({ into: 'Steel Sword', price: 360, level: 'D+' }))
+    expect(FE16_FORGE['Iron Sword'].repair).toBeTruthy()
+  })
+
+  it("reads the battles' item swaps, the arrivals' gear and the joins", () => {
+    // Clash at the Imperial Capital's events 3 and 7 empty Hegemon Edelgard's slots: the plain Crest of Flames Power on Hard alone.
+    expect(src('Crest of Flames Power')).toEqual([{ mapId: 'fe16-30-am', kind: 'foe', text: 'Carried by Hegemon Edelgard, a foe', difficulties: ['Hard'] }])
+    // Flayn joins on her own in Chapter 7 in every house (0x3d7904), with her Training Lance.
+    expect(src('Training Lance').filter((s) => s.kind === 'kit').map((s) => s.mapId)).toEqual(['fe16-7-be', 'fe16-7-bl', 'fe16-7-gd'])
+    // The quest table's rewards (file 25), the Expansion Pass's quest behind its switch.
+    expect(src('Killer Knuckles+')).toContainEqual({ mapId: 'fe16-14-am', kind: 'quest', text: 'Reward for the quest "Thieves at the Throat" (the Expansion Pass)' })
+  })
+
+  it("lists the equipment and items, not meals, event items or the foes' own", () => {
+    const names = FE16_ITEMS.map((w) => w.name)
+    for (const n of ['Leather Shield', 'Prayer Ring', 'Magic Staff', 'Experience Gem', 'Vulnerary', 'Master Seal', 'Bullion', 'Seraph Robe', 'Rocky Burdock'])
+      expect(names).toContain(n)
+    for (const n of ['Grilled Duck', 'Crest Stone', 'Trade Secret', 'Spellbreak Key', 'Spare slot 15']) expect(names).not.toContain(n)
+    // Solon's Circe Staff and the Dark relics only foes hold: the tab leaves them out (src/games/fe16.ts).
+    for (const n of ['Circe Staff', 'Dark Aegis Shield']) expect(src(n).every((s) => s.kind.startsWith('foe'))).toBe(true)
+  })
+
+  it('says what each does from its record and the abilities that share its effects', () => {
+    expect(item('Talisman Shield')).toMatchObject({ category: 'Shield', stats: { prt: 1, rsl: 2 }, wt: 4, worth: 2500, sell: 620 })
+    expect(item('Prayer Ring').rules).toEqual([
+      'Miracle: a lethal blow leaves its wearer at 1 HP instead, at a chance equal to its Lck (if its HP is above 1)',
+      "Restores 10% of its wearer's max HP at the start of each turn",
+    ])
+    expect(item('Rafail Gem').rules).toContain("Weapons effective against infantry, armored units, cavalry or fliers aren't effective against its wearer")
+    // The equipped equipment's relic flag deals the same recoil as a weapon's (0x15d850).
+    expect(item('Aegis Shield').rules).toContain('A wearer with no Crest at all loses 10 HP after each combat (never below 1)')
+    // 0x9d8b4 adds property 27 to an attack spell's range alone.
+    expect(item('Thyrsus').rules).toContain('Range +2 for magic that attacks (not for healing or other spells)')
+    expect(item('Experience Gem').rules).toEqual(['Multiplies the EXP its wearer earns by 1.5'])
+    expect(item('Seraph Robe').effect).toBe("Raises its user's max HP by 5 for good.")
+    expect(item('Elixir').effect).toBe('Restores 99 HP.')
+  })
+
+  it('gives their sources: the shops by level, Anna from Chapter 15, joins, steals and the greenhouse', () => {
+    expect(src('Master Seal')).toContainEqual({ mapId: 'fe16-14-am', kind: 'town-shop', text: "Sold at the monastery's item shop once it reaches level 3", limited: 5 })
+    for (const id of ['fe16-34-cf', 'fe16-15-ss', 'fe16-15-am', 'fe16-15-vw'])
+      expect(src('Hexlock Shield')).toContainEqual({ mapId: id, kind: 'town-shop', text: "Sold at Anna's shop", limited: 1 })
+    // The join (0x3d0dc0) adds fixed_lobby_common.bin section 4's item, except for a house's own students at the start (0x3d20ac).
+    expect(src('Rocky Burdock').filter((s) => s.kind === 'kit').map((s) => s.mapId)).toEqual(['fe16-1-be', 'fe16-1-bl'])
+    expect(src('Intermediate Seal')).toContainEqual({ mapId: 'fe16-4-bl', kind: 'kit', text: 'Carried by Catherine on joining' })
+    expect(src('Hexlock Shield')).toContainEqual({ mapId: 'fe16-33-cf', kind: 'steal', text: 'Steal from Claude' })
+    expect(src('Rocky Burdock').filter((s) => s.kind === 'garden').every((s) => s.random)).toBe(true)
   })
 })

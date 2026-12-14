@@ -229,6 +229,32 @@ def item_record(g):
     return None
 
 
+MEALS = (12, 13)        # an item record's kind (+13) for the dining hall's meals and drinks
+
+
+def listed_item(g):
+    """A global item number the weapon and item pages list: a weapon, equipment, or an item other than the meals; never the gifts,
+    seeds, fish and ores (1400 on), which are the monastery's, not the battles'."""
+    if 10 <= g < 650:
+        return True
+    return 1000 <= g < 1200 and item_record(g)[13] not in MEALS
+
+
+# fixed_lobby_common.bin (file 24) section 4 (101 x 14): per person, +0 u16 the person, +2 and +4 u16 two global items (0xFFFF none).
+LOBBY_COMMON = 24
+
+
+def join_items(p):
+    """What the join (`0x3d0dc0`) adds to a person's items as they join your army, besides their own gear: section 4's two items
+    (`0x3d1758`), unless the call's fourth argument is set, which only the house's own students' join at the start passes
+    (`0x3d20ac`). Bullion for most nobles, a greenhouse booster for most commoners (Raphael's Rocky Burdock), an Intermediate Seal for
+    the faculty and knights, an Abyssian Exam Pass for the Ashen Wolves, a Large Bullion for Anna."""
+    for r in table(LOBBY_COMMON, 4):
+        if struct.unpack_from('<H', r, 0)[0] == p:
+            return [g for g in struct.unpack_from('<2H', r, 2) if g != 0xFFFF]
+    return []
+
+
 def stealable(g):
     """Whether Steal can take the item (`0x40cb80`, which the steal list `0xca560` and the trade screen's item list in steal mode
     `0x5ef80c` both ask): its record's type is 8 or more (equipment, an item, a meal: never a weapon or a spell) and its +22 lacks

@@ -64,6 +64,13 @@ export function Fe16Supports() {
           ))}
         </tbody>
       </table>
+      <ul className="list-disc space-y-1 pl-5">
+        <li>
+          Foes get it too: a foe's gambit adds the first row (Attack +{s.gambit.attack[0]}, Hit +{s.gambit.hit[0]}) for each ally that
+          joins, whatever their bond (the game checks whether two units can support only for your army).
+        </li>
+        <li>An ally your unit can't support adds nothing, to a gambit or to any other attack.</li>
+      </ul>
       <p className="text-xs text-neutral-500">
         Not yet confirmed: which allies join (allies that could attack the target from where they stand, earlier-deployed ones first).
         Who supports whom belongs to the units, so it's in the Roster's Supports tab.

@@ -116,6 +116,9 @@ export interface ChapterWeaponsConfig {
   /** The Items tab (the user's call, 2026-12-06): the same page for non-weapon items, with their uses and price in place of a weapon's
    * numbers, and what they give while held. */
   itemsMode?: true
+  /** The words before an item's stat bonuses on the Items tab: 'While held: ', or 'While equipped: ' where items are equipped (Three
+   * Houses' equipment), whose Wt is shown too. */
+  heldLabel?: string
 }
 
 
@@ -178,6 +181,8 @@ const TARGET: Record<string, { sprite: Sprite; label: string }> = {
   grima: { sprite: GRIMA, label: 'Grima' },
   // Echoes' monsters.
   terror: { sprite: MONSTER, label: 'Terrors' },
+  // Three Houses' dragons: the classes whose type has 0x10, the Demonic Beasts and their kin; its wyverns are fliers.
+  'fe16-dragon': { sprite: DRAGON_HEAD, label: 'dragons (the Demonic Beasts and their kin; not wyverns)' },
   // Engage's Corrupted (its effectiveness skills' bit 64).
   corrupted: { sprite: MONSTER, label: 'Corrupted' },
   // Shadow Dragon's class bits: its dragons, with Medeus (the Earth Dragon) apart, and its Manaketes in or out of dragon form.
@@ -577,7 +582,7 @@ function Detail({
         {!staff && stat('Mt', w.mt ?? '—', delta('mt'))}
         {!staff && stat('Hit', w.hit ?? '—', delta('hit'))}
         {!staff && w.crit !== undefined && stat('Crit', w.crit, delta('crit'))}
-        {!staff && hasWt && stat('Wt', w.wt ?? '—', delta('wt'), true)}
+        {(!staff || (!!config.itemsMode && w.wt !== undefined)) && hasWt && stat('Wt', w.wt ?? '—', delta('wt'), true)}
         {w.range && stat('Rng', rangeText(w.range))}
         {hasUses && (!config.itemsMode || w.uses) && stat('Uses', w.uses ?? '∞')}
         {hasPrices && price}
@@ -603,7 +608,7 @@ function Detail({
       {w.skills && w.skills.length > 0 && <p className="text-neutral-300">Gives the {w.skills.join(' and ')} skill while it is equipped.</p>}
       {bonuses.length > 0 && (
         <p className="text-neutral-300">
-          <span className="text-neutral-500">{config.itemsMode ? 'While held: ' : 'While equipped: '}</span>
+          <span className="text-neutral-500">{config.itemsMode ? (config.heldLabel ?? 'While held: ') : 'While equipped: '}</span>
           {bonuses.map(([k, v]) => `${config.statNames[k] ?? k} ${signed(v ?? 0)}`).join(', ')}
         </p>
       )}
