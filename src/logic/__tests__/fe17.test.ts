@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { FE17_ENGRAVE_COST_RATE, FE17_ENGRAVINGS } from '../../data/fe17/fe17Engrave'
 import { FE17_ITEM_SOURCES } from '../../data/fe17/fe17ItemSources'
+import { FE17_ITEMS } from '../../data/fe17/fe17Items'
 import { FE17_LISTED } from '../../data/fe17/fe17Listed'
 import { FE17_MAPS } from '../../data/fe17/fe17Maps'
 import { FE17_MAP_SET, FE17_STORY } from '../../data/fe17/fe17MapSet'
@@ -352,9 +353,31 @@ describe("Engage's Tempest Trials", () => {
 })
 
 describe("Engage's weapons", () => {
-  it('sells from the chapter after the one whose clearing opens the armory (Chapter 4)', () => {
-    const iron = FE17_ITEM_SOURCES['Iron Sword'].filter((s) => s.kind === 'shop')
-    expect(iron[0].mapId).toBe('fe17-m005')
+  it("sells from the chapter after the one whose clearing opens the armory (Chapter 4), the stock staying as a town shop's", () => {
+    const iron = FE17_ITEM_SOURCES['Iron Sword'].filter((s) => s.kind === 'town-shop')
+    expect(iron.map((s) => s.mapId)).toEqual(['fe17-m005'])
+    // A list added later holds from the later of its chapter and the shop's opening; a limited stock says so until an unlimited list.
+    expect(FE17_ITEM_SOURCES['Silver Lance'].filter((s) => s.kind === 'town-shop').map((s) => [s.mapId, s.limited])).toEqual([
+      ['fe17-m015', 1],
+      ['fe17-m018', 2],
+      ['fe17-m021', undefined],
+    ])
+  })
+
+  it("gives the Somniel's donations, the Ancient Well's chances and the free and paid bonuses (hubinvestment.xml, item.xml 報酬)", () => {
+    const at = (name: string) => FE17_ITEM_SOURCES[name].map((x) => [x.mapId, x.kind, x.text])
+    expect(at('Wo Dao')).toContainEqual(['fe17-m008', 'gift', 'Given for donating to Brodia at the Bulletin Board, level 3 (15,000 gold in all)'])
+    // Each row of the well's tier rolls its own chance (App.RewardData.CalcRewards), from the chapter after the well opens (Chapter 6).
+    expect(at('Brave Sword')).toContainEqual([
+      'fe17-m007',
+      'random',
+      'Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 15% chance)',
+    ])
+    // The free update's bonus and the Order of Heroes set are counted; the Expansion Pass's bonuses say so, for its switch.
+    expect(at('Steel Sword')).toContainEqual(['fe17-m004', 'gift', 'Update Bonus 1, taken at the Somniel'])
+    expect(at('Fólkvangr')).toEqual([['fe17-m004', 'gift', 'From the free Order of Heroes Item Set, taken at the Somniel']])
+    expect(at('Silver Lance')).toContainEqual(['fe17-m004', 'gift', 'Expansion Pass Bonus, taken at the Somniel (the Expansion Pass)'])
+    expect(at('Mage Cannon').every((x) => x[2].includes('Expansion Pass'))).toBe(true)
   })
 
   it('reads effectiveness and its multiplier from the skill table', () => {
@@ -415,9 +438,12 @@ describe("Engage's weapons", () => {
     // name its battles knew him by too (Nil: the same portrait, 049Il).
     expect(at('Fell Slaystone')).toEqual([
       ['fe17-e006', 'kit-later', 'Carried by Rafal (Nil), who joins at the Somniel once Fell Xenologue is cleared'],
+      // Evolving one from Nel's stone, a side story's line, counts from the chapter Fell Xenologue opens before, behind the pass.
+      ['fe17-m007', 'forge', 'Evolved from a Fell Magicstone at the smithy: 500 gold, 20 Iron (the Expansion Pass)'],
     ])
     expect(at('Fell Magicstone')).toEqual([
       ['fe17-e006', 'kit-later', 'Carried by Nel, who joins at the Somniel once Fell Xenologue is cleared'],
+      ['fe17-m007', 'forge', 'Evolved from a Fell Weightstone at the smithy: 500 gold, 20 Iron (the Expansion Pass)'],
     ])
   })
 
@@ -689,5 +715,55 @@ describe("Engage's tiles drawn as the game names them", () => {
     expect(codes('fe17-m015').some((c) => /^c[a-i]$/.test(c))).toBe(false) // its towers, no fort
     expect([at('fe17-g001', 18, 28), at('fe17-g001', 4, 28)]).toEqual(['t1', 't1'])
     expect(map('fe17-c002-1-1').variedRuins).toBe(true)
+  })
+})
+
+// The second audit's marks on Engage (2026-12-14), each read in the game's tables or code.
+describe("Engage's weapon rules and items (the second audit)", () => {
+  const weapon = (name: string) => FE17_LISTED.find((w) => w.name === name)!
+  const item = (name: string) => FE17_ITEMS.find((w) => w.name === name)!
+
+  it("reads each weapon's rules from its skills' actions (skill.xml), Smash and the blasts' Let Fly included", () => {
+    expect(weapon('Iron Blade').rules).toEqual([
+      'Smash: when its user starts the fight, it strikes last and pushes the foe back a tile',
+      'No follow-up attack',
+    ])
+    const blast = weapon('Freeze Blast')
+    expect(blast.rules?.[0]).toBe('Only a Mage Cannoneer can fire it')
+    expect(blast.rules).toContain('When its user starts the fight, a 50% chance it freezes the foe it hits (always during Let Fly)')
+    // Hit 255 with a never-miss skill: no number, "Never misses" (the user's call).
+    expect(weapon('Surge').hit).toBeUndefined()
+    expect(weapon('Surge').rules).toContain('Never misses')
+  })
+
+  it("gives staves their effect, EXP and interference hit, and says who may wield a weapon (EquipCondition)", () => {
+    expect(weapon('Physic').effect).toBe("Restores an ally's HP; healing power 8.")
+    expect(weapon('Physic').exp).toBe(35)
+    expect(weapon('Silence').rules).toEqual(["Hits at its user's Mag + Dex + 70 against the foe's (Res x 3 + Lck) / 2 + its terrain's Avo"])
+    expect(weapon('Libération').rules?.[0]).toBe('Only Alear can wield it')
+    expect(weapon('Libération').unsellable).toBe(true)
+    // The final boss holds Obscurité too: never named.
+    expect(weapon('Obscurité').rules?.[0]).toBe('Only Veyle, Nel and Rafal can wield it')
+    expect(FE17_LISTED.some((w) => w.name.endsWith(' ') || /\+\+? \(Veronica\)\+/.test(w.name))).toBe(false)
+    expect(weapon('Fortify+ (Veronica)')).toBeDefined()
+  })
+
+  it('lists the consumables, boosters and seals with what each does, the Item Surge and the pass', () => {
+    expect(item('Vulnerary')).toMatchObject({ category: 'Consumable', uses: 3, effect: 'Restores 15 HP.' })
+    expect(item('Vulnerary').surge).toBe('Recovers 15 HP for unit and allies within 2 spaces.')
+    expect(item('Seraph Robe').effect).toBe("Raises its user's max HP by 5 for good.")
+    expect(item('Mystic Satchel').pass).toBe(true)
+    expect(new Set(FE17_ITEMS.map((w) => w.category))).toEqual(new Set(['Consumable', 'Stat booster', 'Seal']))
+  })
+
+  it("marks the Expansion Pass's engravings (its Divine Paralogues' emblems and the house leaders' ring)", () => {
+    expect(FE17_ENGRAVINGS.filter((e) => e.pass).map((e) => e.emblem).sort()).toEqual(
+      ['Camilla', 'Chrom', 'Edelgard', 'Hector', 'Soren', 'Tiki', 'Veronica'],
+    )
+    // One engage line per weapon: the house leaders' ring by its three, behind the pass; Ephraim's are Eirika's.
+    expect(FE17_ITEM_SOURCES['Aymr (Edelgard, Dimitri and Claude)'][0].text).toBe(
+      'Engage weapon of Edelgard, Dimitri and Claude at bond level 1 (the Expansion Pass)',
+    )
+    expect(Object.values(FE17_ITEM_SOURCES).flat().some((s) => s.text.includes('of Ephraim'))).toBe(false)
   })
 })

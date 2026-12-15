@@ -175,8 +175,9 @@ def item_label(iid):
     r = next((x for x in rows('item') if x['Iid'] == iid), None)
     if r is None or not r['Name']:
         return None
-    name = text(r['Name'])
-    same = _item_names().get(name, [iid])
+    # The game's own text can end in a space (Hliðskjálf).
+    name = (text(r['Name']) or '').strip() or None
+    same = _item_names().get(text(r['Name']), [iid])
     if len(same) <= 1 or not name:
         return name
     rest = iid[4:]
@@ -206,6 +207,8 @@ def item_label(iid):
         if who + '専用' in rest:
             p = next((x for x in rows('person') if x['Pid'] == 'PID_' + who), None)
             tags.append((text(p['Name']) if p else who) + "'s")
+    # A '+' the name already ends with isn't said again ('Fortify+ (Veronica)').
+    tags = [x for x in tags if not (x in ('+', '++') and name.endswith(x))]
     if not tags:
         return name
     return f"{name} ({', '.join(tags)})"

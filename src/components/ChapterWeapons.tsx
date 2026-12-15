@@ -51,6 +51,8 @@ export interface ChapterWeapon {
   effectiveMultiplier?: number
   /** What a shop pays for it, where it isn't half its worth (Awakening's event-tile items: a quarter). */
   sell?: number
+  /** No shop buys it (Engage's rare weapons, the item table's Rarity flag): a price only where a shop of yours sells it. */
+  unsellable?: true
 }
 
 /** Where an item turns up: the chapter (a map id), how, and in words. A kind ending in '-later' came with a unit that arrives
@@ -480,7 +482,7 @@ export function ChapterWeapons({ config }: { config: ChapterWeaponsConfig }) {
  * block, and never where no shop of yours sells it in a game that can't sell items. */
 function buyingPrice(w: ChapterWeapon, config: ChapterWeaponsConfig, sources: ItemSource[], on: boolean): number | null {
   const inShop = sources.some((s) => s.kind === 'shop' || s.kind.startsWith('town-shop'))
-  if (!w.worth || (config.selling === false && !inShop)) return null
+  if (!w.worth || ((config.selling === false || w.unsellable) && !inShop)) return null
   return !on || inShop ? w.worth : null
 }
 
@@ -531,7 +533,9 @@ function Detail({
   const staff = w.category === 'Staff' || !!config.itemsMode
   const sells = w.sell ?? Math.floor((w.worth ?? 0) / 2)
   const price =
-    !w.worth && w.sell && config.selling !== false
+    w.unsellable && !inShop
+      ? stat('Sells for', "Can't be sold")
+      : !w.worth && w.sell && config.selling !== false
       ? stat('Sells for', w.sell.toLocaleString())
       : !w.worth || (config.selling === false && !inShop)
       ? stat('Price', '—')

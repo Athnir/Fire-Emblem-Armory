@@ -32,8 +32,14 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 20% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -277,7 +283,7 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel"
     }
   ],
@@ -299,8 +305,14 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 20% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -328,8 +340,14 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 20% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -355,8 +373,14 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 20% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -382,8 +406,14 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 10% chance)",
+      "random": true
     }
   ],
   "Iron-Body Art": [
@@ -394,8 +424,14 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 20% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -416,8 +452,14 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 1; a 20% chance)",
+      "random": true
     }
   ],
   "Javelin": [
@@ -438,21 +480,27 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 3
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 10% chance)",
+      "random": true
     }
   ],
   "2000 gold": [
@@ -490,21 +538,27 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 3
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 10% chance)",
+      "random": true
     }
   ],
   "Surge": [
@@ -515,27 +569,49 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 10% chance)",
+      "random": true
     }
   ],
   "Steel Lance": [
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Given for donating to Firene at the Bulletin Board, level 3 (15,000 gold in all)"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 10% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Update Bonus 1, taken at the Somniel"
     },
     {
       "mapId": "fe17-m006",
@@ -551,8 +627,14 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 1; a 20% chance)",
+      "random": true
     }
   ],
   "Slim Sword": [
@@ -563,8 +645,14 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 1; a 20% chance)",
+      "random": true
     }
   ],
   "Armorslayer": [
@@ -575,21 +663,27 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 5% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -610,26 +704,32 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 10% chance)",
+      "random": true
     }
   ],
   "Seraph Robe": [
@@ -647,6 +747,17 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe17-s008",
       "kind": "chest",
       "text": "In a chest (Paralogue)"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 1% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Expansion Pass Bonus, taken at the Somniel (the Expansion Pass)"
     }
   ],
   "Ridersbane": [
@@ -662,21 +773,27 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 5% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -692,14 +809,20 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 20% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -720,20 +843,26 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 10% chance)",
+      "random": true
     }
   ],
   "Talisman": [
@@ -751,26 +880,43 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe17-s006",
       "kind": "gift-later",
       "text": "Given after the battle"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 1% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Expansion Pass Bonus, taken at the Somniel (the Expansion Pass)"
     }
   ],
   "Kard": [
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 10% chance)",
+      "random": true
     }
   ],
   "Torch": [
@@ -781,19 +927,19 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel"
     }
   ],
@@ -805,21 +951,27 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 10% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -835,21 +987,27 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 5% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -865,14 +1023,20 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 10% chance)",
+      "random": true
     }
   ],
   "Antitoxin": [
@@ -1080,69 +1244,85 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-g002",
-      "kind": "drop-later",
-      "text": "Dropped by Archer (arrives later)",
+      "kind": "drop",
+      "text": "Dropped by Archer (when your army level is 16-20)",
       "difficulties": [
         "Maddening"
       ]
     },
     {
       "mapId": "fe17-g002",
-      "kind": "drop-later",
-      "text": "Dropped by Bow Knight (arrives later)",
+      "kind": "drop",
+      "text": "Dropped by Bow Knight (when your army level is 21-30)",
       "difficulties": [
         "Maddening"
       ]
     },
     {
       "mapId": "fe17-g002",
-      "kind": "drop-later",
-      "text": "Dropped by Martial Master (arrives later)",
+      "kind": "drop",
+      "text": "Dropped by Martial Master (when your army level is 31 or more)",
       "difficulties": [
         "Normal"
       ]
     },
     {
       "mapId": "fe17-g002",
-      "kind": "drop-later",
-      "text": "Dropped by Bow Knight (arrives later)",
+      "kind": "drop",
+      "text": "Dropped by Bow Knight (when your army level is 31 or more)",
       "difficulties": [
         "Normal"
+      ]
+    },
+    {
+      "mapId": "fe17-g002",
+      "kind": "drop",
+      "text": "Dropped by Bow Knight (when your army level is 31-40)",
+      "difficulties": [
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe17-g002",
+      "kind": "drop",
+      "text": "Dropped by Bow Knight (when your army level is 41 or more)",
+      "difficulties": [
+        "Maddening"
       ]
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 3
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 3
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 3
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 3
     }
@@ -1185,38 +1365,55 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m014",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m017",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 5% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 10% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "gift",
+      "text": "Taken at the Somniel once Fell Xenologue is cleared (the Expansion Pass)"
     }
   ],
   "Elfire": [
@@ -1237,21 +1434,27 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 10% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -1272,20 +1475,31 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 10% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Update Bonus 1, taken at the Somniel"
     },
     {
       "mapId": "fe17-m006",
@@ -1316,20 +1530,31 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 10% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Update Bonus 1, taken at the Somniel"
     },
     {
       "mapId": "fe17-m006",
@@ -1350,21 +1575,27 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 3
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 10% chance)",
+      "random": true
     }
   ],
   "Steel Bow": [
@@ -1375,20 +1606,31 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 10% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Update Bonus 1, taken at the Somniel"
     },
     {
       "mapId": "fe17-m006",
@@ -1404,21 +1646,27 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 3
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 10% chance)",
+      "random": true
     }
   ],
   "Wo Dao": [
@@ -1429,15 +1677,26 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m008",
+      "kind": "gift",
+      "text": "Given for donating to Brodia at the Bulletin Board, level 3 (15,000 gold in all)"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 3% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -1470,14 +1729,20 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 10% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -1512,6 +1777,17 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe17-s014",
       "kind": "drop",
       "text": "Dropped by Thief"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 1% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Expansion Pass Bonus, taken at the Somniel (the Expansion Pass)"
     }
   ],
   "Wind": [
@@ -1522,20 +1798,26 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 10% chance)",
+      "random": true
     }
   ],
   "Levin Sword": [
@@ -1546,15 +1828,21 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 5% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -1570,15 +1858,21 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 5% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -1594,21 +1888,27 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 3
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 10% chance)",
+      "random": true
     }
   ],
   "Elsurge": [
@@ -1631,21 +1931,27 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 10% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -1680,6 +1986,17 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe17-m021",
       "kind": "drop",
       "text": "Dropped by Griss"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 1% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Expansion Pass Bonus, taken at the Somniel (the Expansion Pass)"
     }
   ],
   "Steel-Hand Art": [
@@ -1707,14 +2024,20 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 10% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -1730,15 +2053,21 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 5% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -1754,15 +2083,21 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 5% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -1778,21 +2113,27 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 10% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m009",
@@ -1820,6 +2161,17 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe17-g002",
       "kind": "chest",
       "text": "In a chest (Divine Paralogue)"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 1% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Expansion Pass Bonus, taken at the Somniel (the Expansion Pass)"
     }
   ],
   "Silver-Spirit Art": [
@@ -1830,19 +2182,19 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
     },
     {
@@ -1864,15 +2216,21 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 5% chance)",
+      "random": true
     }
   ],
   "Physic": [
@@ -1919,21 +2277,32 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 3
+    },
+    {
+      "mapId": "fe17-m011",
+      "kind": "gift",
+      "text": "Given for donating to Elusia at the Bulletin Board, level 2 (5,000 gold in all)"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 10% chance)",
+      "random": true
     }
   ],
   "Shielding Art": [
@@ -1949,20 +2318,26 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 10% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -1983,21 +2358,27 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 15% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -2018,20 +2399,31 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 20% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Expansion Pass Bonus, taken at the Somniel (the Expansion Pass)"
     },
     {
       "mapId": "fe17-m006",
@@ -2059,21 +2451,27 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 5% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -2096,6 +2494,17 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe17-s001",
       "kind": "village",
       "text": "From a village (Paralogue)"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 1% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Expansion Pass Bonus, taken at the Somniel (the Expansion Pass)"
     }
   ],
   "Steel Blade": [
@@ -2111,15 +2520,21 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 10% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m007",
@@ -2135,15 +2550,21 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 5% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -2159,21 +2580,27 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 3
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 5% chance)",
+      "random": true
     }
   ],
   "Fire Breath": [
@@ -2412,21 +2839,27 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 10% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m008",
@@ -2437,15 +2870,21 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Killing Edge": [
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 5% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -2471,21 +2910,32 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Given for donating to Firene at the Bulletin Board, level 4 (40,000 gold in all)"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 15% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -2501,20 +2951,26 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 20% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -2530,15 +2986,21 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 5% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -2559,15 +3021,21 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 5% chance)",
+      "random": true
     }
   ],
   "Silver Axe": [
@@ -2588,20 +3056,31 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 20% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Expansion Pass Bonus, taken at the Somniel (the Expansion Pass)"
     },
     {
       "mapId": "fe17-m006",
@@ -2672,8 +3151,8 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-g003",
-      "kind": "drop-later",
-      "text": "Dropped by Thief (arrives later)",
+      "kind": "drop",
+      "text": "Dropped by Thief (when your army level is 25-30)",
       "difficulties": [
         "Normal",
         "Maddening"
@@ -2681,35 +3160,43 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-g003",
-      "kind": "drop-later",
-      "text": "Dropped by Thief (arrives later)",
+      "kind": "drop",
+      "text": "Dropped by Thief (when your army level is 31 or more)",
       "difficulties": [
         "Normal"
       ]
     },
     {
       "mapId": "fe17-g003",
-      "kind": "drop-later",
-      "text": "Dropped by Thief (arrives later)",
+      "kind": "drop",
+      "text": "Dropped by Thief (when your army level is 31-40)",
+      "difficulties": [
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe17-g003",
+      "kind": "drop",
+      "text": "Dropped by Thief (when your army level is 41 or more)",
       "difficulties": [
         "Maddening"
       ]
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 3
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 3
     }
@@ -2756,15 +3243,21 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 5% chance)",
+      "random": true
     }
   ],
   "Brave Axe": [
@@ -2775,9 +3268,20 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m013",
+      "kind": "gift",
+      "text": "Given for donating to Solm at the Bulletin Board, level 3 (15,000 gold in all)"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 15% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -2793,15 +3297,21 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 10% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m007",
@@ -2817,20 +3327,26 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 20% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -2846,9 +3362,15 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 15% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m009",
@@ -2864,20 +3386,31 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 20% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Expansion Pass Bonus, taken at the Somniel (the Expansion Pass)"
     },
     {
       "mapId": "fe17-m006",
@@ -2893,15 +3426,21 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 2% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -2919,6 +3458,11 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe17-m024",
       "kind": "drop",
       "text": "Dropped by Past Alear"
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Expansion Pass Bonus, taken at the Somniel (the Expansion Pass)"
     }
   ],
   "Radiant Bow": [
@@ -2929,15 +3473,21 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 5% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -2972,8 +3522,14 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Compact Axe": [
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 1; a 20% chance)",
+      "random": true
     }
   ],
   "Elthunder": [
@@ -2984,21 +3540,27 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 10% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m007",
@@ -3014,29 +3576,41 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 10% chance)",
+      "random": true
     }
   ],
   "Steel Greatlance": [
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 2
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 10% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m008",
@@ -3052,15 +3626,21 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 5% chance)",
+      "random": true
     }
   ],
   "Flashing Fist Art": [
@@ -3090,15 +3670,21 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 15% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -3114,15 +3700,26 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m011",
+      "kind": "gift",
+      "text": "Given for donating to Elusia at the Bulletin Board, level 3 (15,000 gold in all)"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 10% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -3167,9 +3764,20 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m011",
+      "kind": "gift",
+      "text": "Given for donating to Elusia at the Bulletin Board, level 4 (40,000 gold in all)"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 15% chance)",
+      "random": true
     }
   ],
   "Speedwing": [
@@ -3199,6 +3807,17 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
         "Hard",
         "Maddening"
       ]
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 1% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Expansion Pass Bonus, taken at the Somniel (the Expansion Pass)"
     }
   ],
   "Second Seal": [
@@ -3214,38 +3833,55 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 3
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 3
     },
     {
       "mapId": "fe17-m014",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 3
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 3
     },
     {
       "mapId": "fe17-m017",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 3
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 5% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 10% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "gift",
+      "text": "Taken at the Somniel once Fell Xenologue is cleared (the Expansion Pass)"
     }
   ],
   "Thoron": [
@@ -3256,9 +3892,15 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 10% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m007",
@@ -3276,6 +3918,17 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe17-m023",
       "kind": "drop",
       "text": "Dropped by Mage Knight"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 1% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Expansion Pass Bonus, taken at the Somniel (the Expansion Pass)"
     }
   ],
   "Silver Greataxe": [
@@ -3286,9 +3939,20 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m013",
+      "kind": "gift",
+      "text": "Given for donating to Solm at the Bulletin Board, level 4 (40,000 gold in all)"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 15% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m007",
@@ -3304,9 +3968,15 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 15% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -3329,9 +3999,15 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 15% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m007",
@@ -3347,9 +4023,15 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 15% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -3365,9 +4047,15 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 10% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m008",
@@ -3383,9 +4071,15 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 10% chance)",
+      "random": true
     }
   ],
   "Carnwenhan": [
@@ -3417,9 +4111,15 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 15% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m008",
@@ -3429,22 +4129,6 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Divine Fist Art": [
     {
-      "mapId": "fe17-m022",
-      "kind": "foe",
-      "text": "Carried by Martial Master",
-      "difficulties": [
-        "Hard"
-      ]
-    },
-    {
-      "mapId": "fe17-m026",
-      "kind": "foe",
-      "text": "Carried by Martial Master",
-      "difficulties": [
-        "Hard"
-      ]
-    },
-    {
       "mapId": "fe17-e006",
       "kind": "drop",
       "text": "Dropped by Diamant",
@@ -3452,6 +4136,11 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
         "Normal",
         "Maddening"
       ]
+    },
+    {
+      "mapId": "fe17-m008",
+      "kind": "gift",
+      "text": "Given for donating to Brodia at the Bulletin Board, level 5 (90,000 gold in all)"
     }
   ],
   "Brionac": [
@@ -3543,9 +4232,20 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Brave Sword": [
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m008",
+      "kind": "gift",
+      "text": "Given for donating to Brodia at the Bulletin Board, level 4 (40,000 gold in all)"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 15% chance)",
+      "random": true
     },
     {
       "mapId": "fe17-m006",
@@ -3613,22 +4313,6 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Venomous": [
     {
-      "mapId": "fe17-m026",
-      "kind": "foe",
-      "text": "Carried by Halberdier",
-      "difficulties": [
-        "Hard"
-      ]
-    },
-    {
-      "mapId": "fe17-m026",
-      "kind": "foe-later",
-      "text": "Carried by Halberdier (arrives later)",
-      "difficulties": [
-        "Hard"
-      ]
-    },
-    {
       "mapId": "fe17-e006",
       "kind": "drop",
       "text": "Dropped by Alcryst",
@@ -3636,18 +4320,18 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
         "Normal",
         "Maddening"
       ]
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Given for donating to Firene at the Bulletin Board, level 5 (90,000 gold in all)"
     }
   ],
   "Fragarach": [
     {
-      "mapId": "fe17-m026",
-      "kind": "foe",
-      "text": "Carried by Berserker"
-    },
-    {
-      "mapId": "fe17-m026",
-      "kind": "foe-later",
-      "text": "Carried by Berserker (arrives later)"
+      "mapId": "fe17-m013",
+      "kind": "gift",
+      "text": "Given for donating to Solm at the Bulletin Board, level 5 (90,000 gold in all)"
     }
   ],
   "Fell Assault (Sombron's)": [
@@ -3693,13 +4377,13 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel"
     }
   ],
@@ -3711,8 +4395,14 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 1; a 20% chance)",
+      "random": true
     }
   ],
   "Pure Water": [
@@ -3745,37 +4435,37 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 3
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 3
     },
     {
       "mapId": "fe17-m018",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 3
     },
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 3
     }
@@ -3788,14 +4478,19 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "gift",
+      "text": "Taken at the Somniel once Fell Xenologue is cleared (the Expansion Pass)"
     }
   ],
   "Parthia (Lucina, foes)": [
@@ -4058,13 +4753,13 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel"
     }
   ],
@@ -4216,14 +4911,19 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "gift",
+      "text": "Taken at the Somniel once Fell Xenologue is cleared (the Expansion Pass)"
     }
   ],
   "Mercurius (Marth, foes)": [
@@ -4353,6 +5053,30 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       ]
     },
     {
+      "mapId": "fe17-g001",
+      "kind": "foe",
+      "text": "Carried by Phantom Wyvern (when your army level is 25-40)",
+      "difficulties": [
+        "Normal"
+      ]
+    },
+    {
+      "mapId": "fe17-g001",
+      "kind": "foe",
+      "text": "Carried by Phantom Wyvern (when your army level is 25-40)",
+      "difficulties": [
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe17-g001",
+      "kind": "foe",
+      "text": "Carried by Phantom Wyvern (when your army level is 41 or more)",
+      "difficulties": [
+        "Maddening"
+      ]
+    },
+    {
       "mapId": "fe17-g005",
       "kind": "foe",
       "text": "Carried by Phantom Wyvern",
@@ -4398,15 +5122,21 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 5% chance)",
+      "random": true
     }
   ],
   "Iceball": [
@@ -4439,6 +5169,22 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe17-g001",
       "kind": "foe-later",
       "text": "Carried by Phantom Wyvern (arrives later)",
+      "difficulties": [
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe17-g001",
+      "kind": "foe",
+      "text": "Carried by Phantom Wyvern (when your army level is 25-40)",
+      "difficulties": [
+        "Maddening"
+      ]
+    },
+    {
+      "mapId": "fe17-g001",
+      "kind": "foe",
+      "text": "Carried by Phantom Wyvern (when your army level is 41 or more)",
       "difficulties": [
         "Maddening"
       ]
@@ -4637,7 +5383,7 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       ]
     }
   ],
-  "Hliðskjálf  (Veronica, Divine Paralogue, foes, a little weaker)": [
+  "Hliðskjálf (Veronica, Divine Paralogue, foes, a little weaker)": [
     {
       "mapId": "fe17-g003",
       "kind": "foe",
@@ -4647,7 +5393,7 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       ]
     }
   ],
-  "Fortify+ (Veronica, foes, +)": [
+  "Fortify+ (Veronica, foes)": [
     {
       "mapId": "fe17-g003",
       "kind": "foe",
@@ -4685,12 +5431,17 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
   ],
   "Magic Blast": [
     {
-      "mapId": "fe17-m002",
-      "kind": "shop",
-      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked)"
+      "mapId": "fe17-m005",
+      "kind": "town-shop",
+      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked, with the Expansion Pass)"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "gift",
+      "text": "Taken at the Somniel once Fell Xenologue is cleared (the Expansion Pass)"
     }
   ],
-  "Hliðskjálf  (Veronica, Divine Paralogue, foes, weaker)": [
+  "Hliðskjálf (Veronica, Divine Paralogue, foes, weaker)": [
     {
       "mapId": "fe17-g003",
       "kind": "foe",
@@ -4710,7 +5461,7 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       ]
     }
   ],
-  "Hliðskjálf  (Veronica, Divine Paralogue, foes, weakest)": [
+  "Hliðskjálf (Veronica, Divine Paralogue, foes, weakest)": [
     {
       "mapId": "fe17-g003",
       "kind": "foe",
@@ -4826,27 +5577,32 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Luck Tonic": [
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel"
     }
   ],
   "Dexterity Tonic": [
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "gift",
+      "text": "Taken at the Somniel once Fell Xenologue is cleared (the Expansion Pass)"
     }
   ],
   "Bolt Axe (Camilla, Divine Paralogue, foes)": [
@@ -5046,8 +5802,14 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Mini Bow": [
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 1; a 20% chance)",
+      "random": true
     }
   ],
   "Fangs": [
@@ -5183,90 +5945,105 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Resistance Tonic": [
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel"
     }
   ],
   "HP Tonic": [
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "gift",
+      "text": "Taken at the Somniel once Fell Xenologue is cleared (the Expansion Pass)"
     }
   ],
   "Break Blast": [
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
-      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked)"
+      "kind": "town-shop",
+      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked, with the Expansion Pass)"
     }
   ],
   "Freeze Blast": [
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
-      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked)"
+      "kind": "town-shop",
+      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked, with the Expansion Pass)"
     }
   ],
   "Venom Blast": [
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
-      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked)"
+      "kind": "town-shop",
+      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked, with the Expansion Pass)"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "gift",
+      "text": "Taken at the Somniel once Fell Xenologue is cleared (the Expansion Pass)"
     }
   ],
   "Silence Blast": [
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
-      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked)"
+      "kind": "town-shop",
+      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked, with the Expansion Pass)"
     }
   ],
   "Tornado Blast": [
     {
       "mapId": "fe17-m016",
-      "kind": "shop",
-      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked)"
+      "kind": "town-shop",
+      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked, with the Expansion Pass)"
     }
   ],
   "Standard Blast": [
     {
-      "mapId": "fe17-m002",
-      "kind": "shop",
-      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked)"
+      "mapId": "fe17-m005",
+      "kind": "town-shop",
+      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked, with the Expansion Pass)"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "gift",
+      "text": "Taken at the Somniel once Fell Xenologue is cleared (the Expansion Pass)"
     }
   ],
   "Rider Blast": [
     {
       "mapId": "fe17-m016",
-      "kind": "shop",
-      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked)"
+      "kind": "town-shop",
+      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked, with the Expansion Pass)"
     }
   ],
   "Mighty Blast": [
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
-      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked)"
+      "kind": "town-shop",
+      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked, with the Expansion Pass)"
     }
   ],
   "Eldritch Blast": [
     {
       "mapId": "fe17-m021",
-      "kind": "shop",
-      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked)"
+      "kind": "town-shop",
+      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked, with the Expansion Pass)"
     }
   ],
   "Miasma Breath": [
@@ -5415,20 +6192,26 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m012",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 2
     },
     {
       "mapId": "fe17-m015",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 10% chance)",
+      "random": true
     }
   ],
   "Revanche (Fell Xenologue 5)": [
@@ -5441,15 +6224,15 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Armor Blast": [
     {
       "mapId": "fe17-m016",
-      "kind": "shop",
-      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked)"
+      "kind": "town-shop",
+      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked, with the Expansion Pass)"
     }
   ],
   "Piercing Blast": [
     {
       "mapId": "fe17-m023",
-      "kind": "shop",
-      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked)"
+      "kind": "town-shop",
+      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked, with the Expansion Pass)"
     }
   ],
   "Fell Assault (Nil's)": [
@@ -5503,6 +6286,17 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "difficulties": [
         "Maddening"
       ]
+    },
+    {
+      "mapId": "fe17-m011",
+      "kind": "gift",
+      "text": "Given for donating to Elusia at the Bulletin Board, level 5 (90,000 gold in all)"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 10% chance)",
+      "random": true
     }
   ],
   "Light Brand (Leif, foes, ++)": [
@@ -5526,6 +6320,11 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe17-e006",
       "kind": "kit-later",
       "text": "Carried by Rafal (Nil), who joins at the Somniel once Fell Xenologue is cleared"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "forge",
+      "text": "Evolved from a Fell Ruinstone at the smithy: 100 gold, 20 Iron (the Expansion Pass)"
     }
   ],
   "Fell Magicstone": [
@@ -5533,6 +6332,11 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe17-e006",
       "kind": "kit-later",
       "text": "Carried by Nel, who joins at the Somniel once Fell Xenologue is cleared"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "forge",
+      "text": "Evolved from a Fell Weightstone at the smithy: 500 gold, 20 Iron (the Expansion Pass)"
     }
   ],
   "Fell Slaystone": [
@@ -5540,6 +6344,11 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe17-e006",
       "kind": "kit-later",
       "text": "Carried by Rafal (Nil), who joins at the Somniel once Fell Xenologue is cleared"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "forge",
+      "text": "Evolved from a Fell Magicstone at the smithy: 500 gold, 20 Iron (the Expansion Pass)"
     }
   ],
   "Libération (upgraded, Normal)": [
@@ -5566,49 +6375,476 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
   "Short Knife": [
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the armory in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 1; a 20% chance)",
+      "random": true
     }
   ],
   "Wyrm Blast": [
     {
       "mapId": "fe17-m016",
-      "kind": "shop",
-      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked)"
+      "kind": "town-shop",
+      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked, with the Expansion Pass)"
     }
   ],
   "Holy Blast": [
     {
       "mapId": "fe17-m016",
-      "kind": "shop",
-      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked)"
+      "kind": "town-shop",
+      "text": "Sold at the armory in the Somniel (once the Mage Cannoneer class is unlocked, with the Expansion Pass)"
     }
   ],
   "Mystic Satchel": [
     {
-      "mapId": "fe17-m002",
-      "kind": "shop",
-      "text": "Sold at the item shop in the Somniel (once the Enchanter class is unlocked)"
+      "mapId": "fe17-m005",
+      "kind": "town-shop",
+      "text": "Sold at the item shop in the Somniel (once the Enchanter class is unlocked, with the Expansion Pass)"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "gift",
+      "text": "Taken at the Somniel once Fell Xenologue is cleared (the Expansion Pass)"
     }
   ],
   "Mage Cannon": [
     {
-      "mapId": "fe17-m002",
-      "kind": "shop",
-      "text": "Sold at the item shop in the Somniel (once the Mage Cannoneer class is unlocked)"
+      "mapId": "fe17-m005",
+      "kind": "town-shop",
+      "text": "Sold at the item shop in the Somniel (once the Mage Cannoneer class is unlocked, with the Expansion Pass)"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "gift",
+      "text": "Taken at the Somniel once Fell Xenologue is cleared (the Expansion Pass)"
     }
   ],
   "Illume": [
     {
       "mapId": "fe17-m005",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel",
       "limited": 1
     },
     {
       "mapId": "fe17-m009",
-      "kind": "shop",
+      "kind": "town-shop",
       "text": "Sold at the item shop in the Somniel"
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 10% chance)",
+      "random": true
+    }
+  ],
+  "Novice Book": [
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 1; a 50% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 75% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 100% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; two chances, 100% and 25%)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; two chances, 100% and 50%)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "gift",
+      "text": "Taken at the Somniel once Fell Xenologue is cleared (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Expansion Pass Bonus, taken at the Somniel (the Expansion Pass)"
+    }
+  ],
+  "Adept Book": [
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 1; a 10% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 30% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 50% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 70% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 90% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "gift",
+      "text": "Taken at the Somniel once Fell Xenologue is cleared (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Expansion Pass Bonus, taken at the Somniel (the Expansion Pass)"
+    }
+  ],
+  "Biting Blade": [
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 1; a 2% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 5% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 15% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 25% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 25% chance)",
+      "random": true
+    }
+  ],
+  "Swirlance": [
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 1; a 2% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 5% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 15% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 25% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 25% chance)",
+      "random": true
+    }
+  ],
+  "Lollichop": [
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 1; a 2% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 5% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 15% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 25% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 25% chance)",
+      "random": true
+    }
+  ],
+  "Croissbow": [
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 1; a 2% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 5% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 15% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 25% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 25% chance)",
+      "random": true
+    }
+  ],
+  "Confectioknife": [
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 1; a 2% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 5% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 15% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 25% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 25% chance)",
+      "random": true
+    }
+  ],
+  "Tiramistorm": [
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 1; a 2% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 5% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 15% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 25% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 25% chance)",
+      "random": true
+    }
+  ],
+  "Treat": [
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 1; a 2% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 5% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 15% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 25% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 25% chance)",
+      "random": true
+    }
+  ],
+  "Scrollcake": [
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 1; a 2% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 2, items worth 1,000 or more; a 5% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 15% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 25% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 25% chance)",
+      "random": true
+    }
+  ],
+  "Expert Book": [
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 3, items worth 5,000 or more; a 10% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 4, items worth 10,000 or more; a 30% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "random",
+      "text": "Sometimes given by the Ancient Well when items are thrown in (tier 5, items worth 20,000 or more; a 50% chance)",
+      "random": true
+    },
+    {
+      "mapId": "fe17-m007",
+      "kind": "gift",
+      "text": "Taken at the Somniel once Fell Xenologue is cleared (the Expansion Pass)"
+    },
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Expansion Pass Bonus, taken at the Somniel (the Expansion Pass)"
+    }
+  ],
+  "Silver Ingot": [
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Expansion Pass Bonus, taken at the Somniel (the Expansion Pass)"
+    }
+  ],
+  "Steel Ingot": [
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "Update Bonus 1, taken at the Somniel"
+    }
+  ],
+  "Fólkvangr": [
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "From the free Order of Heroes Item Set, taken at the Somniel"
+    }
+  ],
+  "Fensalir": [
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "From the free Order of Heroes Item Set, taken at the Somniel"
+    }
+  ],
+  "Nóatún": [
+    {
+      "mapId": "fe17-m004",
+      "kind": "gift",
+      "text": "From the free Order of Heroes Item Set, taken at the Somniel"
     }
   ],
   "Rapier (Marth)": [
@@ -5744,14 +6980,14 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "text": "Engage weapon of Hector at bond level 15"
     }
   ],
-  "Hliðskjálf  (Veronica)": [
+  "Hliðskjálf (Veronica)": [
     {
       "mapId": "fe17-g003",
       "kind": "engage",
       "text": "Engage weapon of Veronica at bond level 1"
     }
   ],
-  "Fortify+ (Veronica, +)": [
+  "Fortify+ (Veronica)": [
     {
       "mapId": "fe17-g003",
       "kind": "engage",
@@ -5832,51 +7068,21 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
     {
       "mapId": "fe17-m006",
       "kind": "engage-later",
-      "text": "Engage weapon of Edelgard at bond level 1"
-    },
-    {
-      "mapId": "fe17-m006",
-      "kind": "engage-later",
-      "text": "Engage weapon of Dimitri at bond level 1"
-    },
-    {
-      "mapId": "fe17-m006",
-      "kind": "engage-later",
-      "text": "Engage weapon of Claude at bond level 1"
+      "text": "Engage weapon of Edelgard, Dimitri and Claude at bond level 1 (the Expansion Pass)"
     }
   ],
   "Areadbhar (Edelgard, Dimitri and Claude)": [
     {
       "mapId": "fe17-m006",
       "kind": "engage-later",
-      "text": "Engage weapon of Edelgard at bond level 10"
-    },
-    {
-      "mapId": "fe17-m006",
-      "kind": "engage-later",
-      "text": "Engage weapon of Dimitri at bond level 10"
-    },
-    {
-      "mapId": "fe17-m006",
-      "kind": "engage-later",
-      "text": "Engage weapon of Claude at bond level 10"
+      "text": "Engage weapon of Edelgard, Dimitri and Claude at bond level 10 (the Expansion Pass)"
     }
   ],
   "Failnaught (Edelgard, Dimitri and Claude)": [
     {
       "mapId": "fe17-m006",
       "kind": "engage-later",
-      "text": "Engage weapon of Edelgard at bond level 15"
-    },
-    {
-      "mapId": "fe17-m006",
-      "kind": "engage-later",
-      "text": "Engage weapon of Dimitri at bond level 15"
-    },
-    {
-      "mapId": "fe17-m006",
-      "kind": "engage-later",
-      "text": "Engage weapon of Claude at bond level 15"
+      "text": "Engage weapon of Edelgard, Dimitri and Claude at bond level 15 (the Expansion Pass)"
     }
   ],
   "Shine (Micaiah)": [
@@ -6101,11 +7307,6 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe17-m016",
       "kind": "engage-later",
       "text": "Engage weapon of Eirika at bond level 1"
-    },
-    {
-      "mapId": "fe17-m016",
-      "kind": "engage-later",
-      "text": "Engage weapon of Ephraim at bond level 1"
     }
   ],
   "Wind Sword (Eirika)": [
@@ -6113,11 +7314,6 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe17-m016",
       "kind": "engage-later",
       "text": "Engage weapon of Eirika at bond level 10"
-    },
-    {
-      "mapId": "fe17-m016",
-      "kind": "engage-later",
-      "text": "Engage weapon of Ephraim at bond level 10"
     }
   ],
   "Sieglinde (Eirika)": [
@@ -6125,11 +7321,6 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe17-m016",
       "kind": "engage-later",
       "text": "Engage weapon of Eirika at bond level 15 (past bond level 10, where its bond stops until The Azure Twin lifts the cap)"
-    },
-    {
-      "mapId": "fe17-m016",
-      "kind": "engage-later",
-      "text": "Engage weapon of Ephraim at bond level 15 (past bond level 10, where its bond stops until The Azure Twin lifts the cap)"
     }
   ],
   "Lyrátion (Alear)": [
@@ -6151,6 +7342,20 @@ export const FE17_ITEM_SOURCES: Record<string, ItemSource[]> = {
       "mapId": "fe17-m022",
       "kind": "engage-later",
       "text": "Engage weapon of Alear at bond level 20"
+    }
+  ],
+  "Fell Ruinstone": [
+    {
+      "mapId": "fe17-m007",
+      "kind": "forge",
+      "text": "Evolved from a Fell Stone at the smithy: 2,000 gold, 5 Steel, 1 Silver (the Expansion Pass)"
+    }
+  ],
+  "Fell Weightstone": [
+    {
+      "mapId": "fe17-m007",
+      "kind": "forge",
+      "text": "Evolved from a Fell Slaystone at the smithy: 500 gold, 20 Iron (the Expansion Pass)"
     }
   ]
 }

@@ -128,7 +128,9 @@ new game, so the same fixes don't have to be caught again. When the user settles
   Archanean Chronicles and DLC chapters: the user's call, 2026-11-26); a side story of several chapters whose finish pays into the
   main game (Fell Xenologue, Cindered Shadows) is listed behind its switch instead. A shop that needed an online service, now closed
   (Shadow Dragon's online shop over Nintendo Wi-Fi Connection), is never a source: what it sold says so on its datasheet (the user's
-  call, 2026-12-05). The same for gifts sent by SpotPass (Echoes' Mila's Bounty, closed on April 8, 2024).
+  call, 2026-12-05). The same for gifts sent by SpotPass (Echoes' Mila's Bounty, closed on April 8, 2024). A side story's own army
+  (Fell Xenologue's Nel and Nil in its battles) gives the weapon page nothing: its gear stays in its battles (the user's call,
+  2026-12-14: "Side stories can stay out").
 - **Your units' gear counts once, from the chapter each unit first joins** (`kitAt` on a weapon in Path of Radiance and Radiant
   Dawn, `kit` in Fates): the weapon page says nothing about it, the weapon simply turns up in the list at the right chapter. In Path
   of Radiance (`build-fe9-items.py`'s `kit()`) a group a script places on your side (Ranulf's in Ch.23's opening), the first
@@ -268,6 +270,8 @@ new game, so the same fixes don't have to be caught again. When the user settles
   - Brave has its own icon, and might boosts use one up arrow.
   - "No crits" and "no skills" always go together.
 - **Effective weapons show their boosted Mt.**
+- **A Hit the game uses for "never misses"** (Engage's 255 with its never-miss skill: Surge, Elsurge) shows no number and says
+  "Never misses" (the user's call, 2026-12-14).
 - **Foe-only classes are left out of class lists** (Stoneborn).
 
 ## Items
@@ -1366,7 +1370,11 @@ A global switch (header, any game) that lets someone play along without being to
   switch per game for the weapon page, the map page and the battalions (`src/logic/sideStories.ts`, a map set's `sideStory.also` for
   maps outside the side story's own route). Shown,
   each opens as the game opens it, all at once: Fell Xenologue with the Somniel's Ancient Well once Chapter 6 is cleared, Cindered
-  Shadows from the main menu's Side Story at any time (its own save). Nothing it gives counts toward the bar's new weapons.
+  Shadows from the main menu's Side Story at any time (its own save). Nothing it gives counts toward the bar's new weapons. Free DLC is
+  counted always, whatever is tied to buying the pass goes behind its switch (the user's call, 2026-12-14): Engage's Order of Heroes
+  set and the update's bonus count, while the pass's purchase bonuses, its classes' items (the Mage Cannoneer's blasts and Mage Cannon,
+  the Enchanter's Mystic Satchel and its Surges), its emblems' engage weapons and engravings and Fell Xenologue's clear reward wait
+  for "Show the Expansion Pass".
 - **Under the block the map page's route buttons follow the bar** (the user's calls, 2026-11-26): only the route the bar is on,
   moving with each Proceed; Three Houses' the Prologue alone before a house is picked, then the house (named by the house until
   Chapter 12, then by its route; the Black Eagles' choice only at the split). "Proceed" counts what a side map brings too (a side map

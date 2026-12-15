@@ -1605,13 +1605,19 @@ def battle_map(cid, chapter_row, n, sources, used_tids):
         for item in u.get('carries', []):
             add_source(sources, item, m['id'], 'foe', f"Carried by {u['name']}", u.get('difficulties'))
     for g in rein:
+        # A Divine Paralogue's army-level groups stand on the map from the start (App.MapDispos.CreateDlcGodDisposTeam: the rows whose
+        # LevelMin-LevelMax hold the army level), so they're no arrivals: their lines are the start's, with the band.
+        when = g.get('when') if isinstance(g.get('when'), str) else ''
+        at_start = when.startswith('At the start, when your army level')
+        tail = f" ({when[len('At the start, '):]})" if at_start else ' (arrives later)'
+        later = '' if at_start else '-later'
         for u in g['units']:
             if u['type'] == 'ally':
                 continue
             for item in u.get('drops', []):
-                add_source(sources, item, m['id'], 'drop-later', f"Dropped by {u['name']} (arrives later)", u.get('difficulties'))
+                add_source(sources, item, m['id'], 'drop' + later, f"Dropped by {u['name']}{tail}", u.get('difficulties'))
             for item in u.get('carries', []):
-                add_source(sources, item, m['id'], 'foe-later', f"Carried by {u['name']} (arrives later)", u.get('difficulties'))
+                add_source(sources, item, m['id'], 'foe' + later, f"Carried by {u['name']}{tail}", u.get('difficulties'))
     own_kits(name, m['id'], n, starters, sources)
     for (iid, pid), ds in opening_gifts.items():
         item = n.item_name(iid)
@@ -2068,10 +2074,20 @@ def terrain_info(tid_rows, used_tids, costs):
     return info
 
 
+# The Expansion Pass's classes, whose shop lists wait on them (shop.xml's condition CC_...): their items are behind the pass's switch.
+PASS_CLASSES = {'CC_マージカノン': 'the Mage Cannoneer class', 'CC_エンチャント': 'the Enchanter class'}
+PASS_WORDS = ' (the Expansion Pass)'
+
+
 def shop_sources(sources, n, story_ids):
-    """The armory's and item shop's stock (shop.xml): each list is added once its chapter is cleared, so from the next chapter."""
+    """The armory's and item shop's stock (shop.xml): each list is added once its chapter is cleared, so from the next chapter, and
+    never before its shop opens (hubarea.xml: both once Chapter 4 is cleared). The stock stays and adds up (later lists never repeat
+    an earlier one's items; App.WeaponShopData keeps a 'stock added' key per list), so each line holds from its chapter on, as a town
+    shop's: limited where its list gives a stock (each list's count added to the last), until a list with no limit."""
     nxt = {story_ids[k]: story_ids[k + 1] for k in range(len(story_ids) - 1)}
-    for sheet, shop in (('武器屋', 'the armory'), ('道具屋', 'the item shop')):
+    for sheet, shop, aid in (('武器屋', 'the armory', FACILITY['armory']), ('道具屋', 'the item shop', FACILITY['item'])):
+        opened = next(r['ConditionCID'] for r in D.rows('hubarea', 1) if r['AID'] == aid).replace('CID_', '').lower()
+        opens = story_ids.index(nxt[f'fe17-{opened}'])
         cond = None
         for r in D.rows('shop', sheet):
             if r['Condition']:
@@ -2080,18 +2096,119 @@ def shop_sources(sources, n, story_ids):
             name = n.item_name(r['Iid'])
             if not name or not cond:
                 continue
-            chapter = f'fe17-{cond[0].lower()}'
-            at = nxt.get(chapter)
+            at = nxt.get(f'fe17-{cond[0].lower()}')
             if at is None:
                 continue
-            extra = ' (once the Mage Cannoneer class is unlocked)' if 'CC_マージカノン' in cond else (
-                ' (once the Enchanter class is unlocked)' if 'CC_エンチャント' in cond else '')
-            line = {'mapId': at, 'kind': 'shop', 'text': f'Sold at {shop} in the Somniel{extra}'}
+            at = story_ids[max(story_ids.index(at), opens)]
+            pass_class = next((PASS_CLASSES[c] for c in cond if c in PASS_CLASSES), None)
+            extra = f' (once {pass_class} is unlocked, with the Expansion Pass)' if pass_class else ''
+            line = {'mapId': at, 'kind': 'town-shop', 'text': f'Sold at {shop} in the Somniel{extra}'}
             if r['Stock'] not in ('', '-1'):
                 line['limited'] = int(r['Stock'])
             add = sources.setdefault(name, [])
-            if not any(x['mapId'] == at and x['kind'] == 'shop' for x in add):
+            if not any(x['mapId'] == at and x['kind'] == 'town-shop' for x in add):
                 add.append(line)
+
+
+# What the Somniel gives besides its shops (the user's call on paid DLC, 2026-11-26: what's paid is behind the Expansion Pass's switch,
+# what's free is on). The Order of Heroes Item Set is free DLC the user's files don't have: Fire Emblem Wiki's ('Free DLC; awarded when
+# first visiting Somniel'), from the Somniel's first chapter.
+ORDER_OF_HEROES = ['IID_フォルクヴァング', 'IID_フェンサリル', 'IID_ノーアトゥーン']
+# item.xml's reward pools (報酬): the Fell Xenologue clear reward (G_拠点_邪竜の章クリア報酬受け取り済み), the Expansion Pass's purchase
+# bonuses (DLC購入特典0 and 1: 'Expansion Pass Bonus 1' and '2' in the game's messages) and the free Update Bonus 1 (Patch0特典), taken
+# at the Somniel. (Patch3特典 holds engage weapon materials alone.)
+REWARD_POOLS = [('邪竜の章クリア', 'Taken at the Somniel once Fell Xenologue is cleared' + PASS_WORDS, 'xeno'),
+                ('DLC購入特典0', 'Expansion Pass Bonus, taken at the Somniel' + PASS_WORDS, 'somniel'),
+                ('DLC購入特典1', 'Expansion Pass Bonus, taken at the Somniel' + PASS_WORDS, 'somniel'),
+                ('Patch0特典', 'Update Bonus 1, taken at the Somniel', 'somniel')]
+# The Ancient Well's Transform Items (App.WellSequence.CalcItemExchange): five tiers of random rewards, the tier by the worth of what's
+# thrown in (params.xml 井戸期待度N必要価値), each tier's list given through App.RewardData.CalcRewards: every row rolls its own chance
+# in a shuffled order, and if none comes up the list is rolled again, up to 8 times, then the likeliest is given.
+WELL_POOLS = ['アイテム交換_期待度１', 'アイテム交換_期待度２', 'アイテム交換_期待度３', 'アイテム交換_期待度４', 'アイテム交換_期待度５']
+# The Somniel's first chapter: its own rooms (My Room, the Bulletin Board) open once Chapter 2 is cleared.
+SOMNIEL_FIRST = 'AID_マイルーム'
+
+
+def reward_pools():
+    """item.xml's 報酬 sheet: {group: [(iid, weight)]}."""
+    out, cur = {}, None
+    for r in D.rows('item', '報酬'):
+        if r['Group']:
+            cur = r['Group']
+            out[cur] = []
+            continue
+        if r['Iid']:
+            # Each row's chance in percent (App.RewardData.GetPercent: Ratio + Factor x (level - 1), held between Min and Max).
+            out[cur].append((r['Iid'], min(max(float(r['Ratio'] or 0), float(r['Min'] or 0)), float(r['Max'] or 100))))
+    return out
+
+
+def somniel_sources(sources, n, story_ids, xeno_end):
+    """The donations' gifts (hubinvestment.xml), the Ancient Well's Transform Items, the reward pools and the Order of Heroes set."""
+    nxt = {story_ids[k]: story_ids[k + 1] for k in range(len(story_ids) - 1)}
+
+    def after(cid):
+        return nxt[f"fe17-{cid.replace('CID_', '').lower()}"]
+    hub = {r['AID']: r['ConditionCID'] for r in D.rows('hubarea', 1)}
+    somniel = after(hub[SOMNIEL_FIRST])
+    board = story_ids.index(after(hub['AID_掲示板']))
+    # Donating at the Bulletin Board: each nation's levels give one item at some (BonusItem names a ボーナスアイテム group), the nation
+    # open from its chapter (国データ Chapter).
+    gifts = {}
+    cur = None
+    for r in D.rows('hubinvestment', 'ボーナスアイテム'):
+        if r['Group']:
+            cur = r['Group']
+        elif r['ItemId']:
+            gifts[cur] = r['ItemId']
+    levels, nation = {}, None
+    for r in D.rows('hubinvestment', 'レベル情報'):
+        if r['Group']:
+            nation, k = r['Group'], 0
+            continue
+        k += 1
+        levels[(nation, k)] = (r['BonusItem'], int(r['Cost'] or 0))
+    for r in D.rows('hubinvestment', '国データ'):
+        if r['IsNotLevel'] == 'true':
+            continue
+        place = text(r['Name'])
+        at = story_ids[max(story_ids.index(after(r['Chapter'])), board)]
+        total = 0
+        for k in range(1, 6):
+            group, cost = levels.get((r['LevelInfo'], k), ('', 0))
+            total += cost
+            if group in gifts:
+                item = n.item_name(gifts[group])
+                if item:
+                    add_source(sources, item, at, 'gift', f'Given for donating to {place} at the Bulletin Board, level {k} '
+                                                         f'({total:,} gold in all)')
+    pools = reward_pools()
+    well = story_ids.index(after(hub[WELL]))
+    worth = {'１２３４５'.index(r['Name'][5]) + 1: int(r['Value']) for r in D.rows('params')
+             if re.match(r'^井戸期待度[１２３４５]必要価値$', r['Name'])}
+    for tier, group in enumerate(WELL_POOLS, 1):
+        rolls = {}
+        for iid, pct in pools[group]:
+            rolls.setdefault(iid, []).append(pct)
+        need = f', items worth {worth[tier]:,} or more' if tier in worth else ''
+        for iid, pcts in rolls.items():
+            item = n.item_name(iid)
+            if not item:
+                continue
+            chance = (f'a {pcts[0]:g}% chance' if len(pcts) == 1 else
+                      'two chances, ' + ' and '.join(f'{p:g}%' for p in pcts))
+            add_source(sources, item, story_ids[well], 'random', f'Sometimes given by the Ancient Well when items are thrown in '
+                                                                 f'(tier {tier}{need}; {chance})')
+            sources[item][-1]['random'] = True
+    for group, words, when in REWARD_POOLS:
+        for iid in dict.fromkeys(i for i, _ in pools[group]):
+            item = n.item_name(iid)
+            if item:
+                add_source(sources, item, xeno_end if when == 'xeno' else somniel, 'gift', words)
+    for iid in ORDER_OF_HEROES:
+        item = n.item_name(iid)
+        if item:
+            add_source(sources, item, somniel, 'gift', 'From the free Order of Heroes Item Set, taken at the Somniel')
 
 
 # The growth table's engage weapon columns: for any unit, then for each unit type (the game's names: MBSID_<type>).
@@ -2140,7 +2257,7 @@ def emblem_joins():
     return out
 
 
-def write_engravings(story_ids, opens):
+def write_engravings(story_ids, opens, divine=()):
     """Each emblem's engraving (god.xml: EngraveWord, EngravePower, EngraveWeight, EngraveHit, EngraveCritical, EngraveAvoid,
     EngraveSecure), added to the weapon's own Mt, Wt, Hit, Crit, Avoid and Dodge (App.UnitItem.GetPower...: the item's, its refine
     level's and the engraving's, nothing held), from the chapter its emblem is yours (emblem_joins). The smithy's Engrave lists every
@@ -2158,8 +2275,10 @@ def write_engravings(story_ids, opens):
         if not g['EngraveWord'] or not text(g['EngraveWord']) or g['Gid'] not in joins:
             continue
         at = index(*joins[g['Gid']])
+        # The Expansion Pass's emblems (a Divine Paralogue's, the house leaders' ring) engrave only with it.
+        pay = {'pass': True} if joins[g['Gid']][0] in divine or g['Gid'] in HOUSE_LEADER_GIDS else {}
         rows.append((at, {'id': g['Gid'].replace('GID_', ''), 'emblem': text(g['Mid']), 'name': text(g['EngraveWord']),
-                          'from': story_ids[min(at, len(story_ids) - 1)],
+                          'from': story_ids[min(at, len(story_ids) - 1)], **pay,
                           **{k: int(g[f] or 0) for k, f in (('mt', 'EngravePower'), ('wt', 'EngraveWeight'), ('hit', 'EngraveHit'),
                                                             ('crit', 'EngraveCritical'), ('avo', 'EngraveAvoid'),
                                                             ('ddg', 'EngraveSecure'))}}))
@@ -2171,12 +2290,19 @@ def write_engravings(story_ids, opens):
         "/** What engraving costs in Bond Fragments: the weapon's price times this (App.ShopCore.GetEngraveCost). */",
         f'export const FE17_ENGRAVE_COST_RATE = {rate}',
         '',
-        "/** Each emblem's engraving: what it adds to a weapon's Mt, Wt, Hit, Crit, Avoid and Dodge, from the chapter its emblem is yours. */",
-        'export const FE17_ENGRAVINGS: { id: string; emblem: string; name: string; from: string; mt: number; wt: number; hit: number; '
-        'crit: number; avo: number; ddg: number }[] = [',
+        "/** Each emblem's engraving: what it adds to a weapon's Mt, Wt, Hit, Crit, Avoid and Dodge, from the chapter its emblem is yours"
+        " (pass: an Expansion Pass emblem's). */",
+        'export const FE17_ENGRAVINGS: { id: string; emblem: string; name: string; from: string; pass?: true; mt: number; wt: number; '
+        'hit: number; crit: number; avo: number; ddg: number }[] = [',
         *[f'  {json.dumps(r, ensure_ascii=False)},' for _, r in rows],
         ']'])
     print(f'wrote fe17Engrave.ts: {len(rows)} engravings')
+
+
+HOUSE_LEADERS = 'Edelgard, Dimitri and Claude'
+HOUSE_LEADER_GIDS = {'GID_エーデルガルト', 'GID_ディミトリ', 'GID_クロード'}
+# Emblems that are another's switched form, never a ring of their own (god.xml: Eirika's Change list names Ephraim).
+SWITCHED_FORMS = {'GID_エフラム'}
 
 
 def engage_sources(sources, story_ids, opens):
@@ -2211,7 +2337,11 @@ def engage_sources(sources, story_ids, opens):
         g = gods.get(gid)
         if g is None or not g['GrowTable']:
             continue
-        who = text(g['Mid'])
+        # The emblem as the app names it: the house leaders' one ring by its three (god.xml GGID_エーデルガルト shared), Ephraim never
+        # (he shares Eirika's table only as her ring's switched form: her Change list), so his rows are hers, once.
+        who = HOUSE_LEADERS if gid in HOUSE_LEADER_GIDS else text(g['Mid'])
+        if gid in SWITCHED_FORMS:
+            continue
         cap = int(g['LevelCap'] or 99) if g['UnlockLevelCapVarName'] else 99
         for r in table.get(g['GrowTable'], []):
             level = int(r['Level'] or 0)
@@ -2234,36 +2364,49 @@ def engage_sources(sources, story_ids, opens):
                     found.setdefault((name, who, level, at, later, cap_words), []).append(text('MBSID_' + kind) if kind else None)
     for (name, who, level, at, later, cap_words), kinds in found.items():
         types = [k for k in kinds if k]
+        # The house leaders' ring comes with the Expansion Pass (hub_solanelcommon_p0.lua: GID_エーデルガルト only once
+        # HasContent("E0")).
+        pay = PASS_WORDS if who == HOUSE_LEADERS else ''
         words = (f"Engage weapon of {who} at bond level {level}" + (f", for {joined(types, 'or')} units" if types and None not in kinds
-                                                                            else '') + cap_words)
+                                                                            else '') + cap_words + pay)
         add_source(sources, name, at, 'engage-later' if later else 'engage', words)
     if skipped:
         print('engage weapons past a bond cap nothing lifts:', '; '.join(skipped))
 
 
-def forge_sources(sources, n, story_ids):
+def forge_sources(sources, n, story_ids, side_opens=None, pass_maps=()):
     """Evolving at the smithy (item.xml 進化): a weapon becomes another for ore and gold, from the chapter after the smithy opens,
     or after the weapon it's made from first turns up."""
     opens = next(r['ConditionCID'] for r in D.rows('hubarea', 1) if r['AID'] == FACILITY['smithy'])
     first = story_ids.index(f"fe17-{opens.replace('CID_', '').lower()}") + 1
+    side_opens = side_opens or {}
+
+    def is_pass(x):
+        return x['mapId'] in pass_maps or PASS_WORDS in x['text']
     recipes, base = [], None
     for r in D.rows('item', '進化'):
         if r['Eid']:
             base = r['Eid'].replace('EID_', 'IID_')
             continue
         recipes.append((base, r))
+    def index(x):
+        # A side map's line counts from the chapter it opens before (fe17Opens), its '-later' one the same.
+        mid = x['mapId']
+        return story_ids.index(mid) if mid in story_ids else story_ids.index(side_opens[mid]) if mid in side_opens else None
     for _ in range(4):
         for base, r in recipes:
             src, made = n.item_name(base), n.item_name(r['Iid'])
             if not src or not made:
                 continue
-            have = [x for x in sources.get(src, []) if x['mapId'] in story_ids and not x['kind'].startswith('foe')]
+            have = [x for x in sources.get(src, []) if index(x) is not None and not x['kind'].startswith('foe')
+                    and not x.get('random')]
             if not have:
                 continue
-            at = max(first, min(story_ids.index(x['mapId']) for x in have))
+            free = [x for x in have if not is_pass(x)]
+            at = max(first, min(index(x) for x in (free or have)))
             cost = [f"{int(r[k]):,} {w}" for k, w in (('Iron', 'Iron'), ('Steel', 'Steel'), ('Silver', 'Silver')) if r[k] not in ('', '0')]
             words = f"Evolved from {'an' if src[0] in 'AEIOU' else 'a'} {src} at the smithy: {int(r['Price'] or 0):,} gold" + (
-                f", {', '.join(cost)}" if cost else '')
+                f", {', '.join(cost)}" if cost else '') + ('' if free else PASS_WORDS)
             line = {'mapId': story_ids[at], 'kind': 'forge', 'text': words}
             lst = sources.setdefault(made, [])
             if not any(x['kind'] == 'forge' and x['text'] == words for x in lst):
@@ -2317,9 +2460,13 @@ def main():
         '/** Each paralogue: the story chapter it opens before (the one after the chapter whose clearing opens it). */',
         'export const FE17_OPENS: Record<string, string> = ' + json.dumps(opens, indent=2)])
     shop_sources(sources, n, story_ids)
-    forge_sources(sources, n, story_ids)
+    xeno_ids = [f'fe17-{x.lower()}' for x in XENO]
+    divine = [f'fe17-{x.lower()}' for x in SIDE if x.startswith('G')]
+    somniel_sources(sources, n, story_ids, opens.get(xeno_ids[-1], story_ids[-1]))
     engage_sources(sources, story_ids, opens)
-    write_engravings(story_ids, opens)
+    pass_maps = set(xeno_ids) | set(divine) | {m['id'] for m in maps if m['id'].removesuffix('-sk') in set(xeno_ids) | set(divine)}
+    forge_sources(sources, n, story_ids, opens, pass_maps)
+    write_engravings(story_ids, opens, set(divine))
     tid_rows = {r['Tid']: r for r in D.rows('terrain')}
     costs = {r['Name']: r for r in D.rows('terrain', 1)}
     info = terrain_info(tid_rows, used_tids, costs)

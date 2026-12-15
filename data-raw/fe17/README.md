@@ -62,7 +62,21 @@ Field names are the game's own: every data table names its fields, and the progr
   `SID_２回行動`, smash `SID_スマッシュ`...), `HighRankItem`. Other sheets: 錬成 (refining), 進化 (evolving), 武器レベル (weapon
   levels), 相性 (the triangle), 報酬 (reward pools).
 - **Shops** (`shop.xml`): 武器屋 (armory), 道具屋 (item shop), 蚤の市 (flea market), アクセサリー屋: rows naming a `Condition`
-  (`M004`, `M011,CC_マージカノン`) start a block of stock: `Iid` and `Stock` (-1 unlimited).
+  (`M004`, `M011,CC_マージカノン`) start a block of stock: `Iid` and `Stock` (-1 unlimited). The stock adds up (a later list never
+  repeats an earlier one's items; `App.WeaponShopData` keeps a key per list added), so each list is a line from the chapter after its
+  condition's, never before its shop opens (hubarea.xml: Chapter 4 cleared), held for the rest of the story as a town shop's: limited
+  where a list gives a stock, until a list with none. The lists that wait on the Mage Cannoneer and Enchanter classes are the Expansion
+  Pass's.
+- **The Somniel's gifts** (`build-fe17-maps.py`'s `somniel_sources`): donating at the Bulletin Board (`hubinvestment.xml`: 国データ, each
+  nation's chapter and level table; レベル情報, each level's cost and `BonusItem`; ボーナスアイテム, the item), from the chapter after the
+  later of the nation's chapter and the board's (Chapter 3); the Ancient Well's Transform Items (`App.WellSequence.CalcItemExchange`:
+  five tiers, the tier by the worth of what's thrown in, `params.xml` 井戸期待度N必要価値 1,000, 5,000, 10,000 and 20,000; each tier's
+  list 報酬 アイテム交換_期待度N goes through `App.RewardData.CalcRewards`: the list shuffled, every row rolling its own chance,
+  `GetPercent` = `Ratio` + `Factor` x (level - 1) held between `Min` and `Max`, and if none comes up the list is rolled again up to 8
+  times, then the likeliest given; `やり込み報酬最小`/`最大`, 1 and 900, bound the count), from the chapter after the well opens
+  (Chapter 6); the reward pools taken at the Somniel (報酬): `Patch0特典` the free Update Bonus 1, `DLC購入特典0` and `1` the Expansion
+  Pass's purchase bonuses, `邪竜の章クリア` Fell Xenologue's clear reward. The Order of Heroes Item Set (Fólkvangr, Fensalir, Nóatún) is
+  free DLC the files here don't hold: Fire Emblem Wiki's, from the Somniel's first chapter.
 
 ## Mechanics read in the program
 
@@ -110,7 +124,21 @@ Field names are the game's own: every data table names its fields, and the progr
 - **Weapon skills** (`skill.xml`): a weapon's effects are the skills it carries. An effectiveness skill names its target by
   `Efficacy` (2 cavalry, 4 armour, 8 flying, 16 dragon, 64 corrupted) and its multiplier by `EfficacyValue` (3); others are actions
   (`ActNames`, `ActOperations`, `ActValues`: 行動回数 x 2 strikes twice, 吹き飛ばし Smash, 手番回数 = min(手番回数, 1) no follow-up,
-  ユニット攻撃力 = (力+魔力)/2 the Arts' attack...).
+  ユニット攻撃力 = (力+魔力)/2 the Arts' attack...). `build-fe17-items.py`'s `skill_rules` words every action a weapon's skills take,
+  following `SyncSids` and `GiveSids` (a status the hit gives: freeze, silence, break, poison, at 50% when the skill rolls `Stand` 1, its
+  user starting the fight, and always during Let Fly), `Stand` 1 as "when its user starts the fight", `Flag` 4194304 (ForceLateOrder)
+  as striking last, Tiki's breaths per unit type, Let Fly's never-miss and no-crit; Hit 255 with a never-miss skill (`SID_必中`) has
+  no number. Who may wield a weapon is its `EquipCondition` (a person: Alear's Libération and Wille Glanz, Veyle, Nel and Rafal's
+  Obscurité; a class skill: the Fell Child's `SID_竜石装備`, the Mage Cannoneer's `SID_弾丸装備`), `Flag` 2048 (InvertInteract) turns the
+  triangle round, `Flag` 4 (CanUse) on the sweets lets them be eaten, and `Flag` 1 (Rarity) marks a weapon no shop buys. A staff's
+  effect is its `UseType` with its `Power` and `Distance` (`RangeTarget` an area), its EXP `RodExp`; an interference staff hits at
+  calculator.xml's 妨害杖命中値計算 (Mag + Dex + the staff's Hit) against 妨害杖回避値計算 ((Res x 3 + Lck) / 2 + the terrain's Avo).
+  A weapon's or item's Surge (the Enchanter's Weapon or Item Surge, the Expansion Pass's) is its `AddHelp` where `AddTarget` is 3, shown
+  with the pass.
+- **Items** (`build-fe17-items.py`'s `write_items`, `src/data/fe17/fe17Items.ts`): the non-weapon items by `UseType` (2, 19, 22, 30, 31,
+  42 consumables; 21 stat boosters; 23, 24, 40, 41 seals; meals, flag 131072, left out), each effect from its skill (`SID_聖水効果`: Res
+  7, 1 less each turn), its `Power` (HP restored, a booster's or tonic's stat), or its help text (the Master and Second Seals); the
+  Mystic Satchel and Mage Cannon (40, 41) are the Expansion Pass's.
 - **Forging** (`item.xml`): 錬成 (refining) gives each weapon (`RID_<item>`: the item's id with IID_ for RID_,
   `App.ItemRefineData.Iid2Rid`) five levels, each with its Mt, Wt, Hit and Crit added in all at that level (`App.UnitItem.GetPower`
   adds the level's row to the item's) and the Iron, Steel, Silver and gold the step to it costs (`App.UnitItem.GetNextRefineData`: the
@@ -143,7 +171,9 @@ Field names are the game's own: every data table names its fields, and the progr
   (`App.RefineShopTopMenu.CreateBind`) and lists every emblem of yours with an engraving (`App.RefineShopEngraveGodMenu.CreateBind`), so
   each is there from the chapter its emblem is yours (the house leaders' three come with their one ring, `Change`); it costs Bond
   Fragments, the weapon's price times `params.xml`'s 錬成屋紋章刻印コスト率, 0.1 (`App.ShopCore.GetEngraveCost`).
-  `src/data/fe17/fe17Engrave.ts`.
+  `src/data/fe17/fe17Engrave.ts`. The Expansion Pass's emblems (the Divine Paralogues' and the house leaders' ring, which
+  `hub_solanelcommon_p0.lua` gives only once `HasContent("E0")`) engrave only with it (`pass`). Each engage weapon is one line naming
+  its emblem as the app does: the house leaders' ring by its three, Ephraim never (his rows are Eirika's ring's, his form a `Change`).
 - **Generic units**: a name several persons share where one of them is drawn as a generic soldier (an asset ending 兵) or with a
   kind's portrait (`UnitIconID` 700-899 but a boss's `8xxBoss`: the Corrupted's, the Fabrications', the soldiers' and villagers') is a
   kind's, not a person's, so those units go by their class: the Divine Paralogues' Phantom Wyverns and Wolves (their own labels read
@@ -285,6 +315,10 @@ the same paint (`PAINT_SHARED`).
   Doubles in battle (no placement of the script's).
 
 ## Unconfirmed
+
+- An SP book's SP is read as its `Power` x 10 (the Novice Book 100); a heal staff's healing power is shown as its `Power`, not a formula
+  (calculator.xml has none for healing). The Master and Second Seals' and the Torch's effects are their help texts. How many times an
+  item that can be used more than once per battle can be (the staves) is set aside for the game.
 
 - A terrain's battle prohibition (`Prohibition`, `App.TerrainData.Prohibitions`: All on Chapter 15's walkway floor, Ground on some
   stairs) isn't traced in the program: those tiles are drawn as the floor and stairs everyone crosses.
