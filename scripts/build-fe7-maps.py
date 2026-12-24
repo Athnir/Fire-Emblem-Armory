@@ -1213,7 +1213,11 @@ def main():
             m['notes'].append(note)
         for door in doors:
             patch = previews[door]
-            others = [t for t, _ in patch if t != door and letters[t[1]][t[0]] == 'd']
+            # A door the opening has already opened (Hector's 28's middle pair, Chapter 21's, the Final's) changes nothing: no mark
+            # (the user, 2026-12-24: its stars did nothing).
+            if not patch:
+                continue
+            others =[t for t, _ in patch if t != door and letters[t[1]][t[0]] == 'd']
             m['changes'].append(gba_doors.door_change(gm.to_app(door, h), [(gm.to_app(t, h), encode(GAME, c)) for t, c in patch],
                                                       [gm.to_app(t, h) for t in others]))
         for xy, hp, kind in broken:

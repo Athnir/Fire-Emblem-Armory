@@ -4,7 +4,7 @@ import { FE7_MAPS } from '../../data/fe7/fe7Maps'
 import { FE8_MAPS } from '../../data/fe8/fe8Maps'
 import { FE17_MAPS } from '../../data/fe17/fe17Maps'
 import type { ChapterMap, Tile } from '../../data/maps/types'
-import { applyChanges, arrivalTurn, closedRooms, mapSteps, terrainAt, tileKey } from '../maps'
+import { applyChanges, arrivalTurn, closedRooms, mapSteps, sameChange, terrainAt, tileKey } from '../maps'
 
 const find = (maps: ChapterMap[], id: string) => maps.find((m) => m.id === id)!
 /** The map as it stands after its first `n` turns' changes. */
@@ -75,5 +75,24 @@ describe("a closed room hides what's in it until a door into it opens (the user'
     const inRooms = sk.starts.filter((t) => terrainAt(sk, t) === 'ws')
     expect(inRooms.length).toBeGreaterThan(0)
     for (const t of inRooms) expect(closedRooms(sk).has(tileKey(t))).toBe(false)
+  })
+})
+
+describe('a door of several tiles opens as one (the user, 2026-12-24: opening one tile left the others\' marks)', () => {
+  it("previews Fort Rigwald's 2 x 2 door and The Blazing Blade's paired doors together", () => {
+    expect(sameChange(find(FE8_MAPS, 'fe8-ephraim-9'), 'door-14-4').sort()).toEqual(['door-13-3', 'door-13-4', 'door-14-3', 'door-14-4'])
+    expect(sameChange(find(FE7_MAPS, 'fe7-h-27-jerme'), 'door-16-14').sort()).toEqual(['door-16-14', 'door-17-14'])
+    expect(sameChange(find(FE7_MAPS, 'fe7-h-27-jerme'), 'door-6-20').sort()).toEqual(['door-15-23', 'door-6-20', 'door-7-20'])
+  })
+
+  it('keeps apart changes that only touch each other (a turn\'s water, a door a later event opens again)', () => {
+    expect(sameChange(find(FE7_MAPS, 'fe7-e-26x'), 'event-12-11')).toEqual(['event-12-11'])
+    expect(sameChange(find(FE7_MAPS, 'fe7-e-22x'), 'door-11-8')).toEqual(['door-11-8'])
+  })
+
+  it("marks no door the opening has already opened (Battle before Dawn's middle pair)", () => {
+    for (const m of [...FE6_MAPS, ...FE7_MAPS, ...FE8_MAPS])
+      for (const c of m.changes) if (c.trigger === 'event' && !c.wide) expect(c.patch?.length, `${m.id} ${c.id}`).toBeTruthy()
+    expect(find(FE7_MAPS, 'fe7-h-28').changes.map((c) => c.id)).not.toContain('door-14-10')
   })
 })

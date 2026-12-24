@@ -1257,6 +1257,9 @@ new game, so the same fixes don't have to be caught again. When the user settles
     its cliff's edge: the user's pushable stones);
   - torches, including ones lit from the start;
   - RD clouds, by turn and phase.
+  A door or gate of several tiles is one thing (the user, 2026-12-24): any of its tiles says what opens it (The Binding Blade's
+  Chapter 22's gate, 3 by 2), and previewing it opens it whole and clears every tile's mark (The Sacred Stones' Fort Rigwald, 2 by 2;
+  The Blazing Blade's paired doors: `sameChange`). A door the opening has already opened gets no mark (Battle before Dawn's middle pair).
   A script that only closes a village is no change to preview (the user's call): nearly every village can be razed, which its note
   says, and a closing on a turn goes in the village's note ("The chapter's script closes it on turn 12, your phase"). **No razing is
   previewed in any game** (the user's call): a village, house or church a foe can raze says so in its note (Genealogy's raids,

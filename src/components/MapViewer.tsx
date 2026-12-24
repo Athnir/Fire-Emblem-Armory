@@ -23,7 +23,7 @@ import {
   roundYurtPiece, zenGardenPiece, bigTreePiece, OBSTACLE, WARP_SIGIL, WARP_PAD, FLAME_WALL, FLAME_VENT, cratePiece, boulderPiece, slabPiece, bonePiece, vaseTablePiece, RUBBLE_VARIANTS, HOUSE_DOOR, SHOP_ROOF, SHOP_SIGN, SHOP_SIGN_CLEAR, ARENA_PIECES, SMALL_SHOP, SMALL_SHOP_SIGN, EAVES, DEPOT_FRONT, layered, recoloured,
   STONE_PILE, CORAL, SUPPLY_CACHE, bigPillarPiece, SUPPLY_CRATES, supplyMarked, PALISADE, COFFIN, STATUE_SMALL, TORCH_UNLIT, COLOUR_BLIND,
 } from '../icons/sprites'
-import { applyChanges, arrivalTurn, beforeBuilding, doorMat, sceneryHouse, visitable, atStart, closedRooms, covers, describePotEffect, digAt, inTheFog, mapSteps, noteOn, notesOn, objectsAt, opensNotes, resolveTile, rowCodes, sameTile, terrainAt, terrainInfo, terrainName, tileKey, tilesInRadius, WATER_CODES, wholeBridgeBoxes, wideBridgeSpans, withStandIns, withSwitchWalls } from '../logic/maps'
+import { applyChanges, arrivalTurn, beforeBuilding, doorMat, sceneryHouse, visitable, atStart, closedRooms, covers, describePotEffect, digAt, inTheFog, mapSteps, noteOn, notesOn, objectsAt, opensNotes, resolveTile, rowCodes, sameChange, sameTile, terrainAt, terrainInfo, terrainName, tileKey, tilesInRadius, WATER_CODES, wholeBridgeBoxes, wideBridgeSpans, withStandIns, withSwitchWalls } from '../logic/maps'
 import { VOID_COLOUR, visibleFills } from '../logic/mapFills'
 import { paintedPlace } from '../logic/paintedHouses'
 import { setSideStoryShown, useSideStories } from '../logic/sideStories'
@@ -2700,6 +2700,20 @@ export function MapViewer({ set }: { set: MapSet }) {
   )
   const unseen = fogged?.unseen
   const sight = fogged?.seen
+  // The tiles drawn as a gate the chapter opens, as the map starts, and the changes that open each.
+  const gates = useMemo(() => {
+    const out = new Map<string, string[]>()
+    for (let y = 1; y <= cast.height; y++)
+      for (let x = 1; x <= cast.width; x++) {
+        const t: Tile = [x, y]
+        if (!rampartGate(cast, t)) continue
+        const ids = cast.changes
+          .filter((c) => c.trigger === 'event' && (c.patch ?? []).some((p) => sameTile(p.tile, t) && p.becomes[0] !== 'w'))
+          .map((c) => c.id)
+        if (ids.length) out.set(tileKey(t), ids)
+      }
+    return out
+  }, [cast])
   // A closed room under its roof hides what's in it, as the game draws it, until a door into it opens (previewed).
   const closed = useMemo(() => (REVEAL ? new Set<string>() : closedRooms(seen)), [seen])
   const shown = useMemo(() => {
@@ -2756,10 +2770,14 @@ export function MapViewer({ set }: { set: MapSet }) {
       setStep((s) => (s >= at ? at - 1 : at))
       return
     }
+    // A door of several tiles opens as one (`sameChange`): its every tile's mark goes with it.
     setPreviewing((prev) => {
       const next = new Set(prev)
-      if (next.has(id)) next.delete(id)
-      else next.add(id)
+      const on = !next.has(id)
+      for (const one of sameChange(map, id)) {
+        if (on) next.add(one)
+        else next.delete(one)
+      }
       return next
     })
   }
@@ -3032,6 +3050,7 @@ export function MapViewer({ set }: { set: MapSet }) {
             difficulty={difficulty}
             tile={selected}
             closed={closed}
+            gates={gates}
             potsBroken={potsBroken}
             previewing={active}
             arrivals={arrivals}
@@ -4312,6 +4331,7 @@ function TileInfo({
   difficulty,
   tile,
   closed,
+  gates,
   potsBroken,
   previewing,
   arrivals,
@@ -4334,6 +4354,8 @@ function TileInfo({
   tile: Tile | null
   /** The closed rooms' tiles (closedRooms): what's in them isn't shown. */
   closed: Set<string>
+  /** Each tile drawn as a gate the chapter opens, as the map starts: the changes that open it (any of its tiles opens it). */
+  gates: Map<string, string[]>
   potsBroken: boolean
   previewing: Set<string>
   arrivals: ShownArrival[]
@@ -4387,10 +4409,12 @@ function TileInfo({
   const trap = objects.find((o) => o.type === 'trap')
   const inFog = map.fog && !torchLight(map, previewing).has(tileKey(tile)) && !sight?.has(tileKey(tile))
   const inZone = (z: [number, number, number, number]) => tile[0] >= z[0] && tile[0] <= z[2] && tile[1] >= z[1] && tile[1] <= z[3]
+  // A gate's every tile says what opens it, not only the tile its change is marked on (the user, 2026-12-24: The Binding Blade's 22).
+  const opensGate = gates.get(tileKey(tile)) ?? []
   const changes = map.changes.filter((c) =>
     c.wide
       ? (c.patch ?? []).some((p) => sameTile(p.tile, tile)) || (c.zone !== undefined && inZone(c.zone))
-      : sameTile(resolveTile(c.tile, difficulty), tile),
+      : sameTile(resolveTile(c.tile, difficulty), tile) || opensGate.includes(c.id),
   )
   const fixedHere = map.forced?.find((f) => f.tile && sameTile(f.tile, tile))
   const isStart = map.starts.some((t) => sameTile(t, tile)) || (!!map.corrinStart && sameTile(map.corrinStart, tile)) || !!fixedHere

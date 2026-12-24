@@ -175,6 +175,21 @@ export function tilesInRadius(map: ChapterMap, [cx, cy]: Tile, radius: number): 
   return out
 }
 
+/** The changes that are one thing with this one, previewed together: a door two tiles wide or more, its every tile a door of its own
+ * that opens them all (The Sacred Stones' Fort Rigwald, The Blazing Blade's paired doors), or one room two areas open: the same
+ * patch, each one's tile in it (the user, 2026-12-24: opening one left the others' marks). */
+export function sameChange(map: ChapterMap, id: string): string[] {
+  const c = map.changes.find((o) => o.id === id)
+  if (!c || c.trigger !== 'event' || c.wide || !c.patch?.length) return [id]
+  const key = (o: MapChange) =>
+    (o.patch ?? []).map((p) => `${tileKey(p.tile)}=${p.becomes}`).sort().join(' ')
+  const own = key(c)
+  const inPatch = (o: MapChange) => c.patch!.some((p) => sameTile(p.tile, o.tile.default))
+  return map.changes
+    .filter((o) => o.id === id || (o.trigger === 'event' && !o.wide && o.turn === c.turn && inPatch(o) && key(o) === own))
+    .map((o) => o.id)
+}
+
 /** The map as it looks with the given changes applied (each one's terrain patch laid over the base grid): a turn's changes first,
  * in turn order, since each is made on the map as the turns before left it. */
 export function applyChanges(map: ChapterMap, active: Set<string>, extra: NonNullable<MapChange['patch']> = []): ChapterMap {
