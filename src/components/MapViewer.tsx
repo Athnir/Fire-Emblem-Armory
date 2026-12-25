@@ -675,11 +675,16 @@ function rooftopOf(map: ChapterMap, [x, y]: Tile) {
   const houses = map.rooftops?.houses
   const same = (n: Tile) => roofAt(map, n) && (!houses || houses[tileKey(n)] === houses[tileKey([x, y])])
   const up = same([x, y + 1]), down = same([x, y - 1]), left = same([x - 1, y]), right = same([x + 1, y])
-  const row = !down ? 2 : !up ? 0 : 1
-  const col = !left && right ? 0 : !right && left ? 2 : 1
-  const place = 'abcdefghi'[row * 3 + col] as keyof typeof ROOFTOP_PIECES
-  if (row === 2 && y > 1 && doorMat(map, [x, y - 1])) return ROOFTOP_DOORS[place as 'g' | 'h' | 'i']
-  return ROOFTOP_PIECES[place]
+  const door = !down && y > 1 && doorMat(map, [x, y - 1])
+  const piece = (row: number, col: number) => {
+    const place = 'abcdefghi'[row * 3 + col] as keyof typeof ROOFTOP_PIECES
+    return door && row === 2 ? ROOFTOP_DOORS[place as 'g' | 'h' | 'i'] : ROOFTOP_PIECES[place]
+  }
+  // Each quarter edged on the side it faces out from, so a house one tile wide or tall is edged on both sides (the user, 2026-12-25:
+  // Radiant Dawn's Part 1 Ch.1 and Ch.3 had houses missing their outline).
+  const top = !up ? 0 : 1, bottom = !down ? 2 : 1, l = !left ? 0 : 1, r = !right ? 2 : 1
+  if ((up || down) && (left || right)) return piece(!down ? 2 : !up ? 0 : 1, !left ? 0 : !right ? 2 : 1)
+  return quartered(`rooftop${door ? 'd' : ''}${top}${bottom}${l}${r}`, piece(top, l), piece(top, r), piece(bottom, l), piece(bottom, r))
 }
 
 /** A piece made of four others' quarters, one palette: `tl`'s top-left, `tr`'s top-right, `bl`'s bottom-left and `br`'s bottom-right, so a
@@ -1734,15 +1739,16 @@ function GroundDetail({ code: given, fill, X, Y, x, y, scales }: { code: Terrain
   if (code === 't5')
     // Treasure (the game's 財宝: the 3D map's gold heaped on the floor): coins lying edge to edge in staggered rows, so a hoard of
     // tiles reads as one (the user's call), a glint here and there.
+    // Kept within its tile (the user, 2026-12-25: they hung over the hoard's edge), the halves meeting their neighbours' across it.
     return (
-      <>
+      <svg x={X} y={Y} width={10} height={10} overflow="hidden">
         {COINS.map(([cx, cy], i) => (
           <g key={i}>
-            <ellipse cx={X + cx} cy={Y + cy} rx={1.15} ry={0.75} fill="#e3b02e" stroke="#8a6414" strokeWidth={0.25} />
-            {(i + v) % 4 === 0 && <ellipse cx={X + cx - 0.3} cy={Y + cy - 0.2} rx={0.4} ry={0.22} fill="#ffe489" />}
+            <ellipse cx={cx} cy={cy} rx={1.15} ry={0.75} fill="#e3b02e" stroke="#8a6414" strokeWidth={0.25} />
+            {(i + v) % 4 === 0 && <ellipse cx={cx - 0.3} cy={cy - 0.2} rx={0.4} ry={0.22} fill="#ffe489" />}
           </g>
         ))}
-      </>
+      </svg>
     )
   if (code === 't9')
     // A carpet: a woven lozenge on each tile, a gold knot at its heart.
@@ -3168,6 +3174,66 @@ export function MapViewer({ set }: { set: MapSet }) {
   )
 }
 
+/** A zone's outline: a line along each side of its tiles that faces out of it, like a fence round it (the user, 2026-12-25: not every
+ * tile outlined), none along the map's own edge where the zone is more than a tile. [x1, y1, x2, y2] in the drawing's units. */
+function zoneSides(map: ChapterMap, tiles: Tile[]): [number, number, number, number][] {
+  const inZone = new Set(tiles.map(tileKey))
+  const edge = tiles.length > 1
+  const out: [number, number, number, number][] = []
+  for (const [x, y] of tiles) {
+    const X = GUTTER + (x - 1) * CELL
+    const Y = (map.height - y) * CELL
+    if (!inZone.has(tileKey([x, y + 1])) && !(edge && y === map.height)) out.push([X, Y, X + CELL, Y])
+    if (!inZone.has(tileKey([x, y - 1])) && !(edge && y === 1)) out.push([X, Y + CELL, X + CELL, Y + CELL])
+    if (!inZone.has(tileKey([x - 1, y])) && !(edge && x === 1)) out.push([X, Y, X, Y + CELL])
+    if (!inZone.has(tileKey([x + 1, y])) && !(edge && x === map.width)) out.push([X + CELL, Y, X + CELL, Y + CELL])
+  }
+  return out
+}
+
+/** A zone's fence line: its colour, over a dark line in the colour-blind look with its dashes. */
+function ZoneLine({ sides, colour, width, line }: { sides: [number, number, number, number][]; colour: string; width: number; line?: Line }) {
+  return (
+    <g pointerEvents="none" strokeLinecap="square">
+      {line && sides.map(([x1, y1, x2, y2], i) => <line key={`u${i}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#0a0a0a" strokeOpacity={0.75} strokeWidth={width + 0.9} />)}
+      {sides.map(([x1, y1, x2, y2], i) => (
+        <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={line?.colour ?? colour} strokeWidth={line ? width + 0.3 : width} strokeDasharray={line?.dash} />
+      ))}
+    </g>
+  )
+}
+
+/** An effect laid over an area, tile by tile (Fates' Chamber, Conquest 25's healing hall; Engage's fog, water, stone, miasma and frost),
+ * drawn as one zone: its outline, and its badge on one tile (the user, 2026-12-25: a zone, not a badge on every tile). */
+const ZONE_FAMILY: Partial<Record<TerrainCode, string>> = { hc: 'hc', ea: 'fog', eb: 'fog', ec: 'water', ed: 'water', ee: 'stone', eg: 'miasma', eh: 'miasma', ei: 'frost' }
+const ZONE_COLOUR: Record<string, string> = { hc: '#2dd4bf', fog: '#cbd5e1', water: '#60a5fa', stone: '#d6d3d1', miasma: '#c084fc', frost: '#bae6fd' }
+function badgeZones(map: ChapterMap): { zones: { family: string; tiles: Tile[] }[]; quiet: Set<string> } {
+  const zones: { family: string; tiles: Tile[] }[] = []
+  const quiet = new Set<string>()
+  const family = (t: Tile) => (t[0] >= 1 && t[1] >= 1 && t[0] <= map.width && t[1] <= map.height ? ZONE_FAMILY[terrainAt(map, t)] : undefined)
+  const seen = new Set<string>()
+  for (let y = map.height; y >= 1; y--)
+    for (let x = 1; x <= map.width; x++) {
+      const f = family([x, y])
+      if (!f || seen.has(tileKey([x, y]))) continue
+      const tiles: Tile[] = [[x, y]]
+      seen.add(tileKey([x, y]))
+      for (let i = 0; i < tiles.length; i++) {
+        const [tx, ty] = tiles[i]
+        for (const n of [[tx + 1, ty], [tx - 1, ty], [tx, ty + 1], [tx, ty - 1]] as Tile[])
+          if (!seen.has(tileKey(n)) && family(n) === f) {
+            seen.add(tileKey(n))
+            tiles.push(n)
+          }
+      }
+      if (tiles.length < 2) continue
+      zones.push({ family: f, tiles })
+      // Its badge on its first tile (top left) alone.
+      for (const t of tiles.slice(1)) quiet.add(tileKey(t))
+    }
+  return { zones, quiet }
+}
+
 export function MapGrid({
   map,
   unseen,
@@ -3208,6 +3274,7 @@ export function MapGrid({
   const tiles: Tile[] = []
   for (let y = map.height; y >= 1; y--) for (let x = 1; x <= map.width; x++) tiles.push([x, y])
   const dark = new Set((map.dark ?? []).map(tileKey))
+  const effectZones = badgeZones(map)
   const under = groundUnder(map)
   const snowyMap = snowy(map)
   const underRock = new Map<string, TerrainCode>()
@@ -3463,6 +3530,7 @@ export function MapGrid({
               // A scripted gate is drawn in place of the wall's own mark (Thracia 776's cracked wall that gives way as a gate).
               !gate &&
               spriteOf(map, letter, t) &&
+              !(BADGE_TERRAIN.has(letter) && effectZones.quiet.has(tileKey(t))) &&
               (BADGE_TERRAIN.has(letter) || (trail && letter === 'bl') || (letter === 'wz' && !!map.decor?.[tileKey(t)]) ? (
                 <SpriteG sprite={stairsOn(spriteOf(map, letter, t)!, fill)} x={X} y={Y} size={5} />
               ) : (
@@ -3522,7 +3590,14 @@ export function MapGrid({
         return <Railing key={`rail${x},${y}${side}`} x1={x1} y1={y1} x2={x2} y2={y2} />
       })}
 
-      {map.objectives.flatMap((o) =>
+      {/* A multi-tile objective is a zone: one fence line round it (the user, 2026-12-25: Radiant Dawn's Part 3 Ch.13). */}
+      {map.objectives.filter((o) => o.type !== 'burn' && o.tiles.length > 1).map((o, i) => (
+        <ZoneLine key={`objzone${i}`} sides={zoneSides(map, o.tiles)} colour="#38bdf8" width={1.2} line={cb ? CB_LINE.objective : undefined} />
+      ))}
+      {effectZones.zones.map((z, i) => (
+        <ZoneLine key={`effzone${i}`} sides={zoneSides(map, z.tiles)} colour={ZONE_COLOUR[z.family]} width={0.8} />
+      ))}
+      {map.objectives.filter((o) => o.type === 'burn' || o.tiles.length === 1).flatMap((o) =>
         o.tiles.map((t) =>
           o.type === 'burn' ? (
             <g key={`burn${tileKey(t)}`} pointerEvents="none">
@@ -3687,7 +3762,7 @@ export function MapGrid({
             const [x, y, w, h] = [px(l) + 0.5, py(t) + 0.5, (r - l + 1) * CELL - 1, (t - b + 1) * CELL - 1]
             return (
               <g key={`room${si}:${l},${b}`} pointerEvents="none">
-                <rect x={x} y={y} width={w} height={h} fill={color} fillOpacity={ROOM_TINT[shown]} stroke={color} strokeWidth={0.6} />
+                <rect x={x} y={y} width={w} height={h} fill={color} fillOpacity={ROOM_TINT[shown]} />
                 {shown === 'red' && <rect x={x} y={y} width={w} height={h} fill="url(#cb-hatch)" />}
               </g>
             )
@@ -3701,13 +3776,22 @@ export function MapGrid({
               height={(t - b + 1) * CELL - 1}
               fill={color}
               fillOpacity={ROOM_TINT[shown]}
-              stroke={color}
-              strokeWidth={0.6}
               pointerEvents="none"
             />
           )
         }),
       )}
+      {/* Each colour's rooms one zone, outlined along their outside edge (the user, 2026-12-25: Revelation 21's red and blue). */}
+      {(map.rooms ?? []).map((set, si) => {
+        const swapped = map.changes.some((c) => c.swapsRooms && previewing.has(c.id))
+        const shown = swapped ? (set.color === 'red' ? 'blue' : 'red') : set.color
+        const tiles = set.rects.flatMap(([l, b, r, t]) => {
+          const out: Tile[] = []
+          for (let x = l; x <= r; x++) for (let y = b; y <= t; y++) out.push([x, y])
+          return out
+        })
+        return <ZoneLine key={`roomzone${si}`} sides={zoneSides(map, tiles)} colour={ROOM[shown]} width={0.8} />
+      })}
 
       {(map.foeGroups ?? []).flatMap((g, gi) =>
         g.tiles.map((t) => cb ? (

@@ -1095,7 +1095,10 @@ def build_chapter(game, terrain, n, section=None):
         return [t for cells in rooms.values() if cells & near for t in sorted(cells)]
 
     def room_patch(door):
-        return [{'tile': tile(t), 'becomes': after[t]} for t in room_behind(door) if on_map(t)]
+        # Another door under the roof stays shut: opening one opens the roofs, not the other doors (DoorOpen opens builds of flag
+        # 0x800 only; Ch.27's three ways in, the user, 2026-12-25).
+        return [{'tile': tile(t), 'becomes': after[t]} for t in room_behind(door)
+                if on_map(t) and (t == door or grid[t[1] - y0][t[0] - x0] != 'd')]
     fragile = set()
     for hh in handlers:
         for fn, a in own[hh['i']]:

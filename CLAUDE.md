@@ -834,7 +834,7 @@ new game, so the same fixes don't have to be caught again. When the user settles
   user's call: not a tall silo; `rj`-`rr`), as are those the user turns (`SIDE_ON`); a building the 3D map shows as two is split
   (`SPLITS`; Path of Radiance's Ch.14's two houses in its corner, the one's roof never running into the other's wall: the user), and one of a single tile is a market stall (Path of Radiance's, the user's call); a town packed so close that only
   its roofs show is drawn as rooftops joining tile to tile, a door only over a place to visit, chimneys where the user puts them, a
-  church's front row kept (`ROOFTOPS`: Radiant Dawn's Part 1 Prologue, Ch.1 and Ch.3, the user's calls), an edge between two
+  church's front row kept (`ROOFTOPS`: Radiant Dawn's Part 1 Prologue, Ch.1 and Ch.3, the user's calls), a house one tile wide or tall edged on both sides (the user, 2026-12-25: not missing its outline), an edge between two
   houses where the game's house models part them (`house_models`), or where the user marks which tiles make each (`data-raw/tellius-house-marks.json`; a tile marked 0 is no house but odds and ends, the
   user's call), a wall a house's or market's model stands on drawn as that house's roof or its stalls, with a railing along each
   side it meets open ground (no unit enters it, fliers included; the Prologue's, the user's call: a railing, not a fliers' mark), its bare walls the
@@ -843,7 +843,7 @@ new game, so the same fixes don't have to be caught again. When the user settles
   (`ka`-`ki`) and a prison camp's barracks (`pa`-`pi`) whole the same way, and a fountain's basin (`fa`-`fi`: the Endgame's
   courtyard) and a fort standing whole, a solid block of the game's 砦 with its gate (`ca`-`ci`, Lonely Isle's; a fort that walls in
   a yard stays walls), the user's calls; a watchtower (`o9`) and the game's treasure (財宝: gold heaped on the floor, its coins joining tile to tile, `t5`, the
-  user's call) as themselves; a bridge the 3D map builds of stone as stone, its ground at both ends paving (`t8`, `gb`: the Great
+  user's call; each tile's coins kept within it, the user, 2026-12-25) as themselves; a bridge the 3D map builds of stone as stone, its ground at both ends paving (`t8`, `gb`: the Great
   Bridge and Radiant Dawn's Part 3 Ch.11, the user's calls); a wall the 3D map shows as a barrier of light as one (`wu`, the wall's
   stats: Radiant Dawn's Part 4 Endgame (2)); the Tower's Defense and Resistance floors as the hall's own flagstone with an emblem
   laid in it as a pattern joining tile to tile, a design of its own per map (the user's call: icons were too busy), its healing floors a
@@ -986,7 +986,9 @@ new game, so the same fixes don't have to be caught again. When the user settles
   - Plain tiles (ground, void, bridge, building) are colour only.
   - A throne has no icon: a boss nearly always sits on it, and the two would clash. A tile that works exactly like another uses
     its icon (Fates' Cushion is a fort in all but looks); a floor covering most of a map gets its icon as a small badge (the
-    Tower's floors, Ryoma's healing hall).
+    Tower's floors). An effect laid over an area tile by tile (Fates' Chamber, Conquest 25's healing hall; Engage's fog, water, stone,
+    miasma and frost) is one zone: a line in its colour along its outside edge and its badge on one tile (the user, 2026-12-25: a zone,
+    not a badge on every tile).
   - Terrain that works the same is merged (all mountains; stone and wood bridges), unless the map's colours tell the kinds
     apart (Path of Radiance keeps river, sea and pond, and trail and coast, apart: the user's call), and stairs keep their icon
     even where they play as plain, and steps the art draws where the game says floor are drawn as stairs too, over the floor's numbers
@@ -1019,7 +1021,8 @@ new game, so the same fixes don't have to be caught again. When the user settles
     between two closed rooms aren't (the user, 2026-12-24, Shadow Dragon's 17x; New Mystery's the same). A roof
     joined to another opens with it, as the game gathers them (Path of Radiance, main.dol 0x80046424: from a roof, the one covering
     the tile past the middle of each side whose flags hold its own and 0x200000; Ch.27's three roofs over its upper halls one, the
-    user, 2026-12-24). A change's mark inside a closed room isn't shown until the room opens, and one set off elsewhere is marked
+    user, 2026-12-24); another door under the joined roof stays shut, as the game opens roofs and not doors (the user, 2026-12-25).
+    A change's mark inside a closed room isn't shown until the room opens, and one set off elsewhere is marked
     there (`set_off_at`: its area's tile, a seize point; Lyn 6's middle room, The Binding Blade's 24, Shadow Dragon's 17x, New
     Mystery's 14: the user, 2026-12-24); a closed tile's panel says only what opens it.
   - **Revelation's darkness shows only the section you're in** (the user, 2026-12-24): solid black, hiding what's under it as a closed
@@ -1291,7 +1294,9 @@ new game, so the same fixes don't have to be caught again. When the user settles
   turn 5, not into the sea). The GBA games' are built in turn order (`gba_doors.in_turn_order`), an undo of an earlier script's
   change (The Sacred Stones' 0x2721) putting back the map's own tiles.
 - **Objectives:**
-  - Seize, escape, arrive and defend are the blue outline.
+  - Seize, escape, arrive and defend are the blue outline: one tile a square, a zone of several one line along its outside edge, like a
+    fence round it, none along the map's own edge (the user, 2026-12-25: Radiant Dawn's Part 3 Ch.13, not every tile outlined); the
+    same for Revelation 21's red and blue rooms, each colour's one zone.
   - Any other kind gets its own look (RD 3-3's supplies to burn: boxes heaped up with an orange outline, and a toggle on the tile
     that shows them burning, the sacks alight: the user's call).
   - Exit tiles say who leaves by them; drop the exit if nobody uses it.
