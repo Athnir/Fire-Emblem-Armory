@@ -71,8 +71,9 @@ forge slots). Shadow Dragon's layouts where the tables match (`data-raw/fe11/REA
   the view beyond the map (`wy`); weather layers (snow, sand, mist) aren't drawn.
 - **Closed rooms** (`rooms_of`, `changes_of`): the map file's room grid (+0x14). Its rooms are drawn roughly, a room a door opens
   taking in tiles outside it (Chapter 16's throne room: the corridor beside it and the moat beyond the castle's north wall; Chapters
-  6, 17 and 20 the same), so only what a unit can't reach from outside without a door, and the walls facing what it can, are under
-  the roof (the user, 2026-12-24). A room a script unroofs (Chapter 14's) keeps the whole grid: its way in is open.
+  6, 17 and 20 the same), so what a unit reaches from outside without a door isn't under the roof (the user, 2026-12-24); a room a
+  script unroofs (Chapter 14's) keeps its grid, its way in open. Any room's wall facing somewhere a unit can stand, a corner's too,
+  isn't under it either: only the inside is (Shadow Dragon's the same, `scripts/build-fe11-maps.py`).
 - **Placements** (`dispos/`, 88-byte records): +0 person, +2 class, +4 / +6 where it enters / stands, +8 army, +9 level, +0xa its growth
   level, +0x0c attributes OR'd into the unit, +0x10 five items (u16 item, u16 flags), +0x2c flags, +0x30-+0x3c its AI's routines,
   +0x40-+0x4c their parameters. A record's mode gate (+0x2c, overlay 00 0x2205b5c): 0x400 Hard and up, 0x800 Maniac and up, 0x1000

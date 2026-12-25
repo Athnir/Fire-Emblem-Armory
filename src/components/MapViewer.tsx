@@ -10,7 +10,7 @@ import { TERRAIN_CODES, type TerrainCode } from '../data/maps/terrainCodes'
 import { PixelIcon, SpriteG } from '../icons/PixelSprite'
 import type { Sprite } from '../icons/sprites'
 import {
-  ACID_BOG, ALLY, ARROW_TRAP, BALLISTA, GAS_VENT, BOULDER, CALTROPS, COAST, COMMON_PARTNER, FISSURE, MUCK, PARTNER, SIGIL, TRAIL, WARD, BURIED, EVENT_TILE, CAPTURE_BADGE, STEAL_BADGE, CASTLE, CHEST, COMMON_ALLY, COMMON_ENEMY, COMMON_PAIR, CRACK, DOOR, DROP_BADGE, DRAGON_VEIN, FORT, GATE, HEAL, HOUSE, JOINER, LEDGE, NAMED_ENEMY, PILLAR, PIT,
+  ACID_BOG, ALLY, ARROW_TRAP, BALLISTA, GAS_VENT, BOULDER, CALTROPS, COAST, COMMON_PARTNER, FISSURE, MUCK, PARTNER, SIGIL, TRAIL, WARD, BURIED, EVENT_TILE, CAPTURE_BADGE, STEAL_BADGE, CASTLE, CHEST, COMMON_ALLY, COMMON_ENEMY, COMMON_PAIR, CRACK, DOOR, DROP_BADGE, DRAGON_VEIN, FORT, GATE, HEAL, HOUSE, JOINER, LEDGE, NAMED_ENEMY, PILLAR, PIT, HIDDEN_PIT,
   REINFORCEMENT, NAMED_REINFORCEMENT, BOSS_REINFORCEMENT, RUBBLE, SKULL, SNOW_PEAK, STAIRS, SUPPLIES, TORCH, FLAME, HEAL_FLOOR, DEF_FLOOR, RES_FLOOR, SPIKES, TREE, THICK_WOOD, THICKET, CHURCH, OLD_GATE, GATEWAY, RUBBLE_WALL, ICE_BLOCK, VASE_MEDICINE, VASE_POISON, ARMORY, VENDOR, SECRET_SHOP, ARENA, PEAK,
   BULWARK, GRAVE, FELL_FLOOR, SHINY, COTTAGE, SNAG, CREST_STONE, HEALTH_PIPS, FLOOR_TRAP, ONAGER, FIRE_ORB,
   FOG, PUDDLE, STONE_PILLARS, MIASMA, FROST, TUNNEL, VILLAGE_PIECES, VILLAGE_VARIANTS, CASTLE_PIECES, TOWN_HOUSE, MOUNTAIN, LAVA_CRACK, BARREL, BONES,
@@ -3620,7 +3620,9 @@ export function MapGrid({
         }
         if (c.trigger === 'trap') {
           // A hidden pit (Path of Radiance Ch.23): its lid until previewed as sprung, then the hole it leaves.
-          return previewing.has(c.id) ? null : <SpriteG key={c.id} sprite={PIT} x={px(x)} y={py(y)} />
+          // Unsprung, the ground it hides under with only a trapdoor's faint seam; sprung, its patch makes it the hole (the user,
+          // 2026-12-24: the bridge, then the hole).
+          return previewing.has(c.id) ? null : <SpriteG key={c.id} sprite={HIDDEN_PIT} x={px(x)} y={py(y)} opacity={0.55} />
         }
         return <SpriteG key={c.id} sprite={DRAGON_VEIN} x={px(x)} y={py(y)} className="animate-pulse" />
       })}
@@ -3999,7 +4001,7 @@ function Legend({
   if (ownGround.some((o) => doorMat(map, o.tile)) || codes.has('oc') && map.grid.some((row, i) =>
     rowCodes(row).some((c, x) => c === 'oc' && doorMat(map, [x + 1, map.height - i]))))
     items.push({ label: map.walledVillages ? 'Village to visit (at the door mat before its gate)' : 'House to visit (at its door mat)', sprite: DOOR_MAT })
-  if (map.changes.some((c) => c.trigger === 'trap' && !c.zone)) items.push({ label: 'Hidden pit (tap it)', sprite: PIT })
+  if (map.changes.some((c) => c.trigger === 'trap' && !c.zone)) items.push({ label: 'Hidden pit: the ground until it springs, then a hole (tap it)', sprite: HIDDEN_PIT })
   // An area to search is a dig area; an item hidden on one tile (Awakening's Paralogue 14) is only a hidden item.
   const hidden = map.objects.filter((o) => o.type === 'hidden')
   if (hidden.length)

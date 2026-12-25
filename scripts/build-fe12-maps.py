@@ -1597,7 +1597,11 @@ def changes_of(ch, start_names):
                 reached.add(n)
                 todo.append(n)
     closed -= reached
-    closed -= {t for t in closed if ch.rooms[t] in door_rooms and not walkable(t) and any(n not in closed and walkable(n) for n in beside(t))}
+    # A room's walls that face somewhere a unit can stand show, a script's room's too: only its inside is under the roof (the user,
+    # 2026-12-24, Shadow Dragon's 17x: the wall a door is set in is seen; the walls between two closed rooms aren't).
+    around = [(dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy]  # a corner's wall faces it too
+    closed -= {t for t in closed if not walkable(t) and any(
+        ch.inside(n) and n not in closed and walkable(n) for n in ((t[0] + dx, t[1] + dy) for dx, dy in around))}
 
     # What the chapter's handlers change during the battle, and when: game tile -> [(words, state, kind, whom they name)].
     scripted = defaultdict(list)

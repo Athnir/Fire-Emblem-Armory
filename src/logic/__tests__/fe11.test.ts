@@ -224,8 +224,20 @@ describe("Shadow Dragon's map changes", () => {
     // The map file's room grid (+0x14): every room closed as the map loads, fliers barred too, until a door into it opens.
     expect(Object.values(FE11_TERRAIN.ws!.move).every((c) => c === null)).toBe(true)
     expect(FE11_MAPS.filter((m) => m.grid.join('').match(/../g)!.includes('ws')).map((m) => m.id)).toEqual(['fe11-17x', 'fe11-19'])
-    // Chapter 19's ten doors: the two nearest the start share its biggest room.
-    expect(map('fe11-19').changes.map((c) => c.patch!.length)).toEqual([35, 35, 18, 18, 18, 18, 18, 18, 18, 18])
+    // Chapter 19's ten doors: the two nearest the start share its biggest room. Only a room's inside is under its roof, the walls
+    // facing open ground seen (the user, 2026-12-24), so a door opens itself and the floor behind it.
+    expect(map('fe11-19').changes.map((c) => c.patch!.length)).toEqual([11, 11, 6, 6, 6, 6, 6, 6, 6, 6])
+    for (const id of ['fe11-17x', 'fe11-19']) {
+      const m = map(id)
+      for (let y = 1; y <= m.height; y++)
+        for (let x = 1; x <= m.width; x++) {
+          if (at(id, [x, y]) !== 'ws') continue
+          // No roof over a wall that faces open ground, a corner's included.
+          const near = [-1, 0, 1].flatMap((dx) => [-1, 0, 1].map((dy) => [x + dx, y + dy] as Tile))
+          const wall = m.changes.some((c) => c.patch?.some((p) => p.tile.join() === `${x},${y}` && p.becomes[0] === 'w'))
+          if (wall) expect(near.some(([a, b]) => { const c = at(id, [a, b]); return c !== undefined && c !== 'ws' && c[0] === 't' }), `${id} ${x},${y}`).toBe(false)
+        }
+    }
     for (const id of ['fe11-17x', 'fe11-19']) {
       const m = map(id)
       const opened = new Set(m.changes.flatMap((c) => c.patch!.map((p) => p.tile.join())))

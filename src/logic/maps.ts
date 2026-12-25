@@ -410,7 +410,8 @@ export function atStart(map: ChapterMap): ChapterMap {
     // A map change an arrival makes (Genealogy's "When Group 3 arrives: thicket becomes forest") waits for it; a boulder keeps its
     // path to itself.
     changes: map.changes
-      .filter((c) => !/\bGroups? \d+ arrives?\b/.test(c.effect ?? ''))
+      // A hidden pit is a secret until it springs (Path of Radiance's Ch.23: the user, 2026-12-24); a trap's marked zone stays.
+      .filter((c) => !/\bGroups? \d+ arrives?\b/.test(c.effect ?? '') && !(c.trigger === 'trap' && !c.zone))
       .map((c) => (c.trigger === 'boulder' && !c.noPreview ? { ...c, noPreview: true as const } : c)),
   }
 }

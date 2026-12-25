@@ -1013,8 +1013,10 @@ new game, so the same fixes don't have to be caught again. When the user settles
     is in is open to you. The dev server's review captures (`?reveal`) show every closed room as it actually is, its floor as the
     door that opens it lays it, with what's in it (the user's call: a review checks the rooms, not a black block). A room a door opens
     covers only what's shut in: a game's room grid drawn roughly round it (New Mystery's Chapter 16, taking in the corridor beside its
-    throne room and the moat beyond the wall) leaves out what a unit reaches from outside without a door, and the walls facing it (the
-    user, 2026-12-24); a room a script unroofs keeps its grid (Chapter 14's: its way in is open, the roof is what bars it). A roof
+    throne room and the moat beyond the wall) leaves out what a unit reaches from outside without a door (the user, 2026-12-24); a room
+    a script unroofs keeps its grid (Chapter 14's: its way in is open, the roof is what bars it). Only a room's inside is under its
+    roof: a wall facing somewhere a unit can stand, a corner's too, is seen, the wall a door is set in among them, while the walls
+    between two closed rooms aren't (the user, 2026-12-24, Shadow Dragon's 17x; New Mystery's the same). A roof
     joined to another opens with it, as the game gathers them (Path of Radiance, main.dol 0x80046424: from a roof, the one covering
     the tile past the middle of each side whose flags hold its own and 0x200000; Ch.27's three roofs over its upper halls one, the
     user, 2026-12-24). A change's mark inside a closed room isn't shown until the room opens, and one set off elsewhere is marked
@@ -1036,8 +1038,9 @@ new game, so the same fixes don't have to be caught again. When the user settles
     An opening's changes are read through the functions it calls, a trick named by its tile alone too (Paralogue 2's moats, dry from the
     start on every route but the bottom one: X002.cmb; the user, in the game), and a pool its veins freeze drawn as ice (Revelation 26's
     Ice Patch).
-  - **Hidden traps** (Path of Radiance Ch.23's pits, Radiant Dawn's Part 3 Ch.11's on the same bridge: the user's "holes") show their
-    marker and preview one by one or all at once.
+  - **Hidden traps** (Path of Radiance Ch.23's pits, Radiant Dawn's Part 3 Ch.11's on the same bridge: the user's "holes") are the
+    ground they hide under, a trapdoor's faint seam over it, until previewed (one by one or all at once) as the hole they leave; under
+    the spoiler block they aren't shown at all (the user, 2026-12-24: the bridge, then the hole).
   - **Traps that go off on their own** (the GBA games' fire tiles, gas vents and arrow launchers) are marked on their tiles and say
     when they go off and what they do; what isn't traced goes under the map's unconfirmed notes. The GBA games' ballistae stand on
     ordinary ground, fired by an Archer or Sniper standing on them (class ability 0x80).

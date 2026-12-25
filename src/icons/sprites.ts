@@ -1995,6 +1995,25 @@ export const PIT: Sprite = {
   ],
 }
 
+/** A hidden pit not yet sprung (Path of Radiance's Ch.23, Radiant Dawn's Part 3 Ch.11): the ground it hides under, with only a
+ * trapdoor's faint seam, drawn faded over it (the user, 2026-12-24: the bridge until it springs, then the hole; not a hole from the
+ * start). */
+export const HIDDEN_PIT: Sprite = {
+  palette: { d: '#2a231c' },
+  rows: [
+    '..........',
+    '.dd.dd.dd.',
+    '.d......d.',
+    '..........',
+    '.d......d.',
+    '.d......d.',
+    '..........',
+    '.d......d.',
+    '.dd.dd.dd.',
+    '..........',
+  ],
+}
+
 /** A mountain trail (Def +1, Avo +10; slow for armour and horses): a winding footpath. */
 export const TRAIL: Sprite = {
   palette: { p: '#d8bf8a', d: '#6b5233' },
