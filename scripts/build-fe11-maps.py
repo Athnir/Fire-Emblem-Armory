@@ -935,7 +935,7 @@ def changes_of(ch, start_names):
                 continue
             if fn == 'RoofOpen':
                 if (a[0], a[1]) in ch.rooms:
-                    room_opens.append((ch.rooms[(a[0], a[1])], (a[0], a[1]), words))
+                    room_opens.append((ch.rooms[(a[0], a[1])], (a[0], a[1]), words, h['args'][:4] if t == AREA else None))
             elif len(a) > 2:
                 scripted[(a[0], a[1])].append((words, TT_STATE[fn], a[2], names))
 
@@ -1012,13 +1012,24 @@ def changes_of(ch, start_names):
                                  [{'tile': ch.app(t), 'becomes': code(ch.ids[t[1]][t[0]])} for t in room_tiles(rooms)]})
     assert not scripted, (ch.key, dict(scripted))
     # A roof a script lifts (Chapter 17x's throne room).
-    for room, (x, y), words in room_opens:
+    for room, (x, y), words, area in room_opens:
         if room in opened_rooms:
             continue
+        if area:
+            # Marked where it's set off, the area's tile nearest the room, not on the roof it lifts (the user, 2026-12-24).
+            x1, y1, x2, y2 = area
+            x, y = min(((a, b) for a in range(min(x1, x2), max(x1, x2) + 1) for b in range(min(y1, y2), max(y1, y2) + 1)),
+                       key=lambda t: ((t[0] - x) ** 2 + (t[1] - y) ** 2, t[1], t[0]))
         X, Y = ch.app((x, y))
+        patch = [{'tile': ch.app(t), 'becomes': code(ch.ids[t[1]][t[0]])} for t in room_tiles({room})]
+        # Rooms one area opens are one change (Chapter 14's three, from (19, 24)).
+        same = next((c for c in changes if c['id'] == f'room-{X}-{Y}'), None)
+        if same:
+            same['effect'] = f'Closed rooms: they open {words}.'
+            same['patch'] += patch
+            continue
         changes.append({'id': f'room-{X}-{Y}', 'trigger': 'event', 'tile': {'default': [X, Y]}, 'usableBy': '',
-                        'effect': f'A closed room: it opens {words}.',
-                        'patch': [{'tile': ch.app(t), 'becomes': code(ch.ids[t[1]][t[0]])} for t in room_tiles({room})]})
+                        'effect': f'A closed room: it opens {words}.', 'patch': patch})
     # A note naming someone who isn't on the map at the start says so first (the spoiler block leaves it out).
     out = []
     for note, names in notes:

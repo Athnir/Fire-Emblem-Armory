@@ -241,8 +241,11 @@ weapon's Mt is doubled. Weapon rank isn't used anywhere in hit, attack or the tr
   fliers only, over the Shack no one enters), doors, room roofs (`castleroof_*`, `mansionroof_*`), rocks (Stone over the ground
   they roll from), trap lids (Ch.23's pits: Bridge over a Hole) and Ch.17's ruins. Opening or destroying the model brings back
   the main layer (DoorOpen 0x8019f4a8, BuildDestruction 0x8019eaf4, InstantRoofOpen 0x8019f13c). An opening's
-  `InstantRoofOpen` opens one before the battle (Ch.12's gangplank). The app starts each map from the top layer: a door opens
-  the room whose roof covers or meets it, a razed village (`BuildDestruction` on the tile below the house) ruins its house, said in the village's note and never
+  `InstantRoofOpen` opens one before the battle (Ch.12's gangplank). Every one of them opens a model with those joined to it
+  (0x80046400 / 0x80046424, which the build-state routines call too: from a model, the one covering the tile one past the middle
+  of each of its sides, flags holding its own and 0x200000, recursively), so Ch.27's three roofs over its upper halls open as
+  one (`roof_groups`; the user, 2026-12-24). The app starts each map from the top layer: a door opens the room whose roof covers
+  or meets it, with the roofs joined to it, a razed village (`BuildDestruction` on the tile below the house) ruins its house, said in the village's note and never
   previewed (the user's call). A
   room under its roof is a wall to everyone until then: the table lets fliers onto a roof, but the user found no unit enters a
   closed room.

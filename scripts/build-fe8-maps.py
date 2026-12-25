@@ -663,15 +663,17 @@ def change_words(ch, e, patch, letters):
     return f'{when}: {what}.'
 
 
-def event_marker(e, patch, h):
-    """Where an event's change is marked: the changed tile nearest its area, else its middle."""
+def event_marker(e, patch, h, letters):
+    """Where an event's change is marked: the changed tile nearest its area, else its middle; one in a closed room where it's set
+    off (`gba_doors.set_off_at`)."""
     tiles = [t for t, _ in patch]
     if e['type'] == 11:
         x1, y1, x2, y2 = e['b'][:4]
         cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
     else:
         cx, cy = sum(x for x, _ in tiles) / len(tiles), sum(y for _, y in tiles) / len(tiles)
-    return gm.to_app(min(tiles, key=lambda t: ((t[0] - cx) ** 2 + (t[1] - cy) ** 2, t[1], t[0])), h)
+    best = min(tiles, key=lambda t: ((t[0] - cx) ** 2 + (t[1] - cy) ** 2, t[1], t[0]))
+    return gm.to_app(gba_doors.set_off_at(e, best, letters), h)
 
 
 def arrival_of(ch, e):
@@ -1485,7 +1487,7 @@ def main():
                     closings.update({tuple(gm.to_app(t, h)): turn_text(e) for t, _ in patch})
                 continue
             if patch:
-                m['changes'].append(gba_doors.event_change(event_marker(e, patch, h),
+                m['changes'].append(gba_doors.event_change(event_marker(e, patch, h, letters),
                                                            [(gm.to_app(t, h), encode(GAME, c)) for t, c in patch],
                                                            change_words(ch0, e, patch, before.get(id(e), letters)),
                                                            e['b'][0] if id(e) in before else None))

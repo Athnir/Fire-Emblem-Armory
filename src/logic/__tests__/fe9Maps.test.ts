@@ -666,3 +666,21 @@ describe("Path of Radiance's maps, the user's notes (2026-11-23)", () => {
     expect(b > g && g > r).toBe(true)
   })
 })
+
+describe("Ch.27's roofs over its upper halls (the user, 2026-12-24: one roof, not three)", () => {
+  const m = FE9_MAPS.find((o) => o.id === 'fe9-27')!
+  const room = m.grid.flatMap((row, r) => rowCodes(row).flatMap((c, x) => (c === 'ws' ? [`${x + 1},${m.height - r}`] : [])))
+
+  it('opens all of them from any of its three ways in, as the game gathers joined roofs (main.dol 0x80046424)', () => {
+    for (const id of ['break-6-23', 'break-17-26', 'break-28-23']) {
+      const patch = new Set(m.changes.find((c) => c.id === id)!.patch!.map((p) => p.tile.join()))
+      expect(room.every((t) => patch.has(t)), id).toBe(true)
+      expect([...patch].every((t) => { const [x, y] = t.split(',').map(Number); return x >= 1 && y >= 1 && x <= m.width && y <= m.height }), id).toBe(true)
+    }
+  })
+
+  it('draws the obstacles along its top edge as its castle walls', () => {
+    expect(m.looksAs?.['1,31']).toBe('w0')
+    expect(terrainName(m, [1, 31])).toBe('Obstacle')
+  })
+})

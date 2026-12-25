@@ -3031,6 +3031,7 @@ export function MapViewer({ set }: { set: MapSet }) {
         <div className="flex flex-col gap-2">
           <MapGrid
             map={shown}
+            closed={closed}
             burned={burned}
             unseen={unseen}
             sight={sight}
@@ -3138,8 +3139,11 @@ export function MapGrid({
   triggers,
   onSelect,
   burned = false,
+  closed,
 }: {
   map: ChapterMap
+  /** The closed rooms' tiles (and the darkness's): a change's mark on one isn't shown until it opens. */
+  closed?: Set<string>
   /** Supplies to burn shown alight. */
   burned?: boolean
   /** Tiles Thracia's fog keeps black (`inTheFog`): drawn over everything but the units. */
@@ -3554,8 +3558,9 @@ export function MapGrid({
       {map.changes.map((c) => {
         if (c.wide) return null
         const [x, y] = resolveTile(c.tile, difficulty)
-        // Nothing under the darkness shows, a change's mark included (the user, 2026-12-24).
-        if (dark.has(tileKey([x, y]))) return null
+        // Nothing under the darkness or a closed room's roof shows, a change's mark included (the user, 2026-12-24: The Blazing
+        // Blade's Lyn 6 had its middle room's marks on the roof; a change set off elsewhere is marked there, `set_off_at`).
+        if (dark.has(tileKey([x, y])) || closed?.has(tileKey([x, y]))) return null
         if (c.trigger === 'boulder') {
           // The boulder, and while previewed, the path it rolls down.
           const path = c.path ?? []
@@ -4458,7 +4463,8 @@ function TileInfo({
   const inZone = (z: [number, number, number, number]) => tile[0] >= z[0] && tile[0] <= z[2] && tile[1] >= z[1] && tile[1] <= z[3]
   // A gate's every tile says what opens it, not only the tile its change is marked on (the user, 2026-12-24: The Binding Blade's 22).
   const opensGate = gates.get(tileKey(tile)) ?? []
-  const changes = map.changes.filter((c) =>
+  // A closed room's tile says only what opens it (below), not what's marked in it (the user, 2026-12-24).
+  const changes = closed.has(tileKey(tile)) ? [] : map.changes.filter((c) =>
     c.wide
       ? (c.patch ?? []).some((p) => sameTile(p.tile, tile)) || (c.zone !== undefined && inZone(c.zone))
       : sameTile(resolveTile(c.tile, difficulty), tile) || opensGate.includes(c.id),

@@ -194,6 +194,22 @@ def what_opens(before, after):
     return ' and '.join(kinds) if kinds else 'the map changes'
 
 
+def set_off_at(e, mark, letters, areas=(11,), locations=(5, 6, 7, 8, 10)):
+    """Where a change marked inside a closed room (its tile 'Q' as the battle starts) is marked instead: where it's set off, the tile
+    of its area nearest the mark or its location's own tile (a seize point, a village), else it stays and the room hides it (the user,
+    2026-12-24: The Blazing Blade's Lyn 6 had the middle room's marks on its roof). Game coordinates, [y][x]."""
+    x, y = mark
+    if letters[y][x] != 'Q':
+        return mark
+    if e['type'] in areas:
+        x1, y1, x2, y2 = e['b'][:4]
+        tiles = [(a, b) for a in range(min(x1, x2), max(x1, x2) + 1) for b in range(min(y1, y2), max(y1, y2) + 1)]
+        return min(tiles, key=lambda t: ((t[0] - x) ** 2 + (t[1] - y) ** 2, t[1], t[0]))
+    if e['type'] in locations:
+        return e['b'][0], e['b'][1]
+    return mark
+
+
 def event_change(tile_app, patch_app, effect, turn=None):
     """The app's record for a change a chapter's script makes (tiles in the app's coordinates). `turn`: the turn it's made on, for
     a change a turn's script makes (its patch then made on the map as the turns before left it: in_turn_order)."""

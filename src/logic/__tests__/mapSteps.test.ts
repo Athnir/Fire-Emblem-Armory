@@ -96,3 +96,15 @@ describe('a door of several tiles opens as one (the user, 2026-12-24: opening on
     expect(find(FE7_MAPS, 'fe7-h-28').changes.map((c) => c.id)).not.toContain('door-14-10')
   })
 })
+
+describe('a change inside a closed room is marked where it is set off (the user, 2026-12-24)', () => {
+  it("puts Lyn 6's middle room on the tiles that open it, and The Binding Blade's 24's tower tops on their seize points", () => {
+    const l6 = find(FE7_MAPS, 'fe7-lyn-6')
+    expect(l6.changes.filter((c) => /stops in the area/.test(c.effect)).map((c) => c.tile.default)).toEqual([[9, 13], [17, 7]])
+    const c24 = find(FE6_MAPS, 'fe6-24')
+    for (const c of c24.changes.filter((o) => /seizes the seize point/.test(o.effect))) {
+      const [, x, y] = c.effect.match(/at \((\d+), (\d+)\)/)!
+      expect(c.tile.default, c.id).toEqual([Number(x), Number(y)])
+    }
+  })
+})

@@ -555,9 +555,45 @@ def border(mp):
 GOAL_MODELS = ('ascendancy', 'attainment', 'defense', 'secession')
 HOUSE_MODELS = ('house_', 'bar_')
 ROOF_MODELS = ('castleroof', 'mansionroof')
+# A roof joined to another opens with it (main.dol 0x80046424, which DoorOpen calls on the roof at its door): from each roof, the one
+# covering the tile one past the middle of each of its sides, whose flags hold all the first's and this one.
+JOINED_ROOF = 0x200000
 # The edge table (maplink, maplinkAbs): per tile, the sides a ground unit may leave by (0x8 up, 0x4 down, 0x1 left, 0x2 right,
 # in the game's top-down coordinates). maplink only binds ground units; maplinkAbs binds fliers too (Ch.17's section walls).
 EXIT = {(0, -1): 0x8, (0, 1): 0x4, (-1, 0): 0x1, (1, 0): 0x2}
+
+
+def roof_groups(mp, handlers, hcalls):
+    """{(x, y): roof group} for every tile under a closed roof: a roof and those joined to it, which a door opens together
+    (`JOINED_ROOF`: Ch.27's three roofs over its upper halls are one, the user, 2026-12-24, seen in the game)."""
+    w, h = struct.unpack_from('>2H', mp.data, 0)
+    d0, d1 = mp.named['mapbuilddesc'], mp.named['mapbuildinst']
+    descs = [(struct.unpack_from('>7I', mp.data, o)[6], mp.string(o + 0x1c)) for o in range(d0, d1, 0x20)]
+    inst_end = min(o for o, _ in mp.tables if o > d1)
+    roofs = []
+    for o in range(d1, inst_end, 12):
+        x, y, rot, idx, rx0, ry0, rx1, ry1 = mp.data[o:o + 8]
+        if idx >= len(descs):
+            continue
+        flags, name = descs[idx]
+        if flags & 0x800 and not flags & 0x10 and not rot & 3 and name.startswith(ROOF_MODELS):
+            sb = lambda v: v - 256 if v > 127 else v  # noqa: E731 (signed bytes, as the game reads them)
+            roofs.append((flags, sb(rx0), sb(ry0), sb(rx1), sb(ry1)))
+    group = list(range(len(roofs)))
+
+    def root(i):
+        while group[i] != i:
+            i = group[i]
+        return i
+    for i, (flags, x0, y0, x1, y1) in enumerate(roofs):
+        want = flags | JOINED_ROOF
+        mx, my = int((x0 + x1) / 2), int((y0 + y1) / 2)
+        for px, py in ((x0 - 1, my), (x1 + 1, my), (mx, y0 - 1), (mx, y1 + 1)):
+            for j, (f2, a0, b0, a1, b1) in enumerate(roofs):
+                if j != i and a0 <= px <= a1 and b0 <= py <= b1 and f2 & want == want:
+                    group[root(j)] = root(i)
+    return {(cx, cy): root(i) for i, (_, x0, y0, x1, y1) in enumerate(roofs)
+            for cy in range(max(0, y0), min(h - 1, y1) + 1) for cx in range(max(0, x0), min(w - 1, x1) + 1)}
 
 
 def top_layer(mp, handlers, hcalls, cells_only=False):
@@ -852,6 +888,10 @@ def crop_to(m, left, right, bottom, top):
     m['starts'] = [t for t in m['starts'] if inside(t)]
     for o in m['objectives']:
         o['tiles'] = [t for t in o['tiles'] if inside(t)]
+    # A room's roof can reach past the playable grid (Ch.27's): only what's on it changes.
+    for c in m['changes']:
+        if 'patch' in c:
+            c['patch'] = [p for p in c['patch'] if inside(p['tile'])]
     return cut(m, left, right, bottom, top)
 
 
@@ -908,10 +948,11 @@ def build_chapter(game, terrain, n, section=None):
     grid = [[LETTERS[names[y][x]] for x in range(x0, x1 + 1)] for y in range(y0, y1 + 1)]
     # A room under its roof is closed to everyone until a door into it opens.
     rooms = defaultdict(set)
+    joined = roof_groups(mp, handlers, hcalls)
     for (cx, cy), (start, below, model) in top.items():
         if model.startswith(ROOF_MODELS) and x0 <= cx <= x1 and y0 <= cy <= y1:
             grid[cy - y0][cx - x0] = 'Q'
-            rooms[model].add((cx, cy))
+            rooms[joined.get((cx, cy), model)].add((cx, cy))
     # The game's English name for each tile, as the battle starts (the tile panel shows it).
     tile_names = [[game.english.get(names[y][x], names[y][x]) for x in range(x0, x1 + 1)] for y in range(y0, y1 + 1)]
     # Heights count from the top layer only where a unit walks it (goal markers, trap lids); a room's floor has its own once open.
@@ -1054,7 +1095,7 @@ def build_chapter(game, terrain, n, section=None):
         return [t for cells in rooms.values() if cells & near for t in sorted(cells)]
 
     def room_patch(door):
-        return [{'tile': tile(t), 'becomes': after[t]} for t in room_behind(door)]
+        return [{'tile': tile(t), 'becomes': after[t]} for t in room_behind(door) if on_map(t)]
     fragile = set()
     for hh in handlers:
         for fn, a in own[hh['i']]:
@@ -1930,6 +1971,8 @@ GANGPLANKS = {'fe9-11': [(1, 20), (2, 20)]}
 SANDBAG_PARTITIONS = {'fe9-23'}
 # Floor the walls and the map's edge close in, which no unit reaches, drawn as the wall the game draws there (Ch.7's (1, 7): the user).
 WALLED_IN = {'fe9-7': [(1, 7)]}
+# The obstacles along a castle's top edge drawn as its walls, their numbers kept (Ch.27's: the user, 2026-12-24, mismatched bricks).
+OBSTACLE_AS_WALL = {'fe9-27'}
 # Stairwells the user turned round, each tile drawn as its partner's across the pair, flipped (`mirror`, app coordinates x0, x1, y0,
 # y1): Ch.13's hatch and stairs and Trial 6's (the same ship), Ch.21's, Ch.22's and Ch.27's.
 MIRROR = {
@@ -1956,6 +1999,11 @@ def user_notes(m):
     if m['id'] in DARKER_WALLS:
         code, colour = DARKER_WALLS[m['id']]
         m.setdefault('fills', {})[code] = colour
+    if m['id'] in OBSTACLE_AS_WALL:
+        for y in range(1, h + 1):
+            for x in range(1, w + 1):
+                if at(x, y) == 'wa':
+                    m.setdefault('looksAs', {})[f'{x},{y}'] = 'w0'
     for x, y in WALLED_IN.get(m['id'], []):
         shut = all(at(x + dx, y + dy) in (None, 'w0') for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
         taken = any(u.get('tile') == [x, y] for u in m['units']) or [x, y] in m['starts']

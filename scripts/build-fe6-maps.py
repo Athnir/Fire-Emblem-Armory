@@ -374,8 +374,9 @@ def change_words(ch, e, patch, letters):
     return f'{when}: {what}.'
 
 
-def event_marker(e, patch, h):
-    """Where an event's change is marked: the changed tile nearest its area, else a door it opens, else its middle."""
+def event_marker(e, patch, h, letters):
+    """Where an event's change is marked: the changed tile nearest its area, else a door it opens, else its middle; one in a closed
+    room where it's set off (`gba_doors.set_off_at`)."""
     tiles = [t for t, _ in patch]
     if e['type'] == 11:
         x1, y1, x2, y2 = e['b']
@@ -383,7 +384,7 @@ def event_marker(e, patch, h):
     else:
         cx, cy = sum(x for x, _ in tiles) / len(tiles), sum(y for _, y in tiles) / len(tiles)
     best = min(tiles, key=lambda t: ((t[0] - cx) ** 2 + (t[1] - cy) ** 2, t[1], t[0]))
-    return to_app(best, h)
+    return to_app(gba_doors.set_off_at(e, best, letters), h)
 
 
 def doors_of(ch, changes):
@@ -605,7 +606,7 @@ def main():
                 continue
             if not patch:
                 continue
-            m['changes'].append(gba_doors.event_change(event_marker(e, patch, h), [(to_app(t, h), encode('fe6', c)) for t, c in patch],
+            m['changes'].append(gba_doors.event_change(event_marker(e, patch, h, letters), [(to_app(t, h), encode('fe6', c)) for t, c in patch],
                                                        change_words(ch, e, patch, before.get(id(e), letters)),
                                                        e['b'][0] if id(e) in before else None))
         gba_doors.unique_ids(m['changes'])

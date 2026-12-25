@@ -234,7 +234,8 @@ describe("Shadow Dragon's map changes", () => {
       }
       expect(m.changes.filter((c) => c.id.startsWith('door-')).every((c) => at(id, c.tile.default) === 'ob')).toBe(true)
     }
-    expect(change('fe11-17x', 'room-20-6').effect).toBe('A closed room: it opens when one of your units enters the area from (13, 5) to (19, 6).')
+    // Marked where it's set off, the area's tile nearest the room, not on its roof (the user, 2026-12-24).
+    expect(change('fe11-17x', 'room-19-6').effect).toBe('A closed room: it opens when one of your units enters the area from (13, 5) to (19, 6).')
   })
 
   it("makes the opening's changes before the battle and says what each script changes, and when", () => {

@@ -1014,7 +1014,12 @@ new game, so the same fixes don't have to be caught again. When the user settles
     door that opens it lays it, with what's in it (the user's call: a review checks the rooms, not a black block). A room a door opens
     covers only what's shut in: a game's room grid drawn roughly round it (New Mystery's Chapter 16, taking in the corridor beside its
     throne room and the moat beyond the wall) leaves out what a unit reaches from outside without a door, and the walls facing it (the
-    user, 2026-12-24); a room a script unroofs keeps its grid (Chapter 14's: its way in is open, the roof is what bars it).
+    user, 2026-12-24); a room a script unroofs keeps its grid (Chapter 14's: its way in is open, the roof is what bars it). A roof
+    joined to another opens with it, as the game gathers them (Path of Radiance, main.dol 0x80046424: from a roof, the one covering
+    the tile past the middle of each side whose flags hold its own and 0x200000; Ch.27's three roofs over its upper halls one, the
+    user, 2026-12-24). A change's mark inside a closed room isn't shown until the room opens, and one set off elsewhere is marked
+    there (`set_off_at`: its area's tile, a seize point; Lyn 6's middle room, The Binding Blade's 24, Shadow Dragon's 17x, New
+    Mystery's 14: the user, 2026-12-24); a closed tile's panel says only what opens it.
   - **Revelation's darkness shows only the section you're in** (the user, 2026-12-24): solid black, hiding what's under it as a closed
     room does, a door shut in between two dark sections with it; each door opened (Revelation 24) or tile reached (Revelation 7) that
     lifts a piece of it, read from the scripts' `TrickSet` on its area tricks (`dark_lifts`), is a change that lifts it and brings
