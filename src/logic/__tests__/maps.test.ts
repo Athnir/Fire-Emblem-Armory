@@ -8,7 +8,7 @@ import { GAME_CHAPTERS } from '../../data/maps/gameChapters'
 import { TERRAIN_CODES } from '../../data/maps/terrainCodes'
 import { DIFFICULTIES } from '../../data/maps/types'
 import type { ChapterMap, Difficulty, Tile } from '../../data/maps/types'
-import { applyChanges, atStart, digAt, noteOn, notesOn, resolveTile, rowCodes, sameTile, terrainAt, terrainInfo, terrainName, tileKey, tilesInRadius, wallsUp, withSwitchWalls } from '../maps'
+import { applyChanges, atStart, darknessLeft, digAt, noteOn, notesOn, resolveTile, rowCodes, sameChange, sameTile, terrainAt, terrainInfo, terrainName, tileKey, tilesInRadius, wallsUp, withSwitchWalls } from '../maps'
 const byId = (id: string) => ALL_MAPS.find((m) => m.id === id)!
 const CHAPTER_1 = byId('fe14-1')
 const CHAPTER_4 = byId('fe14-4')
@@ -361,7 +361,8 @@ describe("Revelation 10's snow", () => {
     expect(buried.length).toBeGreaterThan(20)
     for (const u of buried) expect(covered.has(tileKey(u.tile)), u.name).toBe(true)
     expect((izumo.reinforcements ?? []).some((g) => g.units.every((u) => covered.has(tileKey(u.tile))))).toBe(false)
-    expect(atStart(izumo).units.some((u) => u.buried)).toBe(false)
+    // Under the spoiler block too: each shows as its tile is dug (the user, 2026-12-24: clearing the snow showed none of its ambush).
+    expect(atStart(izumo).units.filter((u) => u.buried)).toHaveLength(buried.length)
   })
 
   it('digs the tile and the four beside it, where the snow covers them', () => {
@@ -630,5 +631,33 @@ describe("a chapter's notes on the picked difficulty", () => {
     expect(notesOn(m, 'Normal')).toEqual(['Fog of war from turn 3, your phase.'])
     expect(notesOn(m, 'Hard')).toEqual(['Fog of war from turn 3, your phase.', "On Hard, foes gain 5 levels' worth of growth."])
     expect(notesOn({ ...m, notesOn: undefined }, 'Hard')).toEqual(['Fog of war from turn 3, your phase.'])
+  })
+})
+
+describe("Revelation's darkness: only the section you're in shows (the user, 2026-12-24)", () => {
+  const r7 = byId('fe14r-7')
+  const r24 = byId('fe14r-24')
+  const lifted = (m: ChapterMap) => new Set(m.changes.flatMap((c) => (c.lifts ?? []).map(tileKey)))
+
+  it('lifts every tile of it, piece by piece, as a door opens (Revelation 24) or a tile is reached (Revelation 7)', () => {
+    for (const m of [r7, r24]) expect([...lifted(m)].sort(), m.id).toEqual(m.dark!.map(tileKey).sort())
+    expect(r24.changes.filter((c) => c.lifts).map((c) => c.id).sort()).toEqual(
+      ['dark-13-27', 'dark-16-27', 'dark-18-8', 'dark-21-8', 'dark-3-17', 'dark-6-17'])
+    expect(r24.changes.find((c) => c.id === 'dark-18-8')).toMatchObject({ brings: ['Reinforce01'], patch: [{ tile: [18, 8], becomes: 't1' }] })
+    expect(r7.changes.find((c) => c.id === 'dark-14-3')?.brings).toEqual(['Reinforce09_1', 'Reinforce09_2', 'Reinforce09_3'])
+  })
+
+  it("previews a section's trigger tiles together, and each of a pair of doors on its own", () => {
+    expect(sameChange(r7, 'dark-3-4').sort()).toEqual(['dark-3-4', 'dark-8-5'])
+    expect(sameChange(r24, 'dark-18-8')).toEqual(['dark-18-8'])
+  })
+
+  it('shuts in the doors between two dark sections, and lifts them with the darkness', () => {
+    const start = darknessLeft(r24, new Set())
+    expect(start.has('3,17') && start.has('13,27')).toBe(true)
+    expect(start.has('18,8')).toBe(false)
+    const after = darknessLeft(r24, new Set(['dark-18-8']))
+    expect(after.has('3,17') || after.has('10,12')).toBe(false)
+    expect(after.has('13,27')).toBe(true)
   })
 })

@@ -215,6 +215,11 @@ export interface MapChange {
   breaksAllPots?: boolean
   /** Tiles this change reshapes, and what each becomes. */
   patch?: { tile: Tile; becomes: TerrainCode }[]
+  /** Darkness it lifts (`ChapterMap.dark`: Revelation's, as a door opens or a tile is reached). */
+  lifts?: Tile[]
+  /** The groups (and joiners, by group) its script places as it's made, shown while it's previewed, spoiler block or not (the user,
+   * 2026-12-24: opening a door loads the next section and its spawns). */
+  brings?: string[]
   /** A boulder's route, from where it starts to where it ends. */
   path?: Tile[]
   /** A torch: once lit, it lights every tile within this many steps. */

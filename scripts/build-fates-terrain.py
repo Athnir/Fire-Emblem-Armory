@@ -39,8 +39,60 @@ AFTER = {'平地': '.', '床': '1', '暗夜床': '1', '回復床': 'H', '回復�
          '太柱': '#', '氷丘': 'I', '溶岩床': 'o', '海の道': '.', '氷結泉': 'i', '魔方陣': '.', '竜巻': 'z', '嵐': 'z',
          '毒沼配置': 'P', '宇宙': 'x'}
 VEIN, AREA, TOGGLE = 11, 12, 29
+DOOR = 9  # a door trick (Revelation 24's: its handler opens it, TrickSet(x, y, 9, 2, 0))
 # A sigil that sends a unit standing on it to another tile (Revelation 18's): its trick's string names the tile, 'x, y' from the top.
 WARP = 28
+
+
+def dark_lifts(code, pack, H, dark, tr):
+    """What lifts Revelation's darkness, piece by piece (the user, 2026-12-24: 'show just the current section', each door loading the
+    next with its spawns): every trigger whose code, or a function it calls, sets an area trick (kind 12) to its second state over
+    darkness (`TrickSet(x, y, 12, 2, _)`), with the groups it places (`Dispos`). Revelation 24's doors are its terrain script's door
+    handlers (kind 0x15, the door's tile); Revelation 7's sections lift as one of your units reaches a tile or area (the chapter
+    script's area handlers, kind 0x14, your side), each pair calling the section's function. Triggers that lift the same tiles and
+    place the same groups are one lift. App coordinates."""
+    cells = {(x, y): {(x + i, H + 1 - (y + j)) for i in range(w) for j in range(h)} for x, y, w, h, k in tr if k == AREA}
+    found = {}
+    for path in (find_script(code, pack), terrain_script(code, pack)):
+        if not path:
+            continue
+        sc = Script(path)
+        by = {h['index']: h for h in sc.handlers()}
+
+        def walk(h, depth=0):
+            try:
+                ins = sc.disasm(h)
+            except (ValueError, IndexError):
+                return set(), []
+            lifted, groups = set(), []
+            for i, (_, n, a) in enumerate(ins):
+                if n == 'call' and a.startswith('ev::TrickSet/') and i >= 5 and all(ins[i - k][1] == 'int' for k in range(1, 6)):
+                    x, y, kind, state = (ins[i - k][2] for k in (5, 4, 3, 2))
+                    if kind == AREA and state == 2 and (x, y) in cells:
+                        lifted |= cells[(x, y)] & dark
+                elif n == 'call' and a.startswith('ev::Dispos/') and i >= 2 and ins[i - 2][1] == 'str':
+                    groups.append(ins[i - 2][2].strip("'"))
+                elif n == 'gvar' and depth < 2 and int(a, 16) in by and by[int(a, 16)]['kind'] & 0xFF == 0:
+                    more, g2 = walk(by[int(a, 16)], depth + 1)
+                    lifted |= more
+                    groups += g2
+            return lifted, groups
+
+        for h in sc.handlers():
+            k, a = h['kind'] & 0xFF, h['args']
+            door = k == 0x15 and len(a) >= 5 and a[4] == DOOR
+            if not door and not (k == 0x14 and len(a) >= 5 and a[4] == 0 and min(a[:4]) > 0):
+                continue
+            lifted, groups = walk(h)
+            if not lifted:
+                continue
+            at = (a[0], H + 1 - a[1], a[0], H + 1 - a[1]) if door else (a[0], H + 1 - a[1], a[2], H + 1 - a[3])
+            key = (frozenset(lifted), tuple(dict.fromkeys(groups)), door)
+            found.setdefault(key, []).append((min(at[0], at[2]), min(at[1], at[3]), max(at[0], at[2]), max(at[1], at[3])))
+    out = []
+    for (lifted, groups, door), ats in found.items():
+        out.append({'at': ats, 'door': door, 'groups': list(groups), 'lifts': sorted(lifted, key=lambda t: (-t[1], t[0]))})
+    return out
 # Terrain that can be broken down by attacking it (its name has a '｜' part saying what it becomes).
 BREAKABLE = {'壁', '低壁', '建物', '古木', '土塁', '防壁'}
 # Revelation 9's whirlwinds: the battle-start handler (kind 8) turns all 50 edge tiles to sky, then calls a helper with computed tiles
@@ -884,9 +936,10 @@ def main():
         decor = statues(walls, firsts, set(breaks) | set(afters)) if map_id in STATUE_MAPS else {}
         decor |= dragons(walls) if map_id in DRAGON_MAPS else {}
         decor |= pillars(walls, firsts) if map_id in PILLAR_MAPS else {}
+        lifts = dark_lifts(code, pack, H, set(dark), tr) if dark else []
         out[map_id] = {'statues': decor, 'houses': house_blocks(buildings, set(breaks) | set(afters)), 'code': code, 'dark': dark, 'breakables': breakables, 'veins': veins, 'traps': traps, 'width': W, 'height': H,
                        'grid': rows, 'terrain': kinds, 'spent': sorted(spent.items(), key=lambda kv: (-kv[0][1], kv[0][0])),
-                       'switch': switch, 'pots': pots, 'warps': warps, 'blocks': blocks, 'names': tile_names}
+                       'switch': switch, 'pots': pots, 'warps': warps, 'blocks': blocks, 'names': tile_names, 'lifts': lifts}
 
     # Out in the app's two-character terrain codes (scripts/terrain_codes.py).
     ground = json.load(open(GROUND, encoding='utf-8')) if os.path.exists(GROUND) else {}
@@ -1295,6 +1348,9 @@ def main():
         '  grid: string[]',
         "  /** Tiles under Revelation's darkness: impassable, and shown shaded, until the chapter lifts it. */",
         '  dark?: Tile[]',
+        "  /** What lifts the darkness, piece by piece (`dark_lifts`): a door opened or a tile reached (a rectangle, `[x1, y1, x2, y2]`), the",
+        "   * tiles it lifts and the groups its script places then. */",
+        '  darkLifts?: { at: [number, number, number, number][]; door: boolean; groups: string[]; lifts: Tile[] }[]',
         '  /** Walls, partitions and the like that can be attacked down: what each becomes, and its HP when the game sets one. */',
         '  breakables?: { tile: Tile; becomes: TerrainCode; hp?: number; also?: { tile: Tile; becomes: TerrainCode }[] }[]',
         "  /** Every Dragon Vein tile, with the tiles it reshapes (empty when it changes no terrain), or the wall it flips. */",
@@ -1400,6 +1456,14 @@ def main():
             lines.append('    spent: [' + ', '.join(f"{{ tile: [{x}, {y}], becomes: {json.dumps(b)} }}" for (x, y), b in m['spent']) + '],')
         if m['dark']:
             lines.append('    dark: [' + ', '.join(f'[{x}, {y}]' for x, y in m['dark']) + '],')
+        if m['lifts']:
+            lines.append('    darkLifts: [')
+            for lf in m['lifts']:
+                at = ', '.join('[' + ', '.join(str(n) for n in r) + ']' for r in lf['at'])
+                tiles = ', '.join(f'[{x}, {y}]' for x, y in lf['lifts'])
+                groups = ', '.join(f'"{g}"' for g in lf['groups'])
+                lines.append(f"      {{ at: [{at}], door: {'true' if lf['door'] else 'false'}, groups: [{groups}], lifts: [{tiles}] }},")
+            lines.append('    ],')
         lines.append('    veins: [')
         for v in m['veins']:
             patch = ', '.join(f"{{ tile: [{x}, {y}], becomes: {json.dumps(b)} }}" for (x, y), b in v['patch'])

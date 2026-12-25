@@ -1011,7 +1011,15 @@ new game, so the same fixes don't have to be caught again. When the user settles
   - **A closed room hides what's in it** (the user's call), as the game draws it: its units, chests, arrivals and decor aren't shown, and
     tapping it says only which door opens it, until that door's preview opens it (`closedRooms`). A room one of your starting tiles
     is in is open to you. The dev server's review captures (`?reveal`) show every closed room as it actually is, its floor as the
-    door that opens it lays it, with what's in it (the user's call: a review checks the rooms, not a black block).
+    door that opens it lays it, with what's in it (the user's call: a review checks the rooms, not a black block). A room a door opens
+    covers only what's shut in: a game's room grid drawn roughly round it (New Mystery's Chapter 16, taking in the corridor beside its
+    throne room and the moat beyond the wall) leaves out what a unit reaches from outside without a door, and the walls facing it (the
+    user, 2026-12-24); a room a script unroofs keeps its grid (Chapter 14's: its way in is open, the roof is what bars it).
+  - **Revelation's darkness shows only the section you're in** (the user, 2026-12-24): solid black, hiding what's under it as a closed
+    room does, a door shut in between two dark sections with it; each door opened (Revelation 24) or tile reached (Revelation 7) that
+    lifts a piece of it, read from the scripts' `TrickSet` on its area tricks (`dark_lifts`), is a change that lifts it and brings
+    the groups its script places then (`brings`, shown while previewed, spoiler block or not: the next section loads with its spawns);
+    the tiles reached that run one section's script preview together.
   - **No badge for a tile the lord alone can't enter** (Shadow Dragon's: the user, not needed): its name says it, its own icon
     stays.
   - **Fates' moving pieces are marked where they start** (the user's calls, 2026-11-24): an obstacle (障害物: Revelation 13's ten,
@@ -1242,7 +1250,7 @@ new game, so the same fixes don't have to be caught again. When the user settles
     (Echoes' The Creation) shows each group, saying how it's picked and what holds it back, as the script checks it (a check that
     names another person holds nothing back: the game's own, kept).
 - **Anything that reshapes the map previews before and after**, one at a time (Revelation 10's snow is dug a tile at a time, as in
-  the game, the foes under it showing as their tiles clear, or cleared all at once):
+  the game, the foes under it showing as their tiles clear, under the spoiler block too: the user, 2026-12-24, or cleared all at once):
   - Dragon Veins;
   - breakables (they become what the game has under them; RD 2-E's becomes a ledge; the GBA games' cracked walls, with the
     chapter's wall HP, and snags, 20 HP, which clear onto their bridge, drawn as fallen trees, not cracks), every tile a wall breaks

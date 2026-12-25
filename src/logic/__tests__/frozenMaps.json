@@ -566,7 +566,7 @@
   }
  },
  "fe12": {
-  "frozen": "2026-12-12",
+  "frozen": "2026-12-25",
   "maps": {
    "fe12-p1": "fba60aebddff74ad758b",
    "fe12-p2": "9cc6e04a097c9d034945",
@@ -585,7 +585,7 @@
    "fe12-3x": "6a106ff7dfcb07c36154",
    "fe12-4": "a3a74630e278e7c0b444",
    "fe12-5": "22a699e8d16a594ff83a",
-   "fe12-6": "12a20119e9d98aa9403b",
+   "fe12-6": "a1e3d5d63143d3e9ce50",
    "fe12-6x": "2a43f406e4c16de3c9a6",
    "fe12-7": "7ba7a0d47a060226daa2",
    "fe12-8": "4e85a8d1d00dbca08bea",
@@ -598,12 +598,12 @@
    "fe12-13x": "f938e009b4346fecca69",
    "fe12-14": "e60904f211690c6ef2de",
    "fe12-15": "5b1894b7ca8969c67cff",
-   "fe12-16": "5d8041f758dc893ee310",
+   "fe12-16": "e39e74bdd7c40c992b87",
    "fe12-16x": "e6e159eb4b3da41c44a4",
-   "fe12-17": "2df78967626b128ce682",
+   "fe12-17": "6d48a9f35a31982e9b2e",
    "fe12-18": "7d0533da7ef42b32c5d8",
    "fe12-19": "bfdd07c3a58dc6b0a50b",
-   "fe12-20": "31c55b7e0b16376af9fd",
+   "fe12-20": "bdcc7aeda24eef82d6fa",
    "fe12-20x": "4bcdf1027f25434f1f19",
    "fe12-21": "0bc21c82f3091d64ad78",
    "fe12-22": "eac6a5daeb8eb6f05dab",
@@ -749,7 +749,7 @@
   }
  },
  "fates": {
-  "frozen": "2026-11-29",
+  "frozen": "2026-12-25",
   "maps": {
    "fe14-1": "f5e69b2020d254304ef2",
    "fe14-2": "9a60d2ec7ddb54141cc7",
@@ -803,7 +803,7 @@
    "fe14c-27": "2ec95ca03e64d2217369",
    "fe14c-endgame": "f4e7c9e7f557eba5fb33",
    "fe14r-6": "513aa94378d24c76d833",
-   "fe14r-7": "d5f9ef1aaceb0093c6cf",
+   "fe14r-7": "9c6b67f12138e3cd73da",
    "fe14r-8": "778c8255ce02aabbda63",
    "fe14r-9": "6ffaecc60c228e65f305",
    "fe14r-10": "cf4d59ddc7f39722943a",
@@ -820,7 +820,7 @@
    "fe14r-21": "c08e9a5c701cbba7897d",
    "fe14r-22": "e77fae94f4343c623f0a",
    "fe14r-23": "6fef1f5e5c1841289776",
-   "fe14r-24": "56db9a6a7b20de665f7d",
+   "fe14r-24": "bf6304b211442417e228",
    "fe14r-25": "0b8ce7c5ab8c878c2be1",
    "fe14r-26": "6f783b06dc358bfffbe6",
    "fe14r-27": "310964fb579e44c070fe",

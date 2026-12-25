@@ -180,14 +180,35 @@ export function tilesInRadius(map: ChapterMap, [cx, cy]: Tile, radius: number): 
  * patch, each one's tile in it (the user, 2026-12-24: opening one left the others' marks). */
 export function sameChange(map: ChapterMap, id: string): string[] {
   const c = map.changes.find((o) => o.id === id)
-  if (!c || c.trigger !== 'event' || c.wide || !c.patch?.length) return [id]
+  if (!c || c.trigger !== 'event' || c.wide || !(c.patch?.length || c.lifts?.length)) return [id]
   const key = (o: MapChange) =>
-    (o.patch ?? []).map((p) => `${tileKey(p.tile)}=${p.becomes}`).sort().join(' ')
+    [
+      (o.patch ?? []).map((p) => `${tileKey(p.tile)}=${p.becomes}`).sort().join(' '),
+      (o.lifts ?? []).map(tileKey).sort().join(' '),
+      [...(o.brings ?? [])].sort().join(' '),
+    ].join('|')
   const own = key(c)
-  const inPatch = (o: MapChange) => c.patch!.some((p) => sameTile(p.tile, o.tile.default))
+  // Darkness lifted by the tiles reached that run one section's script (Revelation 7's pairs) is one lift too.
+  const linked = (o: MapChange) => !!c.lifts?.length || c.patch!.some((p) => sameTile(p.tile, o.tile.default))
   return map.changes
-    .filter((o) => o.id === id || (o.trigger === 'event' && !o.wide && o.turn === c.turn && inPatch(o) && key(o) === own))
+    .filter((o) => o.id === id || (o.trigger === 'event' && !o.wide && o.turn === c.turn && linked(o) && key(o) === own))
     .map((o) => o.id)
+}
+
+/** The darkness still down (`ChapterMap.dark`) with the given changes made: what they lift is gone, and a tile it shuts in on every side
+ * (a door between two dark sections: Revelation 24's) is dark with it, so only the section you're in shows (the user, 2026-12-24). */
+export function darknessLeft(map: ChapterMap, active: Set<string>): Set<string> {
+  if (!map.dark?.length) return new Set()
+  const lifted = new Set(map.changes.filter((c) => active.has(c.id)).flatMap((c) => (c.lifts ?? []).map(tileKey)))
+  const dark = new Set(map.dark.map(tileKey).filter((k) => !lifted.has(k)))
+  const shut = (x: number, y: number) =>
+    ([[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]] as Tile[]).every(
+      ([a, b]) => a < 1 || b < 1 || a > map.width || b > map.height || dark.has(tileKey([a, b])),
+    )
+  const inside: string[] = []
+  for (let y = 1; y <= map.height; y++) for (let x = 1; x <= map.width; x++) if (!dark.has(tileKey([x, y])) && shut(x, y)) inside.push(tileKey([x, y]))
+  for (const k of inside) dark.add(k)
+  return dark
 }
 
 /** The map as it looks with the given changes applied (each one's terrain patch laid over the base grid): a turn's changes first,
@@ -348,8 +369,9 @@ export function atStart(map: ChapterMap): ChapterMap {
     const kept = t.split(/(?<=\.)\s+/).filter((x) => !/\bcan (?:raze|destroy) it\b/.test(x) || /\bA foe standing\b/.test(x))
     return kept.length ? kept.join(' ') : undefined
   }
-  // Foes hidden under the snow (Revelation 10) aren't seen at the start either.
-  const units = map.units.some((u) => u.buried) ? map.units.filter((u) => !u.buried) : map.units
+  // Foes hidden under the snow (Revelation 10) stay: the map shows each as its tile is dug, as the game does (the user, 2026-12-24:
+  // clearing the snow under the block showed none of its ambush).
+  const units = map.units
   const trimmed = units.map((u) => {
     // One the game shows by another name until a talk (Mystery of the Emblem's Samuel as Navarre) goes by that name, and its note
     // loses the sentence that gives him away.

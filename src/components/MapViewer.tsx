@@ -23,7 +23,7 @@ import {
   roundYurtPiece, zenGardenPiece, bigTreePiece, OBSTACLE, WARP_SIGIL, WARP_PAD, FLAME_WALL, FLAME_VENT, cratePiece, boulderPiece, slabPiece, bonePiece, vaseTablePiece, RUBBLE_VARIANTS, HOUSE_DOOR, SHOP_ROOF, SHOP_SIGN, SHOP_SIGN_CLEAR, ARENA_PIECES, SMALL_SHOP, SMALL_SHOP_SIGN, EAVES, DEPOT_FRONT, layered, recoloured,
   STONE_PILE, CORAL, SUPPLY_CACHE, bigPillarPiece, SUPPLY_CRATES, supplyMarked, PALISADE, COFFIN, STATUE_SMALL, TORCH_UNLIT, COLOUR_BLIND,
 } from '../icons/sprites'
-import { applyChanges, arrivalTurn, beforeBuilding, doorMat, sceneryHouse, visitable, atStart, closedRooms, covers, describePotEffect, digAt, inTheFog, mapSteps, noteOn, notesOn, objectsAt, opensNotes, resolveTile, rowCodes, sameChange, sameTile, terrainAt, terrainInfo, terrainName, tileKey, tilesInRadius, WATER_CODES, wholeBridgeBoxes, wideBridgeSpans, withStandIns, withSwitchWalls } from '../logic/maps'
+import { applyChanges, arrivalTurn, beforeBuilding, doorMat, sceneryHouse, visitable, atStart, closedRooms, covers, darknessLeft, describePotEffect, digAt, inTheFog, mapSteps, noteOn, notesOn, objectsAt, opensNotes, resolveTile, rowCodes, sameChange, sameTile, terrainAt, terrainInfo, terrainName, tileKey, tilesInRadius, WATER_CODES, wholeBridgeBoxes, wideBridgeSpans, withStandIns, withSwitchWalls } from '../logic/maps'
 import { VOID_COLOUR, visibleFills } from '../logic/mapFills'
 import { paintedPlace } from '../logic/paintedHouses'
 import { setSideStoryShown, useSideStories } from '../logic/sideStories'
@@ -32,6 +32,8 @@ const CELL = 10
 const GUTTER = 7 // room for the axis numbers
 /** The dev server's review captures (`?reveal`): every map shown whole, with no fog and each closed room's contents in view. */
 const REVEAL = import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).has('reveal')
+/** Revelation's darkness, until the chapter lifts it: solid, so only the section you're in shows (the user, 2026-12-24). */
+const DARKNESS = '#0b0912'
 
 /** A fence along a tile side. */
 const FENCE = '#7c4a1e'
@@ -2685,8 +2687,11 @@ export function MapViewer({ set }: { set: MapSet }) {
     const patched = withSwitchWalls(withClouds(applyChanges(cast, active, [...digPatch, ...roomPatch]), phase), wallStart, wallTurn, active)
     const cleared = (t: Tile) =>
       dug.has(tileKey(t)) || digs.some((c) => active.has(c.id) && (c.patch ?? []).some((p) => sameTile(p.tile, t)))
+    // Revelation's darkness: what the previewed changes haven't lifted, and what it shuts in.
+    const dark = cast.dark?.length ? [...(REVEAL ? new Set<string>() : darknessLeft(cast, active))].map((k) => k.split(',').map(Number) as Tile) : undefined
     return {
       ...patched,
+      ...(dark ? { dark } : {}),
       fog: patched.fog || !!patched.fogOn?.includes(difficulty),
       units: patched.units.filter((u) => (!u.difficulties || u.difficulties.includes(difficulty)) && (!u.buried || cleared(u.tile))),
       objects: patched.objects.filter((o) => !('difficulties' in o) || !o.difficulties || o.difficulties.includes(difficulty)),
@@ -2715,7 +2720,11 @@ export function MapViewer({ set }: { set: MapSet }) {
     return out
   }, [cast])
   // A closed room under its roof hides what's in it, as the game draws it, until a door into it opens (previewed).
-  const closed = useMemo(() => (REVEAL ? new Set<string>() : closedRooms(seen)), [seen])
+  // Darkness hides what's under it the same way (Revelation's: the user, 2026-12-24, only the section you're in shows).
+  const closed = useMemo(
+    () => (REVEAL ? new Set<string>() : new Set([...closedRooms(seen), ...(seen.dark ?? []).map(tileKey)])),
+    [seen],
+  )
   const shown = useMemo(() => {
     if (!fogged && closed.size === 0) return seen
     const units = fogged ? fogged.units : seen.units
@@ -2736,15 +2745,20 @@ export function MapViewer({ set }: { set: MapSet }) {
   }, [seen, fogged, unseen, closed])
   const arrivals = useMemo((): ShownArrival[] => {
     const out: ShownArrival[] = []
-    for (const g of cast.reinforcements ?? []) {
-      if (!groups.has(g.id)) continue
+    // What a previewed change's script places as it's made comes with it, spoiler block or not (Revelation's doors and tiles that lift
+    // the darkness: the user, 2026-12-24, opening a door loads the next section's spawns).
+    const brought = new Set(cast.changes.filter((c) => active.has(c.id)).flatMap((c) => c.brings ?? []))
+    for (const g of (brought.size ? picked.reinforcements : cast.reinforcements) ?? []) {
+      const asked = groups.has(g.id) && !!cast.reinforcements?.some((o) => o.id === g.id)
+      if (!asked && !brought.has(g.id)) continue
       const when = whenText(g, difficulty)
       for (const unit of g.units.filter(onDifficulty(difficulty))) out.push({ kind: 'reinforcement', group: g.label, when, unit })
     }
-    if (showJoiners) for (const joiner of (cast.joiners ?? []).filter(joinsOn(difficulty))) out.push({ kind: 'joiner', joiner })
+    for (const joiner of ((brought.size ? picked.joiners : cast.joiners) ?? []).filter(joinsOn(difficulty)))
+      if ((showJoiners && !!cast.joiners?.includes(joiner)) || brought.has(joiner.group ?? '')) out.push({ kind: 'joiner', joiner })
     // Who arrives inside a closed room isn't seen until it opens.
     return closed.size ? out.filter((a) => !closed.has(tileKey(arrivalTile(a)))) : out
-  }, [cast, groups, showJoiners, difficulty, closed])
+  }, [cast, picked, active, groups, showJoiners, difficulty, closed])
   // The map areas whose entry brings in (or stops) a group or joiner that's being shown.
   const triggers = useMemo(() => {
     const seen = new Map<string, NonNullable<Arrival['areas']>[number]>()
@@ -3412,7 +3426,7 @@ export function MapGrid({
             {map.rooftops?.chimneys.includes(tileKey(t)) && <SpriteG sprite={CHIMNEY} x={X} y={Y} />}
             {map.decor?.[tileKey(t)] && <SpriteG sprite={decorOf(map, t)!} x={X} y={Y} />}
             {map.night && !(letter in (map.fills ?? {})) && <rect x={X} y={Y} width={CELL} height={CELL} fill="#0a0d14" opacity={0.5} pointerEvents="none" />}
-            {dark.has(tileKey(t)) && <rect x={X} y={Y} width={CELL} height={CELL} fill="#0b0912" opacity={0.6} />}
+            {dark.has(tileKey(t)) && <rect x={X} y={Y} width={CELL} height={CELL} fill={DARKNESS} />}
             {lit &&
               (lit.has(tileKey(t)) ? (
                 <rect x={X} y={Y} width={CELL} height={CELL} fill="#facc15" opacity={0.14} />
@@ -3540,6 +3554,8 @@ export function MapGrid({
       {map.changes.map((c) => {
         if (c.wide) return null
         const [x, y] = resolveTile(c.tile, difficulty)
+        // Nothing under the darkness shows, a change's mark included (the user, 2026-12-24).
+        if (dark.has(tileKey([x, y]))) return null
         if (c.trigger === 'boulder') {
           // The boulder, and while previewed, the path it rolls down.
           const path = c.path ?? []
@@ -3927,8 +3943,12 @@ function Legend({
   // Only what this map actually has, so small maps get a short legend (and only what can be seen, under Thracia's fog).
   // A gangplank is listed as one, not as the stairs or goal its tiles are to the game.
   const planks = new Set([...(map.gangplanks ?? []), ...(map.bridgeFloors ?? [])])
+  const dark = new Set((map.dark ?? []).map(tileKey))
   const visible = map.grid.flatMap((row, r) =>
-    rowCodes(row).filter((_, c) => !unseen?.has(tileKey([c + 1, map.height - r])) && !planks.has(tileKey([c + 1, map.height - r]))))
+    rowCodes(row).filter((_, c) => {
+      const k = tileKey([c + 1, map.height - r])
+      return !unseen?.has(k) && !planks.has(k) && !dark.has(k)
+    }))
   const changed = unseen ? [] : map.changes.flatMap((c) => (c.patch ?? []).map((p) => p.becomes))
   const codes = new Set([...visible, ...changed])
   const pots = map.objects.filter((o): o is Pot => o.type === 'pot')
@@ -3993,6 +4013,7 @@ function Legend({
   if (map.objects.some((o) => o.type === 'fire')) items.push({ label: 'House the arsonists can set alight', sprite: FLAME })
   if (map.changes.some((c) => c.trigger === 'torch')) items.push({ label: 'Torch (tap it to light it)', sprite: TORCH })
   if (map.fog && !unseen) items.push({ label: 'Fog (hidden until seen)', swatch: '#3b3542' })
+  if (dark.size) items.push({ label: 'Darkness: lifted as a door opens or a marked tile is reached (tap it)', swatch: DARKNESS })
   if (unseen) items.push({ label: "Unseen: the fog hides the land too, beyond your units' sight", swatch: '#050507' })
   if (hidesFoes) items.push({ label: "Foes your army can't see from its starting tiles are hidden", swatch: '#3b3542' })
   const unitKinds = new Map<string, Sprite>()
@@ -4379,6 +4400,32 @@ function TileInfo({
     )
   }
 
+  if (map.dark?.some((t) => sameTile(t, tile))) {
+    // Under Revelation's darkness: nothing about the tile, only what lifts it (the user, 2026-12-24).
+    const lifters = map.changes.filter((c) => (c.lifts ?? []).some((t) => sameTile(t, tile)))
+    return (
+      <section className="flex flex-col gap-3 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm">
+        <h3 className="font-semibold text-neutral-100">
+          Tile ({tile[0]}, {tile[1]})
+        </h3>
+        <p className="text-neutral-400">Under darkness: nothing here can be seen or entered until the chapter lifts it.</p>
+        {lifters.map((c) => {
+          const [x, y] = resolveTile(c.tile, difficulty)
+          return (
+            <p key={c.id} className="text-cyan-300">
+              Lifted from ({x}, {y}): <span className="text-neutral-300">{c.effect}</span>{' '}
+              <button
+                onClick={() => onTogglePreview(c.id)}
+                className="ml-1 rounded border border-cyan-700 px-2 py-0.5 text-cyan-200 hover:bg-cyan-900"
+              >
+                Preview it
+              </button>
+            </p>
+          )
+        })}
+      </section>
+    )
+  }
   if (unseen?.has(tileKey(tile))) {
     return (
       <section className="flex flex-col gap-3 rounded border border-neutral-800 bg-neutral-900 p-4 text-sm">

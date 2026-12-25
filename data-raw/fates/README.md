@@ -281,6 +281,17 @@ magic circles (`魔方陣`, "Sigil") work as plain. Birthright's Endgame "Sigil"
 village (`閉じ村`) is "(Village)", brackets and all, as the game shows it (checked in the game). Ballistician Blitz's
 "Stone Wall" (`石垣`) moves as a mountain, so it keeps the mountain code and icon under its own name.
 
+## Revelation's darkness (`dark_lifts` in `scripts/build-fates-terrain.py`)
+
+Darkness (`闇`, its second state the terrain under it) is lifted piece by piece: a handler sets an area trick (kind 12) over it to its
+second state, `TrickSet(x, y, 12, 2, 0)`, and places that section's groups with `Dispos`. Revelation 24's are its terrain script's door
+handlers (kind 0x15, the door's trick 9; a door's own handler opens it, `TrickSet(x, y, 9, 2, 0)`, and sets the next pair's door tricks
+from the opening's state 4 to 1, read as unlocking them, not traced in the code): door 1 at (18, 8) or (21, 8) lifts the middle and brings Reinforce01, door 2 at (3, 17) or (6, 17) the upper
+halls and Reinforce02, and the top doors (13, 27) and (16, 27) each their half of the top hall with Reinforce03_2 or 03_1. Revelation 7's
+are its chapter script's area handlers (your side), each pair calling the section's function (`部屋N`): eight sections, one of them lifted
+from (3, 21), (7, 19) or the boss's area, bringing Gunter. Every darkness tile is lifted by one of them (tested). The map shows only the
+section you're in; each trigger previews its section and its groups (the user, 2026-12-24).
+
 ## What each Dragon Vein changes (`scripts/build-fates-terrain.py`)
 
 A vein is a terrain-script handler with trick kind 11; its 8th argument is a string naming the corners of the areas (kind 12

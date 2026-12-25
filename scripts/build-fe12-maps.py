@@ -1541,7 +1541,7 @@ def changes_of(ch, start_names):
         return {ch.rooms[t] for t in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)) if t in ch.rooms}
 
     def room_tiles(ids):
-        return sorted((t for t, r in ch.rooms.items() if r in ids and ch.inside(t)), key=lambda t: (t[1], t[0]))
+        return sorted((t for t, r in ch.rooms.items() if r in ids and t in closed), key=lambda t: (t[1], t[0]))
 
     def code(t):
         return encode(GAME, letter_of(t))
@@ -1576,7 +1576,28 @@ def changes_of(ch, start_names):
                     opened_rooms |= rooms_beside(a[0], a[1])
             elif fn == 'RoofOpen' and len(a) > 1 and (a[0], a[1]) in ch.rooms:
                 opened_rooms.add(ch.rooms[(a[0], a[1])])
-    closed = {t for t, r in ch.rooms.items() if r not in opened_rooms}
+    closed = {t for t, r in ch.rooms.items() if r not in opened_rooms and ch.inside(t)}
+    # The room grid is drawn roughly round a room a door opens (Chapter 16's throne room takes in the corridor beside it and the moat
+    # beyond the castle's north wall): what a unit reaches from outside without going through a door isn't under the roof, nor a wall
+    # facing it (the user, 2026-12-24: it covered too much of the map). A room a script unroofs (Chapter 14's) keeps its grid: its way
+    # in is open, and the roof is what bars it.
+    door_rooms = set().union(*(rooms_beside(h['args'][0], h['args'][1]) for h in (ch.ter.handlers() if ch.ter else [])
+                               if len(h['args']) > 2 and h['args'][2] == DOOR))
+
+    def walkable(t):
+        return any(v is not None for v in tile_info(start.get(t, ch.ids[t[1]][t[0]]))['move'].values())
+
+    def beside(t):
+        return [n for n in ((t[0] + 1, t[1]), (t[0] - 1, t[1]), (t[0], t[1] + 1), (t[0], t[1] - 1)) if ch.inside(n)]
+    todo = [(x, y) for y in range(1, ch.h + 1) for x in range(1, ch.w + 1) if (x, y) not in closed and walkable((x, y))]
+    reached = set()
+    while todo:
+        for n in beside(todo.pop()):
+            if n in closed and n not in reached and ch.rooms[n] in door_rooms and walkable(n):
+                reached.add(n)
+                todo.append(n)
+    closed -= reached
+    closed -= {t for t in closed if ch.rooms[t] in door_rooms and not walkable(t) and any(n not in closed and walkable(n) for n in beside(t))}
 
     # What the chapter's handlers change during the battle, and when: game tile -> [(words, state, kind, whom they name)].
     scripted = defaultdict(list)

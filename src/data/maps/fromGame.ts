@@ -1,4 +1,4 @@
-import type { ChapterMap, MapObjective, SwitchWalls, Tile } from './types'
+import type { ChapterMap, MapChange, MapObjective, SwitchWalls, Tile } from './types'
 import { GAME_CHAPTERS } from './gameChapters'
 import { GAME_TERRAIN } from './gameTerrain'
 import { GAME_UNITS } from './gameUnits'
@@ -85,6 +85,7 @@ export function gameMap(id: string, extra: Partial<ChapterMap> = {}): ChapterMap
         zone: t.zone,
         patch: t.patch,
       })),
+      ...darkLifts(id),
     ],
     ...(terrain.switchWalls ? { switchWalls: terrain.switchWalls } : {}),
     ...extra,
@@ -95,6 +96,51 @@ export function gameMap(id: string, extra: Partial<ChapterMap> = {}): ChapterMap
       ...(extra.notes ?? []),
     ],
   }
+}
+
+/** What lifts Revelation's darkness, a change for each trigger (the user, 2026-12-24: show just the section you're in, each door or tile
+ * reached loading the next with its spawns): a door opened (Revelation 24) or a tile reached (Revelation 7), the darkness it lifts and
+ * the groups its script places then. A door opens as it's previewed; the triggers of one lift preview together (`sameChange`). */
+function darkLifts(id: string): MapChange[] {
+  const terrain = GAME_TERRAIN[id]
+  const units = GAME_UNITS[id]
+  if (!terrain.darkLifts) return []
+  const at = ([x, y]: Tile) => `(${x}, ${y})`
+  const place = ([x1, y1, x2, y2]: [number, number, number, number]) =>
+    x1 === x2 && y1 === y2 ? at([x1, y1]) : `the area at ${at([x1, y1])}–${at([x2, y2])}`
+  const or = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} or ${xs[xs.length - 1]}` : xs[0])
+  const and = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0])
+  return terrain.darkLifts.flatMap((lift) => {
+    const waves = lift.groups.flatMap((g) => units?.waves.find((w) => w.group === g)?.label.replace(/^Group /, '') ?? [])
+    const joins = lift.groups.flatMap((g) => units?.joins.filter((j) => j.group === g).map((j) => j.name) ?? [])
+    const comes = [
+      ...(waves.length ? [`Group${waves.length > 1 ? 's' : ''} ${and(waves)} appear${waves.length > 1 ? '' : 's'}`] : []),
+      ...(joins.length ? [`${and(joins)} arrive${joins.length > 1 ? '' : 's'}`] : []),
+    ]
+    const brings = lift.groups.filter((g) => units?.waves.some((w) => w.group === g) || units?.joins.some((j) => j.group === g))
+    const effect = lift.door
+      ? `When ${lift.at.length > 1 ? `the door at ${or(lift.at.map(place))}` : 'this door'} is opened, the darkness beyond lifts`
+      : `As soon as one of your units reaches ${or(lift.at.map(place))}, the darkness nearby lifts`
+    const said = `${effect}${comes.length ? `, and ${and(comes)}` : ''}.`
+    return lift.at.map((rect): MapChange => {
+      // A tile of an area nearest the darkness it lifts marks it.
+      const tiles: Tile[] = []
+      for (let x = rect[0]; x <= rect[2]; x++) for (let y = rect[1]; y <= rect[3]; y++) tiles.push([x, y])
+      const gap = (t: Tile) => Math.min(...lift.lifts.map(([x, y]) => Math.abs(x - t[0]) + Math.abs(y - t[1])))
+      const tile = tiles.reduce((best, t) => (gap(t) < gap(best) ? t : best))
+      const opened = lift.door ? terrain.spent?.find((s) => s.tile[0] === tile[0] && s.tile[1] === tile[1]) : undefined
+      return {
+        id: `dark-${tile[0]}-${tile[1]}`,
+        trigger: 'event',
+        tile: { default: tile },
+        usableBy: '',
+        effect: said,
+        ...(opened ? { patch: [{ tile, becomes: opened.becomes }] } : {}),
+        lifts: lift.lifts,
+        ...(brings.length ? { brings } : {}),
+      }
+    })
+  })
 }
 
 /** How an amiibo Hero Battle opens, from its hero's amiibo script (one talk a visit; checked in the game). */
