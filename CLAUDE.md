@@ -913,7 +913,7 @@ new game, so the same fixes don't have to be caught again. When the user settles
   (`sandYards`: The Blazing Blade's deserts, the user), the yard grass through and through, never the texture of the cobbles beside it
   (`yardGrass`: The Sacred Stones' Eirika 10, the user's 'green cobble'), and in every game never the cobbles' (the user, 2026-11-24:
   no game has solid green cobble; Shadow Dragon's Chapter 13, Thracia 776's Chapter 14, The Binding Blade's 3 and 7 and ten of The
-  Blazing Blade's, those games frozen again with the user's OK) (Shadow Dragon and the Blade of Light's towns). One ground for each kind of icon, game-wide (the user's second look): trees and mountains stand on the map's grass wherever
+  Blazing Blade's, those games frozen again with the user's OK) (Shadow Dragon and the Blade of Light's towns). One ground for each kind of icon, game-wide (the user's second look): stairs are their steps over the ground round them, one ground for a whole flight (the commonest round it), never a tile of their own colour, the steps in shades of that ground, treads lighter and risers darker, so they show on any map, a tan one too (`stairsOn`: the user, 2026-12-25); trees and mountains stand on the map's grass wherever
   it has any (not the paving or floor beside them; a peak is rock to its feet), else on the ground outdoors near them, never a
   castle's floor (Gaiden's 4a-5: the user), a town's pillar, shop or arena on the floor beside it,
   else on grass, and no icon on ground that hurts (Gaiden's graves on their own earth, not its swamp). A raised drawbridge is its own

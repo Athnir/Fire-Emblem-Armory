@@ -557,6 +557,15 @@ function contrasting(hex: string): string {
   return shade(hex, (Math.max(r, g, b) + Math.min(r, g, b)) / 2 < 0.4 ? 0.3 : -0.32)
 }
 
+/** Stairs in shades of the ground they stand on, so they show on any of it (the user, 2026-12-25: every staircase the icon over its
+ * ground, as trees are, and never lost on a tan map): treads lighter than the ground, risers much darker. Any other sprite as it is. */
+function stairsOn(sprite: Sprite, fill: string): Sprite {
+  if (sprite.palette.s !== STAIRS.palette.s || sprite.palette.o !== STAIRS.palette.o || !/^#[0-9a-f]{6}$/i.test(fill)) return sprite
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(fill.slice(i, i + 2), 16) / 255)
+  const light = (Math.max(r, g, b) + Math.min(r, g, b)) / 2
+  return { ...sprite, palette: { s: shade(fill, light > 0.82 ? -0.14 : 0.42), o: shade(fill, -0.52) } }
+}
+
 /** Water's ripples and sand's grains, in a tile's own 10 x 10 units, drawn in a lighter or darker shade of its colour. */
 const WAVES = ['M1 3.2 q1.2 -1.1 2.4 0 t2.4 0', 'M5 7.2 q1.2 -1.1 2.4 0 t2.4 0']
 const SAND_CODES = new Set<TerrainCode>(['tk', 'td', 'gk'])
@@ -2192,6 +2201,37 @@ function groundUnder(map: ChapterMap): Map<string, TerrainCode> {
   const ground = (c: TerrainCode | undefined): c is TerrainCode =>
     !!c && (GROUND_CODES.has(c) || (c in fills && !WATER_CODES.has(c) && c[0] !== 'w' && c[0] !== 'd' && c !== 'tb' && c !== 't8' && c !== 'nc'))
   let common: TerrainCode | null | undefined
+  // A flight of stairs stands on one ground, the commonest round the whole flight (the user, 2026-12-25), not each step its own.
+  // (A gangplank the game names stairs is the ship's wood, `gangplanks`: Path of Radiance's Ch.11.)
+  const plank = (x: number, y: number) => !!map.gangplanks?.includes(tileKey([x, y])) || !!map.bridgeFloors?.includes(tileKey([x, y]))
+  const stair = (x: number, y: number) => (at(x, y) === 'tc' && !plank(x, y)) || onStairs(map, [x, y])
+  const flights = new Map<string, TerrainCode>()
+  for (let y = 1; y <= map.height; y++)
+    for (let x = 1; x <= map.width; x++) {
+      if (!stair(x, y) || flights.has(tileKey([x, y])) || map.standOn?.[tileKey([x, y])]) continue
+      const flight: Tile[] = [[x, y]]
+      const seen = new Set([tileKey([x, y])])
+      for (let i = 0; i < flight.length; i++) {
+        const [fx, fy] = flight[i]
+        for (const [nx, ny] of [[fx + 1, fy], [fx - 1, fy], [fx, fy + 1], [fx, fy - 1]] as Tile[])
+          if (!seen.has(tileKey([nx, ny])) && stair(nx, ny)) {
+            seen.add(tileKey([nx, ny]))
+            flight.push([nx, ny])
+          }
+      }
+      let pick: TerrainCode | undefined
+      for (let r = 1; r <= 3 && !pick; r++) {
+        const count = new Map<TerrainCode, number>()
+        for (const [fx, fy] of flight)
+          for (let dy = -r; dy <= r; dy++)
+            for (let dx = -r; dx <= r; dx++) {
+              const n = at(fx + dx, fy + dy)
+              if (ground(n)) count.set(n, (count.get(n) ?? 0) + 1)
+            }
+        pick = [...count.entries()].sort((a, b) => b[1] - a[1])[0]?.[0]
+      }
+      if (pick) for (const t of flight) flights.set(tileKey(t), pick)
+    }
   // The map's grass, where it has any: trees and mountains stand on it wherever they are (the user's call: one ground for each kind
   // of icon, game-wide, not the paving or floor beside them).
   const plain = plainOf(map)
@@ -2205,9 +2245,9 @@ function groundUnder(map: ChapterMap): Map<string, TerrainCode> {
         out.set(tileKey([x, y]), set)
         continue
       }
-      // An effect laid over stairs on the stairs (onStairs).
-      if (onStairs(map, [x, y])) {
-        out.set(tileKey([x, y]), 'tc')
+      const flight = flights.get(tileKey([x, y]))
+      if (flight) {
+        out.set(tileKey([x, y]), flight)
         continue
       }
       // A barrel beside a pier's or a ship's boards stands on the wood (`barrelsOnWood`: The Sacred Stones' Eirika 9, the user).
@@ -2235,7 +2275,9 @@ function groundUnder(map: ChapterMap): Map<string, TerrainCode> {
       // So do supplies the game files with its walls (Awakening's crates: the user, Chapter 12's lone ones on the quay's cobbles), and
       // a round fountain's corners (`roundFountains`).
       // So does a walled village's compound (`walledVillages`), its corners on the ground beside it.
-      const standsOnGround = isMast(map, [x, y]) || (c === 'wg' && /suppl/i.test(terrainName(map, [x, y]))) ||
+      // Stairs too, an effect laid over them included, their steps drawn over that ground (the user, 2026-12-25: not a tile of
+      // their own colour).
+      const standsOnGround = isMast(map, [x, y]) || (c === 'wg' && /suppl/i.test(terrainName(map, [x, y]))) || stair(x, y) ||
         (!!map.roundFountains && /^f[a-i]$/.test(c)) || !!compoundPiece(map, c)
       const building = ON_THE_GROUND.has(c) || (c === 'oe' && openBuilding(map)) || (c === 'oj' && !!map.villageBuildings) || standsOnGround
       if (!walledGround && !onGround && !standsOnGround && (c in fills || (TERRAIN_FILL[c] !== TERRAIN_FILL.ta && !building))) continue
@@ -3407,7 +3449,7 @@ export function MapGrid({
                 })}
               </>
             )}
-            {(UNDER_SPRITE[letter] || onStairs(map, t)) && <SpriteG sprite={UNDER_SPRITE[letter] ?? STAIRS} x={X} y={Y} />}
+            {(UNDER_SPRITE[letter] || onStairs(map, t)) && <SpriteG sprite={stairsOn(UNDER_SPRITE[letter] ?? STAIRS, fill)} x={X} y={Y} />}
             {yard && <SpriteG sprite={yard} x={X} y={Y} />}
             {scenery ? (
               <SpriteG sprite={map.yurts ? YURT_HOUSE : TOWN_HOUSE} x={X} y={Y} />
@@ -3422,13 +3464,13 @@ export function MapGrid({
               !gate &&
               spriteOf(map, letter, t) &&
               (BADGE_TERRAIN.has(letter) || (trail && letter === 'bl') || (letter === 'wz' && !!map.decor?.[tileKey(t)]) ? (
-                <SpriteG sprite={spriteOf(map, letter, t)!} x={X} y={Y} size={5} />
+                <SpriteG sprite={stairsOn(spriteOf(map, letter, t)!, fill)} x={X} y={Y} size={5} />
               ) : (
-                <SpriteG sprite={spriteOf(map, letter, t)!} x={X} y={Y} />
+                <SpriteG sprite={stairsOn(spriteOf(map, letter, t)!, fill)} x={X} y={Y} />
               ))
             )}
             {map.rooftops?.chimneys.includes(tileKey(t)) && <SpriteG sprite={CHIMNEY} x={X} y={Y} />}
-            {map.decor?.[tileKey(t)] && <SpriteG sprite={decorOf(map, t)!} x={X} y={Y} />}
+            {map.decor?.[tileKey(t)] && <SpriteG sprite={stairsOn(decorOf(map, t)!, fill)} x={X} y={Y} />}
             {map.night && !(letter in (map.fills ?? {})) && <rect x={X} y={Y} width={CELL} height={CELL} fill="#0a0d14" opacity={0.5} pointerEvents="none" />}
             {dark.has(tileKey(t)) && <rect x={X} y={Y} width={CELL} height={CELL} fill={DARKNESS} />}
             {lit &&
@@ -4210,6 +4252,17 @@ function Legend({
     const yard = l === 'w8' || (PIECE.test(l) && l[0] === 'v')
     // Drawn as a building's piece (buildings): that piece, in its yard.
     const built = [...buildings(map)].find(([k, s]) => s !== YARD && terrainAt(map, k.split(',').map(Number) as Tile) === l)?.[1]
+    // Stairs on the ground they stand on, as on the map (stairsOn).
+    if (l === 'tc') {
+      const under = groundUnder(map)
+      const at = map.grid.flatMap((row, r) => rowCodes(row).flatMap((c, x) => (c === 'tc' ? [tileKey([x + 1, map.height - r])] : [])))
+        .map((k) => under.get(k)).find(Boolean)
+      if (at) {
+        const swatch = fillOf(map, at)
+        items.push({ label, sprite: stairsOn(STAIRS, swatch), swatch, code: at })
+        continue
+      }
+    }
     items.push({
       label, sprite: built ?? spriteOf(map, l),
       swatch: yard || built ? villageYard(map) : SHOP_CODES.has(l) ? SHOP_PLAQUE : fillOf(map, l), code: l,
