@@ -432,7 +432,9 @@ export function startingSight(map: ChapterMap): Set<string> | null {
     ...(map.forced ?? []).flatMap((f) => (f.tile ? [f.tile] : [])),
     ...allies,
   ]
-  return new Set(seeds.flatMap((t) => tilesInRadius(map, t, vision).map(tileKey)))
+  // And what lights the dark from the start (Engage's lit beacons: `lights`).
+  const lit = (map.lights ?? []).flatMap((l) => tilesInRadius(map, l.tile, l.radius))
+  return new Set([...seeds.flatMap((t) => tilesInRadius(map, t, vision)), ...lit].map(tileKey))
 }
 
 /**

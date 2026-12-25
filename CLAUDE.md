@@ -470,7 +470,8 @@ new game, so the same fixes don't have to be caught again. When the user settles
   `gi` with the floor's numbers, each found by its planks' stripes in the render and checked by eye), its five pale plank
   crossings wooden bridges read off their boxes (`FLOOR_BRIDGES`: `bridgeFloors` and `wholeBridges`, the floor's numbers kept: the user), Ghostly Gold's partitions low stone
   walls (`STONE_FENCES`), Birthright 22's walkway along its top wall cobbles, Birthright 9's floor a step lighter than its walls; a
-  challenge's spent village with no house over it drawn as the ground round it, its numbers kept (`bareTiles`: Revelation 14's), and a
+  challenge's spent village with no house over it drawn as the ground round it, its numbers kept (`bareTiles`: Revelation 14's, until
+  houses stood over them, 2026-12-25), and a
   warp's sigil drawn where the chapter's walls are spent (Revelation 18's middle sigil). Their notes of 2026-11-26 (Fates frozen
   again after, the user's OK): Boo Camp's partitions (低壁) drawn as its walls and its bridge railed over the hot spring's muck
   (`looksAs`, `DRAWN_AS`); Ghostly Gold's partitions its photos' grey stone and its rubble on its grass (`standOn`, `STAND_ON`);
@@ -498,7 +499,11 @@ new game, so the same fixes don't have to be caught again. When the user settles
   same blocks are crystals and rocks, kept as walls), Birthright 24's block five by five its great dragon statue, facing down, its head at the bottom (the user, 2026-11-27), Birthright 25's walls
   standing alone in its halls its pillars (`decor`: the user's calls); where its buildings join into blocks the house rule can't part
   (x21's town, its houses and walls all Edifice), the render's roof colours part them (`fates_ground.ROOF_COLOURS`, each colour's
-  blocks a house); a map's colour its render gets wrong is set by hand (`FILLS`: Birthright 19's void black, the user), and a path its
+  blocks a house); a map's colour its render gets wrong is set by hand (`FILLS`: Birthright 19's void black, the user, and Conquest 11's
+  and Revelation 15's, the same map: no bricks between its rooms, 2026-12-25); the port of Conquest 10 and Revelation 14 has its top
+  row's buildings a row of houses, their roofs off the map, parted where its render's roofs part, the villages before them their door
+  mats (`TOWN_HOUSES`, `edgeHouses`: each front its own, its door over its mat or in its middle, its roof's eaves along its top; the
+  user, 2026-12-25), in ruins with the houses joined to them in its challenge, as Paralogue 20's are; and a path its
   render shades with trees takes its sunlit half's colour (`fates_ground.DIRT_LIGHT`: Birthright 6's dirt, the user). A map kept as one plain and floor (Fates' `ta`) is snowy by that plain's colour,
   so its mountains are snowy peaks (Fates 4: the user's call). Engage's buildings (its Edifice tiles) are drawn as what its battle
   scene stands on each block (`scripts/fe17_buildings.py`, by its models' names, into `data-raw/fe17-buildings.json`): houses drawn
@@ -551,7 +556,8 @@ new game, so the same fixes don't have to be caught again. When the user settles
 - **A wall the chapter's script opens is a gate of its own** (the user's calls: Genealogy's passes, Thracia 776's gatehouses, The
   Binding Blade's): castle walls, outdoor walls, fences and a cracked wall an event turns into ground, drawn as wooden doors banded
   with iron between stone posts, by place: two halves side by side, a middle between them where it's wider, or a gate two tiles deep
-  (its lintel over the doors' tops, then the doors). A wall a unit can break too keeps its crack (`rampartGate`).
+  (its lintel over the doors' tops, then the doors), the doors running on between them where it's deeper (doors one over another the
+  same: Engage's Chapter 25's, three deep, the user, 2026-12-25). A wall a unit can break too keeps its crack (`rampartGate`).
 - **The ground is drawn as each map draws it** (the user's call): plains, roads, floors, decks, glaciers and flats each a code of
   their own though they work alike (`t0`, `tl`, `t1`, `t3`, `t6`, `t7`), and every map carries its own colour for its ground and water
   codes (`fills`), read from its art: the blend of the five colours its tiles show most (water: its blue pixels' average), softened
@@ -712,9 +718,10 @@ new game, so the same fixes don't have to be caught again. When the user settles
   large pillars (大柱) pillars, its candelabras (燭台) candlesticks, its beacons (篝火)
   braziers, Radiant Dawn's lit torch (the user: braziers are no candlesticks), one put out (篝火消) unlit, its statues (石像), coffins
   (石棺) and palisades (防柵) themselves, all on the ground round them
-  (the palisades' photos read black); a lone Stairs tile stairs going down only where the game marks it for no battle (階段_戦禁,
-  where its foes come up), a lone plain one a step down to a lower floor (the Mysterious Merchant's), but none going down on Fell
-  Xenologue 5, whose stairs are all staircases (`NO_STAIRWELLS`: the user, in the game, 2026-11-27, "all staircases are not down
+  (the palisades' photos read black); every lone Stairs tile stairs going down (the user, 2026-12-25, Chapter 15's: "isolated stairs
+  ... into downstairs"), the game marking some for no battle (階段_戦禁, where its foes come up), those a room's opening lays too
+  (Chapter 15's (3, 9) and (7, 9)), but a lone plain one a step down to a lower floor on the Mysterious Merchant's map (`STEP_DOWNS`),
+  and none going down on Fell Xenologue 5, whose stairs are all staircases (`NO_STAIRWELLS`: the user, in the game, 2026-11-27, "all staircases are not down
   staircases on this map"); an effect laid over stairs (its Miasma on stairs) the stairs under its badge, on the stairs' ground
   (Fell Xenologue 5's (25, 4), the middle of its flight, "25-4 is a staircase"; Chapter 19's (9, 19) the same); its bridges whole
   (`wideBridges`), stone where its scene builds them so (A Land in Bloom's, the Sage Lord's); Queen Lumera's white stone road
@@ -916,7 +923,9 @@ new game, so the same fixes don't have to be caught again. When the user settles
   Blazing Blade's, those games frozen again with the user's OK) (Shadow Dragon and the Blade of Light's towns). One ground for each kind of icon, game-wide (the user's second look): stairs are their steps over the ground round them, one ground for a whole flight (the commonest round it), never a tile of their own colour, the steps in shades of that ground, treads lighter and risers darker, so they show on any map, a tan one too (`stairsOn`: the user, 2026-12-25); trees and mountains stand on the map's grass wherever
   it has any (not the paving or floor beside them; a peak is rock to its feet), else on the ground outdoors near them, never a
   castle's floor (Gaiden's 4a-5: the user), a town's pillar, shop or arena on the floor beside it,
-  else on grass, and no icon on ground that hurts (Gaiden's graves on their own earth, not its swamp). A raised drawbridge is its own
+  else on grass, and no icon on ground that hurts (Gaiden's graves on their own earth, not its swamp), nor on an object a map gives
+  a colour (a building, a door, a ballista: Engage's Chapter 15's miasma at (22, 14) came out on its building's slate, the user,
+  2026-12-25). A raised drawbridge is its own
   mark, its leaves up over the river (a key lowers it); a stone bridge has a parapet along each side over water; a ship's mast its yard
   and furled sail, standing on its deck, the deck's colour and planks under it as a tree's grass, and crates side by side one heap, a
   crate a tile with its outline round the heap, in every game (the user, 2026-11-24: Awakening's first, then Gaiden's, The Blazing
@@ -1295,8 +1304,9 @@ new game, so the same fixes don't have to be caught again. When the user settles
   change (The Sacred Stones' 0x2721) putting back the map's own tiles.
 - **Objectives:**
   - Seize, escape, arrive and defend are the blue outline: one tile a square, a zone of several one line along its outside edge, like a
-    fence round it, none along the map's own edge (the user, 2026-12-25: Radiant Dawn's Part 3 Ch.13, not every tile outlined); the
-    same for Revelation 21's red and blue rooms, each colour's one zone.
+    fence round it, none along the map's own edge (the user, 2026-12-25: Radiant Dawn's Part 3 Ch.13, not every tile outlined), and
+    objectives of one kind side by side one zone, no line inside it (Part 3 Ch.13's two defend areas); the same for Revelation 21's red
+    and blue rooms, each colour's one zone.
   - Any other kind gets its own look (RD 3-3's supplies to burn: boxes heaped up with an orange outline, and a toggle on the tile
     that shows them burning, the sacks alight: the user's call).
   - Exit tiles say who leaves by them; drop the exit if nobody uses it.
@@ -1306,7 +1316,9 @@ new game, so the same fixes don't have to be caught again. When the user settles
   Radiant Dawn's 3 from fireemblemwod.com, Engage's every class's `Base.Sight` of 3) from the tiles it starts on, the lord's and the
   fixed ones too, and its allies' (green and yellow units share their sight: the user's call; Thracia's black fog is
   your army's alone), and what the lit torches light; a foe standing there isn't shown, an ally is, and lighting a torch shows who stands
-  in its light (`startingSight`, `inTheFog`). A torch the files don't light at the start isn't lit (Radiant Dawn Part 2 Ch.2's
+  in its light (`startingSight`, `inTheFog`). Engage's dark (its chapter record's flag 4: Chapters 6, 13 and 20) is lit from the start
+  by its lit beacons, candelabras and lit buildings, each tile's Sight in its terrain table, 3 (`lights`), and a beacon put out (篝火消)
+  is a torch a unit next to it lights (the Light command; the user, 2026-12-25: shown lit, the unlit ones toggled). A torch the files don't light at the start isn't lit (Radiant Dawn Part 2 Ch.2's
   are lit by a unit beside them). A fog a later turn brings hides no one at the start. Fog that only some difficulties have shows on those
   only (Path of Radiance's Ch.5, on Hard; The Blazing Blade's Living Legend, on Hector Hard). Fog a script brings in or lifts on a
   turn says so in the notes, the map shaded as fogged (The Blazing Blade's A Grim Reunion from turn 3, The Binding Blade's Chapter 14
@@ -1571,7 +1583,8 @@ A global switch (header, any game) that lets someone play along without being to
   user: frozen until the final pass, as Part 3 Ch.1 and Ch.7 waited for the user to load them in the game, which they did through
   a chapter jump on 2026-11-26; every map the user can't settle without the game is listed for that pass, `data-raw/final-pass.md`); Fates for now (2026-11-24, the user: its last notes
   done; a note the user left unchanged or marked 'Check' waits for the final pass, `data-raw/final-pass.md`); Echoes
-  (2026-11-26, every map marked good).
+  (2026-11-26, every map marked good); Three Houses and Engage (2026-12-25, the user: every game watched, so a fix for one never
+  changes another by accident).
 - **Games are finished one at a time** (the user's call, 2026-11-23): a fix made for the game being worked on is scoped to that game by
   default (a flag its builder sets, as `wideBridges`; the GBA games' in `gba_maps.VIEW_RULES`), and another game takes it up when its
   own review reaches it, or at once where the user agrees it should spread (a shared tile, above).

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ALL_MAPS } from '../../data/maps'
 import { FATES_TERRAIN } from '../../data/maps/fatesTerrain'
-import { rowCodes } from '../maps'
+import { doorMat, rowCodes } from '../maps'
 
 const map = (id: string) => ALL_MAPS.find((m) => m.id === id)!
 const codes = (id: string) => map(id).grid.flatMap(rowCodes)
@@ -65,6 +65,15 @@ describe("Fates' buildings drawn as its art shows them", () => {
     // (the user: all roofs), the 26 its render shows.
     expect(Object.values(map('fe14-x21').decor ?? {}).filter((d) => /^roof-/.test(d))).toHaveLength(156)
     expect(map('fe14b-19').fills?.wa).toBe('#0b0b0e')
+  })
+
+  it("draws the port's top row as houses, its villages their door mats, and the Rainbow Sage's void black on every route (2026-12-25)", () => {
+    for (const id of ['fe14c-10', 'fe14r-14', 'fe14r-14-challenge']) {
+      // A row of house fronts whose roofs run off the map, parted as its render's roofs are.
+      expect(rowCodes(map(id).grid[0]).join(' '), id).toBe('rg rh ri rg rh rh rh rh ri ta ta ta ta rg rh ri rg rh rh ri rg rh rh ri rg ri')
+      if (!id.endsWith('challenge')) expect([doorMat(map(id), [2, 21]), doorMat(map(id), [15, 21])], id).toEqual([true, true])
+    }
+    for (const id of ['fe14b-19', 'fe14c-11', 'fe14r-15', 'fe14r-15-challenge']) expect(map(id).fills?.wa, id).toBe('#0b0b0e')
   })
 })
 
@@ -195,8 +204,14 @@ describe("Fates' maps after the user's tenth look", () => {
     expect(map('fe14-dlc-79').wallLooks?.['17,24']).toBe('stone')
   })
 
-  it("leaves a challenge's spent village with no house over it bare, and draws Revelation 18's middle sigil there", () => {
-    expect(map('fe14r-14-challenge').bareTiles?.sort()).toEqual(['15,21', '2,21'])
+  it("ruins the houses over a challenge's spent villages, and draws Revelation 18's middle sigil there", () => {
+    // Revelation 14's villages were bare (no house over them); since 2026-12-25 the top row's houses stand over them, in ruins with
+    // the houses joined to them in its challenge, as Paralogue 20's are.
+    const port = map('fe14r-14-challenge')
+    expect(port.bareTiles).toBeUndefined()
+    const top = [1, 2, 3, 4, 5, 6, 7, 8, 9, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26].map((x) => `${x},22`)
+    expect([...top, '2,21', '15,21'].every((k) => port.ruins?.includes(k))).toBe(true)
+    expect(port.ruins?.includes('10,22')).toBe(false)
     expect(map('fe14r-18-challenge').decor?.['13,5']).toBe('warpSigil')
   })
 })

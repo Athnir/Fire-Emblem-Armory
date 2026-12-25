@@ -686,15 +686,52 @@ describe("Engage's tiles drawn as the game names them", () => {
     expect(['24,23', '22,23', '21,20', '25,20'].map((k) => decor('fe17-s014')[k])).toEqual(['pillar', 'pillar', 'pillar', 'pillar'])
     expect(map('fe17-s014').ruins ?? []).not.toContain('22,23')
   })
-  it('keeps its walls out of the void and makes stairs going down only of the stairs its foes come up', () => {
+  it('keeps its walls out of the void and makes every lone staircase stairs going down', () => {
     // the Final Guardian's walls a dark stone, what lies beyond them the void
     const wall = map('fe17-m025').fills!.wa!
     expect(Math.max(...[1, 3, 5].map((i) => parseInt(wall.slice(i, i + 2), 16)))).toBeGreaterThan(40)
     expect(map('fe17-m025').wallLooks?.['1,32']).toBe('void')
     expect(codes('fe17-s002').filter((c) => c === 'gl')).toHaveLength(2) // (11, 16) and (17, 16); its plain stairs flights
-    expect(codes('fe17-s005').filter((c) => c === 'gl')).toHaveLength(0)
+    // A lone staircase is a stairwell (the user, 2026-12-25), the Radiant Hero's three too, and those a room's opening lays (Chapter
+    // 15's (3, 9) and (7, 9)); only the Mysterious Merchant's plain ones (steps down) and Fell Xenologue 5's (staircases) stay stairs.
+    expect(codes('fe17-s005').filter((c) => c === 'gl')).toHaveLength(3)
+    const room = map('fe17-m015').changes.find((c) => c.id === 'fe17-m015-open-8-10')!.patch!
+    expect([[3, 9], [7, 9]].map(([x, y]) => room.find((p) => sameTile(p.tile, [x, y]))?.becomes)).toEqual(['gl', 'gl'])
+    for (const m of FE17_MAPS) {
+      if (/^fe17-(s002|e005)/.test(m.id)) continue
+      const stairs = new Set<string>()
+      m.grid.forEach((row, i) => rowCodes(row).forEach((c, x) => (c === 'tc' || c === 'gl') && stairs.add(`${x + 1},${m.height - i}`)))
+      for (const c of m.changes) for (const p of c.patch ?? []) if (p.becomes === 'tc' || p.becomes === 'gl') stairs.add(p.tile.join(','))
+      const lone = [...stairs].filter((k) => {
+        const [x, y] = k.split(',').map(Number)
+        return ![[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].some((t) => stairs.has(t.join(',')))
+      })
+      const tc = new Set<string>()
+      m.grid.forEach((row, i) => rowCodes(row).forEach((c, x) => c === 'tc' && tc.add(`${x + 1},${m.height - i}`)))
+      for (const c of m.changes) for (const p of c.patch ?? []) if (p.becomes === 'tc') tc.add(p.tile.join(','))
+      expect(lone.filter((k) => tc.has(k)), m.id).toEqual([])
+    }
     // its five, and the flights the user named down stairs (2026-11-27), its skirmish too
     for (const id of ['fe17-m025', 'fe17-m025-sk']) expect(codes(id).filter((c) => c === 'gl'), id).toHaveLength(15)
+  })
+  it('lights its dark from its lit beacons, and makes each beacon put out a torch to light (the user, 2026-12-25)', () => {
+    for (const m of FE17_MAPS) {
+      const decor = Object.entries(m.decor ?? {})
+      const torches = m.changes.filter((c) => c.trigger === 'torch')
+      if (!m.fog) {
+        expect([m.lights, torches.length], m.id).toEqual([undefined, 0])
+        continue
+      }
+      // Every brazier put out is a torch, off at the start, that lights 3 round it; every lit one lights 3 from the start.
+      const out = decor.filter(([, d]) => d === 'brazierOut').map(([k]) => k).sort()
+      expect(torches.map((c) => c.tile.default.join(',')).sort(), m.id).toEqual(out)
+      expect(torches.every((c) => c.radius === 3 && !c.lit), m.id).toBe(true)
+      const lit = new Set((m.lights ?? []).map((l) => l.tile.join(',')))
+      for (const [k, d] of decor) if (d === 'brazier') expect(lit.has(k), `${m.id} ${k}`).toBe(true)
+    }
+    expect(map('fe17-m020').changes.filter((c) => c.trigger === 'torch')).toHaveLength(4)
+    expect(map('fe17-m020').lights!.filter((l) => map('fe17-m020').decor?.[l.tile.join(',')] === 'brazier')).toHaveLength(9)
+    expect(map('fe17-m020').notes.some((n) => /a unit next to an unlit one can light it/.test(n))).toBe(true)
   })
   it('draws its bridges whole, stone ones stone, its paved road and town paved, a crater amid lava the lava, a cave its rock', () => {
     expect(map('fe17-c002-2-1').wideBridges).toBe(true)

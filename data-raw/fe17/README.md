@@ -40,7 +40,11 @@ Field names are the game's own: every data table names its fields, and the progr
 - **Chapters** (`chapter.xml`, sheet チャプター, 92 rows): `Cid` (`CID_M001`), `Dispos`/`Terrain`/`Field` (a `*` means the chapter's
   own name), `NextChapter`, `GmapSpot...` (its place on the world map: `GmapSpotOpenCondition` the chapter that opens it), `Reward`,
   `HoldLevel`, `Flag` (`App.ChapterData.Flags`: 1 Sally, 2 CanBack, 4 Sight (fog: the map's `vision` 3, every class's `Base.Sight`
-  in `job.xml` but a Thief's 5), 8 Kizuna, 16 Hub, 32 Gmap, 64 Continue, 128 Serious,
+  in `job.xml` but a Thief's 5; Chapters 6, 13 and 20, lit from the start by each tile `terrain.xml`'s `Sight` gives, 3 round a lit
+  beacon 篝火 or 篝火常, a candelabra 燭台 and a lit building 建物灯 / 建造物灯, the map's `lights`; a beacon put out, 篝火消, sees
+  nothing until a unit beside it lights it, its `Command` 1 the Light command, `MID_MENU_TORCH_ON`, and its `ChangeTid` the lit one,
+  a torch change; the lit one's `Command` 2 puts it out, with no menu command of the player's, only the history's
+  `MID_MAP_HIS_Torch_Off`), 8 Kizuna, 16 Hub, 32 Gmap, 64 Continue, 128 Serious,
   256 Casual, 512 Challenge, 1024 Relay, 2048 Versus, 4096 TestMap, 8192 Opposition, 16384 HighRankItem, 32768 CanSlope),
   `RecommendedLevel`. M000 is the Prologue, M001-M026 Chapters 1-26 (`MCID_M026_PREFIX` 'Chapter 26', the last), S001-S015 the
   paralogues ('Paralogue'), G001-G006 the Divine Paralogues (DLC, 'Divine Paralogue'), E001-E006 Fell Xenologue (DLC, 'Fell Xenologue

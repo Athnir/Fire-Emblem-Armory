@@ -164,6 +164,7 @@ function withGameLooks(map: ChapterMap): ChapterMap {
     ...(game.looksAs ? { looksAs: game.looksAs } : {}),
     ...(game.standOn ? { standOn: game.standOn } : {}),
     ...(game.greyRoofs ? { greyRoofs: true as const } : {}),
+    ...(game.edgeHouses ? { edgeHouses: true as const } : {}),
     ...(game.muckAsBog ? { muckAsBog: true as const } : {}),
     ...(game.boldFences ? { boldFences: true as const } : {}),
     ...(game.bridgeFloors ? { bridgeFloors: game.bridgeFloors, wholeBridges: game.wholeBridges } : {}),
@@ -302,8 +303,9 @@ function challengeMap(base: ChapterMap): ChapterMap | undefined {
     }
   }
   for (const t of base.ruins ?? []) ruins.add(t)
-  // A spent village with no house over it is drawn as the ground round it, its numbers kept (Revelation 14's at (2, 21) and (15, 21),
-  // against its town wall: the user, nothing there in the challenge).
+  // A spent village with no house over it is drawn as the ground round it, its numbers kept (Revelation 14's at (2, 21) and (15, 21)
+  // were, against its town wall: the user, nothing there in the challenge; since 2026-12-25 houses stand over them, in ruins here with
+  // the houses joined to them, as Paralogue 20's are).
   const bare: string[] = []
   for (const { tile: [x, y], becomes } of GAME_TERRAIN[base.id]?.spent ?? [])
     if (becomes === 'od' && !/^r[a-r]$/.test(rowCodes(base.grid[base.height - y - 1] ?? '')[x - 1] ?? '') && !ruins.has(tileKey([x, y])))

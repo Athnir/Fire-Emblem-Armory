@@ -6171,7 +6171,7 @@ export const FORT_PIECES: Record<'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' |
 /** A gate in a rampart that the chapter's script opens (Genealogy of the Holy War's passes: the user, a gate of its own, not the
  * rampart's bricks): wooden doors banded with iron between stone posts, by place in a gate two tiles wide or alone. */
 const RAMPART_GATE_PALETTE: Sprite['palette'] = { o: '#2b2118', s: '#a8a296', S: '#6f6a60', w: '#9a6a3a', W: '#6e4a26', i: '#3a3634', h: '#d8b04a' }
-export const RAMPART_GATE: Record<'left' | 'right' | 'alone' | 'middle' | 'top' | 'bottom', Sprite> = {
+export const RAMPART_GATE: Record<'left' | 'right' | 'alone' | 'middle' | 'top' | 'bottom' | 'deep', Sprite> = {
   left: {
     palette: RAMPART_GATE_PALETTE,
     rows: [
@@ -6262,6 +6262,23 @@ export const RAMPART_GATE: Record<'left' | 'right' | 'alone' | 'middle' | 'top' 
       'oSowwwWoSo',
       'oSowwwWoSo',
       'oooooooooo',
+    ],
+  },
+  // Between the top and the bottom of a gate three or more tiles deep (Engage's Chapter 25: the user, its middle came out a lone
+  // door): the doors running on between their posts.
+  deep: {
+    palette: RAMPART_GATE_PALETTE,
+    rows: [
+      'oSowWwWoSo',
+      'oSowwwWoSo',
+      'oSoiiiioSo',
+      'oSowwwWoSo',
+      'oSowWwWoSo',
+      'oSowwwWoSo',
+      'oSowwwWoSo',
+      'oSoiiiioSo',
+      'oSowwwWoSo',
+      'oSowWwWoSo',
     ],
   },
 }

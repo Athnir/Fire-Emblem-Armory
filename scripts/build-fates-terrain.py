@@ -117,8 +117,9 @@ STATUE_MAPS = {'fe14b-21'}
 DRAGON_MAPS = {'fe14b-24'}
 # Birthright 25's walls standing alone in its halls are pillars (the user, its corridor's): drawn as pillars over them.
 PILLAR_MAPS = {'fe14b-25'}
-# A map's colours its render gets wrong (the user's calls): Birthright 19's void between its buildings drawn as the void, black.
-FILLS = {'fe14b-19': {'wa': '#0b0b0e'},
+# A map's colours its render gets wrong (the user's calls): Birthright 19's void between its buildings drawn as the void, black, and
+# Conquest 11's and Revelation 15's, the same map (the user, 2026-12-25: no bricks between its rooms).
+FILLS = {'fe14b-19': {'wa': '#0b0b0e'}, 'fe14c-11': {'wa': '#0b0b0e'}, 'fe14r-15': {'wa': '#0b0b0e'},
          # Paralogue 4's building walls, near-black in its render, a dark brown so they read as a building's bricks, not the void (the user).
          'fe14-x4': {'wa': '#3a2e26'},
          # Conquest 10's low stone walls along its canals, the game's light grey stone (the user: walls, not fences), and Revelation 14's.
@@ -245,11 +246,19 @@ FLOOR_BRIDGES = {'fe14r-13': [(2, 15, 2, 16), (5, 21, 6, 21), (15, 22, 16, 22), 
 # Conquest 15's and Revelation 19's obstacles round its island: the sky below where its render shows sky through the rifts (the user: not
 # bricks), the rest its cliffs' rock; the sky's colour off the render.
 SKY_RIFTS = {'fe14c-15': '#d8c6a7', 'fe14r-19': '#d8c6a7'}
+# Conquest 10's and Revelation 14's port (the user, 2026-12-25: its top row houses, the villages before them their door mats): the
+# buildings along its top edge, a row of house fronts whose roofs run off the map, split where its render's roofs part (a brown one
+# over each village, grey between).
+PORT_TOP = [(1, 22, 3, 22), (4, 22, 9, 22), (14, 22, 16, 22), (17, 22, 20, 22), (21, 22, 24, 22), (25, 22, 26, 22)]
+# Its houses side by side along the top edge: each front its own, its door over its mat or in its middle, its roof's eaves along its
+# top (`edgeHouses`).
+EDGE_HOUSES = {'fe14c-10', 'fe14r-14'}
 # Paralogue 20's town (the user's notes: its villages, houses and stalls): its houses (x0, y0, x1, y1) over its villages, each village
 # before one its door mat, as its render shows them; its market stalls by their colour on the render; its roofs grey; its streets
-# cobbles (as Paralogue 21's).
+# cobbles (as Paralogue 21's); the port's top row.
 TOWN_HOUSES = {'fe14-x20': [(2, 20, 4, 21), (5, 20, 7, 21), (8, 20, 10, 21), (15, 18, 17, 19), (18, 18, 20, 19), (22, 18, 25, 19),
-                            (26, 16, 28, 18), (15, 11, 17, 12), (4, 9, 6, 10)]}
+                            (26, 16, 28, 18), (15, 11, 17, 12), (4, 9, 6, 10)],
+               'fe14c-10': PORT_TOP, 'fe14r-14': PORT_TOP}
 TOWN_STALLS = {'fe14-x20': [((11, 20, 12, 21), 'orange'), ((4, 15, 5, 16), 'orange'), ((2, 12, 3, 13), 'orange'), ((4, 12, 5, 13), 'purple'),
                             ((2, 9, 3, 10), 'orange'), ((6, 5, 7, 6), 'purple'), ((28, 8, 29, 9), 'purple'), ((18, 11, 19, 12), 'orange')]}
 TOWN_CRATES = {'fe14-x20': [(20, 11)]}
@@ -1193,6 +1202,8 @@ def main():
             decor.update({f'{x},{y}': 'walledHouse' for x, y in rects([box])})
         if map_id in GREY_ROOFS:
             m['greyRoofs'] = True
+        if map_id in EDGE_HOUSES:
+            m['edgeHouses'] = True
         # Tiles that send a unit to another: in pairs that lead to each other, stairs (the Rainbow Sage's, Conquest 23's and 27's: the
         # pairs the user checked in the game on the Rainbow Sage's map); one way, Revelation 18's warps, each sigil and the platform it
         # sends a unit to (the user: a warp platform tile, and where they go).
@@ -1378,6 +1389,8 @@ def main():
         '  standOn?: Record<string, TerrainCode>',
         "  /** Its houses' roofs grey, as its art paints them (Paralogue 20's: the user). */",
         "  greyRoofs?: true",
+        "  /** Houses side by side along its top edge, roofs off the map (the port's: the user), each front its own with its roof's eaves. */",
+        "  edgeHouses?: true",
         "  /** Its muck drawn as a bog, no icon (Boo Camp's: the user). */",
         "  muckAsBog?: true",
         "  /** Its wooden fences bold, light wood edged dark (Museum Melee's, as Radiant Dawn's: the user). */",
@@ -1426,6 +1439,8 @@ def main():
             lines.append('    standOn: { ' + ', '.join(f"'{k}': '{v}'" for k, v in sorted(m['standOn'].items())) + ' },')
         if m.get('greyRoofs'):
             lines.append('    greyRoofs: true,')
+        if m.get('edgeHouses'):
+            lines.append('    edgeHouses: true,')
         if m.get('muckAsBog'):
             lines.append('    muckAsBog: true,')
         if m.get('boldFences'):

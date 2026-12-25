@@ -1107,7 +1107,8 @@ function rampartGate(map: ChapterMap, [x, y]: Tile): Sprite | undefined {
   if (!opens([x, y])) return undefined
   const left = opens([x - 1, y])
   const right = opens([x + 1, y])
-  if (!left && !right && opens([x, y - 1]) !== opens([x, y + 1])) return opens([x, y - 1]) ? RAMPART_GATE.top : RAMPART_GATE.bottom
+  if (!left && !right && (opens([x, y - 1]) || opens([x, y + 1])))
+    return opens([x, y - 1]) && opens([x, y + 1]) ? RAMPART_GATE.deep : opens([x, y - 1]) ? RAMPART_GATE.top : RAMPART_GATE.bottom
   return left && right ? RAMPART_GATE.middle : right ? RAMPART_GATE.left : left ? RAMPART_GATE.right : RAMPART_GATE.alone
 }
 
@@ -1218,6 +1219,15 @@ function upsideDown(s: Sprite): Sprite {
 }
 /** A tile's icon or building piece; in a block the user turned round (`mirror`), its partner's across the block, flipped. */
 function spriteOf(map: ChapterMap, code: TerrainCode, at?: Tile): Sprite | undefined {
+  // A house's front on the map's top edge, its roof off the map: the roof's eaves along its top, as Thracia 776's, so it reads as a
+  // house (`edgeHouses`: Fates' port, Conquest 10 and Revelation 14, the user, 2026-12-25).
+  if (at && map.edgeHouses && at[1] === map.height && /^r[ghi]$/.test(code)) {
+    const s = roofedSprite(map, code, at)
+    return s && layered(s, map.greyRoofs ? greyRoofed(EAVES) : EAVES)
+  }
+  return roofedSprite(map, code, at)
+}
+function roofedSprite(map: ChapterMap, code: TerrainCode, at?: Tile): Sprite | undefined {
   // A town's houses roofed grey where its art paints them so (`greyRoofs`: Fates' Paralogue 20, the user).
   if (map.greyRoofs && /^r[a-r]$/.test(code)) {
     const s = tileSprite(map, code, at)
@@ -1299,13 +1309,14 @@ function tileSprite(map: ChapterMap, code: TerrainCode, at?: Tile) {
   if (code === 'wn' && molten(map)) return LAVA_POOL
   // Rubble a game names as something else is drawn as it (Fates': cherry trees, graves, stones, barrels: the user, its cherry trees
   // came out as ruins).
-  // Doors side by side are one gate two or three tiles wide, and doors one over the other a gate two deep (the user's calls: Three
-  // Houses' and Engage's gates, The Sacred Stones' and Awakening's), its halves either side, not a row of little doors.
+  // Doors side by side are one gate two or three tiles wide, and doors one over the other a gate two deep or more, its doors running
+  // on between them (the user's calls: Three Houses' and Engage's gates, The Sacred Stones' and Awakening's; Engage's Chapter 25's,
+  // three deep, 2026-12-25), its halves either side, not a row of little doors.
   if (at && code === 'ob') {
     const door = (dx: number, dy: number) => codeAt(map, [at[0] + dx, at[1] + dy]) === 'ob'
     const [l, r, u, d] = [door(-1, 0), door(1, 0), door(0, 1), door(0, -1)]
     if (l || r) return l && r ? RAMPART_GATE.middle : r ? RAMPART_GATE.left : RAMPART_GATE.right
-    if (u !== d) return d ? RAMPART_GATE.top : RAMPART_GATE.bottom
+    if (u || d) return u && d ? RAMPART_GATE.deep : d ? RAMPART_GATE.top : RAMPART_GATE.bottom
   }
   // A pillar among a ship's decks is its mast (Echoes' ships name them pillars: the user, boat fixes); a fort the game names supplies
   // its crates, an orange tree a tree; a castle tile the game names a broken bridge the bridge's planks (Echoes').
@@ -1393,10 +1404,13 @@ function tileSprite(map: ChapterMap, code: TerrainCode, at?: Tile) {
   if (at && /^r[ghi]$/.test(code)) {
     const [x, y] = at
     const front = (fx: number) => fx >= 1 && fx <= map.width && /^r[ghi]$/.test(terrainAt(map, [fx, y]))
+    // Houses side by side along a top edge (`edgeHouses`: Fates' port), each front its own, never on into the house beside it.
+    const own = (fx: number) => terrainAt(map, [fx, y])
+    const apart = (a: number, b: number) => !!map.edgeHouses && (own(a) === 'ri' || own(b) === 'rg')
     let x0 = x
-    while (front(x0 - 1)) x0--
+    while (front(x0 - 1) && !apart(x0 - 1, x0)) x0--
     let x1 = x
-    while (front(x1 + 1)) x1++
+    while (front(x1 + 1) && !apart(x1, x1 + 1)) x1++
     const mats: number[] = []
     for (let fx = x0; fx <= x1; fx++) if (y > 1 && doorMat(map, [fx, y - 1])) mats.push(fx)
     if (mats.length) {
@@ -2203,9 +2217,11 @@ function groundUnder(map: ChapterMap): Map<string, TerrainCode> {
   if (!map.fills && !rows.some((r) => r.some((c) => GROUND_CODES.has(c)))) return out
   const at = (x: number, y: number) => (x >= 1 && y >= 1 && x <= map.width && y <= map.height ? rows[map.height - y][x - 1] : undefined)
   // Walls take a map's colours too (the Tellius minimaps'), but an icon never stands on a wall (the user: chests and candlesticks in
-  // a castle came out wall-coloured), nor on ground that hurts (the user: Gaiden's graves came out on its swamp, not their own earth).
+  // a castle came out wall-coloured), nor on ground that hurts (the user: Gaiden's graves came out on its swamp, not their own earth),
+  // nor on an object a map gives a colour (Engage's buildings: Chapter 15's (22, 14) came out on its building's slate, the user,
+  // 2026-12-25; Three Houses' doors and ballistae).
   const ground = (c: TerrainCode | undefined): c is TerrainCode =>
-    !!c && (GROUND_CODES.has(c) || (c in fills && !WATER_CODES.has(c) && c[0] !== 'w' && c[0] !== 'd' && c !== 'tb' && c !== 't8' && c !== 'nc'))
+    !!c && (GROUND_CODES.has(c) || (c in fills && !WATER_CODES.has(c) && c[0] !== 'w' && c[0] !== 'd' && c[0] !== 'o' && c !== 'tb' && c !== 't8' && c !== 'nc'))
   let common: TerrainCode | null | undefined
   // A flight of stairs stands on one ground, the commonest round the whole flight (the user, 2026-12-25), not each step its own.
   // (A gangplank the game names stairs is the ship's wood, `gangplanks`: Path of Radiance's Ch.11.)
@@ -3191,6 +3207,14 @@ function zoneSides(map: ChapterMap, tiles: Tile[]): [number, number, number, num
   return out
 }
 
+/** The multi-tile objectives' zones: each kind's tiles together, so two of one kind side by side are one zone (Radiant Dawn's Part 3
+ * Ch.13's two defend areas: the user, 2026-12-25, no line inside the zone). */
+function objectiveZones(map: ChapterMap): Tile[][] {
+  const kinds = new Map<string, Tile[]>()
+  for (const o of map.objectives) if (o.type !== 'burn' && o.tiles.length > 1) kinds.set(o.type, [...(kinds.get(o.type) ?? []), ...o.tiles])
+  return [...kinds.values()]
+}
+
 /** A zone's fence line: its colour, over a dark line in the colour-blind look with its dashes. */
 function ZoneLine({ sides, colour, width, line }: { sides: [number, number, number, number][]; colour: string; width: number; line?: Line }) {
   return (
@@ -3590,9 +3614,10 @@ export function MapGrid({
         return <Railing key={`rail${x},${y}${side}`} x1={x1} y1={y1} x2={x2} y2={y2} />
       })}
 
-      {/* A multi-tile objective is a zone: one fence line round it (the user, 2026-12-25: Radiant Dawn's Part 3 Ch.13). */}
-      {map.objectives.filter((o) => o.type !== 'burn' && o.tiles.length > 1).map((o, i) => (
-        <ZoneLine key={`objzone${i}`} sides={zoneSides(map, o.tiles)} colour="#38bdf8" width={1.2} line={cb ? CB_LINE.objective : undefined} />
+      {/* A multi-tile objective is a zone: one fence line round it (the user, 2026-12-25: Radiant Dawn's Part 3 Ch.13), objectives of one
+          kind side by side one zone, no line between them (its two defend areas). */}
+      {objectiveZones(map).map((tiles, i) => (
+        <ZoneLine key={`objzone${i}`} sides={zoneSides(map, tiles)} colour="#38bdf8" width={1.2} line={cb ? CB_LINE.objective : undefined} />
       ))}
       {effectZones.zones.map((z, i) => (
         <ZoneLine key={`effzone${i}`} sides={zoneSides(map, z.tiles)} colour={ZONE_COLOUR[z.family]} width={0.8} />
@@ -3698,7 +3723,8 @@ export function MapGrid({
           )
         }
         if (c.trigger === 'torch') {
-          // Dim until it's previewed as lit.
+          // A beacon drawn put out (Engage's) shows as it is, alight once previewed lit; a torch dim until it's previewed as lit.
+          if (map.decor?.[tileKey([x, y])] === 'brazierOut') return torchLit(c, previewing) ? <SpriteG key={c.id} sprite={TORCH} x={px(x)} y={py(y)} /> : null
           return <SpriteG key={c.id} sprite={TORCH} x={px(x)} y={py(y)} opacity={torchLit(c, previewing) ? 1 : 0.55} />
         }
         if (c.trigger === 'breakable' || c.trigger === 'event') {
@@ -4144,7 +4170,9 @@ function Legend({
   if (map.objects.some((o) => o.type === 'shop' && o.kind === 'Secret shop' && terrainAt(map, o.tile) !== 'op'))
     items.push({ label: 'Secret shop (needs a membership card)', sprite: SECRET_SHOP })
   if (map.objects.some((o) => o.type === 'fire')) items.push({ label: 'House the arsonists can set alight', sprite: FLAME })
-  if (map.changes.some((c) => c.trigger === 'torch')) items.push({ label: 'Torch (tap it to light it)', sprite: TORCH })
+  // A brazier put out that can be lit (Engage's beacons) is said on the brazier's own line.
+  if (map.changes.some((c) => c.trigger === 'torch' && map.decor?.[tileKey(c.tile.default)] !== 'brazierOut'))
+    items.push({ label: 'Torch (tap it to light it)', sprite: TORCH })
   if (map.fog && !unseen) items.push({ label: 'Fog (hidden until seen)', swatch: '#3b3542' })
   if (dark.size) items.push({ label: 'Darkness: lifted as a door opens or a marked tile is reached (tap it)', swatch: DARKNESS })
   if (unseen) items.push({ label: "Unseen: the fog hides the land too, beyond your units' sight", swatch: '#050507' })
@@ -4385,6 +4413,8 @@ function Legend({
     if (at && (kind.startsWith('ruin-') || kind === 'shell') && fliers) return `${terrainName(map, at)} in ruins (only fliers cross it)`
     // Anything else drawn over a tile fliers cross says so (Fates' candlesticks and tables on its partitions).
     if (fliers && DECOR_LABEL[kind]?.endsWith('(no unit enters)')) return DECOR_LABEL[kind].replace('(no unit enters)', '(only fliers cross it)')
+    if (kind === 'brazierOut' && map.changes.some((c) => c.trigger === 'torch' && map.decor?.[tileKey(c.tile.default)] === kind))
+      return 'Brazier, unlit (no unit enters; tap it to light it)'
     return DECOR_LABEL[kind]
   }
   // Statues standing alone (Engage's) are the small statue's line.
@@ -4892,7 +4922,7 @@ function TileInfo({
               : c.trigger === 'boulder'
                 ? 'Boulder'
                 : c.trigger === 'torch'
-                  ? `Torch, lit by: ${c.usableBy}`
+                  ? `${map.decor?.[tileKey(c.tile.default)]?.startsWith('brazier') ? 'Beacon' : 'Torch'}, lit by: ${c.usableBy}`
                   : c.trigger === 'eruption'
                     ? 'Lava floor'
                     : c.trigger === 'event'

@@ -443,6 +443,9 @@ export interface ChapterMap {
   roundFountains?: true
   /** Its houses' roofs grey, as its art paints them (Fates' Paralogue 20: the user's notes on its houses), not the town houses' red. */
   greyRoofs?: true
+  /** Houses side by side along its top edge, their roofs off the map (Fates' port, Conquest 10 and Revelation 14: the user,
+   * 2026-12-25): each front its own, its door over its door mat or in its middle, and its roof's eaves along its top. */
+  edgeHouses?: true
   /** Its muck drawn as a bog, its mud and puddles with no icon (Fates' Boo Camp: the user, the bog texture). */
   muckAsBog?: true
   /** Tiles whose mark the game doesn't draw there ("x,y"), drawn as the ground round them, their numbers kept (a Fates challenge's spent
@@ -517,6 +520,9 @@ export interface ChapterMap {
   /** How many steps your army sees in the fog where the fog is there at the start (the chapter's vision): the map shows a foe only
    * within that of the tiles it starts on, or in a lit torch's light. */
   vision?: number
+  /** What lights the fog from the start, for good (Engage's lit beacons, candelabras and lit buildings: each tile's Sight in its
+   * terrain table, 3): the army sees every tile within each one's radius as the battle starts (the user, 2026-12-25). */
+  lights?: { tile: Tile; radius: number }[]
   /** The game draws what your units can't see black, the ground too (Thracia 776): how many steps each of them sees (the chapter's
    * vision). Under the spoiler block every tile further than that from the starting tiles is black. */
   blackFog?: number

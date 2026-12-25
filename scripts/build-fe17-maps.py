@@ -91,6 +91,9 @@ HAND_BLOCKS = {'fe17-c005-4-': [('house', [(9, 19), (10, 19), (11, 19), (9, 20),
 # The maps whose lone stairs are staircases, none going down (the user, in the game, 2026-11-27: Fell Xenologue 5's "all staircases are
 # not down staircases on this map").
 NO_STAIRWELLS = ('fe17-e005',)
+# The maps whose lone plain stairs are steps down to a lower floor, kept stairs (the user, the Mysterious Merchant's: stairs going down
+# only where they go off the map).
+STEP_DOWNS = ('fe17-s002',)
 PIECE_NAMES = {'r': 'House', 'c': 'Fort', 'o': 'Market stall', 'q': 'Large Pillar'}
 # The colours a map's scene gets wrong, set by hand (the user's calls): the Last Engage's sky round its island the void, black; the
 # Mysterious Merchant's courtyard green grass, not dirt (its photos' sunlit grass); The Doting Sister's buildings its streets' dark
@@ -1791,10 +1794,11 @@ LIT_FILLS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__
 
 
 def stairwells(m):
-    """Each Stairs tile the game marks for no battle (階段_戦禁: where its foes come up from below) with no Stairs beside it made
-    stairs going down (`gl`); a lone plain Stairs tile is a step down to a lower floor, kept stairs (the user, the Mysterious Merchant's:
-    stairs going down only where they go off the map), and none on a map whose stairs are all staircases (NO_STAIRWELLS). Whether the
-    map has any."""
+    """Each Stairs tile with no Stairs beside it made stairs going down (`gl`), on the map as it starts and in what a change lays (a
+    room a wall opens: Chapter 15's (3, 9) and (7, 9)): the user, 2026-12-25, a lone staircase is a stairwell, as the game marks those
+    for no battle (階段_戦禁: where its foes come up from below); but a lone plain Stairs tile on the Mysterious Merchant's map is a
+    step down to a lower floor, kept stairs (STEP_DOWNS: the user, its stairs going down only where they go off the map), and none on
+    a map whose stairs are all staircases (NO_STAIRWELLS). Whether the map has any."""
     if m['id'].startswith(NO_STAIRWELLS):
         return False
     ids = TIDS.get(m['id'], {})
@@ -1807,14 +1811,52 @@ def stairwells(m):
                 assert rows[h - y][x - 1] == 'tc', (m['id'], x, y)
                 rows[h - y][x - 1] = 'gl'
                 found = True
+    # Each tile's stairs as the map starts and as every change leaves it, so a flight a room's opening lays stays a flight.
+    stairs = {(x + 1, h - y) for y in range(h) for x in range(w) if rows[y][x] in ('tc', 'gl')}
+    for c in m.get('changes', []):
+        stairs |= {tuple(p['tile']) for p in c.get('patch', []) if p['becomes'] in ('tc', 'gl')}
+    lone = lambda x, y: not any((x + dx, y + dy) in stairs for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))  # noqa: E731
+    steps = m['id'].startswith(STEP_DOWNS)
     for y in range(h):
         for x in range(w):
-            if rows[y][x] == 'tc' and ids.get((x + 1, h - y)) == 'TID_階段_戦禁' and not any(0 <= x + dx < w and 0 <= y + dy < h and rows[y + dy][x + dx] == 'tc'
-                                              for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            t = (x + 1, h - y)
+            if rows[y][x] == 'tc' and lone(*t) and not (steps and ids.get(t) != 'TID_階段_戦禁'):
                 rows[y][x] = 'gl'
+                found = True
+    for c in m.get('changes', []):
+        for p in c.get('patch', []):
+            if p['becomes'] == 'tc' and lone(*p['tile']) and not steps:
+                p['becomes'] = 'gl'
                 found = True
     m['grid'] = [''.join(r) for r in rows]
     return found
+
+
+def lights(m):
+    """What lights a fogged map's dark (the user, 2026-12-25: the beacons lit at the start light the fog round them, and the unlit
+    ones can be lit), by terrain.xml's Sight on a tile: a beacon (篝火, and 篝火常, never put out), a candelabra and a lit building
+    see 3 round them from the start (`lights`); an unlit beacon (篝火消) none until a unit next to it lights it, its Command 1 the
+    Light command (MID_MENU_TORCH_ON, 'Light up surroundings'; the tutorial: 'To light a beacon, move next to it and select Light'),
+    when it sees as far as the lit one it becomes (its ChangeTid): a torch change, off at the start."""
+    if not m.get('fog'):
+        return
+    table = {r['Tid']: r for r in D.rows('terrain')}
+    sight = lambda tid: int((table.get(tid) or {}).get('Sight') or 0)  # noqa: E731
+    lit, unlit = [], []
+    for (x, y), tid in sorted(TIDS.get(m['id'], {}).items(), key=lambda kv: (-kv[0][1], kv[0][0])):
+        if tid == 'TID_篝火消':
+            unlit.append(([x, y], sight(table[tid]['ChangeTid'])))
+        elif sight(tid) and table[tid].get('Prohibition') == '1':
+            lit.append({'tile': [x, y], 'radius': sight(tid)})
+    if lit:
+        m['lights'] = lit
+    for (x, y), radius in unlit:
+        m['changes'].append({'id': f"{m['id']}-beacon-{x}-{y}", 'trigger': 'torch', 'tile': {'default': [x, y]}, 'radius': radius,
+                             'usableBy': 'a unit of yours next to it (Light)',
+                             'effect': f'Lights every tile within {radius} of it, lifting the fog there.'})
+    if lit or unlit:
+        m['notes'].append('Fog of war: the shaded tiles are hidden until one of your units, or a lit beacon, sees them; a beacon lights '
+                          'the tiles within 3 of it' + (', and a unit next to an unlit one can light it (Light).' if unlit else '.'))
 
 
 def on_floor(key):
@@ -2507,6 +2549,7 @@ def main():
         game_looks(m)
         crystal_altars(m)
         pieces |= painted_houses(m, info)
+        lights(m)
     # The codes the game's own looks bring in, with the numbers of what they're drawn over.
     used = {r[i:i + 2] for m in maps for r in m['grid'] for i in range(0, len(r), 2)}
     if 't8' in used:
